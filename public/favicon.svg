@@ -1,5 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#0284c7"/>
-  <path d="M6 22C10 16 14 16 18 20C22 24 26 20 28 17" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="20" cy="11" r="4" fill="#ea580c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Cebu Bohol Adventure 4-island emblem">
+  <defs>
+    <clipPath id="cba-circle">
+      <circle cx="256" cy="256" r="244" />
+    </clipPath>
+
+    <linearGradient id="grad-green" x1="15%" y1="5%" x2="72%" y2="88%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <linearGradient id="grad-blue" x1="18%" y1="0%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <linearGradient id="grad-red" x1="0%" y1="20%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#ff5a52" />
+      <stop offset="100%" stop-color="#e11d48" />
+    </linearGradient>
+
+    <linearGradient id="grad-gold" x1="12%" y1="18%" x2="92%" y2="86%">
+      <stop offset="0%" stop-color="#fcd34d" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#cba-circle)">
+    <rect x="-12" y="-12" width="536" height="536" fill="#ffffff" />
+
+    <!-- Upper lagoon blue field -->
+    <rect x="-12" y="-12" width="536" height="450" fill="url(#grad-blue)" />
+
+    <!-- Upper emerald green field with smooth curved divide -->
+    <path d="M -12,-12 L 266,-12 C 248,136 244,264 252,438 L -12,438 Z" fill="url(#grad-green)" />
+
+    <!-- Small twin-hill island with a clean V-cleft rising from the left horizon wave -->
+    <path d="M 48,360 C 66,314 96,282 128,282 C 155,282 169,306 177,328 C 185,313 198,306 212,311 C 228,317 238,348 242,402 L 48,402 Z" fill="#ffffff" />
+
+    <!-- 4-point compass star representing the 4 Visayas islands -->
+    <path d="M 142,130 Q 146,160 176,164 Q 146,168 142,198 Q 138,168 108,164 Q 138,160 142,130 Z" fill="#ffffff" />
+
+    <!-- Sailboat billowing main sail (straddling green and blue) -->
+    <path d="M 318,100 C 254,154 232,222 246,298 C 268,291 288,290 308,292 C 304,228 306,164 318,100 Z" fill="#ffffff" />
+
+    <!-- Sailboat fore jib sail -->
+    <path d="M 330,130 C 374,184 394,240 393,290 C 368,286 346,287 324,291 C 325,237 326,182 330,130 Z" fill="#ffffff" />
+
+    <!-- Graceful curved sailboat hull floating above the wave ribbon -->
+    <path d="M 226,312 C 282,318 346,314 410,302 C 396,330 370,340 330,342 C 286,344 252,339 238,328 C 232,323 228,318 226,312 Z" fill="#ffffff" />
+
+    <!-- White upper wave separator above coral-red crescent -->
+    <path d="M -12,346 C 78,340 162,354 250,392 L 238,416 C 154,378 74,364 -12,370 Z" fill="#ffffff" />
+
+    <!-- Bottom-left sunset coral-red island crescent -->
+    <path d="M -12,370 C 74,364 154,378 238,416 C 180,442 134,476 92,524 L -12,524 Z" fill="url(#grad-red)" />
+
+    <!-- Sweeping white wave ribbon separating upper sky and red from bottom-right gold -->
+    <path d="M 68,524 C 166,412 310,354 524,344 L 524,374 C 324,380 198,430 108,524 Z" fill="#ffffff" />
+
+    <!-- Bottom-right tropical sun gold crescent -->
+    <path d="M 108,524 C 198,430 324,380 524,374 L 524,524 Z" fill="url(#grad-gold)" />
+  </g>
 </svg>

@@ -19,13 +19,17 @@ import { mapSpots } from '../src/data/mapSpots'
 
 describe('SEO Helpers & Static Files', () => {
   it('builds absolute image URLs and canonical paths cleanly', () => {
-    // Gene - Dec, 24, 2026: verify unified /images/logo.png icon and no active /favicon.svg link
+    // Gene - Dec, 24, 2026: verify revised /images/logo.png v3 and vector logo.svg exist
     expect(toAbsoluteUrl('/images/logo.png')).toBe(`${SITE_URL}/images/logo.png`)
     expect(existsSync('public/images/logo.png')).toBe(true)
+    expect(existsSync('public/images/logo.svg')).toBe(true)
     const htmlWithoutComments = readFileSync('index.html', 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
-    expect(htmlWithoutComments).toContain('rel="icon" type="image/png" href="/images/logo.png?v=2"')
-    expect(htmlWithoutComments).toContain('rel="shortcut icon" type="image/png" href="/images/logo.png?v=2"')
-    expect(htmlWithoutComments).toContain('rel="apple-touch-icon" href="/images/logo.png?v=2"')
+    // expect(htmlWithoutComments).toContain('rel="icon" type="image/png" href="/images/logo.png?v=2"')
+    // expect(htmlWithoutComments).toContain('rel="shortcut icon" type="image/png" href="/images/logo.png?v=2"')
+    // expect(htmlWithoutComments).toContain('rel="apple-touch-icon" href="/images/logo.png?v=2"')
+    expect(htmlWithoutComments).toContain('rel="icon" type="image/png" href="/images/logo.png?v=3"')
+    expect(htmlWithoutComments).toContain('rel="shortcut icon" type="image/png" href="/images/logo.png?v=3"')
+    expect(htmlWithoutComments).toContain('rel="apple-touch-icon" href="/images/logo.png?v=3"')
     expect(htmlWithoutComments).not.toContain('/favicon.svg')
     expect(toAbsoluteUrl('https://cdn.example.com/a.jpg')).toBe('https://cdn.example.com/a.jpg')
     expect(buildCanonicalUrl('/')).toBe(`${SITE_URL}/`)
