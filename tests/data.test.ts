@@ -9,8 +9,8 @@ import { blogPosts, coolStuffVideos } from '../src/data/blog'
 import { featuredBlogPreviews, totalBlogPostsCount } from '../src/data/blogPreviews'
 import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
-// Gene - Dec, 24, 2026: validate interactive map dataset, images, coords, and tour links
-import { mapSpots, islandZones, islandRoutes } from '../src/data/mapSpots'
+// Gene - Dec, 24, 2026: validate interactive map dataset, airports, images, coords, and tour links
+import { mapSpots, mapAirports, islandZones, islandRoutes } from '../src/data/mapSpots'
 
 describe('Data Integrity Tests', () => {
   // Gene - Dec, 24, 2026: verify 21 active tours (5 old 2021 classic tours hidden) and Oct 2026 defaults
@@ -282,6 +282,29 @@ describe('Data Integrity Tests', () => {
     expect(negrosSpots.length).toBe(4)
     for (const ns of negrosSpots) {
       expect(ns.name + ' ' + ns.location).not.toMatch(/bais|manjuyod|lakawon|bacolod/i)
+    }
+  })
+
+  // Gene - Dec, 24, 2026: verify the 4 Visayas arrival airports stay within bounds with unique IATA codes
+  it('has 4 valid Visayas arrival airports with unique IATA codes and pickup copy', () => {
+    expect(mapAirports.length).toBe(4)
+    const iatas = new Set(mapAirports.map(a => a.iata))
+    expect(iatas).toEqual(new Set(['CEB', 'TAG', 'DGT', 'BCD']))
+    const ids = new Set(mapAirports.map(a => a.id))
+    expect(ids.size).toBe(4)
+
+    for (const airport of mapAirports) {
+      const [lat, lng] = airport.coords
+      expect(lat).toBeGreaterThanOrEqual(8.8)
+      expect(lat).toBeLessThanOrEqual(11.5)
+      expect(lng).toBeGreaterThanOrEqual(122.0)
+      expect(lng).toBeLessThanOrEqual(125.0)
+      expect(airport.name.length).toBeGreaterThan(0)
+      expect(airport.city.length).toBeGreaterThan(0)
+      expect(airport.summary.length).toBeGreaterThan(0)
+      expect(airport.flightNotes.length).toBeGreaterThan(0)
+      expect(airport.pickupNote.length).toBeGreaterThan(0)
+      expect(airport.tourLink).toMatch(/^\/tours\?category=(cebu|bohol|negros|siquijor)$/)
     }
   })
 })

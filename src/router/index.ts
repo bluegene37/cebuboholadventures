@@ -239,7 +239,9 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('../views/MapView.vue'),
     meta: {
       title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
-      description: 'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor with photos and tour links.',
+      // Gene - Dec, 24, 2026: mention arrival airports in /maps route meta
+      // description: 'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor with photos and tour links.',
+      description: 'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports (Cebu, Bohol, Dumaguete & Bacolod) across Cebu, Bohol, Negros, and Siquijor.',
       canonicalPath: '/maps'
     }
   },

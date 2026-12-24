@@ -50,6 +50,24 @@ export interface MapSpot {
   badge?: string
 }
 
+// Gene - Dec, 24, 2026: arrival airport gateway pins kept separate from the 24 tourist spots
+export interface MapAirport {
+  id: string
+  iata: string
+  name: string
+  shortName: string
+  island: IslandKey
+  city: string
+  airportType: 'International' | 'Domestic' | 'Domestic / Regional'
+  coords: [number, number]
+  summary: string
+  flightNotes: string
+  pickupNote: string
+  tourLink: string
+  // Gene - Dec, 24, 2026: pixel offset [dx, dy] at zoom < 12 so pills stay clear of photo pins
+  calloutOffset?: [number, number]
+}
+
 export const spotCategories: SpotCategory[] = [
   'Beaches & Islands',
   'Waterfalls',
@@ -856,5 +874,73 @@ export const mapSpots: MapSpot[] = [
     tourCode: 'GTP26',
     tourSlug: 'siquijor-waterfalls-coastal-escape',
     tourTitle: 'Siquijor Waterfalls, Salagdoong Beach & Coastal Heritage Tour'
+  }
+]
+
+// Gene - Dec, 24, 2026: Visayas arrival airports for pickup planning and island transfers
+export const mapAirports: MapAirport[] = [
+  {
+    id: 'ceb',
+    iata: 'CEB',
+    name: 'Mactan-Cebu International Airport',
+    shortName: 'Cebu Airport',
+    island: 'cebu',
+    city: 'Lapu-Lapu City, Mactan Island, Cebu',
+    airportType: 'International',
+    coords: [10.3075, 123.9794],
+    summary:
+      'Main international and domestic gateway to Central Visayas, located on Mactan Island near our Lapu-Lapu base.',
+    flightNotes: 'Direct domestic flights from Manila, Davao, Clark, and regional hubs plus international routes.',
+    pickupNote: 'About 15 to 20 mins from Mactan resorts and our Lapu-Lapu office. Private pickups available 24/7.',
+    tourLink: '/tours?category=cebu',
+    calloutOffset: [76, -4]
+  },
+  {
+    id: 'tag',
+    iata: 'TAG',
+    name: 'Bohol-Panglao International Airport',
+    shortName: 'Bohol-Panglao',
+    island: 'bohol',
+    city: 'Panglao Island, Bohol',
+    airportType: 'International',
+    coords: [9.5642, 123.7654],
+    summary:
+      'Modern gateway on Panglao Island for Bohol Countryside tours, Chocolate Hills, Loboc River, and Balicasag island hopping.',
+    flightNotes: 'Frequent daily flights from Manila, Clark, and Davao alongside select international services.',
+    pickupNote: 'Roughly 10 mins from Alona Beach resorts and 35 mins from Tagbilaran City.',
+    tourLink: '/tours?category=bohol',
+    calloutOffset: [68, 38]
+  },
+  {
+    id: 'dgt',
+    iata: 'DGT',
+    name: 'Sibulan Airport (Dumaguete)',
+    shortName: 'Dumaguete',
+    island: 'negros',
+    city: 'Sibulan, Negros Oriental',
+    airportType: 'Domestic',
+    coords: [9.3337, 123.3005],
+    summary:
+      'Closest airport to Dumaguete City, Valencia waterfalls, Apo Island jump-off, and Siquijor ferry connections.',
+    flightNotes: 'Daily domestic flights connecting through Manila and Cebu.',
+    pickupNote: 'Our Dumaguete-based private van meets arrivals right outside the terminal for city, Apo, or Sipalay trips.',
+    tourLink: '/tours?category=negros',
+    calloutOffset: [-76, -54]
+  },
+  {
+    id: 'bcd',
+    iata: 'BCD',
+    name: 'Bacolod-Silay International Airport',
+    shortName: 'Bacolod-Silay',
+    island: 'negros',
+    city: 'Silay City, Negros Occidental',
+    airportType: 'Domestic / Regional',
+    coords: [10.7764, 123.0147],
+    summary:
+      'Northern Negros arrival gateway for travelers heading south toward Sipalay beaches or cross-island transfers.',
+    flightNotes: 'Multiple daily domestic connections from Manila, Cebu, and Davao.',
+    pickupNote: 'Gateway pin only for Negros Occidental arrivals. Ask us for custom road transfers south to Sipalay or Dumaguete.',
+    tourLink: '/tours?category=negros',
+    calloutOffset: [0, 0]
   }
 ]
