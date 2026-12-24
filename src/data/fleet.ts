@@ -166,7 +166,9 @@ export const fleetVehicles: FleetVehicle[] = [
     id: 'hiace-grandia',
     name: 'Toyota Hi-Ace Grandia',
     brandType: 'Toyota Van',
-    yearModel: '2014+',
+    // Gene - Dec, 24, 2026: update fleet vehicle year models to 2019 - 2022
+    // yearModel: '2014+',
+    yearModel: '2019 - 2022',
     mileage: 'Regularly serviced, low mileage',
     transmission: 'Manual',
     features: 'Fully air-conditioned, spacious cabin for groups and luggage',
@@ -177,7 +179,9 @@ export const fleetVehicles: FleetVehicle[] = [
     id: 'toyota-innova',
     name: 'Toyota Innova',
     brandType: 'Toyota AUV / SUV',
-    yearModel: '2014+',
+    // Gene - Dec, 24, 2026: update fleet vehicle year models to 2019 - 2022
+    // yearModel: '2014+',
+    yearModel: '2019 - 2022',
     mileage: 'Regularly serviced, low mileage',
     transmission: 'Manual',
     features: 'Fully air-conditioned, comfortable ride for families under 7 pax',
@@ -187,7 +191,9 @@ export const fleetVehicles: FleetVehicle[] = [
     id: 'hiace-commuter',
     name: 'Toyota Hi-Ace Commuter',
     brandType: 'Toyota Van',
-    yearModel: '2014+',
+    // Gene - Dec, 24, 2026: update fleet vehicle year models to 2019 - 2022
+    // yearModel: '2014+',
+    yearModel: '2019 - 2022',
     mileage: 'Regularly serviced, low mileage',
     transmission: 'Manual',
     features: 'Fully air-conditioned, ideal for 7 - 12 passengers on long road trips',

@@ -9,8 +9,9 @@ import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../sr
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
 
 describe('Data Integrity Tests', () => {
-  // Gene - Dec, 24, 2026: verify all 26 tours have unique GENE-TP01..GENE-TP26 codes
-  it('should have 26 unique tour packages with GENE-TP01 to GENE-TP26 codes', () => {
+  // Gene - Dec, 24, 2026: verify all 26 tours have unique GTP01..GTP26 codes
+  // it('should have 26 unique tour packages with GENE-TP01 to GENE-TP26 codes', () => {
+  it('should have 26 unique tour packages with GTP01 to GTP26 codes', () => {
     expect(tourPackages.length).toBe(26)
     const slugs = new Set(tourPackages.map(t => t.slug))
     expect(slugs.size).toBe(tourPackages.length)
@@ -19,7 +20,8 @@ describe('Data Integrity Tests', () => {
     expect(codes.length).toBe(26)
     expect(new Set(codes).size).toBe(26)
     for (let i = 1; i <= 26; i++) {
-      const code = `GENE-TP${String(i).padStart(2, '0')}`
+      // const code = `GENE-TP${String(i).padStart(2, '0')}`
+      const code = `GTP${String(i).padStart(2, '0')}`
       expect(codes).toContain(code)
     }
 
@@ -36,7 +38,8 @@ describe('Data Integrity Tests', () => {
     const negrosTours = tourPackages.filter(t => t.category === 'negros')
     const siquijorTours = tourPackages.filter(t => t.category === 'siquijor')
     expect(negrosTours.length).toBe(2)
-    expect(negrosTours.map(t => t.code)).toEqual(['GENE-TP23', 'GENE-TP24'])
+    // expect(negrosTours.map(t => t.code)).toEqual(['GENE-TP23', 'GENE-TP24'])
+    expect(negrosTours.map(t => t.code)).toEqual(['GTP23', 'GTP24'])
     expect(negrosTours[0].title).toContain('Dumaguete')
     expect(negrosTours[1].title).toContain('Sipalay')
     expect(siquijorTours.length).toBe(2)
@@ -55,7 +58,8 @@ describe('Data Integrity Tests', () => {
       expect(tour.images.hero).toBeTruthy()
     })
 
-    const tp08 = tourPackages.find(t => t.code === 'GENE-TP08')
+    // const tp08 = tourPackages.find(t => t.code === 'GENE-TP08')
+    const tp08 = tourPackages.find(t => t.code === 'GTP08')
     expect(tp08?.pricingVariants?.length).toBe(2)
   })
 
@@ -127,6 +131,8 @@ describe('Data Integrity Tests', () => {
     expect(fleetCategories.length).toBe(4)
     expect(totalFleetUnits).toBe(50)
     expect(fleetVehicles.length).toBe(3)
+    // Gene - Dec, 24, 2026: verify fleet vehicle year models reflect 2019 - 2022 units
+    expect(fleetVehicles.every(v => v.yearModel === '2019 - 2022')).toBe(true)
   })
 
   // Gene - Dec, 24, 2026: test env-driven To/CC resolver with synthetic placeholders
