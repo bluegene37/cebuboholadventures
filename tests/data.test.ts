@@ -187,6 +187,11 @@ describe('Data Integrity Tests', () => {
     expect(fleetVehicles.length).toBe(3)
     // Gene - Dec, 24, 2026: verify fleet vehicle year models reflect 2019 - 2022 units
     expect(fleetVehicles.every(v => v.yearModel === '2019 - 2022')).toBe(true)
+    // Gene - Dec, 25, 2026: confirm refreshed 2022 fleet images exist on disk
+    for (const vehicle of fleetVehicles) {
+      expect(vehicle.image).toMatch(/-2022\.jpg$/)
+      expect(existsSync(`public${vehicle.image}`)).toBe(true)
+    }
   })
 
   // Gene - Dec, 24, 2026: test env-driven To/CC resolver with empty fallback and deduping

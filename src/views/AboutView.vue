@@ -325,9 +325,21 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
           class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col"
         >
           <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+            <!-- Gene - Dec, 25, 2026: add intrinsic dimensions matching the 960x600 fleet photos -->
+            <!--
             <img
               :src="vehicle.image"
               :alt="vehicle.name"
+              class="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            -->
+            <img
+              :src="vehicle.image"
+              :alt="vehicle.name"
+              width="960"
+              height="600"
               class="w-full h-full object-cover"
               loading="lazy"
               decoding="async"

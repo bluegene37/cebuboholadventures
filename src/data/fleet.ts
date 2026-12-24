@@ -177,7 +177,9 @@ export const fleetVehicles: FleetVehicle[] = [
     transmission: 'Manual',
     features: 'Fully air-conditioned, spacious cabin for groups and luggage',
     fullDayRental: 3700,
-    image: '/images/fleet/grandia.jpg'
+    // Gene - Dec, 25, 2026: swap old 250x136 H200 thumbnail for 2021-2022 H300 Grandia photo
+    // image: '/images/fleet/grandia.jpg'
+    image: '/images/fleet/grandia-2022.jpg'
   },
   {
     id: 'toyota-innova',
@@ -189,7 +191,9 @@ export const fleetVehicles: FleetVehicle[] = [
     mileage: 'Regularly serviced, low mileage',
     transmission: 'Manual',
     features: 'Fully air-conditioned, comfortable ride for families under 7 pax',
-    image: '/images/fleet/innova.jpg'
+    // Gene - Dec, 25, 2026: swap old 250x136 1st-gen thumbnail for 2021-2022 Innova photo
+    // image: '/images/fleet/innova.jpg'
+    image: '/images/fleet/innova-2022.jpg'
   },
   {
     id: 'hiace-commuter',
@@ -202,6 +206,8 @@ export const fleetVehicles: FleetVehicle[] = [
     transmission: 'Manual',
     features: 'Fully air-conditioned, ideal for 7 - 12 passengers on long road trips',
     fullDayRental: 3700,
-    image: '/images/fleet/commuter.jpg'
+    // Gene - Dec, 25, 2026: swap old 250x136 H200 thumbnail for 2021-2022 H300 Commuter photo
+    // image: '/images/fleet/commuter.jpg'
+    image: '/images/fleet/commuter-2022.jpg'
   }
 ]
