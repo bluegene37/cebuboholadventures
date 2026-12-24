@@ -9,8 +9,8 @@ import { blogPosts, coolStuffVideos } from '../src/data/blog'
 import { featuredBlogPreviews, totalBlogPostsCount } from '../src/data/blogPreviews'
 import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
-// Gene - Dec, 24, 2026: validate interactive map dataset, airports, hotels, images, coords, and tour links
-import { mapSpots, mapAirports, mapHotels, islandZones, islandRoutes } from '../src/data/mapSpots'
+// Gene - Dec, 24, 2026: validate interactive map dataset, airports, ports, hotels, images, coords, and tour links
+import { mapSpots, mapAirports, mapHotels, mapPorts, islandZones, islandRoutes } from '../src/data/mapSpots'
 
 describe('Data Integrity Tests', () => {
   // Gene - Dec, 24, 2026: verify 21 active tours (5 old 2021 classic tours hidden) and Oct 2026 defaults
@@ -338,5 +338,38 @@ describe('Data Integrity Tests', () => {
     for (const nh of negrosHotels) {
       expect(nh.name + ' ' + nh.area).not.toMatch(/bacolod|bais|manjuyod|lakawon/i)
     }
+  })
+
+  // Gene - Dec, 24, 2026: verify 8 seaports/RoRo ports (2 per island) and port-to-port sea routes
+  it('has 8 valid seaports and RoRo terminals connecting all 4 islands', () => {
+    expect(mapPorts.length).toBe(8)
+    const ids = new Set(mapPorts.map(p => p.id))
+    expect(ids.size).toBe(8)
+
+    for (const island of ['cebu', 'bohol', 'negros', 'siquijor']) {
+      expect(mapPorts.filter(p => p.island === island).length).toBe(2)
+    }
+
+    for (const port of mapPorts) {
+      const [lat, lng] = port.coords
+      expect(lat).toBeGreaterThanOrEqual(8.8)
+      expect(lat).toBeLessThanOrEqual(11.5)
+      expect(lng).toBeGreaterThanOrEqual(122.0)
+      expect(lng).toBeLessThanOrEqual(125.0)
+      expect(port.name.length).toBeGreaterThan(0)
+      expect(port.shortName.length).toBeGreaterThan(0)
+      expect(port.municipality.length).toBeGreaterThan(0)
+      expect(port.summary.length).toBeGreaterThan(0)
+      expect(port.pickupNote.length).toBeGreaterThan(0)
+      expect(port.connections.length).toBeGreaterThanOrEqual(1)
+      expect(port.tourLink).toMatch(/^\/tours\?category=(cebu|bohol|negros|siquijor)$/)
+    }
+
+    expect(islandRoutes.length).toBeGreaterThanOrEqual(6)
+    const routeIds = new Set(islandRoutes.map(r => r.id))
+    expect(routeIds).toContain('cebu-tagbilaran-ferry')
+    expect(routeIds).toContain('liloan-sibulan-roro')
+    expect(routeIds).toContain('dumaguete-siquijor-ferry')
+    expect(routeIds).toContain('tagbilaran-larena-ferry')
   })
 })

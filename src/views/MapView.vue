@@ -8,7 +8,7 @@
         style="background-image: radial-gradient(circle at 20% 20%, #38bdf8 0, transparent 42%), radial-gradient(circle at 82% 72%, #f97316 0, transparent 36%);"
       ></div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="space-y-3 max-w-2xl">
+        <div class="space-y-3 max-w-xl">
           <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
             <Compass class="w-3.5 h-3.5 text-coral-400" />
             <span>Interactive Island Map</span>
@@ -16,37 +16,36 @@
           <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
             Pin Your Next Visayas Adventure
           </h1>
-          <!-- Gene - Dec, 24, 2026: mention arrival airports in map hero subtitle and add Airports stat card -->
-          <!--
+          <!-- Gene - Dec, 24, 2026: mention arrival airports, seaports/RoRo, and hotels in hero copy -->
           <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
-            Explore every highlighted island across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor. Click any photo pin to preview images, compare spots, and jump straight to its tour package.
-          </p>
-          -->
-          <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
-            Explore every highlighted island across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor, plus 4 arrival airports and 12 well-known hotels and resorts. Click any pin to preview photos, check pickup tips, and jump to its tour package.
+            Explore Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor with 4 arrival airports, 8 seaports and RoRo terminals connecting all 4 islands, and 12 well-known hotels.
           </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 shrink-0">
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-white tabular-nums">{{ islandZones.length }}</p>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-2.5 shrink-0">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3 py-2.5 text-center">
+            <p class="text-lg sm:text-2xl font-black text-white tabular-nums">{{ islandZones.length }}</p>
             <p class="text-[11px] font-semibold text-ocean-200">Islands</p>
           </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">{{ mapSpots.length }}</p>
-            <p class="text-[11px] font-semibold text-ocean-200">Pinned Spots</p>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3 py-2.5 text-center">
+            <p class="text-lg sm:text-2xl font-black text-amber-300 tabular-nums">{{ mapSpots.length }}</p>
+            <p class="text-[11px] font-semibold text-ocean-200">Spots</p>
           </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-sky-300 tabular-nums">{{ mapAirports.length }}</p>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3 py-2.5 text-center">
+            <p class="text-lg sm:text-2xl font-black text-sky-300 tabular-nums">{{ mapAirports.length }}</p>
             <p class="text-[11px] font-semibold text-ocean-200">Airports</p>
           </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-coral-300 tabular-nums">{{ mapHotels.length }}</p>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3 py-2.5 text-center">
+            <p class="text-lg sm:text-2xl font-black text-indigo-300 tabular-nums">{{ mapPorts.length }}</p>
+            <p class="text-[11px] font-semibold text-ocean-200">Ports</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3 py-2.5 text-center">
+            <p class="text-lg sm:text-2xl font-black text-coral-300 tabular-nums">{{ mapHotels.length }}</p>
             <p class="text-[11px] font-semibold text-ocean-200">Hotels</p>
           </div>
-          <div class="col-span-2 sm:col-span-1 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-emerald-300 tabular-nums">{{ tourPackages.length }}</p>
-            <p class="text-[11px] font-semibold text-ocean-200">Private Tours</p>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3 py-2.5 text-center">
+            <p class="text-lg sm:text-2xl font-black text-emerald-300 tabular-nums">{{ tourPackages.length }}</p>
+            <p class="text-[11px] font-semibold text-ocean-200">Tours</p>
           </div>
         </div>
       </div>
@@ -55,11 +54,12 @@
     <!-- Main Interactive Explorer -->
     <section ref="mapExplorerRef" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 scroll-mt-24">
       <!-- Filter & Control Bar -->
-      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4">
-        <!-- Gene - Dec, 24, 2026: tighten pill padding and wrap rules so the toolbar fits on one row at xl -->
-        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3.5">
+        <!-- Gene - Dec, 24, 2026: split toolbar into 2 balanced rows so islands, categories, and all map layers stay crisp -->
+        <!-- Row 1: Islands + Navigation / Reset -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <!-- Island Filter Pills -->
-          <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5" role="group" aria-label="Filter by island">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by island">
             <button
               type="button"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border shrink-0 whitespace-nowrap"
@@ -102,34 +102,76 @@
             </button>
           </div>
 
-          <!-- Utility Controls -->
-          <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5">
+          <!-- Spot Navigation & Reset -->
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             <button
               type="button"
-              class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
               :disabled="filteredSpots.length === 0"
               title="Previous spot"
               @click="stepSpot(-1)"
             >
               <ChevronLeft class="w-4 h-4" />
-              <span class="hidden sm:inline">Prev<span class="hidden 2xl:inline"> Spot</span></span>
+              <span class="hidden sm:inline">Prev</span>
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
               :disabled="filteredSpots.length === 0"
               title="Next spot"
               @click="stepSpot(1)"
             >
-              <span class="hidden sm:inline">Next<span class="hidden 2xl:inline"> Spot</span></span>
+              <span class="hidden sm:inline">Next</span>
               <ChevronRight class="w-4 h-4" />
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors shrink-0 whitespace-nowrap"
+              @click="resetView"
+            >
+              <RotateCcw class="w-3.5 h-3.5" />
+              <span>Reset View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Spot Type Filters + Map Layer Toggles -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by category">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Spot Type:</span>
+            <button
+              type="button"
+              class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+              :class="activeCategory === 'all'
+                ? 'bg-ocean-600 text-white'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+              @click="selectCategory('all')"
+            >
+              All
+            </button>
+            <button
+              v-for="cat in spotCategories"
+              :key="cat"
+              type="button"
+              class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+              :class="activeCategory === cat
+                ? 'bg-ocean-600 text-white'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+              @click="selectCategory(cat)"
+            >
+              {{ cat }}
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0" role="group" aria-label="Toggle map layers">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Layers:</span>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
               :class="showRoutes
                 ? 'bg-ocean-50 text-ocean-700 border-ocean-200'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+              :aria-pressed="showRoutes"
               @click="toggleRoutes"
             >
               <Route class="w-3.5 h-3.5" />
@@ -137,7 +179,7 @@
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
               :class="showAirports
                 ? 'bg-ocean-600 text-white border-ocean-600 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
@@ -153,10 +195,27 @@
                 {{ mapAirports.length }}
               </span>
             </button>
-            <!-- Gene - Dec, 24, 2026: toggle visibility for the 12 well-known hotel pins -->
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              :class="showPorts
+                ? 'bg-indigo-700 text-white border-indigo-700 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+              :aria-pressed="showPorts"
+              @click="togglePorts"
+            >
+              <Anchor class="w-3.5 h-3.5" />
+              <span>Ports</span>
+              <span
+                class="px-1.5 py-0.5 rounded-md text-[10px] tabular-nums"
+                :class="showPorts ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'"
+              >
+                {{ mapPorts.length }}
+              </span>
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
               :class="showHotels
                 ? 'bg-coral-500 text-white border-coral-500 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
@@ -172,42 +231,7 @@
                 {{ mapHotels.length }}
               </span>
             </button>
-            <button
-              type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors shrink-0 whitespace-nowrap"
-              @click="resetView"
-            >
-              <RotateCcw class="w-3.5 h-3.5" />
-              <span>Reset View</span>
-            </button>
           </div>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-100" role="group" aria-label="Filter by category">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Spot Type:</span>
-          <button
-            type="button"
-            class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
-            :class="activeCategory === 'all'
-              ? 'bg-ocean-600 text-white'
-              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
-            @click="selectCategory('all')"
-          >
-            All
-          </button>
-          <button
-            v-for="cat in spotCategories"
-            :key="cat"
-            type="button"
-            class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
-            :class="activeCategory === cat
-              ? 'bg-ocean-600 text-white'
-              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
-            @click="selectCategory(cat)"
-          >
-            {{ cat }}
-          </button>
         </div>
       </div>
 
@@ -269,6 +293,17 @@
             >
               <Plane class="w-3.5 h-3.5 text-ocean-600 shrink-0" />
               <span>Airports (CEB · TAG · DGT · BCD)</span>
+            </button>
+            <span class="h-4 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-bold transition-colors"
+              :class="showPorts ? 'bg-indigo-50 text-indigo-800 hover:bg-indigo-100' : 'text-slate-500 hover:bg-slate-100'"
+              :aria-pressed="showPorts"
+              @click="togglePorts"
+            >
+              <Anchor class="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+              <span>Ports ({{ mapPorts.length }})</span>
             </button>
             <span class="h-4 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span>
             <button
@@ -450,6 +485,104 @@
               type="button"
               class="px-3 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors shrink-0"
               @click="inquireAirport(airport)"
+            >
+              Book Pickup
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gene - Dec, 24, 2026: quick-jump directory for 8 seaports and RoRo terminals -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full">
+            <Anchor class="w-3.5 h-3.5" />
+            <span>Ferry &amp; RoRo Links</span>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            Seaports &amp; RoRo Gateways
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Island-hopping by fast craft or vehicle RoRo between Cebu, Bohol, Negros (Dumaguete), and Siquijor? Check each connecting pier or book a port pickup.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter seaports by island">
+          <button
+            type="button"
+            class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
+            :class="portFilterIsland === 'all'
+              ? 'bg-indigo-700 text-white border-indigo-700 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+            @click="portFilterIsland = 'all'"
+          >
+            All ({{ mapPorts.length }})
+          </button>
+          <button
+            v-for="zone in islandZones"
+            :key="'port-filter-' + zone.id"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
+            :class="portFilterIsland === zone.id
+              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+            @click="portFilterIsland = zone.id"
+          >
+            <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: zone.color }"></span>
+            <span>{{ zone.name }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div
+          v-for="port in filteredPortCards"
+          :key="'port-card-' + port.id"
+          class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg transition-all p-5 flex flex-col justify-between gap-4"
+        >
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-indigo-800 to-sky-700 text-white text-[11px] font-bold shadow-sm">
+                <Anchor class="w-3 h-3 shrink-0" />
+                <span>{{ getZoneName(port.island) }}</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-100 text-[10px] font-bold text-right">
+                {{ port.portType }}
+              </span>
+            </div>
+
+            <div class="space-y-1">
+              <h3 class="text-sm font-black text-slate-900 leading-snug">
+                {{ port.name }}
+              </h3>
+              <p class="text-[11px] font-semibold text-ocean-600 flex items-center gap-1">
+                <MapPin class="w-3 h-3 shrink-0" />
+                <span>{{ port.municipality }}</span>
+              </p>
+            </div>
+
+            <ul class="space-y-1 text-[11px] text-slate-600">
+              <li v-for="conn in port.connections" :key="conn" class="flex items-start gap-1.5">
+                <Route class="w-3 h-3 text-indigo-600 shrink-0 mt-0.5" />
+                <span>{{ conn }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+            <button
+              type="button"
+              class="flex-1 px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition-colors"
+              @click="focusPort(port, true)"
+            >
+              Locate on Map
+            </button>
+            <button
+              type="button"
+              class="px-3 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors shrink-0"
+              @click="inquirePort(port)"
             >
               Book Pickup
             </button>
@@ -790,7 +923,8 @@ import {
   ArrowRight,
   Calendar,
   Plane,
-  BedDouble
+  BedDouble,
+  Anchor
 } from 'lucide-vue-next'
 import {
   islandZones,
@@ -798,12 +932,14 @@ import {
   mapSpots,
   mapAirports,
   mapHotels,
+  mapPorts,
   spotCategories,
   type IslandKey,
   type SpotCategory,
   type MapSpot,
   type MapAirport,
-  type MapHotel
+  type MapHotel,
+  type MapPort
 } from '../data/mapSpots'
 import { tourPackages } from '../data/tours'
 import { useBookingModal } from '../composables/useBookingModal'
@@ -883,10 +1019,14 @@ const showRoutes = ref(true)
 const showAirports = ref(true)
 // Gene - Dec, 24, 2026: toggle, selection, and card filter state for hotel pins
 const showHotels = ref(true)
+// Gene - Dec, 24, 2026: toggle, selection, and card filter state for seaport/RoRo pins
+const showPorts = ref(true)
 const selectedSpotId = ref<string | null>(null)
 const selectedAirportId = ref<string | null>(null)
 const selectedHotelId = ref<string | null>(null)
+const selectedPortId = ref<string | null>(null)
 const hotelFilterIsland = ref<'all' | IslandKey>('all')
+const portFilterIsland = ref<'all' | IslandKey>('all')
 
 const spotlightSpot = ref<MapSpot | null>(null)
 const activePhotoIndex = ref(0)
@@ -902,13 +1042,17 @@ let routeLayerGroup: import('leaflet').LayerGroup | null = null
 let markerLayerGroup: import('leaflet').LayerGroup | null = null
 let airportLayerGroup: import('leaflet').LayerGroup | null = null
 let hotelLayerGroup: import('leaflet').LayerGroup | null = null
+let portLayerGroup: import('leaflet').LayerGroup | null = null
 const markerById = new Map<string, import('leaflet').Marker>()
 const airportMarkerById = new Map<string, import('leaflet').Marker>()
 const hotelMarkerById = new Map<string, import('leaflet').Marker>()
+const portMarkerById = new Map<string, import('leaflet').Marker>()
 // Gene - Dec, 24, 2026: offset airport pills with dashed leaders below zoom 12 so photo pins stay clickable
 let isAirportOverview = true
 // Gene - Dec, 24, 2026: show compact hotel badges behind photo pins below zoom 11 and labels when zoomed in
 let isHotelOverview = true
+// Gene - Dec, 24, 2026: show compact anchor badges behind photo pins below zoom 11 and labels when zoomed in
+let isPortOverview = true
 
 const zoneById = new Map(islandZones.map(z => [z.id, z]))
 
@@ -938,6 +1082,11 @@ const filteredSpots = computed(() => {
 const filteredHotelCards = computed(() => {
   if (hotelFilterIsland.value === 'all') return mapHotels
   return mapHotels.filter(h => h.island === hotelFilterIsland.value)
+})
+
+const filteredPortCards = computed(() => {
+  if (portFilterIsland.value === 'all') return mapPorts
+  return mapPorts.filter(p => p.island === portFilterIsland.value)
 })
 
 function getZoneColor(island: IslandKey): string {
@@ -1280,6 +1429,9 @@ function selectAirportMarker(airportId: string | null) {
   if (airportId && selectedHotelId.value) {
     selectHotelMarker(null)
   }
+  if (airportId && selectedPortId.value) {
+    selectPortMarker(null)
+  }
   const prevSpotId = selectedSpotId.value
   if (airportId && prevSpotId) {
     selectedSpotId.value = null
@@ -1478,6 +1630,9 @@ function renderHotels() {
 }
 
 function selectHotelMarker(hotelId: string | null) {
+  if (hotelId && selectedPortId.value) {
+    selectPortMarker(null)
+  }
   if (hotelId && selectedSpotId.value) {
     const prevSpotId = selectedSpotId.value
     selectedSpotId.value = null
@@ -1546,12 +1701,241 @@ function updateHotelZoomLayout() {
   }
 }
 
+// Gene - Dec, 24, 2026: compact anchor badges behind photo pins at zoom < 11 and labeled pills at zoom >= 11
+function buildPortIcon(port: MapPort, isSelected: boolean, overview: boolean) {
+  if (!L) return undefined
+  const anchorSvg = `
+    <svg viewBox="0 0 24 24" class="cba-port-svg" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="5" r="3" />
+      <line x1="12" y1="22" x2="12" y2="8" />
+      <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+    </svg>
+  `
+  if (overview && !isSelected) {
+    const html = `
+      <div class="cba-port-badge" data-port-pin="${escapeHtml(port.id)}">
+        ${anchorSvg}
+      </div>
+    `
+    return L.divIcon({
+      className: 'cba-port-icon is-badge',
+      html,
+      iconSize: [26, 26],
+      iconAnchor: [13, 13],
+      popupAnchor: [0, -16]
+    })
+  }
+
+  const pulse = isSelected ? '<span class="cba-port-pulse"></span>' : ''
+  const html = `
+    <div class="cba-port-pill-wrap ${isSelected ? 'is-selected' : ''}" data-port-pin="${escapeHtml(port.id)}">
+      ${pulse}
+      <div class="cba-port-pill ${isSelected ? 'is-selected' : ''}">
+        ${anchorSvg}
+        <span class="cba-port-label">${escapeHtml(port.shortName)}</span>
+      </div>
+      <div class="cba-port-pointer"></div>
+    </div>
+  `
+  return L.divIcon({
+    className: 'cba-port-icon is-pill',
+    html,
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    popupAnchor: [0, -34]
+  })
+}
+
+function getPortTooltipOffset(isSelected: boolean, overview: boolean): [number, number] {
+  return overview && !isSelected ? [0, -14] : [0, -34]
+}
+
+function buildPortPopupHtml(port: MapPort): string {
+  const color = getZoneColor(port.island)
+  const islandName = getZoneName(port.island)
+  const linksText = port.connections.join(' | ')
+  const anchorSvg = `
+    <svg viewBox="0 0 24 24" style="width:19px;height:19px;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="5" r="3" />
+      <line x1="12" y1="22" x2="12" y2="8" />
+      <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+    </svg>
+  `
+  return `
+    <div class="cba-popup-card cba-port-popup-card">
+      <div class="cba-port-popup-banner">
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:0.04em;">
+          ${anchorSvg}
+          <span>SEAPORT / RORO</span>
+        </div>
+        <div class="cba-airport-popup-tags">
+          <span class="cba-popup-badge" style="background:${color};">${escapeHtml(islandName)}</span>
+          <span class="cba-popup-badge cba-popup-badge-dark">${escapeHtml(port.portType)}</span>
+        </div>
+      </div>
+      <div class="cba-popup-body">
+        <h3 class="cba-popup-title">${escapeHtml(port.name)}</h3>
+        <p class="cba-popup-location">${escapeHtml(port.municipality)}</p>
+        <p class="cba-popup-tagline">${escapeHtml(port.summary)}</p>
+        <p class="cba-port-popup-note"><strong>Sea Links:</strong> ${escapeHtml(linksText)}</p>
+        <p class="cba-port-popup-note cba-port-popup-pickup"><strong>Pickup:</strong> ${escapeHtml(port.pickupNote)}</p>
+        <div class="cba-popup-actions">
+          <button type="button" class="cba-popup-btn-secondary" data-pickup-port="${escapeHtml(port.id)}">
+            Book Port Pickup
+          </button>
+          <button type="button" class="cba-popup-btn-primary" data-port-tours="${escapeHtml(port.tourLink)}">
+            View ${escapeHtml(islandName)} Tours
+          </button>
+        </div>
+      </div>
+    </div>
+  `
+}
+
+function renderPorts() {
+  if (!L || !portLayerGroup) return
+  portLayerGroup.clearLayers()
+  portMarkerById.clear()
+  if (!showPorts.value) return
+
+  const visiblePorts = mapPorts.filter(
+    p => activeIsland.value === 'all' || p.island === activeIsland.value
+  )
+
+  for (const port of visiblePorts) {
+    const isSelected = selectedPortId.value === port.id
+    const zIndex = isSelected ? 645 : isPortOverview ? -10 : 280
+    const marker = L.marker(port.coords, {
+      icon: buildPortIcon(port, isSelected, isPortOverview),
+      zIndexOffset: zIndex,
+      alt: `${port.name} (${port.portType})`,
+      title: `${port.name} (${port.portType})`
+    })
+    marker.bindTooltip(`${port.name} · ${port.portType}`, {
+      direction: 'top',
+      offset: getPortTooltipOffset(isSelected, isPortOverview),
+      className: 'cba-spot-tooltip'
+    })
+    marker.bindPopup(buildPortPopupHtml(port), {
+      maxWidth: 315,
+      minWidth: 278,
+      className: 'cba-map-popup',
+      autoPanPadding: [24, 96]
+    })
+    marker.on('click', () => {
+      selectPortMarker(port.id)
+    })
+    marker.on('popupopen', (evt) => {
+      const popupEl = evt.popup.getElement()
+      if (!popupEl) return
+      const pickupBtn = popupEl.querySelector<HTMLButtonElement>('[data-pickup-port]')
+      if (pickupBtn) {
+        pickupBtn.onclick = () => inquirePort(port)
+      }
+      const toursBtn = popupEl.querySelector<HTMLButtonElement>('[data-port-tours]')
+      if (toursBtn) {
+        const link = toursBtn.getAttribute('data-port-tours')
+        toursBtn.onclick = () => {
+          if (link) router.push(link)
+        }
+      }
+    })
+    marker.addTo(portLayerGroup)
+    portMarkerById.set(port.id, marker)
+  }
+}
+
+function selectPortMarker(portId: string | null) {
+  if (portId && selectedSpotId.value) {
+    const prevSpotId = selectedSpotId.value
+    selectedSpotId.value = null
+    const prevSpot = mapSpots.find(s => s.id === prevSpotId)
+    const prevMarker = markerById.get(prevSpotId)
+    const prevIcon = prevSpot ? buildPinIcon(prevSpot, false) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(0)
+    }
+  }
+  if (portId && selectedAirportId.value) {
+    const prevAirportId = selectedAirportId.value
+    selectedAirportId.value = null
+    const prevAirport = mapAirports.find(a => a.id === prevAirportId)
+    const prevMarker = airportMarkerById.get(prevAirportId)
+    const prevIcon = prevAirport ? buildAirportIcon(prevAirport, false, isAirportOverview) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(320)
+    }
+  }
+  if (portId && selectedHotelId.value) {
+    const prevHotelId = selectedHotelId.value
+    selectedHotelId.value = null
+    const prevHotel = mapHotels.find(h => h.id === prevHotelId)
+    const prevMarker = hotelMarkerById.get(prevHotelId)
+    const prevIcon = prevHotel ? buildHotelIcon(prevHotel, false, isHotelOverview) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(isHotelOverview ? -20 : 260)
+      const tip = prevMarker.getTooltip()
+      if (tip) tip.options.offset = getHotelTooltipOffset(false, isHotelOverview)
+    }
+  }
+
+  const previous = selectedPortId.value
+  selectedPortId.value = portId
+  if (previous && previous !== portId) {
+    const prevPort = mapPorts.find(p => p.id === previous)
+    const prevMarker = portMarkerById.get(previous)
+    const prevIcon = prevPort ? buildPortIcon(prevPort, false, isPortOverview) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(isPortOverview ? -10 : 280)
+      const tip = prevMarker.getTooltip()
+      if (tip) tip.options.offset = getPortTooltipOffset(false, isPortOverview)
+    }
+  }
+  if (portId) {
+    const nextPort = mapPorts.find(p => p.id === portId)
+    const nextMarker = portMarkerById.get(portId)
+    const nextIcon = nextPort ? buildPortIcon(nextPort, true, isPortOverview) : undefined
+    if (nextMarker && nextIcon) {
+      nextMarker.setIcon(nextIcon)
+      nextMarker.setZIndexOffset(645)
+      const tip = nextMarker.getTooltip()
+      if (tip) tip.options.offset = getPortTooltipOffset(true, isPortOverview)
+    }
+  }
+}
+
+function updatePortZoomLayout() {
+  if (!mapInstance) return
+  const nextOverview = mapInstance.getZoom() < 11
+  if (nextOverview === isPortOverview) return
+  isPortOverview = nextOverview
+  for (const [id, marker] of portMarkerById.entries()) {
+    const port = mapPorts.find(p => p.id === id)
+    if (!port) continue
+    const isSelected = selectedPortId.value === id
+    const nextIcon = buildPortIcon(port, isSelected, isPortOverview)
+    if (nextIcon) marker.setIcon(nextIcon)
+    marker.setZIndexOffset(isSelected ? 645 : isPortOverview ? -10 : 280)
+    const tooltip = marker.getTooltip()
+    if (tooltip) {
+      tooltip.options.offset = getPortTooltipOffset(isSelected, isPortOverview)
+    }
+  }
+}
+
 function selectMarker(spotId: string) {
   if (selectedAirportId.value) {
     selectAirportMarker(null)
   }
   if (selectedHotelId.value) {
     selectHotelMarker(null)
+  }
+  if (selectedPortId.value) {
+    selectPortMarker(null)
   }
   const previous = selectedSpotId.value
   selectedSpotId.value = spotId
@@ -1591,6 +1975,7 @@ function selectIsland(island: 'all' | IslandKey) {
   renderMarkers()
   renderAirports()
   renderHotels()
+  renderPorts()
 
   if (!mapInstance || !L) return
   if (island === 'all') {
@@ -1767,6 +2152,69 @@ function inquireHotel(hotel: MapHotel) {
   )
 }
 
+function togglePorts() {
+  showPorts.value = !showPorts.value
+  if (!showPorts.value && selectedPortId.value) {
+    selectedPortId.value = null
+    mapInstance?.closePopup()
+  }
+  renderPorts()
+}
+
+function focusPort(port: MapPort, scrollToMap = false) {
+  if (!showPorts.value) {
+    showPorts.value = true
+  }
+  if (!showRoutes.value) {
+    showRoutes.value = true
+    renderRoutes()
+  }
+  if (activeIsland.value !== 'all' && activeIsland.value !== port.island) {
+    activeIsland.value = 'all'
+    renderZones()
+    renderMarkers()
+    renderAirports()
+    renderHotels()
+  }
+  renderPorts()
+  selectPortMarker(port.id)
+  if (scrollToMap) {
+    mapExplorerRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  if (mapInstance) {
+    // Gene - Dec, 24, 2026: zoom to 12 so the labeled port pill separates clearly along the coastline
+    const targetZoom = Math.max(mapInstance.getZoom(), 12)
+    let opened = false
+    const openTargetPopup = () => {
+      if (opened) return
+      opened = true
+      portMarkerById.get(port.id)?.openPopup()
+    }
+    mapInstance.once('moveend', openTargetPopup)
+    mapInstance.flyTo(port.coords, targetZoom, { duration: 0.75 })
+    setTimeout(() => {
+      if (!opened && !portMarkerById.get(port.id)?.isPopupOpen()) {
+        openTargetPopup()
+      }
+    }, 900)
+  } else {
+    const marker = portMarkerById.get(port.id)
+    if (marker) {
+      setTimeout(() => {
+        marker.openPopup()
+      }, 280)
+    }
+  }
+}
+
+function inquirePort(port: MapPort) {
+  openBookingModal(
+    undefined,
+    2,
+    `Port Pickup & Ferry Transfer Inquiry: ${port.name}`
+  )
+}
+
 function applyBasemap(styleId: BasemapId) {
   if (!L || !mapInstance) return
   const preset = mapStyles.find(s => s.id === styleId)
@@ -1804,13 +2252,18 @@ function resetView() {
   selectedSpotId.value = null
   selectedAirportId.value = null
   selectedHotelId.value = null
+  selectedPortId.value = null
   showAirports.value = true
   showHotels.value = true
+  showPorts.value = true
+  showRoutes.value = true
   mapInstance?.closePopup()
   renderZones()
+  renderRoutes()
   renderMarkers()
   renderAirports()
   renderHotels()
+  renderPorts()
   fitToAllSpots()
 }
 
@@ -1859,11 +2312,9 @@ watch(searchQuery, () => {
 onMounted(async () => {
   applySeo({
     title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
-    // Gene - Dec, 24, 2026: mention arrival airports and hotels in /maps description
-    // description:
-    //   'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports (Cebu, Bohol, Dumaguete & Bacolod) across Cebu, Bohol, Negros, and Siquijor.',
+    // Gene - Dec, 24, 2026: mention arrival airports, seaports/RoRo, and hotels in /maps description
     description:
-      'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports and 12 well-known hotels across Cebu, Bohol, Negros, and Siquijor.',
+      'Explore 24 pinned spots, 4 arrival airports, 8 seaports and RoRo terminals, and 12 well-known hotels connecting Cebu, Bohol, Negros, and Siquijor.',
     canonicalPath: '/maps',
     schema: buildMapSpotsSchema(mapSpots)
   })
@@ -1890,10 +2341,12 @@ onMounted(async () => {
   markerLayerGroup = L.layerGroup().addTo(mapInstance)
   airportLayerGroup = L.layerGroup().addTo(mapInstance)
   hotelLayerGroup = L.layerGroup().addTo(mapInstance)
+  portLayerGroup = L.layerGroup().addTo(mapInstance)
 
   mapInstance.on('zoomend', () => {
     updateAirportZoomLayout()
     updateHotelZoomLayout()
+    updatePortZoomLayout()
   })
 
   renderZones()
@@ -1902,8 +2355,10 @@ onMounted(async () => {
   fitToAllSpots()
   isAirportOverview = mapInstance.getZoom() < 12
   isHotelOverview = mapInstance.getZoom() < 11
+  isPortOverview = mapInstance.getZoom() < 11
   renderAirports()
   renderHotels()
+  renderPorts()
   isMapLoading.value = false
 })
 
@@ -1922,9 +2377,11 @@ onUnmounted(() => {
   markerLayerGroup = null
   airportLayerGroup = null
   hotelLayerGroup = null
+  portLayerGroup = null
   markerById.clear()
   airportMarkerById.clear()
   hotelMarkerById.clear()
+  portMarkerById.clear()
 })
 </script>
 
@@ -2503,11 +2960,150 @@ onUnmounted(() => {
   border-color: #ffedd5;
 }
 
+/* Gene - Dec, 24, 2026: maritime navy seaport/RoRo badges (overview) and labeled pills (zoom >= 11) */
+:deep(.cba-port-icon) {
+  background: transparent;
+  border: none;
+  overflow: visible !important;
+}
+
+:deep(.cba-port-icon.is-pill) {
+  pointer-events: none !important;
+}
+
+:deep(.cba-port-badge) {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.42);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+:deep(.cba-port-badge:hover) {
+  transform: scale(1.16);
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.52);
+}
+
+:deep(.cba-port-pill-wrap) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  width: max-content;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+:deep(.cba-port-pill-wrap:hover) {
+  transform: translate(-50%, calc(-100% - 3px)) scale(1.06);
+  z-index: 660;
+}
+
+:deep(.cba-port-pill-wrap.is-selected) {
+  transform: translate(-50%, calc(-100% - 3px)) scale(1.08);
+}
+
+:deep(.cba-port-pill) {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.42), 0 0 0 1.5px rgba(99, 102, 241, 0.5);
+  white-space: nowrap;
+}
+
+:deep(.cba-port-pill.is-selected) {
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.52), 0 0 0 2.5px #a5b4fc;
+}
+
+:deep(.cba-port-svg) {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+:deep(.cba-port-label) {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+:deep(.cba-port-pointer) {
+  position: relative;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #0369a1;
+}
+
+:deep(.cba-port-pulse) {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 96px;
+  height: 36px;
+  margin-left: -48px;
+  border-radius: 9999px;
+  border: 2px solid #818cf8;
+  background: rgba(99, 102, 241, 0.16);
+  animation: cbaPinPulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+:deep(.cba-port-popup-banner) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 44px 11px 14px;
+  background: linear-gradient(135deg, #172554 0%, #1e40af 55%, #0284c7 100%);
+  color: #ffffff;
+}
+
+:deep(.cba-port-popup-note) {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #334155;
+  background: #eef2ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 9px;
+  padding: 6px 9px;
+}
+
+:deep(.cba-port-popup-pickup) {
+  margin-bottom: 11px;
+  background: #f0f9ff;
+  border-color: #e0f2fe;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :deep(.cba-pin-pulse),
   :deep(.cba-airport-pulse),
   :deep(.cba-airport-dot-pulse),
   :deep(.cba-hotel-pulse),
+  :deep(.cba-port-pulse),
   :deep(.cba-route-line) {
     animation: none;
   }

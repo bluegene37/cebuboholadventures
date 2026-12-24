@@ -25,7 +25,9 @@ export interface IslandZone {
 export interface IslandRoute {
   id: string
   label: string
-  mode: 'Ferry' | 'Private Van'
+  // Gene - Dec, 24, 2026: include Fast Craft and RoRo modes for port-to-port crossings
+  // mode: 'Ferry' | 'Private Van'
+  mode: 'Fast Craft' | 'RoRo & Fast Craft' | 'Ferry' | 'Private Van'
   duration: string
   color: string
   points: [number, number][]
@@ -80,6 +82,21 @@ export interface MapHotel {
   summary: string
   pickupNote: string
   nearbySpots: string[]
+  tourLink: string
+}
+
+// Gene - Dec, 24, 2026: ferry and RoRo seaport terminals connecting all 4 islands
+export interface MapPort {
+  id: string
+  name: string
+  shortName: string
+  island: IslandKey
+  municipality: string
+  portType: 'Fast Craft & RoRo' | 'RoRo & Fast Craft'
+  coords: [number, number]
+  summary: string
+  connections: string[]
+  pickupNote: string
   tourLink: string
 }
 
@@ -204,6 +221,8 @@ export const islandZones: IslandZone[] = [
   }
 ]
 
+// Gene - Dec, 24, 2026: align sea routes precisely between the 8 seaports and RoRo terminals across all 4 islands
+/*
 export const islandRoutes: IslandRoute[] = [
   {
     id: 'cebu-bohol-ferry',
@@ -250,6 +269,94 @@ export const islandRoutes: IslandRoute[] = [
     color: '#ea580c',
     points: [
       [9.3068, 123.3054],
+      [9.42, 123.02],
+      [9.56, 122.70],
+      [9.7519, 122.4044]
+    ]
+  }
+]
+*/
+export const islandRoutes: IslandRoute[] = [
+  {
+    id: 'cebu-tagbilaran-ferry',
+    label: 'Cebu Pier 1 - Tagbilaran Port (Bohol)',
+    mode: 'Fast Craft',
+    duration: '~2 hrs fast craft',
+    color: '#0284c7',
+    points: [
+      [10.2935, 123.9048],
+      [9.95, 123.86],
+      [9.6488, 123.8468]
+    ]
+  },
+  {
+    id: 'cebu-tubigon-roro',
+    label: 'Cebu Pier 1 - Tubigon RoRo Port (Bohol)',
+    mode: 'RoRo & Fast Craft',
+    duration: '~1 hr fast craft / ~2.5 hrs RoRo',
+    color: '#0ea5e9',
+    points: [
+      [10.2935, 123.9048],
+      [10.12, 123.94],
+      [9.9564, 123.9578]
+    ]
+  },
+  {
+    id: 'liloan-sibulan-roro',
+    label: 'Liloan Port (Cebu) - Sibulan Port (Negros)',
+    mode: 'RoRo & Fast Craft',
+    duration: '~25 min crossing',
+    color: '#0d9488',
+    points: [
+      [9.4166, 123.3030],
+      [9.39, 123.294],
+      [9.3619, 123.2854]
+    ]
+  },
+  {
+    id: 'dumaguete-siquijor-ferry',
+    label: 'Dumaguete Port - Siquijor Pier',
+    mode: 'RoRo & Fast Craft',
+    duration: '~45-60 min fast craft',
+    color: '#059669',
+    points: [
+      [9.3125, 123.3106],
+      [9.265, 123.41],
+      [9.2180, 123.5122]
+    ]
+  },
+  {
+    id: 'tagbilaran-larena-ferry',
+    label: 'Tagbilaran Port (Bohol) - Larena Port (Siquijor)',
+    mode: 'Fast Craft',
+    duration: '~1.5 hrs fast craft',
+    color: '#0891b2',
+    points: [
+      [9.6488, 123.8468],
+      [9.45, 123.72],
+      [9.2513, 123.5904]
+    ]
+  },
+  {
+    id: 'tagbilaran-dumaguete-ferry',
+    label: 'Tagbilaran Port (Bohol) - Dumaguete Port (Negros)',
+    mode: 'Fast Craft',
+    duration: '~2 hrs fast craft',
+    color: '#1d4ed8',
+    points: [
+      [9.6488, 123.8468],
+      [9.47, 123.58],
+      [9.3125, 123.3106]
+    ]
+  },
+  {
+    id: 'dumaguete-sipalay-van',
+    label: 'Dumaguete - Sipalay',
+    mode: 'Private Van',
+    duration: '~3.5-4 hrs coastal drive',
+    color: '#ea580c',
+    points: [
+      [9.3125, 123.3106],
       [9.42, 123.02],
       [9.56, 122.70],
       [9.7519, 122.4044]
@@ -1128,6 +1235,146 @@ export const mapHotels: MapHotel[] = [
       'Elevated boutique stay known for wide ocean-and-sunset vistas over northern Siquijor and a peaceful hilltop pool.',
     pickupNote: 'Private car or van pickup available right from the hilltop lobby for full-island loops.',
     nearbySpots: ['Lazi Convent & Old Balete Tree', 'Salagdoong Beach & Cangbangag'],
+    tourLink: '/tours?category=siquijor'
+  }
+]
+
+// Gene - Dec, 24, 2026: 8 real seaports and RoRo terminals (2 per island) linking Cebu, Bohol, Negros, and Siquijor
+export const mapPorts: MapPort[] = [
+  {
+    id: 'cebu-pier-1',
+    name: 'Cebu Port (Pier 1 Terminal)',
+    shortName: 'Cebu Pier 1',
+    island: 'cebu',
+    municipality: 'Cebu City Port Area, Cebu',
+    portType: 'Fast Craft & RoRo',
+    coords: [10.2935, 123.9048],
+    summary:
+      'Main passenger terminal in downtown Cebu City for fast-craft and ferry trips across the Visayas.',
+    connections: [
+      'Tagbilaran Port, Bohol (~2 hrs fast craft)',
+      'Tubigon Port, Bohol (~1 hr fast craft / ~2.5 hrs RoRo)',
+      'Dumaguete & Siquijor ferry connections'
+    ],
+    pickupNote: 'Private van drop-off and pickup right outside Pier 1 gate, minutes from Fort San Pedro and downtown hotels.',
+    tourLink: '/tours?category=cebu'
+  },
+  {
+    id: 'liloan-santander-port',
+    name: 'Liloan Port (Santander)',
+    shortName: 'Liloan RoRo',
+    island: 'cebu',
+    municipality: 'Santander, Southern Cebu',
+    portType: 'RoRo & Fast Craft',
+    coords: [9.4166, 123.3030],
+    summary:
+      'Southernmost Cebu RoRo and passenger jump-off closest to Oslob whale sharks and Dumaguete across Tanon Strait.',
+    connections: [
+      'Sibulan Port, Negros Oriental (~25 min RoRo / fast craft)'
+    ],
+    pickupNote: 'About 20 mins past Oslob. Smooth transfer hub between South Cebu tours and our Dumaguete-based van.',
+    tourLink: '/tours?category=cebu'
+  },
+  {
+    id: 'tagbilaran-port',
+    name: 'Tagbilaran City Seaport',
+    shortName: 'Tagbilaran Port',
+    island: 'bohol',
+    municipality: 'Tagbilaran City, Bohol',
+    portType: 'Fast Craft & RoRo',
+    coords: [9.6488, 123.8468],
+    summary:
+      'Primary Bohol passenger gateway linking fast-craft arrivals directly to countryside tours and Panglao resorts.',
+    connections: [
+      'Cebu Pier 1 (~2 hrs fast craft)',
+      'Dumaguete Port, Negros (~2 hrs fast craft)',
+      'Larena Port, Siquijor (~1.5 hrs fast craft)'
+    ],
+    pickupNote: 'Our driver waits at the port exit with a name sign for Bohol Countryside pickups or 30-min rides to Panglao.',
+    tourLink: '/tours?category=bohol'
+  },
+  {
+    id: 'tubigon-port',
+    name: 'Tubigon RoRo Port',
+    shortName: 'Tubigon RoRo',
+    island: 'bohol',
+    municipality: 'Tubigon, Northern Bohol',
+    portType: 'RoRo & Fast Craft',
+    coords: [9.9564, 123.9578],
+    summary:
+      'Shorter Cebu-to-Bohol sea crossing favored by vehicle RoRo ferries and travelers heading inland toward Chocolate Hills.',
+    connections: [
+      'Cebu City Port (~1 hr fast craft / ~2.5 hrs RoRo)'
+    ],
+    pickupNote: 'Convenient alternative arrival pier roughly 1 hour drive north of Tagbilaran and Carmen.',
+    tourLink: '/tours?category=bohol'
+  },
+  {
+    id: 'dumaguete-port',
+    name: 'Dumaguete City Seaport',
+    shortName: 'Dumaguete Port',
+    island: 'negros',
+    municipality: 'Dumaguete City, Negros Oriental',
+    portType: 'Fast Craft & RoRo',
+    coords: [9.3125, 123.3106],
+    summary:
+      'Bustling seafront terminal just north of Rizal Boulevard connecting Negros Oriental to Siquijor and Bohol.',
+    connections: [
+      'Siquijor Pier (~45-60 min fast craft / ~1.5 hrs RoRo)',
+      'Larena Port, Siquijor (RoRo & fast craft)',
+      'Tagbilaran Port, Bohol (~2 hrs fast craft)'
+    ],
+    pickupNote: 'Right beside our Dumaguete van hub for immediate transfers to hotels, Valencia falls, Apo Island, or Sipalay.',
+    tourLink: '/tours?category=negros'
+  },
+  {
+    id: 'sibulan-port',
+    name: 'Sibulan RoRo Port',
+    shortName: 'Sibulan RoRo',
+    island: 'negros',
+    municipality: 'Sibulan, Negros Oriental',
+    portType: 'RoRo & Fast Craft',
+    coords: [9.3619, 123.2854],
+    summary:
+      'Fastest vehicle RoRo and boat crossing from southern Cebu straight into the Dumaguete area.',
+    connections: [
+      'Liloan Port, Santander Cebu (~25 min RoRo / fast craft)'
+    ],
+    pickupNote: 'Only 10 mins north of Dumaguete Airport (DGT) and 15 mins from downtown Rizal Boulevard.',
+    tourLink: '/tours?category=negros'
+  },
+  {
+    id: 'siquijor-port',
+    name: 'Siquijor Pier',
+    shortName: 'Siquijor Pier',
+    island: 'siquijor',
+    municipality: 'Siquijor Town, Siquijor',
+    portType: 'Fast Craft & RoRo',
+    coords: [9.2180, 123.5122],
+    summary:
+      'Popular arrival pier closest to San Juan resorts, Paliton Beach sunsets, and Siquijor day-tour coastal loops.',
+    connections: [
+      'Dumaguete Port, Negros (~45-60 min fast craft / ~1.5 hrs RoRo)'
+    ],
+    pickupNote: 'Easy 15-min drive south to San Juan hotels and Paliton Beach for sunset arrivals.',
+    tourLink: '/tours?category=siquijor'
+  },
+  {
+    id: 'larena-port',
+    name: 'Larena RoRo Port',
+    shortName: 'Larena RoRo',
+    island: 'siquijor',
+    municipality: 'Larena, Northern Siquijor',
+    portType: 'RoRo & Fast Craft',
+    coords: [9.2513, 123.5904],
+    summary:
+      'Deep-water RoRo port on the northern bay linking Siquijor with Bohol fast craft and larger vehicle ferries.',
+    connections: [
+      'Tagbilaran Port, Bohol (~1.5 hrs fast craft)',
+      'Dumaguete Port, Negros (RoRo & fast craft)',
+      'Cebu City via Tagbilaran / direct ferry'
+    ],
+    pickupNote: 'Great entry point for looping east toward Salagdoong Beach or south toward Lazi and Cambugahay Falls.',
     tourLink: '/tours?category=siquijor'
   }
 ]
