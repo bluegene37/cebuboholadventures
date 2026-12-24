@@ -109,6 +109,9 @@ describe('SEO Helpers & Static Files', () => {
     expect(activeHtml).toContain(SITE_URL)
     expect(activeHtml).not.toContain('cebuboholadventure.com')
     expect(activeHtml).not.toContain('Cebu Bohol Adventure')
+    // Gene - Dec, 25, 2026: keep partner legal name and archived review rating out of Genexis Travel JSON-LD
+    expect(activeHtml).not.toContain('E.S. Happy Tours')
+    expect(activeHtml).not.toContain('aggregateRating')
 
     const vercel = JSON.parse(readFileSync('vercel.json', 'utf-8'))
     expect(vercel.cleanUrls).toBe(true)
@@ -141,8 +144,18 @@ describe('SEO Helpers & Static Files', () => {
     for (const tour of tourPackages) {
       expect(activeSitemap).toContain(`/tours/${tour.slug}`)
     }
+    // Gene - Dec, 25, 2026: verify hidden blog posts are excluded and active posts are included
+    for (const hiddenBlogSlug of [
+      'afffordable-tour-packages-for-cebu-and-bohol',
+      'balay-negrense',
+      'cebu-bohol-adventure-know-your-agency-know-their-history',
+      'manjuyod-white-sand-bar',
+      'top-10-beautiful-places-philippines-guy-nailed'
+    ]) {
+      expect(activeSitemap).not.toContain(`/blog/${hiddenBlogSlug}`)
+    }
     for (const post of blogPosts) {
-      expect(sitemap).toContain(`/blog/${post.slug}`)
+      expect(activeSitemap).toContain(`/blog/${post.slug}`)
     }
   })
 })

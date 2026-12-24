@@ -117,7 +117,13 @@ export const legacyTourRedirects: RouteRecordRaw[] = [
   { path: '/package-moalboal-pescador-turtles-sardines.html', redirect: '/tours/moalboal-sardine-run-turtle-snorkeling' },
   { path: '/package-moalboal-turtles-sardines-mantayupan.html', redirect: '/tours/moalboal-sardine-run-turtle-snorkeling' },
   { path: '/package-south-cebu-2-day-package.html', redirect: '/tours/2d1n-moalboal-oslob' },
-  { path: '/package-south-cebu-island-tour.html', redirect: '/tours/kawasan-falls-canyoneering' }
+  { path: '/package-south-cebu-island-tour.html', redirect: '/tours/kawasan-falls-canyoneering' },
+  // Gene - Dec, 25, 2026: redirect 5 hidden legacy/off-scope blog slugs to /blog
+  { path: '/blog/afffordable-tour-packages-for-cebu-and-bohol', redirect: '/blog' },
+  { path: '/blog/balay-negrense', redirect: '/blog' },
+  { path: '/blog/cebu-bohol-adventure-know-your-agency-know-their-history', redirect: '/blog' },
+  { path: '/blog/manjuyod-white-sand-bar', redirect: '/blog' },
+  { path: '/blog/top-10-beautiful-places-philippines-guy-nailed', redirect: '/blog' }
 ]
 
 export const routes: RouteRecordRaw[] = [
@@ -132,9 +138,9 @@ export const routes: RouteRecordRaw[] = [
       // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, and Siquijor. Whale sharks, Kawasan canyoneering, Moalboal, Chocolate Hills, and custom itineraries.',
       // Gene - Dec, 24, 2026: rebrand route titles and descriptions to Genexis Travel
       title: 'Genexis Travel | Private Tours in Cebu, Bohol, Negros & Siquijor',
-      // Gene - Dec, 24, 2026: reflect Dumaguete and Sipalay coverage for Negros
-      // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Manjuyod Sand Bar, Apo Island, and Paliton Beach.',
-      description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Dumaguete, Sipalay, and Paliton Beach.',
+      // Gene - Dec, 25, 2026: describe Genexis Travel coordinator role with regional partners
+      // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Dumaguete, Sipalay, and Paliton Beach.',
+      description: 'Private day tours and multi-day packages in Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor coordinated by Genexis Travel with trusted local ground partners.',
       canonicalPath: '/'
     }
   },
@@ -252,12 +258,10 @@ export const routes: RouteRecordRaw[] = [
     name: 'about',
     component: AboutView,
     meta: {
-      title: 'About Us & Permits | Genexis Travel',
-      // Gene - Dec, 24, 2026: drop Pastor title from about meta description
-      // description: 'Started in 2017 by Ely, Rose, and Pastor Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
-      // Gene - Dec, 24, 2026: match Est. 2016 branding in About meta description
-      // description: 'Started in 2017 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
-      description: 'Started in 2016 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      // Gene - Dec, 25, 2026: separate Genexis Travel from partner E.S. Happy Tours in About meta
+      title: 'About Us & Partners | Genexis Travel',
+      // description: 'Started in 2016 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      description: 'Genexis Travel is run independently by Gene and Bry, coordinating private Visayas tours with Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours.',
       canonicalPath: '/about'
     }
   },
@@ -268,8 +272,8 @@ export const routes: RouteRecordRaw[] = [
     component: ContactView,
     meta: {
       title: 'Contact, Bookings & FAQ | Genexis Travel',
-      // description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
-      description: 'Call or email Genexis Travel in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+      // description: 'Call or email Genexis Travel in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+      description: 'Call or email Genexis Travel for private tours in Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor.',
       canonicalPath: '/contact'
     }
   },
@@ -321,10 +325,11 @@ router.afterEach((to) => {
 */
 router.afterEach((to) => {
   if (typeof document === 'undefined') return
-  const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
-  // Gene - Dec, 24, 2026: include Negros in fallback meta description
-  // const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, and Siquijor.'
-  const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, Negros, and Siquijor.'
+  // Gene - Dec, 25, 2026: use Genexis Travel fallback title and partner-based description
+  // const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
+  // const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, Negros, and Siquijor.'
+  const title = (to.meta.title as string) || 'Genexis Travel'
+  const description = (to.meta.description as string) || 'Private day tours and packages across Cebu, Bohol, Negros, and Siquijor coordinated by Genexis Travel with trusted local ground partners.'
   const canonicalPath = (to.meta.canonicalPath as string) || to.path
   const robots = to.meta.robots as string | undefined
   const breadcrumb =

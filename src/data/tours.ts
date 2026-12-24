@@ -1576,9 +1576,11 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 1988
       }
     ],
-    "rateNote": "Rates from the 22 October 2026 list (monthly add-on +PHP 180/pax). Office confirms today's rate before any deposit.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Rates from the 22 October 2026 list (monthly add-on +PHP 180/pax). Office confirms today's rate before any deposit.",
+    "rateNote": "Reference 2026 rates. Our team confirms today's final rate and availability before any deposit.",
     "addOnFees": [
-      "Monthly add-on: +PHP 180/pax",
+      // "Monthly add-on: +PHP 180/pax",
       "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 250/pax)"
     ],
     "highlights": [
@@ -1841,7 +1843,9 @@ export const tourPackages: TourPackage[] = [
     ],
     // Gene - Dec, 25, 2026: hide unconfirmed GoPro promo note
     // "rateNote": "Oct 2026 Oslob + Sumilon option includes GoPro and Nins Larangan lunch (monthly add-on +PHP 180/pax); whale shark fee paid on site.",
-    "rateNote": "Oct 2026 Oslob + Sumilon option includes Nins Larangan lunch (monthly add-on +PHP 180/pax); whale shark fee paid on site.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 Oslob + Sumilon option includes Nins Larangan lunch (monthly add-on +PHP 180/pax); whale shark fee paid on site.",
+    "rateNote": "Reference 2026 rates. Oslob + Sumilon option includes Nins Larangan lunch; whale shark fee paid on site. Final rate confirmed before deposit.",
     "kidsPricing": [
       "Child below 2 years old: Free",
       "Child 3 to 5 years old: Less PHP 1,000 (classic Sumilon option)",
@@ -2338,7 +2342,9 @@ export const tourPackages: TourPackage[] = [
     ],
     // Gene - Dec, 25, 2026: hide GoPro and travel kit promo lines, list camera rental under exclusions
     // "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes GoPro use and lechon lunch.",
-    "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes lechon lunch.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes lechon lunch.",
+    "rateNote": "Reference 2026 rates. Oct 2026 Moalboal option includes lechon lunch. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): Canyoneering (PHP 2,000/pax with food), Zipline (PHP 700/pax)"
     ],
@@ -2587,7 +2593,9 @@ export const tourPackages: TourPackage[] = [
         ]
       }
     ],
-    "rateNote": "Oct 2026 option includes round-trip ferry (food/Loboc optional; +PHP 180/pax monthly add-on). Full-day option includes Loboc River buffet lunch.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 option includes round-trip ferry (food/Loboc optional; +PHP 180/pax monthly add-on). Full-day option includes Loboc River buffet lunch.",
+    "rateNote": "Reference 2026 rates. Oct 2026 option includes round-trip ferry (food/Loboc optional). Full-day option includes Loboc River buffet lunch. Final rate confirmed before deposit.",
     "addOnFees": [
       "Port terminal fees (PHP 25/pax in Cebu; PHP 30/pax in Bohol)",
       "Optional ATV Ride (PHP 700-1,500/pax), Loboc River Cruise (PHP 1,200/pax on Oct 2026 option), Zipline/Cable Car (PHP 400-500)"
@@ -3229,7 +3237,9 @@ export const tourPackages: TourPackage[] = [
     ],
     // Gene - Dec, 25, 2026: hide GoPro, towel, and travel kit promo lines
     // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Includes 1 hotel night, GoPro, towel, and city lechon lunch.",
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Includes 1 hotel night and city lechon lunch.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Includes 1 hotel night and city lechon lunch.",
+    "rateNote": "Reference 2026 rates. Includes 1 hotel night and city lechon lunch. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 380/pax)"
     ],
@@ -3342,7 +3352,9 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 4888
       }
     ],
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Whale shark fees optional on site.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Whale shark fees optional on site.",
+    "rateNote": "Reference 2026 rates. Whale shark fees optional on site. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 380/pax), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
     ],
@@ -3458,7 +3470,9 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 6099
       }
     ],
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Ferry fare and 1 hotel night included.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Ferry fare and 1 hotel night included.",
+    "rateNote": "Reference 2026 rates. Ferry fare and 1 hotel night included. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Lechon Lunch, ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
     ],
@@ -3684,7 +3698,9 @@ export const tourPackages: TourPackage[] = [
         ]
       }
     ],
-    "rateNote": "Oct 2026 hotel-included option adds +PHP 550/pax monthly add-on; food and optional activities separate.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 hotel-included option adds +PHP 550/pax monthly add-on; food and optional activities separate.",
+    "rateNote": "Reference 2026 rates. Hotel-included option excludes food and optional activities. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional: Canyoneering (PHP 1,800/pax with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
     ],
@@ -3703,7 +3719,9 @@ export const tourPackages: TourPackage[] = [
       "1 hotel night and daily bottled water (Oct 2026 option)"
     ],
     "exclusions": [
-      "Airfare, optional canyoneering, and Oslob foreign whale shark fee (+PHP 500)",
+      // Gene - Dec, 25, 2026: match local/foreign Oslob municipal fee listed above
+      // "Airfare, optional canyoneering, and Oslob foreign whale shark fee (+PHP 500)",
+      "Airfare, optional canyoneering, and Oslob whale shark fee (PHP 500 local / PHP 1,000 foreign guest)",
       "Underwater camera / GoPro rental",
       "Overnight room on the lunch-included 2-Day South Cebu option"
     ],
@@ -3798,7 +3816,9 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 6641
       }
     ],
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Ferry fare and 1 hotel night included.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Ferry fare and 1 hotel night included.",
+    "rateNote": "Reference 2026 rates. Ferry fare and 1 hotel night included. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): Canyoneering (PHP 1,800/pax with food), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
     ],
@@ -3912,7 +3932,9 @@ export const tourPackages: TourPackage[] = [
     ],
     // Gene - Dec, 25, 2026: hide GoPro, towel, souvenir T-shirt, and travel kit perks and trim promo wording
     // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Free lunch Day 1 & Day 2 included.",
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Lunch on Day 1 & Day 2 included.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Lunch on Day 1 & Day 2 included.",
+    "rateNote": "Reference 2026 rates. Lunch on Day 1 & Day 2 included. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500)"
     ],
@@ -4141,7 +4163,9 @@ export const tourPackages: TourPackage[] = [
     ],
     // Gene - Dec, 25, 2026: hide GoPro and souvenir T-shirt promo note
     // "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights, 3 days lunch, GoPro, and souvenir T-shirt.",
-    "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights and 3 days lunch.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights and 3 days lunch.",
+    "rateNote": "Reference 2026 rates. All-in option includes 2 hotel nights and 3 days lunch. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
     ],
@@ -4162,7 +4186,9 @@ export const tourPackages: TourPackage[] = [
     "exclusions": [
       "Airfare, breakfast in Cebu, and optional activities",
       "Underwater camera / GoPro rental",
-      "Oslob foreign whale shark fee (+PHP 500) where not included"
+      // Gene - Dec, 25, 2026: match local/foreign Oslob municipal fee listed above
+      // "Oslob foreign whale shark fee (+PHP 500) where not included"
+      "Oslob whale shark fee (PHP 500 local / PHP 1,000 foreign guest) where not included"
     ],
     "itinerary": [
       {
@@ -4262,7 +4288,9 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 9488
       }
     ],
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 750/pax). Includes 2 hotel nights and ferry fare.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 750/pax). Includes 2 hotel nights and ferry fare.",
+    "rateNote": "Reference 2026 rates. Includes 2 hotel nights and ferry fare. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon Lunch, ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
     ],
@@ -4381,7 +4409,9 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 11999
       }
     ],
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 950/pax). Includes 3 hotel nights, ferry, and lunch for all 4 days.",
+    // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 950/pax). Includes 3 hotel nights, ferry, and lunch for all 4 days.",
+    "rateNote": "Reference 2026 rates. Includes 3 hotel nights, ferry, and lunch for all 4 days. Final rate confirmed before deposit.",
     "addOnFees": [
       "Optional (guest expense): La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
     ],

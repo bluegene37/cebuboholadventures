@@ -146,7 +146,8 @@ let count = 0
 
 // Gene - Dec, 24, 2026: rewrite default origin so VITE_SITE_URL updates homepage canonicals and JSON-LD too
 const baseTemplate = template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL)
-const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>DOT-accredited private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav></main>`
+// Gene - Dec, 25, 2026: reflect independent Genexis Travel coordinator role with local partners
+const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>Private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor coordinated with trusted local ground partners.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav></main>`
 writeRoute(
   '/',
   baseTemplate.replace('<div id="app"></div>', `<div id="app"></div>\n    <noscript>${homeNoscript}</noscript>`)
@@ -215,25 +216,25 @@ const staticPages = [
   },
   {
     path: '/about',
-    title: `About Us & Permits | ${siteConfig.brandName}`,
+    title: `About Us & Partners | ${siteConfig.brandName}`,
     description:
-      'Started in 2016 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      'Genexis Travel is run independently by Gene and Bry, coordinating private Visayas tours with Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours.',
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
         buildBreadcrumbSchema([
           { name: 'Home', path: '/' },
-          { name: 'About Us & Permits', path: '/about' }
+          { name: 'About Us & Partners', path: '/about' }
         ])
       ]
     },
-    noscriptHtml: `<main><h1>About ${escapeHtml(siteConfig.brandName)}</h1><p>Operated by ${escapeHtml(siteConfig.legalOperator)} since ${siteConfig.foundedYear} with a 50-unit private fleet serving Cebu, Bohol, Negros, and Siquijor.</p></main>`
+    noscriptHtml: `<main><h1>About ${escapeHtml(siteConfig.brandName)}</h1><p>Run independently by Gene and Bry, partnering with Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours across Cebu, Bohol, Negros, and Siquijor.</p></main>`
   },
   {
     path: '/contact',
     title: `Contact, Bookings & FAQ | ${siteConfig.brandName}`,
     description:
-      `Call or email ${siteConfig.brandName} in Lapu-Lapu City. Send your travel date, pickup point, and group size.`,
+      `Call or email ${siteConfig.brandName} for private tours in Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor.`,
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -244,7 +245,7 @@ const staticPages = [
       ]
     },
     noscriptHtml:
-      `<main><h1>Contact &amp; Trip Planning</h1><p>Reach ${escapeHtml(siteConfig.brandName)} in Lapu-Lapu City for private tour quotes, pickup timing, and custom itineraries.</p></main>`
+      `<main><h1>Contact &amp; Trip Planning</h1><p>Reach ${escapeHtml(siteConfig.brandName)} for private tour quotes, pickup timing, and custom itineraries across Cebu, Bohol, Negros, and Siquijor.</p></main>`
   },
   {
     path: '/blog',

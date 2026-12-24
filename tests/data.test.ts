@@ -1,6 +1,7 @@
 // Gene - Dec, 24, 2026: expand data checks to cover TP01-TP10, siteConfig, fleet, and 15 blog posts
 import { describe, it, expect } from 'vitest'
-import { existsSync } from 'node:fs'
+// Gene - Dec, 25, 2026: import readFileSync for active UI truthfulness guards
+import { existsSync, readFileSync } from 'node:fs'
 import { tourPackages } from '../src/data/tours'
 import { destinations, popularSpotVideos, regionalGuides } from '../src/data/destinations'
 import { reviews } from '../src/data/reviews'
@@ -8,7 +9,8 @@ import { blogPosts, coolStuffVideos } from '../src/data/blog'
 // Gene - Dec, 24, 2026: verify homepage blog previews stay synced with blog.ts
 import { featuredBlogPreviews, totalBlogPostsCount } from '../src/data/blogPreviews'
 import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
-import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
+// Gene - Dec, 25, 2026: import partnerTeam and drop unused totalFleetUnits assertion
+import { teamMembers, partnerTeam, fleetCategories, fleetVehicles } from '../src/data/fleet'
 // Gene - Dec, 24, 2026: validate interactive map dataset, airports, ports, hotels, images, coords, and tour links
 import { mapSpots, mapAirports, mapHotels, mapPorts, islandZones, islandRoutes } from '../src/data/mapSpots'
 
@@ -92,33 +94,69 @@ describe('Data Integrity Tests', () => {
     expect(tp08?.pricingVariants?.length).toBe(2)
   })
 
+  // Gene - Dec, 25, 2026: verify 9 active destinations and exact live tour counts
   it('should have destinations, regional guides, and 10 spot videos', () => {
-    expect(destinations.length).toBeGreaterThanOrEqual(10)
+    expect(destinations.length).toBe(9)
+    expect(destinations.some(d => /bantayan|mactan/i.test(d.id))).toBe(false)
     destinations.forEach(dest => {
       expect(dest.name).toBeTruthy()
       expect(dest.image).toBeTruthy()
       expect(dest.tourLink).toBeTruthy()
+      const url = new URL(`http://x${dest.tourLink}`)
+      const cat = url.searchParams.get('category')
+      const search = url.searchParams.get('search')?.toLowerCase()
+      const matches = tourPackages.filter(t => {
+        if (cat && t.category !== cat) return false
+        if (search) {
+          return (
+            t.title.toLowerCase().includes(search) ||
+            t.tagline.toLowerCase().includes(search) ||
+            (t.code || '').toLowerCase().includes(search) ||
+            t.highlights.some(h => h.toLowerCase().includes(search))
+          )
+        }
+        return true
+      })
+      expect(dest.tourCount, `${dest.id} tourCount mismatch`).toBe(matches.length)
     })
     // Gene - Dec, 24, 2026: expect all 4 regional guides (Cebu, Bohol, Negros, Siquijor)
-    // expect(regionalGuides.length).toBe(2)
     expect(regionalGuides.length).toBe(4)
     expect(popularSpotVideos.length).toBe(10)
   })
 
-  it('should have authentic reviews with sources and 5 star ratings', () => {
-    expect(reviews.length).toBeGreaterThanOrEqual(12)
+  // Gene - Dec, 25, 2026: exclude founder review and keep GTP codes consistent
+  it('should have authentic partner reviews without owner review or old TP codes', () => {
+    expect(reviews.length).toBe(13)
+    expect(reviews.some(r => r.name === 'Gene Ray Medel')).toBe(false)
     reviews.forEach(r => {
       expect(r.rating).toBe(5)
       expect(r.comment).toBeTruthy()
       expect(['Facebook', 'Google', 'Guest Comment']).toContain(r.source)
+      if (r.tourTitle) {
+        expect(r.tourTitle).not.toMatch(/\bTP0\d\b/)
+      }
     })
   })
 
-  it('should have all 15 WordPress blog posts and cool stuff videos', () => {
-    expect(blogPosts.length).toBe(15)
+  // Gene - Dec, 25, 2026: verify 10 active cleaned blog posts and previews synced with blog.ts
+  it('should have 10 active blog posts and cool stuff videos', () => {
+    expect(blogPosts.length).toBe(10)
     expect(coolStuffVideos.length).toBe(2)
     expect(totalBlogPostsCount).toBe(blogPosts.length)
     expect(featuredBlogPreviews.length).toBe(3)
+    const hiddenSlugs = [
+      'afffordable-tour-packages-for-cebu-and-bohol',
+      'balay-negrense',
+      'cebu-bohol-adventure-know-your-agency-know-their-history',
+      'manjuyod-white-sand-bar',
+      'top-10-beautiful-places-philippines-guy-nailed'
+    ]
+    for (const slug of hiddenSlugs) {
+      expect(blogPosts.some(p => p.slug === slug)).toBe(false)
+    }
+    for (const post of blogPosts) {
+      expect(post.content).not.toMatch(/Click Here|@ Cebu and Bohol tour|CBA manager|recomment this link/i)
+    }
     featuredBlogPreviews.forEach((preview, idx) => {
       const full = blogPosts[idx]
       expect(preview.slug).toBe(full.slug)
@@ -128,7 +166,8 @@ describe('Data Integrity Tests', () => {
     })
   })
 
-  it('should have valid siteConfig, permits, team, and 50-unit fleet data', () => {
+  // Gene - Dec, 25, 2026: verify Genexis Travel team stays Gene & Bry while Ely & Rose sit under partnerTeam
+  it('should have valid siteConfig, team, partnerTeam, and fleet data', () => {
     // Gene - Dec, 24, 2026: verify rebranded brandName and clean blog authors/links
     expect(siteConfig.brandName).toBe('Genexis Travel')
     for (const post of blogPosts) {
@@ -152,23 +191,16 @@ describe('Data Integrity Tests', () => {
     }
     expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)
     expect(siteConfig.permits.length).toBe(7)
-    expect(teamMembers.length).toBe(4)
+    expect(teamMembers.map(m => m.id)).toEqual(['gene', 'bry'])
+    expect(partnerTeam.length).toBe(2)
+    expect(partnerTeam.every(m => m.partnerId === 'cebu-bohol-adventure')).toBe(true)
+    expect(partnerTeam.map(m => m.id)).toEqual(['ely', 'rose'])
     expect(teamMembers.some(m => /pastor/i.test(m.name))).toBe(false)
-    expect(teamMembers.find(m => m.id === 'ely')?.link).toBeUndefined()
-    expect(teamMembers.find(m => m.id === 'rose')?.link).toBeUndefined()
     expect(teamMembers.find(m => m.id === 'gene')).toMatchObject({
       name: 'Gene',
       link: 'http://genexis.dev/',
       linkType: 'website'
     })
-    // Gene - Dec, 24, 2026: check Bry full name, expanded role, specialty tags, and portfolio label
-    // expect(teamMembers.find(m => m.id === 'bry')).toMatchObject({
-    //   name: 'Bry',
-    //   role: 'Website Manager',
-    //   image: '/images/team/bry.jpg',
-    //   link: 'https://bimwebsite.vercel.app/',
-    //   linkType: 'website'
-    // })
     const bry = teamMembers.find(m => m.id === 'bry')
     expect(bry).toMatchObject({
       name: 'Bry',
@@ -183,8 +215,9 @@ describe('Data Integrity Tests', () => {
     expect(teamMembers.every(m => (m.highlights?.length ?? 0) >= 4)).toBe(true)
     expect(existsSync('public/images/team/bry.jpg')).toBe(true)
     expect(fleetCategories.length).toBe(4)
-    expect(totalFleetUnits).toBe(50)
+    expect(fleetCategories.every(c => c.units === undefined)).toBe(true)
     expect(fleetVehicles.length).toBe(3)
+    expect(fleetVehicles.every(v => v.fullDayRental === undefined)).toBe(true)
     // Gene - Dec, 24, 2026: verify fleet vehicle year models reflect 2019 - 2022 units
     expect(fleetVehicles.every(v => v.yearModel === '2019 - 2022')).toBe(true)
     // Gene - Dec, 25, 2026: confirm refreshed 2022 fleet images exist on disk
@@ -401,9 +434,9 @@ describe('Data Integrity Tests', () => {
     }
   })
 
-  // Gene - Dec, 25, 2026: check regional partner URLs and island coverage in siteConfig
-  it('lists both official regional tour partners in siteConfig', () => {
-    expect(siteConfig.partners.length).toBe(2)
+  // Gene - Dec, 25, 2026: verify all 3 official regional partners and block contradictory UI claims
+  it('lists all 3 official regional partners in siteConfig', () => {
+    expect(siteConfig.partners.length).toBe(3)
 
     const cba = siteConfig.partners.find(p => p.id === 'cebu-bohol-adventure')
     expect(cba).toMatchObject({
@@ -411,10 +444,43 @@ describe('Data Integrity Tests', () => {
       islands: ['Cebu', 'Bohol', 'Siquijor']
     })
 
+    const esHappy = siteConfig.partners.find(p => p.id === 'es-happy-tours')
+    expect(esHappy).toMatchObject({
+      name: 'E.S. Happy Tours and Transport Services',
+      islands: ['Cebu', 'Bohol', 'Siquijor']
+    })
+    expect(esHappy?.url).toBeUndefined()
+
     const travelStar = siteConfig.partners.find(p => p.id === 'travel-star-tours')
     expect(travelStar).toMatchObject({
       url: 'https://travelstartours.com/',
       islands: ['Dumaguete', 'Apo Island', 'Sipalay']
     })
+  })
+
+  // Gene - Dec, 25, 2026: guard active views and tour notes against unverified old claims
+  it('keeps unverified claims and raw monthly add-on notes out of active pages and tours', () => {
+    const blockedUiClaims =
+      /5,000\+\s*happy adventurers|free cancellation up to 48 hours|100%\s*weather guarantee|all permits\s*&\s*gear included/i
+    for (const file of [
+      'src/components/home/HeroSlider.vue',
+      'src/views/TourDetailView.vue',
+      'src/components/common/BookingModal.vue',
+      'src/views/ContactView.vue',
+      'src/views/ToursView.vue'
+    ]) {
+      const stripped = readFileSync(file, 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
+      expect(stripped, file).not.toMatch(blockedUiClaims)
+    }
+
+    for (const tour of tourPackages) {
+      expect(tour.rateNote ?? '', tour.code).not.toMatch(/monthly add-on/i)
+      for (const fee of tour.addOnFees ?? []) {
+        expect(fee, tour.code).not.toMatch(/monthly add-on/i)
+      }
+      for (const exc of tour.exclusions) {
+        expect(exc, tour.code).not.toMatch(/Oslob foreign whale shark fee \(\+PHP 500\)/i)
+      }
+    }
   })
 })

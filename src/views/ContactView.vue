@@ -9,8 +9,14 @@
       <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
         Contact & Trip Planning
       </h1>
+      <!-- Gene - Dec, 25, 2026: cover all 4 islands in contact subtitle -->
+      <!--
       <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
         Have questions about tour routes, pickup logistics, or flight timing? Reach our Cebu & Bohol concierge team directly.
+      </p>
+      -->
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+        Have questions about tour routes, pickup logistics, or flight timing? Reach our Cebu, Bohol, Negros &amp; Siquijor trip planning team directly.
       </p>
     </div>
 
@@ -154,19 +160,22 @@
               >
                 CC: {{ ccEmail }}
               </p>
-              <p class="text-[11px] text-slate-400 mt-1">Most messages answered within 1 business day</p>
+              <!-- Gene - Dec, 25, 2026: keep response time consistent with form confirmation -->
+              <!-- <p class="text-[11px] text-slate-400 mt-1">Most messages answered within 1 business day</p> -->
+              <p class="text-[11px] text-slate-400 mt-1">Replies typically sent within a few hours during operating hours</p>
             </div>
           </a>
 
-          <!-- Address & Hours Card -->
+          <!-- Coverage & Partner Hubs Card -->
+          <!-- Gene - Dec, 25, 2026: show service coverage and partner hubs instead of partner street address -->
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
             <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
               <MapPin class="w-4 h-4 text-coral-500" />
-              <span>Office Address &amp; Coverage</span>
+              <span>Coverage &amp; Partner Hubs</span>
             </div>
             <div class="space-y-1.5 text-xs text-slate-600">
-              <p><strong>Address:</strong> {{ siteConfig.address }}</p>
-              <p><strong>Pickup Areas:</strong> Cebu City, Mactan Island, Mandaue, Tagbilaran &amp; Panglao</p>
+              <p><strong>Pickup Areas:</strong> Cebu City, Mactan, Tagbilaran &amp; Panglao, Dumaguete &amp; Dauin, and Siquijor</p>
+              <p><strong>Partner Hubs:</strong> Lapu-Lapu City, Cebu &amp; Dumaguete City, Negros Oriental</p>
               <p><strong>Hours:</strong> {{ siteConfig.operatingHours }}</p>
             </div>
           </div>
@@ -204,8 +213,14 @@
               Thank you, <strong>{{ form.name }}</strong>. We have received your inquiry and will email you back within 1-2 hours.
             </p>
             -->
+            <!-- Gene - Dec, 25, 2026: align reply estimate with Email Desk card -->
+            <!--
             <p class="text-sm text-slate-600 mt-1.5 max-w-md mx-auto">
               Thank you, <strong>{{ form.name }}</strong>. Your inquiry was sent to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong> and we will reply within 1-2 hours.
+            </p>
+            -->
+            <p class="text-sm text-slate-600 mt-1.5 max-w-md mx-auto">
+              Thank you, <strong>{{ form.name }}</strong>. Your inquiry was sent to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong> and we usually reply within a few hours during operating hours.
             </p>
           </div>
 
@@ -422,11 +437,13 @@
             ></textarea>
           </div>
 
-          <!-- Zero Risk Notice -->
+          <!-- No Upfront Payment Notice -->
+          <!-- Gene - Dec, 25, 2026: align notice with cancellation FAQ policy -->
           <div class="p-3 bg-amber-50/70 border border-amber-200/60 rounded-xl flex items-start gap-2.5 text-xs text-amber-900">
             <ShieldCheck class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              <strong>Zero-Risk Guarantee:</strong> No credit card or upfront deposit required for initial quotes. Free cancellation up to 48 hours before pickup.
+              <!-- <strong>Zero-Risk Guarantee:</strong> No credit card or upfront deposit required for initial quotes. Free cancellation up to 48 hours before pickup. -->
+              <strong>No Upfront Payment:</strong> No credit card or deposit required for initial quotes. Our team confirms availability, current rates, and reschedule terms before you pay.
             </span>
           </div>
 
@@ -514,30 +531,50 @@
       </div>
     </div>
 
-    <!-- Gene - Dec, 24, 2026: add Cebu Tour on the Map embed and Mission/Vision block from WP Contact page -->
+    <!-- Gene - Dec, 25, 2026: replace partner street map iframe with interactive 4-island coverage card -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-      <div class="lg:col-span-8 bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm min-h-[340px] flex flex-col">
-        <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-black text-slate-900">Cebu Tour on the Map</h2>
-            <p class="text-xs text-slate-500">{{ siteConfig.address }}</p>
-          </div>
-          <a
-            :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-bold text-ocean-600 hover:underline shrink-0"
-          >
-            Open in Maps
-          </a>
+      <div class="lg:col-span-8 bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-950 text-white rounded-3xl overflow-hidden shadow-sm p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
+            <MapIcon class="w-3.5 h-3.5" />
+            <span>4-Island Route Coverage</span>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Interactive 4-Island Coverage Map
+          </h2>
+          <p class="text-sm text-ocean-100/90 max-w-xl leading-relaxed">
+            Explore our pinned tourist spots, arrival airports, seaports, RoRo ferry routes, and well-known hotel pickup zones across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor.
+          </p>
         </div>
-        <iframe
-          :src="siteConfig.mapEmbedUrl"
-          title="Genexis Travel Location Map"
-          class="w-full flex-1 min-h-[280px] border-0"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3">
+            <p class="font-extrabold text-white">Cebu</p>
+            <p class="text-ocean-200 text-[11px] mt-0.5">City, Oslob, Moalboal</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3">
+            <p class="font-extrabold text-white">Bohol</p>
+            <p class="text-ocean-200 text-[11px] mt-0.5">Tagbilaran &amp; Panglao</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3">
+            <p class="font-extrabold text-white">Negros</p>
+            <p class="text-ocean-200 text-[11px] mt-0.5">Dumaguete &amp; Sipalay</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3">
+            <p class="font-extrabold text-white">Siquijor</p>
+            <p class="text-ocean-200 text-[11px] mt-0.5">San Juan, Lazi &amp; Falls</p>
+          </div>
+        </div>
+
+        <div>
+          <RouterLink
+            to="/maps"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow transition-colors"
+          >
+            <MapIcon class="w-4 h-4" />
+            <span>Open Interactive Map</span>
+          </RouterLink>
+        </div>
       </div>
 
       <div class="lg:col-span-4 flex flex-col gap-4">
@@ -615,6 +652,7 @@ import {
   Phone,
   Mail,
   MapPin,
+  Map as MapIcon,
   Sparkles,
   ShieldCheck,
   CheckCircle2,
@@ -624,7 +662,8 @@ import {
   AlertCircle
 } from 'lucide-vue-next'
 // Gene - Dec, 24, 2026: support ?tour= preselection when arriving from tour or map links
-import { useRoute } from 'vue-router'
+// Gene - Dec, 25, 2026: import RouterLink for the interactive coverage map button
+import { useRoute, RouterLink } from 'vue-router'
 import { tourPackages } from '../data/tours'
 // Gene - Dec, 24, 2026: wire ContactView WhatsApp, mailto referral, and FAQPage SEO schema
 import { siteConfig } from '../data/siteConfig'
@@ -697,11 +736,13 @@ const faqs = [
   },
   {
     question: 'Where can our group be picked up and dropped off?',
-    answer: 'Tell us your hotel, pier, or address in Lapu-Lapu / Mactan, Mandaue, Cebu City, or Mactan-Cebu International Airport (CEB). For Bohol tours, pickup covers Panglao Island and Tagbilaran Seaport.'
+    // Gene - Dec, 25, 2026: include Dumaguete/Dauin and Siquijor pickups
+    answer: 'Pickup covers Lapu-Lapu / Mactan, Mandaue, Cebu City, and CEB Airport for Cebu tours; Panglao Island and Tagbilaran Seaport for Bohol tours; Dumaguete City, Sibulan Port, DGT Airport, and Dauin for Negros routes; and Siquijor Port, Larena Port, or San Juan resorts on Siquijor.'
   },
   {
-    question: 'How do I verify your permits and accreditation?',
-    answer: 'Visit the Legitimacy Corner on our About page to view posted watermarked copies for E.S. Happy Tours and Transport Services, including DOT accreditation for tourist land transport, City Business Permit, DTI, BIR Form 2303, Business Tax Plate, Fire Safety, and Sanitary Permit.'
+    question: 'How do I verify your ground partners and permits?',
+    // Gene - Dec, 25, 2026: describe regional partner setup instead of claiming raw hosted permit scans
+    answer: 'Genexis Travel is run by Gene and Bry and coordinates directly with vetted regional partners: Cebu Bohol Adventure and DOT-accredited land transport operator E.S. Happy Tours and Transport Services handle Cebu, Bohol, and Siquijor, while Travel Star Tours covers Dumaguete, Apo Island, and Sipalay. Partner permit copies are available on request when confirming your booking.'
   },
   {
     question: 'Can we store our suitcases and luggage inside the van?',
@@ -709,7 +750,8 @@ const faqs = [
   },
   {
     question: 'Who can join Kawasan Falls canyoneering?',
-    answer: 'The Kawasan-only canyoneering day tour is for guests 12 years old and above who can swim. Children are not allowed on the canyoneering portion of the longer South Cebu combo day.'
+    // Gene - Dec, 25, 2026: remove reference to hidden South Cebu combo day
+    answer: 'The Kawasan Falls canyoneering day tour is for guests 12 years old and above who can swim. If you prefer a relaxed visit without jumping or trekking, ask us for a falls-only option on your quote.'
   }
 ]
 

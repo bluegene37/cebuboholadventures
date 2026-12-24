@@ -55,8 +55,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
             Affordable Private Tours Across Cebu, Bohol, Negros &amp; Siquijor
           </h2>
+          <!-- Gene - Dec, 25, 2026: explain Genexis Travel coordinates through regional ground partners -->
+          <!--
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             Operated by {{ siteConfig.legalOperator }} since {{ siteConfig.foundedYear }}, we arrange private tour packages, car and van rentals, and custom itineraries across Cebu, Bohol, Siquijor, and Negros. Pickups cover Cebu City, Mactan / Lapu-Lapu, and Tagbilaran so you can enjoy a safe, flexible trip with plenty of great selfies to bring home.
+          </p>
+          -->
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Run independently by Gene and Bry, Genexis Travel plans private tour packages, vehicle charters, and custom itineraries across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor. On the ground, we coordinate every trip directly with our regional partners: Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours.
           </p>
           <div class="pt-2 flex flex-wrap items-center gap-3">
             <RouterLink
@@ -380,8 +386,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             <Car class="w-6 h-6" />
           </div>
           <h3 class="text-lg font-bold text-slate-900">Customizable Tours &amp; Fleet</h3>
+          <!-- Gene - Dec, 25, 2026: remove unverified 50-unit fleet count -->
+          <!--
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Pick your own stops, request a Sedan, Innova, Hi-Ace Van, or Coaster from our {{ totalFleetUnits }}-unit fleet, and tell us your target budget.
+          </p>
+          -->
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Pick your own stops, request a Sedan, Innova, Hi-Ace Van, or Coaster through our transport partners, and tell us your target budget.
           </p>
           <RouterLink to="/customize-itinerary" class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:underline pt-1">
             <span>Customize Itinerary</span>
@@ -393,9 +405,16 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <Users class="w-6 h-6" />
           </div>
+          <!-- Gene - Dec, 25, 2026: remove unverified 15+ years claim and clarify Gene & Bry partner setup -->
+          <!--
           <h3 class="text-lg font-bold text-slate-900">Credibility &amp; Experience</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Over 15 years of collective experience in travel management and operations, with friendly local drivers who help make every stop easy.
+          </p>
+          -->
+          <h3 class="text-lg font-bold text-slate-900">Direct Coordination &amp; Local Partners</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Coordinated directly by Gene &amp; Bry with vetted ground partners across Cebu, Bohol, Negros, and Siquijor.
           </p>
           <RouterLink to="/about" class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:underline pt-1">
             <span>Meet Our Team</span>
@@ -428,26 +447,44 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           </RouterLink>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-          <a
-            v-for="partner in siteConfig.partners"
-            :key="partner.id"
-            :href="partner.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center justify-between gap-4 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-ocean-300 p-4 transition-all"
-          >
-            <div class="min-w-0 space-y-0.5">
-              <p class="text-sm font-extrabold text-slate-900 group-hover:text-ocean-700 transition-colors truncate">
-                {{ partner.name }}
-              </p>
-              <p class="text-xs font-semibold text-ocean-700 truncate">{{ partner.regionLabel }}</p>
-              <p class="text-[11px] text-slate-500 truncate">{{ partner.displayDomain }}</p>
-            </div>
-            <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-ocean-50 text-slate-500 group-hover:text-ocean-700 flex items-center justify-center shrink-0 transition-colors">
-              <ExternalLink class="w-4 h-4" />
-            </div>
-          </a>
+        <!-- Gene - Dec, 25, 2026: show all 3 partners and handle partners without an external URL -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+          <template v-for="partner in siteConfig.partners" :key="partner.id">
+            <a
+              v-if="partner.url"
+              :href="partner.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-3 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-ocean-300 p-4 transition-all"
+            >
+              <div class="min-w-0 space-y-0.5">
+                <p class="text-sm font-extrabold text-slate-900 group-hover:text-ocean-700 transition-colors truncate">
+                  {{ partner.name }}
+                </p>
+                <p class="text-xs font-semibold text-ocean-700 truncate">{{ partner.regionLabel }}</p>
+                <p class="text-[11px] text-slate-500 truncate">{{ partner.displayDomain }}</p>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-ocean-50 text-slate-500 group-hover:text-ocean-700 flex items-center justify-center shrink-0 transition-colors">
+                <ExternalLink class="w-4 h-4" />
+              </div>
+            </a>
+            <RouterLink
+              v-else
+              to="/about#partners"
+              class="group flex items-center justify-between gap-3 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-emerald-300 p-4 transition-all"
+            >
+              <div class="min-w-0 space-y-0.5">
+                <p class="text-sm font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
+                  {{ partner.name }}
+                </p>
+                <p class="text-xs font-semibold text-emerald-700 truncate">{{ partner.regionLabel }}</p>
+                <p class="text-[11px] text-slate-500 truncate">{{ partner.credential || 'Verified Transport Partner' }}</p>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-50 text-slate-500 group-hover:text-emerald-700 flex items-center justify-center shrink-0 transition-colors">
+                <ChevronRight class="w-4 h-4" />
+              </div>
+            </RouterLink>
+          </template>
         </div>
       </div>
     </section>
@@ -463,6 +500,8 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     <section class="bg-gradient-to-br from-ocean-950 via-[#093c4c] to-jungle-950 text-white py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
+          <!-- Gene - Dec, 25, 2026: attribute archived 2016-2018 reviews to Cebu Bohol Adventure partner -->
+          <!--
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
             FB Ratings, Google Reviews &amp; Guest Comments
           </span>
@@ -471,6 +510,16 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           </h2>
           <p class="text-sm sm:text-base text-ocean-100/90 mt-2">
             Real feedback from travelers who booked private Cebu and Bohol tours with Sir Ely, Ma'am Rose, and our drivers.
+          </p>
+          -->
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
+            Past Partner Guest Reviews
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Reviews From Our Cebu &amp; Bohol Partner
+          </h2>
+          <p class="text-sm sm:text-base text-ocean-100/90 mt-2">
+            Archived 2016-2018 feedback from travelers who toured with our Cebu &amp; Bohol partner, Cebu Bohol Adventure (Ely &amp; Rose).
           </p>
         </div>
 
@@ -770,7 +819,8 @@ import { reviews } from '../data/reviews'
 // Gene - Dec, 24, 2026: import 3 preview entries instead of all 15 full blog post bodies
 // import { blogPosts } from '../data/blog'
 import { featuredBlogPreviews, totalBlogPostsCount } from '../data/blogPreviews'
-import { totalFleetUnits } from '../data/fleet'
+// Gene - Dec, 25, 2026: drop unused totalFleetUnits import
+// import { totalFleetUnits } from '../data/fleet'
 import { siteConfig } from '../data/siteConfig'
 
 const { getFeaturedTours } = useTours()
@@ -794,7 +844,9 @@ const tripVibes = [
   {
     id: 'island-hopping',
     title: 'Island Hopping & Reefs',
-    subtitle: 'Mactan, Sumilon & Pescador',
+    // Gene - Dec, 25, 2026: match active island-hopping package (no Mactan boat tour active)
+    // subtitle: 'Mactan, Sumilon & Pescador',
+    subtitle: 'Moalboal, Pescador & Reef Snorkeling',
     link: '/tours?category=island-hopping',
     icon: Palmtree,
     bgClass: 'bg-gradient-to-br from-jungle-50 to-ocean-50 border-jungle-200/70',

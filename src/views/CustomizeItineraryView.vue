@@ -194,8 +194,9 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
                 />
               </div>
             </div>
+            <!-- Gene - Dec, 25, 2026: clarify local and foreign Oslob municipal fee accurately -->
             <p class="text-[11px] text-slate-500 mt-2">
-              Letting us know foreign guest count helps compute municipal add-on fees accurately (like the PHP 500 Oslob whale shark fee).
+              Letting us know foreign guest count helps compute municipal add-on fees accurately (such as Oslob whale shark fees: PHP 500 local / PHP 1,000 foreign guest).
             </p>
           </div>
 
@@ -556,8 +557,9 @@ const spotGroups = [
       'Simala Church',
       'Moalboal Sardine Run & Pescador Island',
       'Mactan Island Hopping',
-      'Sirao Flower Garden',
-      'Bantayan Island'
+      'Sirao Flower Garden'
+      // Gene - Dec, 25, 2026: hide Bantayan spot while no active Bantayan package is offered
+      // 'Bantayan Island'
     ]
   },
   {

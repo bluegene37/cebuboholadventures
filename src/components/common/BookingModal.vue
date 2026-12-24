@@ -330,11 +330,13 @@
                 ></textarea>
               </div>
 
-              <!-- Trust Guarantee -->
+              <!-- Trust Notice -->
+              <!-- Gene - Dec, 25, 2026: match cancellation policy in Contact FAQ -->
               <div class="bg-amber-50/70 border border-amber-200/60 rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-900">
                 <ShieldCheck class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Zero-Risk Booking:</strong> No credit card or upfront deposit required for initial quotes. Free cancellation up to 48 hours before pickup.
+                  <!-- <strong>Zero-Risk Booking:</strong> No credit card or upfront deposit required for initial quotes. Free cancellation up to 48 hours before pickup. -->
+                  <strong>No Upfront Payment:</strong> No credit card or deposit required for initial quotes. Our team confirms availability, current rates, and reschedule terms before you pay.
                 </span>
               </div>
 

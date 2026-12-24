@@ -159,11 +159,12 @@
       -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-950/40 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
-        <!-- Gene - Dec, 24, 2026: match original Est. 2016 branding -->
-        <!-- <span>DOT-Accredited · Est. 2017 · Cebu, Bohol, Negros &amp; Siquijor</span> -->
-        <span>DOT-Accredited · Est. 2016 · Cebu, Bohol, Negros &amp; Siquijor</span>
+        <!-- Gene - Dec, 25, 2026: position Genexis Travel independently with local ground partners -->
+        <!-- <span>DOT-Accredited · Est. 2016 · Cebu, Bohol, Negros &amp; Siquijor</span> -->
+        <!-- <span class="text-ocean-200">100% Private Tours</span> -->
+        <span>Private Visayas Tours · Cebu, Bohol, Negros &amp; Siquijor</span>
         <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
-        <span class="text-ocean-200">100% Private Tours</span>
+        <span class="text-ocean-200">Partnered with Local Operators</span>
       </div>
 
       <!-- Slide Title & Subtitle Transition -->
@@ -231,13 +232,15 @@
       <div class="mt-12 sm:mt-16 pt-6 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl text-left w-full">
       -->
       <div class="mt-12 sm:mt-16 bg-ocean-950/40 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-4 sm:px-6 sm:py-5 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-5xl text-left w-full shadow-lg">
+        <!-- Gene - Dec, 25, 2026: replace unverified 5,000+ / all-included / 48h free cancellation claims -->
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-ocean-300 shrink-0">
             <CheckCircle class="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
             <p class="text-white text-xs sm:text-sm font-bold">100% Private</p>
-            <p class="text-slate-300 text-[11px]">No sharing with strangers</p>
+            <!-- <p class="text-slate-300 text-[11px]">No sharing with strangers</p> -->
+            <p class="text-slate-300 text-[11px]">Dedicated vehicle for your group</p>
           </div>
         </div>
 
@@ -246,8 +249,10 @@
             <Sparkles class="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <p class="text-white text-xs sm:text-sm font-bold">Zero Hidden Fees</p>
-            <p class="text-slate-300 text-[11px]">All permits & gear included</p>
+            <!-- <p class="text-white text-xs sm:text-sm font-bold">Zero Hidden Fees</p> -->
+            <!-- <p class="text-slate-300 text-[11px]">All permits & gear included</p> -->
+            <p class="text-white text-xs sm:text-sm font-bold">Clear Package Rates</p>
+            <p class="text-slate-300 text-[11px]">Inclusions &amp; add-ons listed upfront</p>
           </div>
         </div>
 
@@ -256,8 +261,10 @@
             <Star class="w-4 h-4 sm:w-5 sm:h-5 fill-emerald-300" />
           </div>
           <div>
-            <p class="text-white text-xs sm:text-sm font-bold">5.0 ★ Rated</p>
-            <p class="text-slate-300 text-[11px]">5,000+ happy adventurers</p>
+            <!-- <p class="text-white text-xs sm:text-sm font-bold">5.0 ★ Rated</p> -->
+            <!-- <p class="text-slate-300 text-[11px]">5,000+ happy adventurers</p> -->
+            <p class="text-white text-xs sm:text-sm font-bold">4 Visayas Islands</p>
+            <p class="text-slate-300 text-[11px]">Cebu, Bohol, Negros &amp; Siquijor</p>
           </div>
         </div>
 
@@ -266,8 +273,10 @@
             <Clock class="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <p class="text-white text-xs sm:text-sm font-bold">Free Cancellation</p>
-            <p class="text-slate-300 text-[11px]">Up to 48 hours prior</p>
+            <!-- <p class="text-white text-xs sm:text-sm font-bold">Free Cancellation</p> -->
+            <!-- <p class="text-slate-300 text-[11px]">Up to 48 hours prior</p> -->
+            <p class="text-white text-xs sm:text-sm font-bold">No Card Required</p>
+            <p class="text-slate-300 text-[11px]">Confirm dates before any deposit</p>
           </div>
         </div>
       </div>
@@ -427,8 +436,11 @@ const slides: Slide[] = [
     id: 4,
     image: '/images/slider/slide-4-chocohills.jpg',
     webpImage: '/images/slider/slide-4-chocohills.webp',
-    title: 'Years of Experience Traveling with Hundreds of Adventurers',
-    subtitle: 'We want you also in our adventure',
+    // Gene - Dec, 25, 2026: keep slide 4 aligned with current Genexis Travel partner setup
+    // title: 'Years of Experience Traveling with Hundreds of Adventurers',
+    // subtitle: 'We want you also in our adventure',
+    title: 'Explore Cebu, Bohol, Negros & Siquijor Your Way',
+    subtitle: 'Private vehicles, flexible pacing, and trusted local partners',
     primaryBtnText: 'Explore Tour Packages',
     primaryBtnUrl: '/tours',
     secondaryBtnText: 'Know Us More',

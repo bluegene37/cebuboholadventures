@@ -40,19 +40,22 @@
   <url><loc>https://travel.genexis.dev/tours/negros-sipalay-tour</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://travel.genexis.dev/tours/siquijor-island-highlights-day-tour</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://travel.genexis.dev/tours/siquijor-waterfalls-coastal-escape</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- Gene - Dec, 25, 2026: remove 5 hidden legacy/off-scope blog posts from sitemap -->
+  <!--
   <url><loc>https://travel.genexis.dev/blog/afffordable-tour-packages-for-cebu-and-bohol</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  -->
   <url><loc>https://travel.genexis.dev/blog/cebu-twin-city-tour-the-best-itineraries</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://travel.genexis.dev/blog/balay-negrense</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <!-- <url><loc>https://travel.genexis.dev/blog/balay-negrense</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url> -->
   <url><loc>https://travel.genexis.dev/blog/mactan-shrine</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://travel.genexis.dev/blog/cebu-bohol-adventure-know-your-agency-know-their-history</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <!-- <url><loc>https://travel.genexis.dev/blog/cebu-bohol-adventure-know-your-agency-know-their-history</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url> -->
   <url><loc>https://travel.genexis.dev/blog/dancing-waves-apo-island-sea-turtle</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://travel.genexis.dev/blog/top-5-cebu-spots</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://travel.genexis.dev/blog/oslob-whale-shark-watching</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://travel.genexis.dev/blog/natures-wonders-valencia</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://travel.genexis.dev/blog/manjuyod-white-sand-bar</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <!-- <url><loc>https://travel.genexis.dev/blog/manjuyod-white-sand-bar</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url> -->
   <url><loc>https://travel.genexis.dev/blog/simala-monastery-holy-eucharist</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://travel.genexis.dev/blog/tumalog-falls-tour-package</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://travel.genexis.dev/blog/sumilon-island-paradise-cebu</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://travel.genexis.dev/blog/top-10-cebuano-songs-good-travel</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://travel.genexis.dev/blog/top-10-beautiful-places-philippines-guy-nailed</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <!-- <url><loc>https://travel.genexis.dev/blog/top-10-beautiful-places-philippines-guy-nailed</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url> -->
 </urlset>

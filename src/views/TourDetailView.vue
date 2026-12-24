@@ -33,10 +33,11 @@
           <span>DOT Accredited</span>
         </span>
         -->
-        <!-- Gene - Dec, 24, 2026: show verified DOT Accredited badge from legitimacy corner -->
+        <!-- Gene - Dec, 25, 2026: attribute operations to partners instead of claiming Genexis Travel holds DOT badge -->
+        <!-- <span>DOT Accredited · Private Charter</span> -->
         <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center gap-1.5">
           <ShieldCheck class="w-3.5 h-3.5" />
-          <span>DOT Accredited · Private Charter</span>
+          <span>Private Charter · Partner-Operated</span>
         </span>
       </div>
 
@@ -504,16 +505,25 @@
         </div>
 
         <!-- Trust Badges Summary -->
+        <!-- Gene - Dec, 25, 2026: align booking and weather bullets with Contact FAQ policy -->
         <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-2.5 text-xs text-slate-600">
           <div class="flex items-center gap-2 font-bold text-slate-800">
             <ShieldCheck class="w-4 h-4 text-emerald-600" />
-            <span>Guaranteed Peace of Mind</span>
+            <span>Booking &amp; Safety Notes</span>
           </div>
+          <!--
           <ul class="space-y-1.5 text-[11px] text-slate-600 list-disc list-inside">
             <li>Zero payment required for initial inquiry</li>
             <li>Free cancellation up to 48 hours prior</li>
             <li>100% Weather guarantee for marine trips</li>
             <li>Exclusive private air-conditioned van</li>
+          </ul>
+          -->
+          <ul class="space-y-1.5 text-[11px] text-slate-600 list-disc list-inside">
+            <li>No payment or card required to inquire</li>
+            <li>Dates and final rates confirmed before deposit</li>
+            <li>Weather or coast guard advisories rescheduled for safety</li>
+            <li>Exclusive private air-conditioned vehicle</li>
           </ul>
         </div>
       </div>

@@ -16,10 +16,21 @@ export interface TeamMember {
   highlights?: string[]
 }
 
+// Gene - Dec, 25, 2026: keep partner leads separate from Genexis Travel team
+export interface PartnerLeader {
+  id: string
+  partnerId: string
+  name: string
+  role: string
+  image: string
+}
+
 export interface FleetCategory {
   label: string
   models: string
-  units: number
+  // Gene - Dec, 25, 2026: make unverified unit counts optional
+  // units: number
+  units?: number
   capacity: string
 }
 
@@ -64,30 +75,43 @@ export const teamMembers: TeamMember[] = [
 ]
 */
 
-// Gene - Dec, 24, 2026: update founders bios to match live about.html
-export const teamMembers: TeamMember[] = [
+// Gene - Dec, 25, 2026: move Ely and Rose under partnerTeam so teamMembers stays Gene and Bry only
+export const partnerTeam: PartnerLeader[] = [
   {
     id: 'ely',
+    partnerId: 'cebu-bohol-adventure',
     name: 'Ely',
-    role: 'Tour Operator & Car Rental Owner',
-    bio: 'A local who knew every road, hidden waterfall, and best lechon spot in Cebu and Bohol. Founder of E.S. Happy Tours and Transport Services.',
-    // Gene - Dec, 24, 2026: add specialty tags to match all team cards
-    highlights: ['50-Unit Fleet', 'Cebu & Bohol', 'E.S. Happy Tours', 'Private Vans'],
+    role: 'Tour Operator & Fleet Partner',
     image: '/images/team/ely.jpg'
-    // Gene - Dec, 24, 2026: remove direct partner Facebook link
-    // link: 'https://www.facebook.com/elyboy.sumaya.3'
   },
   {
     id: 'rose',
+    partnerId: 'cebu-bohol-adventure',
     name: 'Rose',
-    role: 'Tourist Police Officer & Tour Specialist',
-    bio: 'Her heart was to protect, guide, and make every traveler feel safe, even far from home, while coordinating smooth itineraries across Cebu and Bohol.',
-    // Gene - Dec, 24, 2026: add specialty tags to match all team cards
-    highlights: ['Tourist Police', 'Guest Safety', 'Tour Planning', 'Local Guide'],
+    role: 'Tour Coordinator & Guest Safety',
     image: '/images/team/rosa.jpg'
-    // Gene - Dec, 24, 2026: remove direct partner Facebook link
-    // link: 'https://www.facebook.com/rosalie.b.flores'
-  },
+  }
+]
+
+// Gene - Dec, 24, 2026: update founders bios to match live about.html
+export const teamMembers: TeamMember[] = [
+  // Gene - Dec, 25, 2026: moved Ely and Rose to partnerTeam (under Cebu Bohol Adventure)
+  // {
+  //   id: 'ely',
+  //   name: 'Ely',
+  //   role: 'Tour Operator & Car Rental Owner',
+  //   bio: 'A local who knew every road, hidden waterfall, and best lechon spot in Cebu and Bohol. Founder of E.S. Happy Tours and Transport Services.',
+  //   highlights: ['50-Unit Fleet', 'Cebu & Bohol', 'E.S. Happy Tours', 'Private Vans'],
+  //   image: '/images/team/ely.jpg'
+  // },
+  // {
+  //   id: 'rose',
+  //   name: 'Rose',
+  //   role: 'Tourist Police Officer & Tour Specialist',
+  //   bio: 'Her heart was to protect, guide, and make every traveler feel safe, even far from home, while coordinating smooth itineraries across Cebu and Bohol.',
+  //   highlights: ['Tourist Police', 'Guest Safety', 'Tour Planning', 'Local Guide'],
+  //   image: '/images/team/rosa.jpg'
+  // },
   /*
   {
     id: 'pastor-gene',
@@ -136,34 +160,36 @@ export const teamMembers: TeamMember[] = [
   }
 ]
 
+// Gene - Dec, 25, 2026: remove unverified old unit counts and stale PHP 3,700 day rate
 export const fleetCategories: FleetCategory[] = [
   {
     label: 'Vans',
     models: 'Toyota Hi-Ace Commuter & Grandia',
-    units: 28,
+    // units: 28,
     capacity: '7 - 12 pax'
   },
   {
     label: 'SUV / AUV',
     models: 'Innova, Fortuner, Montero',
-    units: 10,
+    // units: 10,
     capacity: '4 - 7 pax'
   },
   {
     label: 'Sedans',
     models: 'Toyota Vios, Hyundai Accent',
-    units: 10,
+    // units: 10,
     capacity: '1 - 3 pax'
   },
   {
     label: 'Mini-Bus',
     models: 'Coaster',
-    units: 2,
+    // units: 2,
     capacity: '15 - 25 pax'
   }
 ]
 
-export const totalFleetUnits = fleetCategories.reduce((sum, item) => sum + item.units, 0)
+// export const totalFleetUnits = fleetCategories.reduce((sum, item) => sum + item.units, 0)
+export const totalFleetUnits = fleetCategories.reduce((sum, item) => sum + (item.units ?? 0), 0)
 
 export const fleetVehicles: FleetVehicle[] = [
   {
@@ -176,7 +202,7 @@ export const fleetVehicles: FleetVehicle[] = [
     mileage: 'Regularly serviced, low mileage',
     transmission: 'Manual',
     features: 'Fully air-conditioned, spacious cabin for groups and luggage',
-    fullDayRental: 3700,
+    // fullDayRental: 3700,
     // Gene - Dec, 25, 2026: swap old 250x136 H200 thumbnail for 2021-2022 H300 Grandia photo
     // image: '/images/fleet/grandia.jpg'
     image: '/images/fleet/grandia-2022.jpg'
@@ -205,7 +231,7 @@ export const fleetVehicles: FleetVehicle[] = [
     mileage: 'Regularly serviced, low mileage',
     transmission: 'Manual',
     features: 'Fully air-conditioned, ideal for 7 - 12 passengers on long road trips',
-    fullDayRental: 3700,
+    // fullDayRental: 3700,
     // Gene - Dec, 25, 2026: swap old 250x136 H200 thumbnail for 2021-2022 H300 Commuter photo
     // image: '/images/fleet/commuter.jpg'
     image: '/images/fleet/commuter-2022.jpg'

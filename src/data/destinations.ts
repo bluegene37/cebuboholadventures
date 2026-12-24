@@ -84,6 +84,7 @@ export interface GalleryPhoto {
   location: string
 }
 
+// Gene - Dec, 25, 2026: sync tour counts to active tours and hide Mactan/Bantayan cards with no active packages
 export const destinations: Destination[] = [
   {
     id: 'oslob',
@@ -91,7 +92,8 @@ export const destinations: Destination[] = [
     tag: 'Whale Shark Haven',
     description: 'Home to Tan-awan whale shark watching (butanding) and the misty curtain cascades of Tumalog Falls in Southern Cebu.',
     image: '/images/destinations/oslob.jpg',
-    tourCount: 5,
+    // tourCount: 5,
+    tourCount: 7,
     tourLink: '/tours?search=Oslob'
   },
   {
@@ -100,7 +102,8 @@ export const destinations: Destination[] = [
     tag: 'Canyoneering & Waterfalls',
     description: 'Three-tiered turquoise waterfalls, jungle canyon treks, and cliff jumps along the Matutinao and Kanlaob river gorges.',
     image: '/images/destinations/badian.jpg',
-    tourCount: 4,
+    // tourCount: 4,
+    tourCount: 5,
     tourLink: '/tours?search=Kawasan'
   },
   {
@@ -109,26 +112,30 @@ export const destinations: Destination[] = [
     tag: 'Shifting White Sandbar',
     description: 'A 24-hectare coral island and the first Philippine marine sanctuary (1974), known for its shifting white sandbar and clear lagoons.',
     image: '/images/destinations/sumilon.jpg',
-    tourCount: 3,
+    // tourCount: 3,
+    tourCount: 4,
     tourLink: '/tours?search=Sumilon'
   },
-  {
-    id: 'mactan',
-    name: 'Mactan Islands',
-    tag: 'Island Hopping & Reefs',
-    description: 'Caohagan, Hilutungan, and Nalusuan marine sanctuaries just off Lapu-Lapu City for easy snorkeling and island picnics.',
-    image: '/images/destinations/mactan.jpg',
-    tourCount: 2,
-    tourLink: '/tours?search=Mactan'
-  },
+  // Gene - Dec, 25, 2026: hide Mactan Island Hopping card while no active Mactan boat package is listed
+  // {
+  //   id: 'mactan',
+  //   name: 'Mactan Islands',
+  //   tag: 'Island Hopping & Reefs',
+  //   description: 'Caohagan, Hilutungan, and Nalusuan marine sanctuaries just off Lapu-Lapu City for easy snorkeling and island picnics.',
+  //   image: '/images/destinations/mactan.jpg',
+  //   tourCount: 2,
+  //   tourLink: '/tours?search=Mactan'
+  // },
   {
     id: 'moalboal',
     name: 'Moalboal & Pescador',
     tag: 'Marine Safari',
     description: 'Vibrant reef walls around Pescador Island, millions of sardines near Panagsama Beach, and sea turtles at Talisay Point.',
     image: '/images/destinations/moalboal.jpg',
-    tourCount: 1,
-    tourLink: '/tours?search=Pescador'
+    // tourCount: 1,
+    // tourLink: '/tours?search=Pescador'
+    tourCount: 7,
+    tourLink: '/tours?search=Moalboal'
   },
   {
     id: 'cebu-city',
@@ -136,8 +143,10 @@ export const destinations: Destination[] = [
     tag: 'Historic & Highland Spots',
     description: "Magellan's Cross, Basilica del Sto. Nino, Fort San Pedro, Taoist Temple, Temple of Leah, Sirao Flower Farm, and 10,000 Roses.",
     image: '/images/destinations/cebu-city.jpg',
-    tourCount: 2,
-    tourLink: '/tours?search=Twin%20City'
+    // tourCount: 2,
+    // tourLink: '/tours?search=Twin%20City'
+    tourCount: 8,
+    tourLink: '/tours?search=Cebu%20City'
   },
   {
     id: 'simala',
@@ -145,7 +154,8 @@ export const destinations: Destination[] = [
     tag: 'Pilgrimage & Architecture',
     description: 'The castle-like Monastery of the Holy Eucharist in Marian Hills, Sibonga, visited by pilgrims and travelers from across the country.',
     image: '/images/destinations/simala.jpg',
-    tourCount: 1,
+    // tourCount: 1,
+    tourCount: 2,
     tourLink: '/tours?search=Simala'
   },
   {
@@ -157,15 +167,16 @@ export const destinations: Destination[] = [
     tourCount: 2,
     tourLink: '/tours?category=bohol'
   },
-  {
-    id: 'bantayan',
-    name: 'Bantayan Island',
-    tag: 'Tropical Beaches',
-    description: 'Powdery white sandbars at Kota Beach, Virgin Island boat trips, Ogtong Cave, and quiet northern Cebu island life.',
-    image: '/images/destinations/bantayan.jpg',
-    tourCount: 1,
-    tourLink: '/tours?category=island-hopping'
-  },
+  // Gene - Dec, 25, 2026: hide Bantayan card since no active Bantayan package exists
+  // {
+  //   id: 'bantayan',
+  //   name: 'Bantayan Island',
+  //   tag: 'Tropical Beaches',
+  //   description: 'Powdery white sandbars at Kota Beach, Virgin Island boat trips, Ogtong Cave, and quiet northern Cebu island life.',
+  //   image: '/images/destinations/bantayan.jpg',
+  //   tourCount: 1,
+  //   tourLink: '/tours?category=island-hopping'
+  // },
   // Gene - Dec, 24, 2026: link Negros and Siquijor cards to their new filtered tour categories
   // Gene - Dec, 24, 2026: limit Negros destination card to Dumaguete and Sipalay (Dumaguete-based van)
   /*

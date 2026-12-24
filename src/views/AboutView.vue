@@ -9,46 +9,49 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
       <!-- Gene - Dec, 24, 2026: sync About hero badge and story with live about.html -->
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-50 text-ocean-700 text-xs sm:text-sm font-bold border border-ocean-200/60">
         <ShieldCheck class="w-4 h-4 text-emerald-600" />
-        <span>DOT-Accredited · Est. {{ siteConfig.foundedYear }} · {{ siteConfig.legalOperator }}</span>
+        <!-- Gene - Dec, 25, 2026: distinguish Genexis Travel from partner E.S. Happy Tours -->
+        <!-- <span>DOT-Accredited · Est. {{ siteConfig.foundedYear }} · {{ siteConfig.legalOperator }}</span> -->
+        <span>Genexis Travel · Visayas Private Tour Coordinators</span>
       </div>
       <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
         More Than Just Tours. We Are a <span class="text-ocean-600 italic">Family With a Purpose</span>.
       </h1>
-      <!-- Gene - Dec, 24, 2026: drop Pastor title from hero intro -->
+      <!-- Gene - Dec, 25, 2026: clarify Gene and Bry run Genexis Travel independently with local partners -->
       <!--
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-        Started in {{ siteConfig.foundedYear }} by Ely, Rose, and Pastor Gene to offer safe, hassle-free private tours across Cebu, Bohol, Negros, and Siquijor while giving honest local drivers, guides, and boatmen steady work.
+        Started in {{ siteConfig.foundedYear }} by Ely, Rose, and Gene to offer safe, hassle-free private tours across Cebu, Bohol, Negros, and Siquijor while giving honest local drivers, guides, and boatmen steady work.
       </p>
       -->
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-        Started in {{ siteConfig.foundedYear }} by Ely, Rose, and Gene to offer safe, hassle-free private tours across Cebu, Bohol, Negros, and Siquijor while giving honest local drivers, guides, and boatmen steady work.
+        Run independently by Gene and Bry, Genexis Travel plans private tours across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor with trusted local ground partners on each island.
       </p>
     </div>
 
     <!-- STATS BAR -->
+    <!-- Gene - Dec, 25, 2026: replace unverified 15+ Yrs and 50-unit stats with live verifiable counts -->
     <div class="bg-gradient-to-r from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       <div class="space-y-1">
-        <p class="text-3xl sm:text-4xl font-black text-ocean-300">15+ Yrs</p>
-        <p class="text-xs sm:text-sm font-semibold text-slate-200">Collective Experience</p>
-        <p class="text-[11px] text-slate-400">Operations &amp; tour management</p>
-      </div>
-
-      <div class="space-y-1">
-        <p class="text-3xl sm:text-4xl font-black text-amber-300">{{ totalFleetUnits }}</p>
-        <p class="text-xs sm:text-sm font-semibold text-slate-200">Fleet Vehicles</p>
-        <p class="text-[11px] text-slate-400">Vans, SUVs, sedans &amp; coasters</p>
-      </div>
-
-      <div class="space-y-1">
-        <p class="text-3xl sm:text-4xl font-black text-emerald-300">{{ siteConfig.foundedYear }}</p>
-        <p class="text-xs sm:text-sm font-semibold text-slate-200">Launched</p>
-        <p class="text-[11px] text-slate-400">Lapu-Lapu City, Cebu</p>
-      </div>
-
-      <div class="space-y-1">
-        <p class="text-3xl sm:text-4xl font-black text-sky-300">4</p>
-        <p class="text-xs sm:text-sm font-semibold text-slate-200">Visayas Provinces</p>
+        <p class="text-3xl sm:text-4xl font-black text-ocean-300">4</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-200">Visayas Islands</p>
         <p class="text-[11px] text-slate-400">Cebu, Bohol, Negros &amp; Siquijor</p>
+      </div>
+
+      <div class="space-y-1">
+        <p class="text-3xl sm:text-4xl font-black text-amber-300">{{ siteConfig.partners.length }}</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-200">Local Ground Partners</p>
+        <p class="text-[11px] text-slate-400">Tours &amp; licensed transport</p>
+      </div>
+
+      <div class="space-y-1">
+        <p class="text-3xl sm:text-4xl font-black text-emerald-300">{{ tourPackages.length }}</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-200">Active Tour Packages</p>
+        <p class="text-[11px] text-slate-400">Day trips &amp; multi-day combos</p>
+      </div>
+
+      <div class="space-y-1">
+        <p class="text-3xl sm:text-4xl font-black text-sky-300">100%</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-200">Private Charters</p>
+        <p class="text-[11px] text-slate-400">Dedicated vehicle per group</p>
       </div>
     </div>
 
@@ -61,25 +64,17 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
           Built as a Bridge Between Travelers &amp; Local Families
         </h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          <!-- Gene - Dec, 24, 2026: rebrand About story to Genexis Travel partnered with E.S. Happy Tours -->
-          <!-- Cebu Bohol Adventure began in {{ siteConfig.foundedYear }} ... -->
-          Genexis Travel began in {{ siteConfig.foundedYear }} (formerly Cebu Bohol Adventure, operated with {{ siteConfig.legalOperator }}) from a simple conversation between Ely, a tour operator and car rental owner who knew every road and waterfall in Cebu and Bohol, and Rose, a tourist police officer whose heart was to protect and guide every visitor. They wanted to bridge two needs: helping travelers avoid scams and confusing routes, and giving honest local drivers, guides, and boatmen steady work.
-        </p>
-        <!-- Gene - Dec, 24, 2026: include Negros in local family impact line -->
+        <!-- Gene - Dec, 25, 2026: separate Genexis Travel from partner Cebu Bohol Adventure and E.S. Happy Tours -->
         <!--
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          That bridge became complete when they met Pastor Gene, a computer programmer who offered his service for free to build Cebu Bohol Adventure online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, and Siquijor.
-        </p>
-        -->
-        <!-- Gene - Dec, 24, 2026: drop Pastor title from story paragraph -->
-        <!--
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          That bridge became complete when they met Pastor Gene, a computer programmer who offered his service for free to build Cebu Bohol Adventure online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, Negros, and Siquijor.
+          Genexis Travel began in {{ siteConfig.foundedYear }} (formerly Cebu Bohol Adventure, operated with {{ siteConfig.legalOperator }}) ...
         </p>
         -->
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          That bridge became complete when they met Gene, a computer programmer who offered his service to build Genexis Travel online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, Negros, and Siquijor.
+          Genexis Travel is run independently by Gene and Bry, building on Gene's travel website work in the Visayas since {{ siteConfig.foundedYear }}. We help travelers plan clear, private itineraries across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor without confusing routes or upfront card charges.
+        </p>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          On the ground, we partner with trusted local operators rather than claiming their businesses as ours: Cebu Bohol Adventure (led by Ely and Rose) and E.S. Happy Tours and Transport Services handle Cebu, Bohol, and Siquijor, while Travel Star Tours covers Dumaguete, Apo Island, and Sipalay. Every booking supports honest local drivers, guides, and boatmen.
         </p>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -90,12 +85,15 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
             <span>Check Our Tour Packages</span>
             <ArrowRight class="w-4 h-4" />
           </RouterLink>
+          <!-- Gene - Dec, 25, 2026: hide link to archived 2018 CBA history blog post -->
+          <!--
           <RouterLink
             :to="`/blog/cebu-bohol-adventure-know-your-agency-know-their-history`"
             class="px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm transition-colors"
           >
             Read Full History Story
           </RouterLink>
+          -->
         </div>
       </div>
 
@@ -129,7 +127,8 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- Gene - Dec, 25, 2026: expand to 3-column partner grid showing Ely & Rose under CBA and DOT credential on E.S. Happy Tours -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <article
           v-for="partner in siteConfig.partners"
           :key="partner.id"
@@ -137,39 +136,83 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         >
           <div
             class="h-1.5 bg-gradient-to-r"
-            :class="partner.id === 'cebu-bohol-adventure' ? 'from-ocean-500 to-teal-500' : 'from-jungle-500 to-emerald-500'"
+            :class="partner.id === 'cebu-bohol-adventure'
+              ? 'from-ocean-500 to-teal-500'
+              : partner.id === 'es-happy-tours'
+                ? 'from-amber-500 to-coral-500'
+                : 'from-jungle-500 to-emerald-500'"
           ></div>
 
-          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
             <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-2">
                 <span
-                  class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border"
+                  class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border"
                   :class="partner.id === 'cebu-bohol-adventure'
                     ? 'bg-ocean-50 text-ocean-700 border-ocean-200/70'
-                    : 'bg-emerald-50 text-emerald-700 border-emerald-200/70'"
+                    : partner.id === 'es-happy-tours'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200/80'
+                      : 'bg-emerald-50 text-emerald-700 border-emerald-200/70'"
                 >
                   {{ partner.regionLabel }}
                 </span>
-                <span class="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">
-                  <MapPin class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <p class="flex items-start gap-1.5 text-xs text-slate-500 font-medium">
+                  <MapPin class="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                   <span>{{ partner.baseHub }}</span>
-                </span>
+                </p>
               </div>
 
               <div class="space-y-2">
-                <h3 class="text-xl sm:text-2xl font-black text-slate-900">{{ partner.name }}</h3>
+                <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-snug">{{ partner.name }}</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">{{ partner.summary }}</p>
               </div>
 
-              <div class="flex flex-wrap gap-2 pt-1">
+              <div
+                v-if="partner.credential"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold"
+              >
+                <ShieldCheck class="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{{ partner.credential }}</span>
+              </div>
+
+              <div
+                v-if="partnerTeamFor(partner.id).length > 0"
+                class="pt-3 border-t border-slate-100 space-y-2.5"
+              >
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Partner Operations</p>
+                <div class="space-y-2">
+                  <div
+                    v-for="leader in partnerTeamFor(partner.id)"
+                    :key="leader.id"
+                    class="flex items-center gap-2.5"
+                  >
+                    <img
+                      :src="leader.image"
+                      :alt="leader.name"
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-9 h-9 rounded-full object-cover object-top border border-slate-200 shrink-0"
+                    />
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900 leading-tight">{{ leader.name }}</p>
+                      <p class="text-[11px] text-slate-500 leading-tight">{{ leader.role }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
                 <span
                   v-for="island in partner.islands"
                   :key="island"
-                  class="px-3 py-1 rounded-full text-xs font-semibold border"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold border"
                   :class="partner.id === 'cebu-bohol-adventure'
                     ? 'bg-ocean-50/70 text-ocean-800 border-ocean-100'
-                    : 'bg-emerald-50/70 text-emerald-800 border-emerald-100'"
+                    : partner.id === 'es-happy-tours'
+                      ? 'bg-amber-50/70 text-amber-900 border-amber-100'
+                      : 'bg-emerald-50/70 text-emerald-800 border-emerald-100'"
                 >
                   {{ island }}
                 </span>
@@ -178,6 +221,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
 
             <div class="pt-4 border-t border-slate-100">
               <a
+                v-if="partner.url"
                 :href="partner.url"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -187,6 +231,9 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
                 <span>Visit {{ partner.displayDomain }}</span>
                 <ExternalLink class="w-3.5 h-3.5 shrink-0" />
               </a>
+              <p v-else class="text-xs text-slate-500 leading-relaxed">
+                Partner permit copies available on request when confirming your booking.
+              </p>
             </div>
           </div>
         </article>
@@ -196,19 +243,20 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
     <!-- MEET OUR TEAM -->
     <section class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
+        <!-- Gene - Dec, 25, 2026: center Genexis Travel team (Gene & Bry) separately from partners -->
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-          Meet Our Team
+          Genexis Travel Team
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
-          The People Behind Your Trip
+          Who Runs Genexis Travel
         </h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          Gene and Bry manage the website, inquiries, and trip coordination with our local ground partners above.
+        </p>
       </div>
 
-      <!-- Gene - Dec, 24, 2026: switch to 4-column desktop grid and avatar fallback for Bry -->
-      <!--
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-      -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"> -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto gap-6">
         <div
           v-for="member in teamMembers"
           :key="member.id"
@@ -283,36 +331,31 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
     <!-- OUR FLEET -->
     <section class="space-y-8">
       <div class="text-center max-w-3xl mx-auto space-y-2">
+        <!-- Gene - Dec, 25, 2026: drop unverified 50-unit count and attribute vehicles to transport partners -->
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-          Our Fleet - {{ totalFleetUnits }} Units Total
+          Partner Vehicle Lineup
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
           Private Air-Conditioned Vehicles
         </h2>
-        <!-- Gene - Dec, 24, 2026: list Cebu, Bohol, Negros, and Siquijor for fleet coverage -->
-        <!--
         <p class="text-sm sm:text-base text-slate-600">
-          We run private sedans, SUVs, Hi-Ace vans, and mini-buses across Cebu, Bohol, Negros Oriental, and Negros Occidental.
-        </p>
-        -->
-        <p class="text-sm sm:text-base text-slate-600">
-          We run private sedans, SUVs, Hi-Ace vans, and mini-buses across Cebu, Bohol, Negros, and Siquijor.
+          Private sedans, SUVs, Hi-Ace vans, and mini-buses are supplied through our regional transport partners across Cebu, Bohol, Negros, and Siquijor.
         </p>
       </div>
 
-      <!-- Fleet Summary Counts -->
+      <!-- Fleet Categories -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           v-for="cat in fleetCategories"
           :key="cat.label"
-          class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-1"
+          class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-1.5"
         >
           <div class="flex items-center justify-between">
             <Car class="w-5 h-5 text-ocean-600" />
-            <span class="text-xs font-bold text-slate-400">{{ cat.capacity }}</span>
+            <span class="text-xs font-bold text-slate-500">{{ cat.capacity }}</span>
           </div>
-          <p class="text-3xl font-black text-slate-900 pt-2">{{ cat.units }} units</p>
-          <p class="text-sm font-bold text-ocean-700">{{ cat.label }}</p>
+          <!-- <p class="text-3xl font-black text-slate-900 pt-2">{{ cat.units }} units</p> -->
+          <p class="text-lg font-black text-ocean-800 pt-2">{{ cat.label }}</p>
           <p class="text-xs text-slate-500">{{ cat.models }}</p>
         </div>
       </div>
@@ -374,91 +417,18 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         </div>
       </div>
 
+      <!-- Gene - Dec, 25, 2026: replace stale full-day rental footnote and hide partner's unwatermarked permits -->
       <p class="text-xs text-slate-500 text-center">
-        * Reference full-day rental rate shown from our standard Cebu lineup. Actual quotes depend on route, hours, and current fuel prices.
+        Vehicle types shown are arranged through our regional transport partners. Actual quotes depend on route, hours, and travel dates.
       </p>
     </section>
 
-    <!-- Gene - Dec, 24, 2026: Legitimacy Corner with all 7 official watermarked permits and lightbox preview -->
+    <!-- Gene - Dec, 25, 2026: hide raw unwatermarked permit scans belonging to partner E.S. Happy Tours; keep available on request -->
+    <!--
     <section id="legitimacy" class="space-y-8 scroll-mt-24">
-      <div class="text-center max-w-3xl mx-auto space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/70">
-          Legitimacy Corner
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
-          Permits &amp; Registrations
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600">
-          <!-- Gene - Dec, 24, 2026: omit call phrase if env phone is unset -->
-          Posted for {{ siteConfig.legalOperator }}. Click any document to inspect the full watermarked copy{{ siteConfig.primaryPhone ? `, or call ${siteConfig.primaryPhone} with questions` : '' }}.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <button
-          v-for="permit in siteConfig.permits"
-          :key="permit.title"
-          type="button"
-          class="group text-left bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-ocean-300 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500"
-          @click="openPermit(permit)"
-        >
-          <div class="aspect-[3/4] bg-slate-100 overflow-hidden">
-            <img
-              :src="permit.image"
-              :alt="`${permit.title} - ${siteConfig.legalOperator}`"
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="p-4 space-y-0.5">
-            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-ocean-600 transition-colors">
-              {{ permit.title }}
-            </h3>
-            <p class="text-xs text-slate-500">{{ permit.subtitle }}</p>
-          </div>
-        </button>
-      </div>
-
-      <!-- Permit Lightbox Modal -->
-      <Teleport to="body">
-        <div
-          v-if="selectedPermit"
-          class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          :aria-label="selectedPermit.title"
-          @click="closePermit"
-        >
-          <div
-            class="relative max-w-4xl w-full max-h-[92vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col"
-            @click.stop
-          >
-            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-extrabold text-slate-900">{{ selectedPermit.title }}</h3>
-                <p class="text-xs text-slate-500">{{ selectedPermit.subtitle }} - {{ siteConfig.legalOperator }}</p>
-              </div>
-              <button
-                type="button"
-                class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center transition-colors"
-                aria-label="Close permit preview"
-                @click="closePermit"
-              >
-                <X class="w-5 h-5" />
-              </button>
-            </div>
-            <div class="p-4 bg-slate-900 overflow-auto flex-1 flex items-center justify-center">
-              <img
-                :src="selectedPermit.image"
-                :alt="selectedPermit.title"
-                class="max-h-[75vh] w-auto object-contain rounded-lg"
-              />
-            </div>
-          </div>
-        </div>
-      </Teleport>
+      ... partner permit scans hidden ...
     </section>
+    -->
 
     <!-- Gene - Dec, 24, 2026: remove partner social links section -->
     <!--
@@ -542,61 +512,25 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
 </template>
 
 <script setup lang="ts">
-// Gene - Dec, 24, 2026: wire AboutView to teamMembers, fleet data, siteConfig permits modal, and booking modal
-import { ref, onMounted, onUnmounted } from 'vue'
+// Gene - Dec, 25, 2026: drop unused permit modal code and load partnerTeam + tourPackages
 import { RouterLink } from 'vue-router'
-// Gene - Dec, 25, 2026: add icons for the regional partners section
-/*
 import {
   ShieldCheck,
   ArrowRight,
   Car,
-  X,
-  Globe
-  // Gene - Dec, 24, 2026: unused after removing partner social links
-  // Facebook,
-  // Instagram,
-  // Twitter,
-  // Youtube
-} from 'lucide-vue-next'
-*/
-import {
-  ShieldCheck,
-  ArrowRight,
-  Car,
-  X,
   Globe,
   Handshake,
   MapPin,
   ExternalLink
 } from 'lucide-vue-next'
-import { siteConfig, type PermitDocument } from '../data/siteConfig'
-import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../data/fleet'
+import { siteConfig } from '../data/siteConfig'
+import { teamMembers, partnerTeam, fleetCategories, fleetVehicles } from '../data/fleet'
+import { tourPackages } from '../data/tours'
 import { useBookingModal } from '../composables/useBookingModal'
 
 const { openBookingModal } = useBookingModal()
 
-const selectedPermit = ref<PermitDocument | null>(null)
-
-function openPermit(permit: PermitDocument) {
-  selectedPermit.value = permit
+function partnerTeamFor(partnerId: string) {
+  return partnerTeam.filter(member => member.partnerId === partnerId)
 }
-
-function closePermit() {
-  selectedPermit.value = null
-}
-
-function onPermitKeyDown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && selectedPermit.value) {
-    closePermit()
-  }
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', onPermitKeyDown)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('keydown', onPermitKeyDown)
-})
 </script>

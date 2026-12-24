@@ -86,14 +86,17 @@ export interface PermitDocument {
 }
 
 // Gene - Dec, 25, 2026: typed regional partner entry for About, Home, and Footer
+// Gene - Dec, 25, 2026: make url/displayDomain optional for partners without a dedicated site
 export interface TourPartner {
   id: string
   name: string
-  url: string
-  displayDomain: string
+  url?: string
+  displayDomain?: string
   regionLabel: string
   islands: string[]
   baseHub: string
+  leaders?: string
+  credential?: string
   summary: string
 }
 
@@ -248,7 +251,9 @@ export const siteConfig = {
   inquiryEmailDisplay: inquiryEmailConfig.display,
   // Gene - Dec, 24, 2026: optional FormSubmit endpoint or activation token
   formSubmitEndpoint: (import.meta.env.VITE_FORMSUBMIT_ENDPOINT || '').trim(),
-  address: 'So. Capillis, Brgy. Suba Bas Bas, Lapu-Lapu City, Cebu 6015',
+  // Gene - Dec, 25, 2026: fix spelling to match partner DOT/mayor permits (partner reference only)
+  // address: 'So. Capillis, Brgy. Suba Bas Bas, Lapu-Lapu City, Cebu 6015',
+  address: 'Sitio Kapilis, Brgy. Subabasbas, Lapu-Lapu City, Cebu 6015',
   operatingHours: 'Daily: 6:00 AM - 10:00 PM PHT',
   // Gene - Dec, 24, 2026: clarify in every inquiry that it came from Gene's website recommendation
   /*
@@ -260,7 +265,9 @@ export const siteConfig = {
   // referralLine: "Source: Gene's website recommendation (Pastor Gene)",
   referralName: "Gene's Website Recommendation",
   referralLine: "Source: Gene's website recommendation",
-  depositNotice: 'Our office confirms your date and current rate before you pay a 20% deposit.',
+  // Gene - Dec, 25, 2026: align deposit notice with case-by-case reschedule terms
+  // depositNotice: 'Our office confirms your date and current rate before you pay a 20% deposit.',
+  depositNotice: 'Our team confirms your date, current rate, and reschedule terms before any deposit.',
   mapEmbedUrl:
     'https://www.google.com/maps?q=So.%20Capillis,%20Brgy.%20Suba%20Bas%20Bas,%20Lapu-Lapu%20City,%20Cebu%206015&output=embed',
   social: {
@@ -308,7 +315,7 @@ export const siteConfig = {
       image: '/images/licenses/SANITARY.jpg'
     }
   ] as PermitDocument[],
-  // Gene - Dec, 25, 2026: official regional ground partners without exposing partner phones or emails
+  // Gene - Dec, 25, 2026: add E.S. Happy Tours as transport partner and note Ely & Rose under Cebu Bohol Adventure
   partners: [
     {
       id: 'cebu-bohol-adventure',
@@ -318,8 +325,19 @@ export const siteConfig = {
       regionLabel: 'Cebu, Bohol & Siquijor',
       islands: ['Cebu', 'Bohol', 'Siquijor'],
       baseHub: 'Lapu-Lapu City, Cebu',
+      leaders: 'Ely & Rose',
       summary:
-        'Official ground tour partner for private vans, island hopping, ferry transfers, and multi-day itineraries across Cebu, Bohol, and Siquijor.'
+        'Tour operations partner led by Ely and Rose for private day tours, island hopping, ferry transfers, and multi-day itineraries across Cebu, Bohol, and Siquijor.'
+    },
+    {
+      id: 'es-happy-tours',
+      name: 'E.S. Happy Tours and Transport Services',
+      regionLabel: 'Cebu, Bohol & Siquijor (Land Transport)',
+      islands: ['Cebu', 'Bohol', 'Siquijor'],
+      baseHub: 'Sitio Kapilis, Subabasbas, Lapu-Lapu City, Cebu',
+      credential: 'DOT-Accredited Tourist Land Transport',
+      summary:
+        'DOT-accredited tourist land transport partner owned by Ely Boy Sumaya, supplying licensed private vans, SUVs, and local drivers across Cebu, Bohol, and Siquijor.'
     },
     {
       id: 'travel-star-tours',
@@ -330,7 +348,7 @@ export const siteConfig = {
       islands: ['Dumaguete', 'Apo Island', 'Sipalay'],
       baseHub: 'Dumaguete City, Negros Oriental',
       summary:
-        'Official Negros ground tour partner for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
+        'Negros ground tour partner for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
     }
   ] as TourPartner[],
   mission:
@@ -382,7 +400,9 @@ export const siteConfig = {
     },
     gcash: {
       // accountName: 'Rosalie F. / Cebu Bohol Adventure',
-      accountName: 'Rosalie F. / Genexis Travel',
+      // Gene - Dec, 25, 2026: keep partner name off Genexis Travel payment label
+      // accountName: 'Rosalie F. / Genexis Travel',
+      accountName: 'Genexis Travel',
       mobileDisplay: phoneConfig.primaryPhone,
       mobileRaw: phoneConfig.primaryDigits
     },

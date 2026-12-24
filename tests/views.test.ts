@@ -31,7 +31,9 @@ describe('Vue Router Configuration', () => {
     expect(Array.isArray(routes)).toBe(true)
     // Gene - Dec, 24, 2026: 12 primary routes (added /maps) + 10 legacy WP redirects + 34 live .html redirects
     // expect(routes.length).toBe(55)
-    expect(routes.length).toBe(56)
+    // Gene - Dec, 25, 2026: added 5 redirects for hidden legacy/off-scope blog slugs
+    // expect(routes.length).toBe(56)
+    expect(routes.length).toBe(61)
   })
 
   it('contains expected route paths and route names', () => {

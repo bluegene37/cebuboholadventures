@@ -15,8 +15,14 @@
       <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight mt-3">
         Cebu, Bohol, Negros &amp; Siquijor Tour Packages
       </h1>
+      <!-- Gene - Dec, 25, 2026: match actual package inclusions instead of claiming all tours include licensed guides and permits -->
+      <!--
       <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
         Choose from hand-crafted day adventures, marine safaris, and multi-day twin island escapes. All tours include dedicated private transportation, licensed guides, and all entrance permits.
+      </p>
+      -->
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Every tour includes a dedicated private air-conditioned vehicle and local driver. Check each package page for exact included entrances, meals, and optional fees.
       </p>
     </div>
 
@@ -79,18 +85,13 @@
     <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-10 space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2 max-w-2xl">
+          <!-- Gene - Dec, 25, 2026: drop unverified 50-unit count and stale PHP 3,700 day rate -->
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-            Car &amp; Van Rental ({{ totalFleetUnits }} Units)
+            Partner Vehicle Charters
           </span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
             Private Vehicle Charter &amp; Transfers
           </h2>
-          <!-- Gene - Dec, 24, 2026: add Siquijor to vehicle rental copy -->
-          <!--
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Need a car, SUV, van, or coaster with a driver for airport pickups, business trips, or a custom Cebu, Bohol, or Negros route? Request a quote below.
-          </p>
-          -->
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Need a car, SUV, van, or coaster with a driver for airport pickups, business trips, or a custom Cebu, Bohol, Negros, or Siquijor route? Request a quote below.
           </p>
@@ -111,16 +112,16 @@
           :key="cat.label"
           class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1"
         >
-          <p class="text-2xl font-black text-ocean-600">{{ cat.units }} units</p>
-          <h3 class="text-sm font-bold text-slate-900">{{ cat.label }}</h3>
+          <!-- <p class="text-2xl font-black text-ocean-600">{{ cat.units }} units</p> -->
+          <h3 class="text-base font-bold text-ocean-700">{{ cat.label }}</h3>
           <p class="text-xs text-slate-600">{{ cat.models }}</p>
           <p class="text-[11px] font-semibold text-slate-500 pt-1">{{ cat.capacity }}</p>
         </div>
       </div>
 
       <div class="text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-        <span>Toyota Hi-Ace Grandia / Commuter full-day rental reference starts at PHP 3,700 (message us for current route rates).</span>
-        <RouterLink to="/about" class="font-bold text-ocean-600 hover:underline">See Fleet Photos &amp; Specs</RouterLink>
+        <span>Vehicles are arranged through our regional transport partners. Message us your route and group size for current rates.</span>
+        <RouterLink to="/about" class="font-bold text-ocean-600 hover:underline">See Vehicle Lineup &amp; Partners</RouterLink>
       </div>
     </section>
 
@@ -208,7 +209,9 @@ import { useBookingModal } from '../composables/useBookingModal'
 import { tourPackages } from '../data/tours'
 import { applySeo, buildTourListSchema } from '../composables/useSeo'
 // Gene - Dec, 24, 2026: import fleetCategories and siteConfig for rentals and real WhatsApp link
-import { fleetCategories, totalFleetUnits } from '../data/fleet'
+// Gene - Dec, 25, 2026: drop unused totalFleetUnits import
+// import { fleetCategories, totalFleetUnits } from '../data/fleet'
+import { fleetCategories } from '../data/fleet'
 import { siteConfig } from '../data/siteConfig'
 
 const route = useRoute()

@@ -10,19 +10,11 @@ export interface BlogPreview {
   image: string
 }
 
-export const totalBlogPostsCount = 15
+// Gene - Dec, 25, 2026: match the 10 active blog posts and first 3 entries in blog.ts
+// export const totalBlogPostsCount = 15
+export const totalBlogPostsCount = 10
 
 export const featuredBlogPreviews: BlogPreview[] = [
-  {
-    id: 3789,
-    slug: 'afffordable-tour-packages-for-cebu-and-bohol',
-    title: 'AFFFORDABLE TOUR PACKAGES for CEBU and BOHOL',
-    category: 'Tour Packages',
-    date: 'August 25, 2018',
-    readTime: '4 min read',
-    excerpt: 'If you wanna explore the island of Cebu and Bohol then we are the perfect agency for you.',
-    image: '/images/blog/affordable-packages.jpg'
-  },
   {
     id: 3769,
     slug: 'cebu-twin-city-tour-the-best-itineraries',
@@ -34,13 +26,23 @@ export const featuredBlogPreviews: BlogPreview[] = [
     image: '/images/blog/cebu-twin-city.jpg'
   },
   {
-    id: 3654,
-    slug: 'balay-negrense',
-    title: 'BALAY NEGRENSE',
+    id: 3628,
+    slug: 'mactan-shrine',
+    title: 'MACTAN SHRINE: A bronze Statue Shrine or Lapu-Lapu Shrine',
+    category: 'Heritage & City',
+    date: 'May 31, 2018',
+    readTime: '6 min read',
+    excerpt: 'MACTAN SHRINE: Lapu-Lapu Shrine is a 20 meters (66 ft.) bronze statue in Punta Engaño, Lapu-Lapu City, Cebu, Philippines, erected in honor of Lapu-Lapu, a native leader who defeated Spanish soldiers led by the...',
+    image: '/images/blog/mactan-shrine.jpg'
+  },
+  {
+    id: 2242,
+    slug: 'dancing-waves-apo-island-sea-turtle',
+    title: 'The Dancing Waves of Apo Island',
     category: 'Negros & Neighboring Islands',
-    date: 'June 1, 2018',
-    readTime: '7 min read',
-    excerpt: 'Shortly after Spanish-American War and the Philippines had been ceded Spain to the United States, Victor decided to build another house right in the town of Silay (the exact date when this house was actually...',
-    image: '/images/blog/balay-negrense.jpg'
+    date: 'February 4, 2018',
+    readTime: '5 min read',
+    excerpt: 'APO ISLAND - THE MOST INTERESTING TOUR I EVER HAD.',
+    image: '/images/blog/apo-island.jpg'
   }
 ]

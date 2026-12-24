@@ -62,12 +62,21 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
           </p>
 
           <div class="mt-1 space-y-2.5">
-            <!-- Gene - Dec, 24, 2026: show legal operator and DOT accreditation from legitimacy corner -->
+            <!-- Gene - Dec, 25, 2026: clarify Genexis Travel coordinates through partners instead of claiming E.S. Happy Tours ownership or 50-unit fleet -->
+            <!--
             <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">
               <ShieldCheck class="w-5 h-5 text-jungle-400 shrink-0 mt-0.5" />
               <div class="text-xs">
                 <span class="font-bold text-white block">DOT-Accredited · {{ siteConfig.legalOperator }}</span>
                 <span class="text-slate-400">{{ totalFleetUnits }}-Unit Private Fleet - 100% Private Tours</span>
+              </div>
+            </div>
+            -->
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">
+              <ShieldCheck class="w-5 h-5 text-jungle-400 shrink-0 mt-0.5" />
+              <div class="text-xs">
+                <span class="font-bold text-white block">100% Private Tours · {{ siteConfig.brandName }}</span>
+                <span class="text-slate-400">Coordinated directly with regional ground partners</span>
               </div>
             </div>
 
@@ -80,6 +89,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                 <div v-for="partner in siteConfig.partners" :key="partner.id" class="text-xs">
                   <span class="block text-[11px] text-slate-400">{{ partner.regionLabel }}</span>
                   <a
+                    v-if="partner.url"
                     :href="partner.url"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -88,6 +98,13 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                     <span>{{ partner.name }}</span>
                     <ExternalLink class="w-3 h-3 shrink-0" />
                   </a>
+                  <RouterLink
+                    v-else
+                    to="/about#partners"
+                    class="inline-flex items-center gap-1 font-semibold text-white hover:text-ocean-300 transition-colors"
+                  >
+                    <span>{{ partner.name }}</span>
+                  </RouterLink>
                 </div>
               </div>
             </div>
@@ -299,14 +316,17 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
               </div>
             </li>
 
-            <!-- Office Address -->
+            <!-- Service Areas -->
+            <!-- Gene - Dec, 25, 2026: show service coverage instead of partner street address -->
             <li class="flex items-start gap-3">
               <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 shrink-0">
                 <MapPin class="w-4 h-4" />
               </div>
               <div>
-                <span class="block text-xs text-slate-500">Address</span>
-                <span class="text-xs text-slate-300 leading-relaxed">{{ siteConfig.address }}</span>
+                <!-- <span class="block text-xs text-slate-500">Address</span> -->
+                <!-- <span class="text-xs text-slate-300 leading-relaxed">{{ siteConfig.address }}</span> -->
+                <span class="block text-xs text-slate-500">Service Areas</span>
+                <span class="text-xs text-slate-300 leading-relaxed">Cebu, Bohol, Negros (Dumaguete &amp; Sipalay) &amp; Siquijor</span>
               </div>
             </li>
           </ul>
@@ -388,7 +408,8 @@ import {
   ExternalLink
 } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
-import { totalFleetUnits } from '../../data/fleet'
+// Gene - Dec, 25, 2026: unused after removing unverified 50-unit fleet badge
+// import { totalFleetUnits } from '../../data/fleet'
 
 // Gene - Dec, 24, 2026: read build-time version and release day/time injected by Vite
 const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'
@@ -463,7 +484,9 @@ const signatureTours = [
 const destinationsList = [
   { name: 'Oslob & Sumilon', tag: 'Whale Sharks & Sandbar', link: '/tours?search=Oslob' },
   { name: 'Badian & Kawasan', tag: 'Canyoneering & Waterfalls', link: '/tours?search=Kawasan' },
-  { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
+  // Gene - Dec, 25, 2026: swap hidden Mactan island hopping link for active Cebu City & Highlands
+  // { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
+  { name: 'Cebu City & Highlands', tag: 'Sirao, Temple of Leah & Heritage', link: '/tours?search=Cebu%20City' },
   { name: 'Bohol & Panglao', tag: 'Chocolate Hills & Tarsiers', link: '/tours?category=bohol' },
   { name: 'Negros & Siquijor', tag: 'Custom Neighboring Island Tours', link: '/customize-itinerary' }
 ]
@@ -471,7 +494,9 @@ const destinationsList = [
 const destinationsList = [
   { name: 'Oslob & Sumilon', tag: 'Whale Sharks & Sandbar', link: '/tours?search=Oslob' },
   { name: 'Badian & Kawasan', tag: 'Canyoneering & Waterfalls', link: '/tours?search=Kawasan' },
-  { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
+  // Gene - Dec, 25, 2026: swap hidden Mactan island hopping link for active Cebu City & Highlands
+  // { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
+  { name: 'Cebu City & Highlands', tag: 'Sirao, Temple of Leah & Heritage', link: '/tours?search=Cebu%20City' },
   { name: 'Bohol & Panglao', tag: 'Chocolate Hills & Tarsiers', link: '/tours?category=bohol' },
   // Gene - Dec, 24, 2026: scope Negros footer link to Dumaguete and Sipalay
   // { name: 'Negros & Dumaguete', tag: 'Manjuyod Sand Bar & Apo Island', link: '/tours?category=negros' },

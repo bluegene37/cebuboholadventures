@@ -114,7 +114,9 @@ export const reviews: Review[] = [
     date: 'May 2018',
     comment: 'Our trip to Cebu and Bohol had been enjoyable and stress free, thanks to Cebu Bohol Adventure. I initially booked only for Bohol tour, then decided to also avail of their Cebu half day tour with less than 12 hours notice. They were prompt in responding and was able to accommodate my last minute booking. I was impressed by the service provided by Cebu Bohol Adventure. Highly recommended.',
     tourId: 'bohol-countryside-tour',
-    tourTitle: 'TP06 - Bohol Countryside Day Tour'
+    // Gene - Dec, 25, 2026: match current GTP code prefix
+    // tourTitle: 'TP06 - Bohol Countryside Day Tour'
+    tourTitle: 'GTP06 - Bohol Countryside Day Tour'
   },
   {
     id: 'fb-gracey',
@@ -152,7 +154,9 @@ export const reviews: Review[] = [
     date: 'March 2018',
     comment: "I just had a great weekend with Cebu Bohol Adventure! Had fun swimming with the whale sharks in Oslob and sunbathing on the white sands of Sumilon Island! All made possible by Ma'am Rose and company. See you in our next adventure!",
     tourId: 'oslob-whale-shark-tumalog-falls',
-    tourTitle: 'TP01 - Oslob Whale Shark Watching + Tumalog Falls + Sumilon Island Sandbar'
+    // Gene - Dec, 25, 2026: match current GTP code prefix
+    // tourTitle: 'TP01 - Oslob Whale Shark Watching + Tumalog Falls + Sumilon Island Sandbar'
+    tourTitle: 'GTP01 - Oslob Whale Shark Watching + Tumalog Falls + Sumilon Island Sandbar'
   },
   {
     id: 'fb-amir',
@@ -174,15 +178,16 @@ export const reviews: Review[] = [
     tourId: '3d2n-cebu-bohol-twin-island-tour',
     tourTitle: '3D2N Cebu & Bohol Twin Island Grand Vacation'
   },
-  {
-    id: 'google-generay',
-    name: 'Gene Ray Medel',
-    location: 'Google Review',
-    source: 'Google',
-    rating: 5,
-    date: 'March 2018',
-    comment: 'Tour operator that will make your adventure hassle free and enjoyable. Coolest drivers who took our pictures and toured with us.'
-  },
+  // Gene - Dec, 25, 2026: remove site owner's own review from guest testimonials
+  // {
+  //   id: 'google-generay',
+  //   name: 'Gene Ray Medel',
+  //   location: 'Google Review',
+  //   source: 'Google',
+  //   rating: 5,
+  //   date: 'March 2018',
+  //   comment: 'Tour operator that will make your adventure hassle free and enjoyable. Coolest drivers who took our pictures and toured with us.'
+  // },
   {
     id: 'fb-marcus',
     name: 'Marcus Rentino',
@@ -219,6 +224,8 @@ export const reviews: Review[] = [
     date: 'December 2016',
     comment: '세부살며 모처럼 생긴휴무에 세부보홀 어드벤쳐투어를 이용하여 다녀온 가와산캐녀닝! 정말 대만족! 깔끔하고 편안한 차량과 투어일정도 마음에들고 무엇보다 가와산 협곡의 웅장함과 아름다운 자연에 동화 될수있는 추억을 갖게 되어 감사합니다.',
     tourId: 'kawasan-falls-canyoneering',
-    tourTitle: 'TP07 - Badian Canyoneering + Kawasan Falls Day Tour'
+    // Gene - Dec, 25, 2026: match current GTP code prefix
+    // tourTitle: 'TP07 - Badian Canyoneering + Kawasan Falls Day Tour'
+    tourTitle: 'GTP07 - Badian Canyoneering + Kawasan Falls Day Tour'
   }
 ]
