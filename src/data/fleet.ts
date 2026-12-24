@@ -4,7 +4,9 @@ export interface TeamMember {
   name: string
   role: string
   bio: string
-  image: string
+  // Gene - Dec, 24, 2026: make team photo optional so members without a photo yet can use an avatar card
+  // image: string
+  image?: string
   link?: string
 }
 
@@ -74,12 +76,28 @@ export const teamMembers: TeamMember[] = [
     image: '/images/team/rosa.jpg',
     link: 'https://www.facebook.com/rosalie.b.flores'
   },
+  /*
   {
     id: 'pastor-gene',
     name: 'Pastor Gene',
     role: 'Computer Programmer & Website Founder',
     bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
     image: '/images/team/gene.jpg'
+  }
+  */
+  // Gene - Dec, 24, 2026: drop Pastor title and add Bry as website manager
+  {
+    id: 'gene',
+    name: 'Gene',
+    role: 'Computer Programmer & Website Founder',
+    bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
+    image: '/images/team/gene.jpg'
+  },
+  {
+    id: 'bry',
+    name: 'Bry',
+    role: 'Website Manager',
+    bio: 'Manages website updates, tour listings, and online inquiries so travelers always see current itineraries and get timely replies.'
   }
 ]
 
