@@ -118,6 +118,19 @@ describe('Data Integrity Tests', () => {
     expect(custom.display).toBe('agent1@example.com / agent2@example.com')
   })
 
+  // Gene - Dec, 24, 2026: verify Gmail web compose URL helper with synthetic addresses
+  it('builds Gmail web compose URL with To, CC, subject, body, and referral line', () => {
+    const url = siteConfig.buildGmailComposeUrl('Test Inquiry', 'Hello world', {
+      to: 'primary@example.com',
+      cc: 'partner@example.com'
+    })
+    expect(url).toContain('https://mail.google.com/mail/?view=cm&fs=1')
+    expect(url).toContain(`to=${encodeURIComponent('primary@example.com')}`)
+    expect(url).toContain(`cc=${encodeURIComponent('partner@example.com')}`)
+    expect(url).toContain(`su=${encodeURIComponent('Test Inquiry')}`)
+    expect(url).toContain(encodeURIComponent(siteConfig.referralLine))
+  })
+
   // Gene - Dec, 24, 2026: test env-driven phone formatter/resolver with synthetic placeholders
   it('resolves phone and WhatsApp config with defaults and PH formatting', () => {
     const fallback = resolvePhoneConfig({})

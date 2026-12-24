@@ -218,6 +218,8 @@ export const siteConfig = {
   inquiryEmailCcList: inquiryEmailConfig.ccList,
   inquiryEmails: inquiryEmailConfig.all,
   inquiryEmailDisplay: inquiryEmailConfig.display,
+  // Gene - Dec, 24, 2026: optional FormSubmit endpoint or activation token
+  formSubmitEndpoint: (import.meta.env.VITE_FORMSUBMIT_ENDPOINT || '').trim(),
   address: 'So. Capillis, Brgy. Suba Bas Bas, Lapu-Lapu City, Cebu 6015',
   operatingHours: 'Daily: 6:00 AM - 10:00 PM PHT',
   // Gene - Dec, 24, 2026: clarify in every inquiry that it came from Gene's website recommendation
@@ -368,5 +370,25 @@ export const siteConfig = {
     params.push(`subject=${encodeURIComponent(subject)}`)
     params.push(`body=${encodeURIComponent(finalBody)}`)
     return `mailto:${to}?${params.join('&')}`
+  },
+  // Gene - Dec, 24, 2026: fallback Gmail web compose link for users without a desktop mail app
+  buildGmailComposeUrl(
+    subject: string,
+    body?: string,
+    overrides?: { to?: string; cc?: string }
+  ): string {
+    const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
+    const to = (overrides?.to ?? this.inquiryEmailTo).trim()
+    const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()
+    const finalBody = this.appendReferral(body || defaultBody)
+    const params: string[] = [
+      'view=cm',
+      'fs=1',
+      `to=${encodeURIComponent(to)}`
+    ]
+    if (cc) params.push(`cc=${encodeURIComponent(cc)}`)
+    params.push(`su=${encodeURIComponent(subject)}`)
+    params.push(`body=${encodeURIComponent(finalBody)}`)
+    return `https://mail.google.com/mail/?${params.join('&')}`
   }
 }

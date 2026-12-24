@@ -136,26 +136,18 @@
                 </div>
               </div>
 
-              <!-- Gene - Dec, 24, 2026: show both To and CC inquiry emails when configured -->
+              <!-- Gene - Dec, 24, 2026: confirm real background send and offer Gmail web / mailto fallbacks -->
               <!--
               <p class="text-xs text-slate-400">
-                Your email app should open a pre-filled message to <strong>{{ siteConfig.email }}</strong>. Our office confirms availability and rates before any deposit.
+                Your email app should open a pre-filled message to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong>. Our office confirms availability and rates before any deposit.
               </p>
               -->
-              <p class="text-xs text-slate-400">
-                Your email app should open a pre-filled message to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong>. Our office confirms availability and rates before any deposit.
+              <p class="text-xs text-slate-500">
+                Your inquiry was sent directly to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong>. Our office confirms availability and rates before any deposit.
               </p>
 
               <!-- Actions on Confirmation -->
               <div class="pt-3 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-                <a
-                  v-if="lastMailtoUrl"
-                  :href="lastMailtoUrl"
-                  class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
-                >
-                  <Mail class="w-4 h-4" />
-                  <span>Open Email App</span>
-                </a>
                 <button
                   type="button"
                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
@@ -164,6 +156,24 @@
                   <MessageCircle class="w-4 h-4" />
                   <span>Follow Up via WhatsApp</span>
                 </button>
+                <a
+                  v-if="lastGmailUrl"
+                  :href="lastGmailUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Mail class="w-4 h-4" />
+                  <span>Open Gmail Web</span>
+                </a>
+                <a
+                  v-if="lastMailtoUrl"
+                  :href="lastMailtoUrl"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Mail class="w-4 h-4" />
+                  <span>Open Email App</span>
+                </a>
                 <button
                   type="button"
                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
@@ -307,6 +317,36 @@
                 </span>
               </div>
 
+              <!-- Send Error / Activation Pending Fallback -->
+              <div
+                v-if="sendError"
+                role="alert"
+                class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 space-y-2.5 text-xs text-rose-900"
+              >
+                <div class="flex items-start gap-2">
+                  <AlertCircle class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>{{ sendError }}</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a
+                    v-if="lastGmailUrl"
+                    :href="lastGmailUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white font-bold"
+                  >
+                    Open in Gmail Web
+                  </a>
+                  <a
+                    v-if="lastMailtoUrl"
+                    :href="lastMailtoUrl"
+                    class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold"
+                  >
+                    Open Email App
+                  </a>
+                </div>
+              </div>
+
               <!-- Actions -->
               <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
                 <!-- Primary WhatsApp Button -->
@@ -320,12 +360,23 @@
                 </button>
 
                 <!-- Secondary Email Button -->
+                <!--
                 <button
                   type="submit"
                   class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
                 >
                   <Mail class="w-4 h-4 text-slate-600" />
                   <span>Send Email Inquiry</span>
+                </button>
+                -->
+                <button
+                  type="submit"
+                  :disabled="isSending"
+                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-60 disabled:cursor-wait active:scale-95 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                >
+                  <Loader2 v-if="isSending" class="w-4 h-4 text-slate-600 animate-spin" />
+                  <Mail v-else class="w-4 h-4 text-slate-600" />
+                  <span>{{ isSending ? 'Sending...' : 'Send Email Inquiry' }}</span>
                 </button>
               </div>
 
@@ -357,9 +408,13 @@ import {
   ShieldCheck,
   MessageCircle,
   Mail,
-  CheckCircle2
+  CheckCircle2,
+  Loader2,
+  AlertCircle
 } from 'lucide-vue-next'
 import { useBookingModal, type BookingFormData } from '../../composables/useBookingModal'
+// Gene - Dec, 24, 2026: send booking form emails directly through FormSubmit AJAX
+import { sendInquiryEmail } from '../../composables/useInquiryEmail'
 
 // Gene - Dec, 24, 2026: pull customSubject and real phone placeholder from siteConfig
 import { siteConfig } from '../../data/siteConfig'
@@ -369,8 +424,11 @@ const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingM
 
 const modalCardRef = ref<HTMLElement | null>(null)
 const isSubmitted = ref(false)
+const isSending = ref(false)
+const sendError = ref('')
 const inquiryRefNumber = ref('')
 const lastMailtoUrl = ref('')
+const lastGmailUrl = ref('')
 
 /*
 const minDate = computed(() => {
@@ -438,6 +496,8 @@ watch(isModalOpen, async (isOpen) => {
     previousActiveElement = document.activeElement as HTMLElement | null
     document.body.style.overflow = 'hidden'
     isSubmitted.value = false
+    isSending.value = false
+    sendError.value = ''
     errors.name = ''
     errors.email = ''
     errors.phone = ''
@@ -597,7 +657,8 @@ function handleEmailInquiry() {
   })
 }
 */
-// Gene - Dec, 24, 2026: open prefilled mailto with Referred by: Pastor Gene and keep link on confirmation screen
+// Gene - Dec, 24, 2026: send booking inquiry via FormSubmit AJAX and keep Gmail web/mailto fallbacks
+/*
 function handleEmailInquiry() {
   if (!validateForm(true)) {
     return
@@ -614,5 +675,59 @@ function handleEmailInquiry() {
       firstAction?.focus()
     }
   })
+}
+*/
+async function handleEmailInquiry() {
+  if (isSending.value || !validateForm(true)) {
+    return
+  }
+  sendError.value = ''
+  isSending.value = true
+  const refCode = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  inquiryRefNumber.value = refCode
+  const tourTitle = selectedTour.value
+    ? selectedTour.value.title
+    : (customSubject.value || 'General Inquiry')
+  const subject = `Booking Inquiry: ${tourTitle} (${refCode})`
+  const plainBody = [
+    'Hello Cebu Bohol Adventure!',
+    `Reference ID: ${refCode}`,
+    `Tour / Service: ${tourTitle}`,
+    `Name: ${form.name}`,
+    `Email: ${form.email || 'Not provided'}`,
+    `Guests: ${form.guests}`,
+    `Date: ${form.date}`,
+    `Phone: ${form.phone}`,
+    ...(form.notes?.trim() ? [`Notes: ${form.notes.trim()}`] : [])
+  ].join('\n')
+
+  lastMailtoUrl.value = generateMailtoLink(form, refCode)
+  lastGmailUrl.value = siteConfig.buildGmailComposeUrl(subject, plainBody)
+
+  const result = await sendInquiryEmail({
+    formType: 'Booking Modal',
+    referenceId: refCode,
+    subject,
+    customerName: form.name,
+    customerEmail: form.email,
+    customerPhone: form.phone,
+    tourOrService: tourTitle,
+    travelDate: form.date,
+    guests: form.guests,
+    notes: form.notes
+  })
+
+  isSending.value = false
+  if (result.ok) {
+    isSubmitted.value = true
+    nextTick(() => {
+      if (modalCardRef.value) {
+        const firstAction = modalCardRef.value.querySelector<HTMLElement>('button, a[href]')
+        firstAction?.focus()
+      }
+    })
+  } else {
+    sendError.value = result.message
+  }
 }
 </script>
