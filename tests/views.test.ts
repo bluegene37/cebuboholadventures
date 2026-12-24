@@ -39,6 +39,8 @@ describe('Vue Router Configuration', () => {
     expect(paths).toContain('/tours/:slug')
     expect(paths).toContain('/customize-itinerary')
     expect(paths).toContain('/payment')
+    // Gene - Dec, 24, 2026: verify /payment redirects to /contact while Pay Here is hidden
+    expect(routes.find(r => r.path === '/payment')?.redirect).toBe('/contact')
     expect(paths).toContain('/blog')
     expect(paths).toContain('/blog/:slug')
     expect(paths).toContain('/destinations')

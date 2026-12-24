@@ -6,7 +6,8 @@
   <url><loc>https://cebuboholadventure.com/destinations</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cebuboholadventure.com/about</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cebuboholadventure.com/contact</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cebuboholadventure.com/payment</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Gene - Dec, 24, 2026: hide /payment while Pay Here is disabled -->
+  <!-- <url><loc>https://cebuboholadventure.com/payment</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url> -->
   <url><loc>https://cebuboholadventure.com/blog</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cebuboholadventure.com/tours/1-day-cebu-city-unli-lechon</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cebuboholadventure.com/tours/oslob-whale-shark-tumalog-falls</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>

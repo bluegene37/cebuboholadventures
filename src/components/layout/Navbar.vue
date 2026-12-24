@@ -615,7 +615,7 @@ import {
   ChevronDown,
   Home,
   Sliders,
-  CreditCard,
+  // CreditCard,
   BookOpen,
   MapPin,
   Users,
@@ -723,7 +723,8 @@ const allNavLinks: NavItem[] = [
 */
 
 const midNavLinks: NavItem[] = [
-  { name: 'Pay Here', to: '/payment', icon: CreditCard },
+  // Gene - Dec, 24, 2026: hide Pay Here link for now
+  // { name: 'Pay Here', to: '/payment', icon: CreditCard },
   { name: 'Blog', to: '/blog', icon: BookOpen }
 ]
 

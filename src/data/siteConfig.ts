@@ -310,8 +310,11 @@ export const siteConfig = {
       step: 3,
       title: '20% Deposit',
       description: 'After our office confirms the rate, pay at least a 20% deposit through the payment options we send you.',
-      link: '/payment',
-      linkLabel: 'Payment Options'
+      // Gene - Dec, 24, 2026: point deposit step to contact while Pay Here is hidden
+      // link: '/payment',
+      // linkLabel: 'Payment Options'
+      link: '/contact',
+      linkLabel: 'Contact Us'
     },
     {
       step: 4,

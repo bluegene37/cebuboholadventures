@@ -10,7 +10,8 @@ import AboutView from '../views/AboutView.vue'
 import ContactView from '../views/ContactView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
 import CustomizeItineraryView from '../views/CustomizeItineraryView.vue'
-import PaymentView from '../views/PaymentView.vue'
+// Gene - Dec, 24, 2026: pause PaymentView while Pay Here is hidden
+// import PaymentView from '../views/PaymentView.vue'
 import BlogView from '../views/BlogView.vue'
 import DestinationsView from '../views/DestinationsView.vue'
 // Gene - Dec, 24, 2026: wire SEO metadata helper and breadcrumb schema into route navigation
@@ -146,6 +147,7 @@ export const routes: RouteRecordRaw[] = [
       canonicalPath: '/customize-itinerary'
     }
   },
+  /*
   {
     path: '/payment',
     alias: ['/pay-here', '/payment-options'],
@@ -159,6 +161,14 @@ export const routes: RouteRecordRaw[] = [
       description: 'Confirm your tour date and group rate by phone or email to receive official 20% deposit payment instructions.',
       canonicalPath: '/payment'
     }
+  },
+  */
+  // Gene - Dec, 24, 2026: hide Pay Here page for now by redirecting to Contact
+  {
+    path: '/payment',
+    alias: ['/pay-here', '/payment-options'],
+    name: 'payment',
+    redirect: '/contact'
   },
   {
     path: '/blog',
