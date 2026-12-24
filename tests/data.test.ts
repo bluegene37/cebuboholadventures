@@ -13,21 +13,46 @@ import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '..
 import { mapSpots, islandZones, islandRoutes } from '../src/data/mapSpots'
 
 describe('Data Integrity Tests', () => {
-  // Gene - Dec, 24, 2026: verify all 26 tours have unique GTP01..GTP26 codes
-  // it('should have 26 unique tour packages with GENE-TP01 to GENE-TP26 codes', () => {
-  it('should have 26 unique tour packages with GTP01 to GTP26 codes', () => {
-    expect(tourPackages.length).toBe(26)
+  // Gene - Dec, 24, 2026: verify 21 active tours (5 old 2021 classic tours hidden) and Oct 2026 defaults
+  it('should have 21 active tour packages without old 2021 classic tours', () => {
+    expect(tourPackages.length).toBe(21)
     const slugs = new Set(tourPackages.map(t => t.slug))
     expect(slugs.size).toBe(tourPackages.length)
 
     const codes = tourPackages.map(t => t.code).filter(Boolean)
-    expect(codes.length).toBe(26)
-    expect(new Set(codes).size).toBe(26)
-    for (let i = 1; i <= 26; i++) {
-      // const code = `GENE-TP${String(i).padStart(2, '0')}`
-      const code = `GTP${String(i).padStart(2, '0')}`
+    expect(codes.length).toBe(21)
+    expect(new Set(codes).size).toBe(21)
+    const expectedCodes = [
+      'GTP01', 'GTP06', 'GTP07', 'GTP08', 'GTP09',
+      'GTP11', 'GTP12', 'GTP13', 'GTP14', 'GTP15', 'GTP16', 'GTP17', 'GTP18',
+      'GTP19', 'GTP20', 'GTP21', 'GTP22', 'GTP23', 'GTP24', 'GTP25', 'GTP26'
+    ]
+    for (const code of expectedCodes) {
       expect(codes).toContain(code)
     }
+    for (const hiddenCode of ['GTP02', 'GTP03', 'GTP04', 'GTP05', 'GTP10']) {
+      expect(codes).not.toContain(hiddenCode)
+    }
+
+    const gtp01 = tourPackages.find(t => t.code === 'GTP01')
+    expect(gtp01?.priceFrom).toBe(2388)
+    expect(gtp01?.pricingVariants?.[0].id).toBe('oslob-oct-2026')
+    expect(gtp01?.pricingVariants?.length).toBe(2)
+
+    const gtp09 = tourPackages.find(t => t.code === 'GTP09')
+    expect(gtp09?.priceFrom).toBe(2288)
+    expect(gtp09?.pricingVariants?.[0].id).toBe('moalboal-oct-2026')
+    expect(gtp09?.pricingVariants?.length).toBe(3)
+
+    const gtp17 = tourPackages.find(t => t.code === 'GTP17')
+    expect(gtp17?.priceFrom).toBe(5680)
+    expect(gtp17?.pricingVariants?.[0].id).toBe('moalboal-oslob-oct-2026')
+    expect(gtp17?.pricingVariants?.length).toBe(2)
+
+    const gtp20 = tourPackages.find(t => t.code === 'GTP20')
+    expect(gtp20?.priceFrom).toBe(7888)
+    expect(gtp20?.pricingVariants?.[0].id).toBe('city-moalboal-oslob-oct-2026')
+    expect(gtp20?.pricingVariants?.length).toBe(2)
 
     expect(slugs).toContain('1-day-cebu-city-unli-lechon')
     expect(slugs).toContain('4d3n-cebu-moalboal-oslob-bohol')

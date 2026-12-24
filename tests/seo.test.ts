@@ -79,7 +79,8 @@ describe('SEO Helpers & Static Files', () => {
 
     const tourList = buildTourListSchema(tourPackages) as { '@graph': Record<string, any>[] }
     const tourListNode = tourList['@graph'].find(node => node['@type'] === 'ItemList')
-    expect(tourListNode?.itemListElement.length).toBe(26)
+    // Gene - Dec, 24, 2026: match 21 active tours after hiding 5 old 2021 classic packages
+    expect(tourListNode?.itemListElement.length).toBe(21)
 
     const mapList = buildMapSpotsSchema(mapSpots) as { '@graph': Record<string, any>[] }
     const mapListNode = mapList['@graph'].find(node => node['@type'] === 'ItemList')
@@ -114,8 +115,17 @@ describe('SEO Helpers & Static Files', () => {
     const activeSitemap = sitemap.replace(/<!--[\s\S]*?-->/g, '')
     expect(activeSitemap).not.toContain(`${SITE_URL}/payment`)
     expect(activeSitemap).toContain(`${SITE_URL}/maps`)
+    for (const hiddenSlug of [
+      'oslob-whale-shark-kawasan-canyoneering',
+      'mactan-island-hopping-day-tour',
+      'simala-shrine-oslob-whale-shark-tumalog-falls',
+      'sumilon-bluewater-island-whale-shark-tumalog',
+      'oslob-whale-shark-sumilon-kawasan-falls'
+    ]) {
+      expect(activeSitemap).not.toContain(`/tours/${hiddenSlug}`)
+    }
     for (const tour of tourPackages) {
-      expect(sitemap).toContain(`/tours/${tour.slug}`)
+      expect(activeSitemap).toContain(`/tours/${tour.slug}`)
     }
     for (const post of blogPosts) {
       expect(sitemap).toContain(`/blog/${post.slug}`)

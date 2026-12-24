@@ -34,21 +34,26 @@ export const legacyTourRedirects: RouteRecordRaw[] = [
     path: '/cebu-tour-package-oslob-whale-sumilon-island-tumalog-falls',
     redirect: '/tours/oslob-whale-shark-tumalog-falls'
   },
+  // Gene - Dec, 24, 2026: point legacy URLs for the 5 hidden 2021 tours to active 2026 pages
   {
     path: '/cebu-tour-package-canyoneering-tumalog-kawasan',
-    redirect: '/tours/oslob-whale-shark-kawasan-canyoneering'
+    // redirect: '/tours/oslob-whale-shark-kawasan-canyoneering'
+    redirect: '/tours/kawasan-falls-canyoneering'
   },
   {
     path: '/cebu-tour-package-mactan-island-hopping',
-    redirect: '/tours/mactan-island-hopping-day-tour'
+    // redirect: '/tours/mactan-island-hopping-day-tour'
+    redirect: '/tours?category=island-hopping'
   },
   {
     path: '/cebu-tour-package-simala-church-oslob-whale-shark-tumlog-falls',
-    redirect: '/tours/simala-shrine-oslob-whale-shark-tumalog-falls'
+    // redirect: '/tours/simala-shrine-oslob-whale-shark-tumalog-falls'
+    redirect: '/tours/oslob-whale-shark-tumalog-falls'
   },
   {
     path: '/cebu-tour-package-sumilon-bluewater-island-day-tour',
-    redirect: '/tours/sumilon-bluewater-island-whale-shark-tumalog'
+    // redirect: '/tours/sumilon-bluewater-island-whale-shark-tumalog'
+    redirect: '/tours/oslob-whale-shark-tumalog-falls'
   },
   {
     path: '/bohol-tour-package-bohol-day-tour',
@@ -68,7 +73,8 @@ export const legacyTourRedirects: RouteRecordRaw[] = [
   },
   {
     path: '/oslob-whale-sumilon-kawasan-falls',
-    redirect: '/tours/oslob-whale-shark-sumilon-kawasan-falls'
+    // redirect: '/tours/oslob-whale-shark-sumilon-kawasan-falls'
+    redirect: '/tours/2d1n-moalboal-oslob'
   },
   // Gene - Dec, 24, 2026: redirect live .html page URLs so existing search traffic lands cleanly
   { path: '/packages.html', redirect: '/tours' },
@@ -87,15 +93,20 @@ export const legacyTourRedirects: RouteRecordRaw[] = [
   { path: '/blog-archive.html', redirect: '/blog' },
   { path: '/gallery.html', redirect: '/destinations' },
   { path: '/package-tp01.html', redirect: '/tours/oslob-whale-shark-tumalog-falls' },
-  { path: '/package-tp02.html', redirect: '/tours/oslob-whale-shark-kawasan-canyoneering' },
-  { path: '/package-tp03.html', redirect: '/tours/mactan-island-hopping-day-tour' },
-  { path: '/package-tp04.html', redirect: '/tours/simala-shrine-oslob-whale-shark-tumalog-falls' },
-  { path: '/package-tp05.html', redirect: '/tours/sumilon-bluewater-island-whale-shark-tumalog' },
+  // { path: '/package-tp02.html', redirect: '/tours/oslob-whale-shark-kawasan-canyoneering' },
+  // { path: '/package-tp03.html', redirect: '/tours/mactan-island-hopping-day-tour' },
+  // { path: '/package-tp04.html', redirect: '/tours/simala-shrine-oslob-whale-shark-tumalog-falls' },
+  // { path: '/package-tp05.html', redirect: '/tours/sumilon-bluewater-island-whale-shark-tumalog' },
+  { path: '/package-tp02.html', redirect: '/tours/kawasan-falls-canyoneering' },
+  { path: '/package-tp03.html', redirect: '/tours?category=island-hopping' },
+  { path: '/package-tp04.html', redirect: '/tours/oslob-whale-shark-tumalog-falls' },
+  { path: '/package-tp05.html', redirect: '/tours/oslob-whale-shark-tumalog-falls' },
   { path: '/package-tp06.html', redirect: '/tours/bohol-countryside-tour' },
   { path: '/package-tp07.html', redirect: '/tours/kawasan-falls-canyoneering' },
   { path: '/package-tp08.html', redirect: '/tours/cebu-mactan-twin-city-tour' },
   { path: '/package-tp09.html', redirect: '/tours/moalboal-sardine-run-turtle-snorkeling' },
-  { path: '/package-tp10.html', redirect: '/tours/oslob-whale-shark-sumilon-kawasan-falls' },
+  // { path: '/package-tp10.html', redirect: '/tours/oslob-whale-shark-sumilon-kawasan-falls' },
+  { path: '/package-tp10.html', redirect: '/tours/2d1n-moalboal-oslob' },
   { path: '/package-oslob-whaleshark.html', redirect: '/tours/oslob-whale-shark-tumalog-falls' },
   { path: '/package-bohol-fullday.html', redirect: '/tours/bohol-countryside-tour' },
   { path: '/package-3-day-bohol-tour-countryside-island-hopping.html', redirect: '/tours/3-day-bohol-countryside-island-hopping' },
@@ -134,8 +145,10 @@ export const routes: RouteRecordRaw[] = [
     meta: {
       // Gene - Dec, 24, 2026: update tours metadata for 26 packages across 4 islands
       // description: 'Browse 22 private Cebu and Bohol tour packages from 1 day to 4D3N with updated 2026 per-person group rates, hotel pickup, and optional add-ons.',
+      // Gene - Dec, 24, 2026: reflect 21 active packages after hiding 5 old 2021 classic tours
+      // description: 'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
       title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
-      description: 'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
+      description: 'Browse 21 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
       canonicalPath: '/tours'
     }
   },

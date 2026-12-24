@@ -1664,66 +1664,114 @@ export const tourPackages: TourPackage[] = [
     "tagline": "Swim with gentle whale sharks in Tan-awan, visit Tumalog Falls, and unwind on Sumilon Island sandbar with private pickup.",
     "duration": "12 - 15 Hours",
     "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels & Airport",
-    "priceFrom": 1650,
+    // Gene - Dec, 24, 2026: default to latest Oct 2026 Oslob + Sumilon + Lunch rate table
+    // "priceFrom": 1650,
+    "priceFrom": 2388,
     "pricingTiers": [
       {
         "pax": "1 person",
-        "pricePerPax": 7700
+        "pricePerPax": 8988
       },
       {
         "pax": "2 persons",
-        "pricePerPax": 3850
+        "pricePerPax": 4888
       },
       {
         "pax": "3 persons",
-        "pricePerPax": 3000
+        "pricePerPax": 3988
       },
       {
         "pax": "4 persons",
-        "pricePerPax": 2600
+        "pricePerPax": 3688
       },
       {
         "pax": "5 persons",
-        "pricePerPax": 2500
+        "pricePerPax": 3288
       },
       {
         "pax": "6 persons",
-        "pricePerPax": 2350
+        "pricePerPax": 2998
       },
       {
         "pax": "7 persons",
-        "pricePerPax": 2200
+        "pricePerPax": 2888
       },
       {
         "pax": "8 persons",
-        "pricePerPax": 2050
+        "pricePerPax": 2788
       },
       {
         "pax": "9 persons",
-        "pricePerPax": 1950
+        "pricePerPax": 2688
       },
       {
         "pax": "10 persons",
-        "pricePerPax": 1900
+        "pricePerPax": 2588
       },
       {
         "pax": "11 persons",
-        "pricePerPax": 1800
+        "pricePerPax": 2488
       },
       {
         "pax": "12 persons",
-        "pricePerPax": 1750
-      },
-      {
-        "pax": "13 persons",
-        "pricePerPax": 1700
-      },
-      {
-        "pax": "14 persons",
-        "pricePerPax": 1650
+        "pricePerPax": 2388
       }
     ],
     "pricingVariants": [
+      {
+        "id": "oslob-oct-2026",
+        "label": "1 Day Oslob + Sumilon Sandbar + Lunch (Oct 2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 8988
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 4888
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 3988
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 3688
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 3288
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 2998
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 2888
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 2788
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 2688
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 2588
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 2488
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 2388
+          }
+        ]
+      },
       {
         "id": "oslob-tumalog-2026",
         "label": "Oslob Whale Shark + Tumalog Falls (2026)",
@@ -1783,60 +1831,6 @@ export const tourPackages: TourPackage[] = [
           {
             "pax": "14 persons",
             "pricePerPax": 1650
-          }
-        ]
-      },
-      {
-        "id": "oslob-oct-2026",
-        "label": "1 Day Oslob + Sumilon Sandbar + Lunch (Oct 2026)",
-        "tiers": [
-          {
-            "pax": "1 person",
-            "pricePerPax": 8988
-          },
-          {
-            "pax": "2 persons",
-            "pricePerPax": 4888
-          },
-          {
-            "pax": "3 persons",
-            "pricePerPax": 3988
-          },
-          {
-            "pax": "4 persons",
-            "pricePerPax": 3688
-          },
-          {
-            "pax": "5 persons",
-            "pricePerPax": 3288
-          },
-          {
-            "pax": "6 persons",
-            "pricePerPax": 2998
-          },
-          {
-            "pax": "7 persons",
-            "pricePerPax": 2888
-          },
-          {
-            "pax": "8 persons",
-            "pricePerPax": 2788
-          },
-          {
-            "pax": "9 persons",
-            "pricePerPax": 2688
-          },
-          {
-            "pax": "10 persons",
-            "pricePerPax": 2588
-          },
-          {
-            "pax": "11 persons",
-            "pricePerPax": 2488
-          },
-          {
-            "pax": "12 persons",
-            "pricePerPax": 2388
           }
         ]
       }
@@ -2107,58 +2101,114 @@ export const tourPackages: TourPackage[] = [
     "tagline": "Snorkel with millions of sardines and wild sea turtles in Moalboal, with options for Pescador Island, Mantayupan Falls, and GoPro use.",
     "duration": "12 Hours",
     "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
-    "priceFrom": 1780,
+    // Gene - Dec, 24, 2026: default to latest Oct 2026 Moalboal + GoPro + Lechon Lunch rates
+    // "priceFrom": 1780,
+    "priceFrom": 2288,
     "pricingTiers": [
       {
         "pax": "1 person",
-        "pricePerPax": 7800
+        "pricePerPax": 7288
       },
       {
         "pax": "2 persons",
-        "pricePerPax": 3900
+        "pricePerPax": 4988
       },
       {
         "pax": "3 persons",
-        "pricePerPax": 3000
+        "pricePerPax": 3988
       },
       {
         "pax": "4 persons",
-        "pricePerPax": 2200
+        "pricePerPax": 3688
       },
       {
         "pax": "5 persons",
-        "pricePerPax": 2200
+        "pricePerPax": 3288
       },
       {
         "pax": "6 persons",
-        "pricePerPax": 2200
+        "pricePerPax": 2988
       },
       {
         "pax": "7 persons",
-        "pricePerPax": 2150
+        "pricePerPax": 2888
       },
       {
         "pax": "8 persons",
-        "pricePerPax": 2050
+        "pricePerPax": 2788
       },
       {
         "pax": "9 persons",
-        "pricePerPax": 1950
+        "pricePerPax": 2688
       },
       {
         "pax": "10 persons",
-        "pricePerPax": 1850
+        "pricePerPax": 2488
       },
       {
         "pax": "11 persons",
-        "pricePerPax": 1800
+        "pricePerPax": 2388
       },
       {
         "pax": "12 persons",
-        "pricePerPax": 1780
+        "pricePerPax": 2288
       }
     ],
     "pricingVariants": [
+      {
+        "id": "moalboal-oct-2026",
+        "label": "1 Day Moalboal + GoPro + Lechon Lunch (Oct 2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 7288
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 4988
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 3988
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 3688
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 3288
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 2988
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 2888
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 2788
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 2688
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 2488
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 2388
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 2288
+          }
+        ]
+      },
       {
         "id": "moalboal-mantayupan",
         "label": "Moalboal Turtles, Sardines & Mantayupan Falls",
@@ -2264,60 +2314,6 @@ export const tourPackages: TourPackage[] = [
           {
             "pax": "12 persons",
             "pricePerPax": 1880
-          }
-        ]
-      },
-      {
-        "id": "moalboal-oct-2026",
-        "label": "1 Day Moalboal + GoPro + Lechon Lunch (Oct 2026)",
-        "tiers": [
-          {
-            "pax": "1 person",
-            "pricePerPax": 7288
-          },
-          {
-            "pax": "2 persons",
-            "pricePerPax": 4988
-          },
-          {
-            "pax": "3 persons",
-            "pricePerPax": 3988
-          },
-          {
-            "pax": "4 persons",
-            "pricePerPax": 3688
-          },
-          {
-            "pax": "5 persons",
-            "pricePerPax": 3288
-          },
-          {
-            "pax": "6 persons",
-            "pricePerPax": 2988
-          },
-          {
-            "pax": "7 persons",
-            "pricePerPax": 2888
-          },
-          {
-            "pax": "8 persons",
-            "pricePerPax": 2788
-          },
-          {
-            "pax": "9 persons",
-            "pricePerPax": 2688
-          },
-          {
-            "pax": "10 persons",
-            "pricePerPax": 2488
-          },
-          {
-            "pax": "11 persons",
-            "pricePerPax": 2388
-          },
-          {
-            "pax": "12 persons",
-            "pricePerPax": 2288
           }
         ]
       }
@@ -3482,112 +3478,60 @@ export const tourPackages: TourPackage[] = [
     "tagline": "Twin South Cebu highlights: Moalboal sardine run and turtles, then Oslob whale sharks, Tumalog Falls, and Simala.",
     "duration": "2 Days / 1 Night",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
-    "priceFrom": 4600,
+    // Gene - Dec, 24, 2026: default to latest Oct 2026 2D1N Moalboal - Oslob rates
+    // "priceFrom": 4600,
+    "priceFrom": 5680,
     "pricingTiers": [
       {
         "pax": "1 person",
-        "pricePerPax": 16000
+        "pricePerPax": 16650
       },
       {
         "pax": "2 persons",
-        "pricePerPax": 8700
+        "pricePerPax": 10250
       },
       {
         "pax": "3 persons",
-        "pricePerPax": 6950
+        "pricePerPax": 8166
       },
       {
         "pax": "4 persons",
-        "pricePerPax": 5800
+        "pricePerPax": 7525
       },
       {
         "pax": "5 persons",
-        "pricePerPax": 5840
+        "pricePerPax": 6820
       },
       {
         "pax": "6 persons",
-        "pricePerPax": 5550
+        "pricePerPax": 6716
       },
       {
         "pax": "7 persons",
-        "pricePerPax": 5350
+        "pricePerPax": 6328
       },
       {
         "pax": "8 persons",
-        "pricePerPax": 5150
+        "pricePerPax": 6182
       },
       {
         "pax": "9 persons",
-        "pricePerPax": 4950
+        "pricePerPax": 6144
       },
       {
         "pax": "10 persons",
-        "pricePerPax": 4770
+        "pricePerPax": 5680
       },
       {
         "pax": "11 persons",
-        "pricePerPax": 4670
+        "pricePerPax": 5936
       },
       {
         "pax": "12 persons",
-        "pricePerPax": 4600
+        "pricePerPax": 5833
       }
     ],
     "pricingVariants": [
-      {
-        "id": "south-cebu-2day",
-        "label": "2-Day South Cebu Tour (Lunch Both Days, Own Room)",
-        "tiers": [
-          {
-            "pax": "1 person",
-            "pricePerPax": 16000
-          },
-          {
-            "pax": "2 persons",
-            "pricePerPax": 8700
-          },
-          {
-            "pax": "3 persons",
-            "pricePerPax": 6950
-          },
-          {
-            "pax": "4 persons",
-            "pricePerPax": 5800
-          },
-          {
-            "pax": "5 persons",
-            "pricePerPax": 5840
-          },
-          {
-            "pax": "6 persons",
-            "pricePerPax": 5550
-          },
-          {
-            "pax": "7 persons",
-            "pricePerPax": 5350
-          },
-          {
-            "pax": "8 persons",
-            "pricePerPax": 5150
-          },
-          {
-            "pax": "9 persons",
-            "pricePerPax": 4950
-          },
-          {
-            "pax": "10 persons",
-            "pricePerPax": 4770
-          },
-          {
-            "pax": "11 persons",
-            "pricePerPax": 4670
-          },
-          {
-            "pax": "12 persons",
-            "pricePerPax": 4600
-          }
-        ]
-      },
       {
         "id": "moalboal-oslob-oct-2026",
         "label": "2D1N Moalboal - Oslob (1 Hotel Night & GoPro, Oct 2026)",
@@ -3639,6 +3583,60 @@ export const tourPackages: TourPackage[] = [
           {
             "pax": "12 persons",
             "pricePerPax": 5833
+          }
+        ]
+      },
+      {
+        "id": "south-cebu-2day",
+        "label": "2-Day South Cebu Tour (Lunch Both Days, Own Room)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 16000
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 8700
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 6950
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 5800
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 5840
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 5550
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 5350
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 5150
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 4950
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 4770
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 4670
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 4600
           }
         ]
       }
@@ -3916,112 +3914,60 @@ export const tourPackages: TourPackage[] = [
     "tagline": "Three private days across Cebu City highlands, Moalboal marine life, and Oslob whale sharks with Tumalog Falls and Simala.",
     "duration": "3 Days / 2 Nights",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
-    "priceFrom": 4990,
+    // Gene - Dec, 24, 2026: default to latest Oct 2026 3D2N All-In rates
+    // "priceFrom": 4990,
+    "priceFrom": 7888,
     "pricingTiers": [
       {
         "pax": "1 person",
-        "pricePerPax": 22090
+        "pricePerPax": 25888
       },
       {
         "pax": "2 persons",
-        "pricePerPax": 10590
+        "pricePerPax": 14988
       },
       {
         "pax": "3 persons",
-        "pricePerPax": 8290
+        "pricePerPax": 11588
       },
       {
         "pax": "4 persons",
-        "pricePerPax": 6720
+        "pricePerPax": 10998
       },
       {
         "pax": "5 persons",
-        "pricePerPax": 6630
+        "pricePerPax": 9888
       },
       {
         "pax": "6 persons",
-        "pricePerPax": 6340
+        "pricePerPax": 9588
       },
       {
         "pax": "7 persons",
-        "pricePerPax": 6040
+        "pricePerPax": 9288
       },
       {
         "pax": "8 persons",
-        "pricePerPax": 5700
+        "pricePerPax": 8988
       },
       {
         "pax": "9 persons",
-        "pricePerPax": 5450
+        "pricePerPax": 8788
       },
       {
         "pax": "10 persons",
-        "pricePerPax": 5310
+        "pricePerPax": 8588
       },
       {
         "pax": "11 persons",
-        "pricePerPax": 5080
+        "pricePerPax": 8288
       },
       {
         "pax": "12 persons",
-        "pricePerPax": 4990
+        "pricePerPax": 7888
       }
     ],
     "pricingVariants": [
-      {
-        "id": "city-moalboal-oslob-tour-only",
-        "label": "3D2N City, Moalboal + Oslob (Lunch Days 2-3, Own Room)",
-        "tiers": [
-          {
-            "pax": "1 person",
-            "pricePerPax": 22090
-          },
-          {
-            "pax": "2 persons",
-            "pricePerPax": 10590
-          },
-          {
-            "pax": "3 persons",
-            "pricePerPax": 8290
-          },
-          {
-            "pax": "4 persons",
-            "pricePerPax": 6720
-          },
-          {
-            "pax": "5 persons",
-            "pricePerPax": 6630
-          },
-          {
-            "pax": "6 persons",
-            "pricePerPax": 6340
-          },
-          {
-            "pax": "7 persons",
-            "pricePerPax": 6040
-          },
-          {
-            "pax": "8 persons",
-            "pricePerPax": 5700
-          },
-          {
-            "pax": "9 persons",
-            "pricePerPax": 5450
-          },
-          {
-            "pax": "10 persons",
-            "pricePerPax": 5310
-          },
-          {
-            "pax": "11 persons",
-            "pricePerPax": 5080
-          },
-          {
-            "pax": "12 persons",
-            "pricePerPax": 4990
-          }
-        ]
-      },
       {
         "id": "city-moalboal-oslob-oct-2026",
         "label": "3D2N All-In (2 Hotel Nights & 3 Days Lunch, Oct 2026)",
@@ -4073,6 +4019,60 @@ export const tourPackages: TourPackage[] = [
           {
             "pax": "12 persons",
             "pricePerPax": 7888
+          }
+        ]
+      },
+      {
+        "id": "city-moalboal-oslob-tour-only",
+        "label": "3D2N City, Moalboal + Oslob (Lunch Days 2-3, Own Room)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 22090
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 10590
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 8290
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 6720
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 6630
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 6340
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 6040
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 5700
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 5450
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 5310
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 5080
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 4990
           }
         ]
       }
@@ -4358,6 +4358,8 @@ export const tourPackages: TourPackage[] = [
     },
     "featured": true
   },
+  // Gene - Dec, 24, 2026: hide 5 old Feb 2021 classic tours not in the 2026 website lineup
+  /*
   {
     "id": "oslob-whale-shark-kawasan-canyoneering",
     "slug": "oslob-whale-shark-kawasan-canyoneering",
@@ -4964,6 +4966,7 @@ export const tourPackages: TourPackage[] = [
     },
     "featured": false
   },
+  */
   // Gene - Dec, 24, 2026: keep only Dumaguete and Sipalay tours for Negros (Dumaguete-based van)
   /*
   // Gene - Dec, 24, 2026: add 4 quote-based Negros and Siquijor packages without hardcoded prices

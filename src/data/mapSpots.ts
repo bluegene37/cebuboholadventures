@@ -301,9 +301,13 @@ export const mapSpots: MapSpot[] = [
       '/images/tours/sumilon-resort.jpg',
       '/images/destinations/sumilon.jpg'
     ],
-    tourCode: 'GTP05',
-    tourSlug: 'sumilon-bluewater-island-whale-shark-tumalog',
-    tourTitle: 'Sumilon Bluewater Island Resort Day Tour + Whale Shark + Tumalog Falls',
+    // Gene - Dec, 24, 2026: repoint Sumilon pin to active GTP01 after hiding classic GTP05
+    // tourCode: 'GTP05',
+    // tourSlug: 'sumilon-bluewater-island-whale-shark-tumalog',
+    // tourTitle: 'Sumilon Bluewater Island Resort Day Tour + Whale Shark + Tumalog Falls',
+    tourCode: 'GTP01',
+    tourSlug: 'oslob-whale-shark-tumalog-falls',
+    tourTitle: 'Oslob Whale Shark Watching + Sumilon Sandbar + Tumalog Falls',
     badge: 'Sandbar'
   },
   {
@@ -382,10 +386,11 @@ export const mapSpots: MapSpot[] = [
       '/images/tours/simala-shrine.jpg',
       '/images/tours/simala-shrine-2.jpg',
       '/images/destinations/simala.jpg'
-    ],
-    tourCode: 'GTP04',
-    tourSlug: 'simala-shrine-oslob-whale-shark-tumalog-falls',
-    tourTitle: 'Simala Church + Oslob Whale Shark Watching + Tumalog Falls'
+    ]
+    // Gene - Dec, 24, 2026: unlink hidden classic GTP04 so spot opens a custom inquiry
+    // tourCode: 'GTP04',
+    // tourSlug: 'simala-shrine-oslob-whale-shark-tumalog-falls',
+    // tourTitle: 'Simala Church + Oslob Whale Shark Watching + Tumalog Falls'
   },
   {
     id: 'cebu-city-heritage',
@@ -459,10 +464,11 @@ export const mapSpots: MapSpot[] = [
       '/images/tours/mactan-island-hopping.jpg',
       '/images/tours/mactan-snorkeling-1.jpg',
       '/images/tours/mactan-shrine.jpg'
-    ],
-    tourCode: 'GTP03',
-    tourSlug: 'mactan-island-hopping-day-tour',
-    tourTitle: 'Mactan Island Hopping Adventure Day Tour'
+    ]
+    // Gene - Dec, 24, 2026: unlink hidden classic GTP03 so spot opens a custom inquiry
+    // tourCode: 'GTP03',
+    // tourSlug: 'mactan-island-hopping-day-tour',
+    // tourTitle: 'Mactan Island Hopping Adventure Day Tour'
   },
   {
     id: 'cebu-safari',

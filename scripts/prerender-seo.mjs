@@ -153,7 +153,7 @@ const staticPages = [
     path: '/tours',
     title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
     description:
-      'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
+      `Browse ${tourPackages.length} private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.`,
     schema: buildTourListSchema(tourPackages),
     noscriptHtml: `<main><h1>Cebu, Bohol, Negros &amp; Siquijor Tour Packages</h1><ul>${tourPackages
       .map(t => `<li><a href="/tours/${escapeHtml(t.slug)}">${escapeHtml(t.title)}</a></li>`)
