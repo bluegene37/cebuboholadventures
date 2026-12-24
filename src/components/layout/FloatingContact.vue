@@ -66,7 +66,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 
         <a
           :href="`tel:+${siteConfig.primaryDigits}`"
-          class="flex items-center justify-center w-12 h-12 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-ocean-400/40"
+          class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-ocean-500 to-jungle-600 hover:from-ocean-600 hover:to-jungle-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-ocean-400/40"
           aria-label="Call booking hotline"
         >
           <Phone class="w-5 h-5" />
@@ -110,7 +110,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 
         <a
           :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
-          class="flex items-center justify-center w-14 h-14 rounded-full bg-coral-500 hover:bg-coral-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-coral-400/40"
+          class="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white shadow-lg sunset-btn-glow transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-coral-400/40"
           aria-label="Email Cebu Bohol Adventure"
         >
           <Mail class="w-6 h-6" />
@@ -119,13 +119,15 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
     </aside>
 
     <!-- Mobile Persistent Quick-Action Bottom Bar -->
+    <!-- Gene - Dec, 24, 2026: warm pearl frosted bottom action bar -->
+    <!-- <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 px-3 py-2 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]" aria-label="Mobile Quick Actions"> -->
     <nav
-      class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 px-3 py-2 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
+      class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-ocean-100 px-3 py-2 flex items-center gap-2 shadow-[0_-4px_16px_rgba(6,50,64,0.08)]"
       aria-label="Mobile Quick Actions"
     >
       <RouterLink
         to="/tours"
-        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 active:bg-slate-100 text-slate-800 font-bold text-xs transition-colors"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-sand-200 bg-sand-50 active:bg-sand-100 text-ocean-950 font-bold text-xs transition-colors"
       >
         <Compass class="w-4 h-4 text-ocean-600" />
         <span>Tours</span>
@@ -134,7 +136,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       <!-- Gene - Dec, 24, 2026: one-tap mobile Book button opening BookingModal from any page -->
       <button
         type="button"
-        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm transition-colors"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white font-bold text-xs shadow-sm transition-colors"
         @click="openBookingModal()"
       >
         <Calendar class="w-4 h-4" />
@@ -142,42 +144,20 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       </button>
 
       <!-- Gene - Dec, 24, 2026: replace mobile Messenger shortcut with direct Call button -->
-      <!--
-      <a
-        :href="siteConfig.social.messenger"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-xs shadow-sm transition-colors"
-      >
-        <Send class="w-4 h-4" />
-        <span>Messenger</span>
-      </a>
-      -->
       <a
         v-if="siteConfig.primaryPhone"
         :href="`tel:+${siteConfig.primaryDigits}`"
-        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-ocean-600 to-jungle-600 hover:from-ocean-700 hover:to-jungle-700 text-white font-bold text-xs shadow-sm transition-colors"
       >
         <Phone class="w-4 h-4" />
         <span>Call</span>
       </a>
 
       <!-- Gene - Dec, 24, 2026: replace mobile WhatsApp shortcut with Email button -->
-      <!--
-      <a
-        :href="whatsappUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs shadow-sm transition-colors"
-      >
-        <MessageSquare class="w-4 h-4" />
-        <span>WhatsApp</span>
-      </a>
-      -->
       <a
         v-if="siteConfig.email"
         :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
-        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-xs shadow-sm transition-colors"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white font-bold text-xs shadow-sm transition-colors"
       >
         <Mail class="w-4 h-4" />
         <span>Email</span>

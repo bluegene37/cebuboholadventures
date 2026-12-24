@@ -1,14 +1,15 @@
 <template>
   <!-- Gene - Oct 1, 2026: Tour card component featuring responsive image zoom, status badge, duration/pickup info, highlights list, pricing, and booking CTA. -->
   <div
-    class="group bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col overflow-hidden h-full"
+    class="group bg-white rounded-3xl border border-ocean-100/80 shadow-sm hover:shadow-xl hover:border-ocean-300 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden h-full"
   >
     <!-- Card Image Container with Hover Zoom -->
-    <!-- Gene - Dec, 24, 2026: make tour card image clickable to open tour details -->
+    <!-- Gene - Dec, 24, 2026: make tour card image clickable and add heart wishlist button -->
     <!-- <div class="relative overflow-hidden aspect-[16/10] bg-slate-100"> -->
+    <div class="relative">
     <RouterLink
       :to="`/tours/${tour.slug}`"
-      class="block relative overflow-hidden aspect-[16/10] bg-slate-100"
+      class="block relative overflow-hidden aspect-[16/10] bg-ocean-950/10"
       :aria-label="`View details for ${tour.title}`"
     >
       <img
@@ -21,30 +22,25 @@
       />
 
       <!-- Gradient Overlay for readability -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-80 group-hover:opacity-70 transition-opacity"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/65 via-transparent to-ocean-950/20 opacity-85 group-hover:opacity-75 transition-opacity"></div>
 
-      <!-- Top Badges Overlay -->
-      <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
-        <!-- Gene - Dec, 24, 2026: show TP code pill next to category when present -->
-        <div class="flex items-center gap-1.5">
-          <span
-            v-if="tour.code"
-            class="px-2 py-1 text-[11px] font-black uppercase tracking-wider rounded-lg bg-slate-900/85 text-white backdrop-blur-md shadow-sm"
-          >
-            {{ tour.code }}
-          </span>
-          <span
-            class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-lg backdrop-blur-md shadow-sm border"
-            :class="categoryBadgeClasses"
-          >
-            {{ formattedCategory }}
-          </span>
-        </div>
-
-        <!-- Special Highlight Badge (Best Seller, Adventure, etc.) -->
+      <!-- Top Badges Overlay (leaves top-right open for Save Heart button) -->
+      <div class="absolute top-3 left-3 right-14 flex items-center flex-wrap gap-1.5 z-10 pointer-events-none">
+        <span
+          v-if="tour.code"
+          class="px-2 py-1 text-[10px] font-black uppercase tracking-wider rounded-lg bg-ocean-950/85 text-white backdrop-blur-md shadow-sm"
+        >
+          {{ tour.code }}
+        </span>
+        <span
+          class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg backdrop-blur-md shadow-sm border"
+          :class="categoryBadgeClasses"
+        >
+          {{ formattedCategory }}
+        </span>
         <span
           v-if="tour.badge"
-          class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm text-white"
+          class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg shadow-sm text-white"
           :class="highlightBadgeClasses"
         >
           {{ tour.badge }}
@@ -53,22 +49,34 @@
 
       <!-- Bottom overlay info: Quick Duration & Pickup -->
       <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs font-medium z-10">
-        <span class="flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-md">
+        <span class="flex items-center gap-1.5 bg-ocean-950/60 backdrop-blur-md px-2.5 py-1 rounded-md">
           <Clock class="w-3.5 h-3.5 text-ocean-300" />
           <span>{{ tour.duration }}</span>
         </span>
 
-        <span class="flex items-center gap-1 bg-black/50 backdrop-blur-md px-2 py-1 rounded-md max-w-[55%] truncate" :title="tour.pickupLocation">
-          <MapPin class="w-3 h-3 text-coral-400 shrink-0" />
+        <span class="flex items-center gap-1 bg-ocean-950/60 backdrop-blur-md px-2 py-1 rounded-md max-w-[55%] truncate" :title="tour.pickupLocation">
+          <MapPin class="w-3 h-3 text-coral-300 shrink-0" />
           <span class="truncate">{{ shortPickup }}</span>
         </span>
       </div>
     </RouterLink>
 
+    <!-- Save / Wishlist Heart Button -->
+    <button
+      type="button"
+      class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+      :aria-pressed="isSaved"
+      :aria-label="isSaved ? `Remove ${tour.title} from saved trips` : `Save ${tour.title} to wishlist`"
+      @click.prevent.stop="toggleFavorite(tour.id)"
+    >
+      <Heart class="w-4 h-4 transition-colors" :class="isSaved ? 'fill-coral-500 text-coral-500' : 'text-ocean-900'" />
+    </button>
+    </div>
+
     <!-- Card Content Body -->
     <div class="p-5 flex-1 flex flex-col">
       <!-- Tour Title -->
-      <h3 class="text-lg font-bold text-slate-900 group-hover:text-ocean-600 transition-colors line-clamp-2 min-h-[3.5rem]">
+      <h3 class="font-display text-lg font-bold text-ocean-950 group-hover:text-ocean-600 transition-colors line-clamp-2 min-h-[3.5rem] leading-snug">
         <RouterLink :to="`/tours/${tour.slug}`">
           {{ tour.title }}
         </RouterLink>
@@ -141,7 +149,7 @@
           -->
           <button
             type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-coral-500 hover:bg-coral-600 shadow-sm hover:shadow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 active:scale-95"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 shadow-sm sunset-btn-glow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 active:scale-95"
             @click="openBookingModal(tour)"
           >
             {{ isQuoteOnly ? 'Get Quote' : 'Book Now' }}
@@ -156,9 +164,11 @@
 // Gene - Oct 1, 2026: TourCard component implementation with fallback image handling and booking integration.
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { Clock, MapPin, CheckCircle2 } from 'lucide-vue-next'
+import { Clock, MapPin, CheckCircle2, Heart } from 'lucide-vue-next'
 import type { TourPackage } from '../../data/tours'
 import { useBookingModal } from '../../composables/useBookingModal'
+// Gene - Dec, 24, 2026: wire heart button to Saved Trips wishlist
+import { useFavorites } from '../../composables/useFavorites'
 
 interface Props {
   tour: TourPackage
@@ -167,6 +177,8 @@ interface Props {
 const props = defineProps<Props>()
 
 const { openBookingModal } = useBookingModal()
+const { isFavorite, toggleFavorite } = useFavorites()
+const isSaved = computed(() => isFavorite(props.tour.id))
 
 const FALLBACK_IMAGE = '/images/hero/cebu-hero.jpg'
 

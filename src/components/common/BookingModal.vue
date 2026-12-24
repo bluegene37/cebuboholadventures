@@ -24,7 +24,9 @@
           @click.stop
         >
           <!-- Top Header Strip -->
-          <div class="bg-gradient-to-r from-ocean-700 via-ocean-600 to-slate-900 text-white p-5 sm:p-6 relative shrink-0">
+          <!-- Gene - Dec, 24, 2026: lagoon-to-emerald modal header and serif title -->
+          <!-- <div class="bg-gradient-to-r from-ocean-700 via-ocean-600 to-slate-900 text-white p-5 sm:p-6 relative shrink-0"> -->
+          <div class="bg-gradient-to-r from-ocean-800 via-ocean-700 to-jungle-800 text-white p-5 sm:p-6 relative shrink-0">
             <!-- Close Button -->
             <button
               type="button"
@@ -45,11 +47,11 @@
             <!-- Modal Title -->
             <!-- Gene - Dec, 24, 2026: include all 4 islands in default modal heading -->
             <!--
-            <h2 id="booking-modal-title" class="text-xl sm:text-2xl font-black text-white tracking-tight pr-8">
+            <h2 id="booking-modal-title" class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight pr-8">
               {{ selectedTour ? selectedTour.title : (customSubject || 'Design Your Cebu & Bohol Trip') }}
             </h2>
             -->
-            <h2 id="booking-modal-title" class="text-xl sm:text-2xl font-black text-white tracking-tight pr-8">
+            <h2 id="booking-modal-title" class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight pr-8">
               {{ selectedTour ? selectedTour.title : (customSubject || 'Design Your Cebu, Bohol, Negros & Siquijor Trip') }}
             </h2>
 
@@ -382,7 +384,7 @@
                 <button
                   type="submit"
                   :disabled="isSending"
-                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-coral-500 hover:bg-coral-600 disabled:opacity-60 disabled:cursor-wait active:scale-95 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 disabled:opacity-60 disabled:cursor-wait active:scale-95 shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
                 >
                   <Loader2 v-if="isSending" class="w-4 h-4 text-white animate-spin" />
                   <Mail v-else class="w-4 h-4 text-white" />

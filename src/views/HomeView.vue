@@ -7,28 +7,52 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     <!-- Hero Slider -->
     <HeroSlider />
 
+    <!-- Gene - Dec, 24, 2026: boutique Trip Vibe quick-picks for effortless trip planning -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 !mt-8 sm:!mt-10">
+      <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-ocean-100/90 shadow-lg p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-jungle-700">Curated Experiences</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 tracking-tight">
+              Pick Your Trip Vibe
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">Jump straight to the mood that fits your getaway.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <RouterLink
+            v-for="vibe in tripVibes"
+            :key="vibe.id"
+            :to="vibe.link"
+            class="group rounded-2xl p-4 border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex items-center gap-3.5"
+            :class="vibe.bgClass"
+          >
+            <div
+              class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm bg-white/90"
+              :class="vibe.iconClass"
+            >
+              <component :is="vibe.icon" class="w-5 h-5" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ocean-950 group-hover:text-ocean-700 transition-colors leading-snug">
+                {{ vibe.title }}
+              </p>
+              <p class="text-[11px] text-slate-600 truncate">{{ vibe.subtitle }}</p>
+            </div>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
     <!-- WHO WE ARE & MISSION / VISION -->
-    <!-- Gene - Dec, 24, 2026: anchor target for the hero scroll-down button -->
-    <!--
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    -->
-    <!-- Gene - Dec, 24, 2026: increase scroll margin to clear the fixed 120px scrolled header -->
-    <!--
-    <section id="home-intro" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
-    -->
     <section id="home-intro" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-36">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-7 space-y-4">
-          <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-700 bg-ocean-50 border border-ocean-100 px-3 py-1 rounded-full">
             Who We Are & What We Do
           </span>
-          <!-- Gene - Dec, 24, 2026: list Cebu, Bohol, Negros, and Siquijor in main heading -->
-          <!--
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Affordable Private Tours Across Cebu, Bohol &amp; Siquijor
-          </h2>
-          -->
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
             Affordable Private Tours Across Cebu, Bohol, Negros &amp; Siquijor
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -52,12 +76,12 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
         </div>
 
         <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Mission</span>
+          <div class="bg-white rounded-3xl p-6 border border-sand-200 shadow-sm space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-jungle-700">Mission</span>
             <p class="text-sm text-slate-700 leading-relaxed">{{ siteConfig.mission }}</p>
           </div>
-          <div class="bg-ocean-900 text-white rounded-3xl p-6 shadow-sm space-y-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-ocean-300">Vision</span>
+          <div class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-3xl p-6 shadow-md space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-ocean-200">Vision</span>
             <p class="text-sm text-ocean-50 leading-relaxed">{{ siteConfig.vision }}</p>
           </div>
         </div>
@@ -71,7 +95,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
             Best Seller Packages
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ocean-950 mt-2">
             Signature Adventures
           </h2>
           <!-- Gene - Dec, 24, 2026: mention all 4 islands under Signature Adventures -->
@@ -114,13 +138,13 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     </section>
 
     <!-- 4 EASY STEPS -->
-    <section class="bg-white py-16 border-y border-slate-200/70">
+    <section class="bg-white py-16 border-y border-sand-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-wider text-coral-600 bg-coral-500/10 px-3 py-1 rounded-full">
+          <span class="text-xs font-bold uppercase tracking-wider text-coral-600 bg-coral-50 border border-coral-100 px-3 py-1 rounded-full">
             Simple Booking Flow
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ocean-950 mt-2">
             4 Easy Steps to Book Your Tour
           </h2>
         </div>
@@ -129,13 +153,13 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <div
             v-for="item in siteConfig.easySteps"
             :key="item.step"
-            class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow"
+            class="bg-sand-50 rounded-3xl p-6 border border-sand-200/90 flex flex-col justify-between space-y-4 hover:shadow-md hover:border-ocean-200 transition-all"
           >
             <div class="space-y-3">
-              <div class="w-11 h-11 rounded-2xl bg-ocean-600 text-white font-black text-lg flex items-center justify-center shadow-sm">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-500 to-jungle-600 text-white font-black text-lg flex items-center justify-center shadow-sm">
                 {{ item.step }}
               </div>
-              <h3 class="text-lg font-bold text-slate-900">{{ item.title }}</h3>
+              <h3 class="text-lg font-bold text-ocean-950">{{ item.title }}</h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ item.description }}</p>
             </div>
             <RouterLink
@@ -157,7 +181,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
             Popular Spots Videos
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ocean-950 mt-2">
             See the Destinations in Motion
           </h2>
           <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-xl">
@@ -186,19 +210,13 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     </section>
 
     <!-- TOP DESTINATIONS SECTION -->
-    <section class="bg-slate-100/70 py-16 sm:py-20 border-y border-slate-200/60">
+    <section class="bg-gradient-to-b from-ocean-50/70 via-jungle-50/40 to-sand-50 py-16 sm:py-20 border-y border-ocean-100/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-700 bg-white/80 border border-ocean-100 px-3 py-1 rounded-full">
             Explore 4 Islands
           </span>
-          <!-- Gene - Dec, 24, 2026: feature all 4 islands and a 6-spot mix across Cebu, Bohol, Negros, and Siquijor -->
-          <!--
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
-            Top Destinations in Cebu, Bohol &amp; Beyond
-          </h2>
-          -->
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ocean-950 mt-2">
             Explore Cebu, Bohol, Negros &amp; Siquijor
           </h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
@@ -319,7 +337,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           Why Choose Us
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ocean-950 mt-2">
           Built Around Comfortable, Flexible Travel
         </h2>
       </div>
@@ -382,16 +400,23 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     </section>
 
     <!-- AUTHENTIC REVIEWS SECTION -->
-    <section class="bg-slate-900 text-white py-16 sm:py-24">
+    <!-- Gene - Dec, 24, 2026: wrap wave divider and twilight section together so space-y does not add a gap -->
+    <div>
+    <div class="relative overflow-hidden leading-none text-ocean-950" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16 block -mb-px" preserveAspectRatio="none">
+        <path d="M0 36C240 72 480 0 720 36C960 72 1200 0 1440 36V72H0V36Z" fill="currentColor" />
+      </svg>
+    </div>
+    <section class="bg-gradient-to-br from-ocean-950 via-[#093c4c] to-jungle-950 text-white py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-wider text-ocean-400 bg-ocean-950/80 border border-ocean-800 px-3 py-1 rounded-full">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
             FB Ratings, Google Reviews &amp; Guest Comments
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
             What Our Clients Say
           </h2>
-          <p class="text-sm sm:text-base text-slate-300 mt-2">
+          <p class="text-sm sm:text-base text-ocean-100/90 mt-2">
             Real feedback from travelers who booked private Cebu and Bohol tours with Sir Ely, Ma'am Rose, and our drivers.
           </p>
         </div>
@@ -400,7 +425,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <div
             v-for="review in visibleReviews"
             :key="review.id"
-            class="bg-slate-800/80 rounded-3xl p-6 sm:p-7 border border-slate-700 flex flex-col justify-between"
+            class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -489,6 +514,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
         </div>
       </div>
     </section>
+    </div>
 
     <!-- LATEST BLOG & NEWS PREVIEW -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -497,7 +523,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
             Blog, News &amp; Guests Corner
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ocean-950 mt-2">
             Latest Stories &amp; Travel Guides
           </h2>
         </div>
@@ -562,20 +588,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
 
     <!-- WHATSAPP & MESSENGER CTA BANNER -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ocean-700 via-ocean-600 to-slate-900 text-white p-8 sm:p-12 shadow-xl">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ocean-700 via-teal-600 to-jungle-700 text-white p-8 sm:p-12 shadow-xl">
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-2xl space-y-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/20 px-3 py-1 rounded-full border border-amber-300/30">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-200 bg-white/15 px-3 py-1 rounded-full border border-white/25">
               <Sparkles class="w-3.5 h-3.5" />
               <span>Plan With Our Team</span>
             </span>
-            <!-- Gene - Dec, 24, 2026: include all 4 islands in bottom CTA heading -->
-            <!--
-            <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-              Ready for Your Next Cebu or Bohol Trip?
-            </h2>
-            -->
-            <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Ready for Your Next Cebu, Bohol, Negros or Siquijor Trip?
             </h2>
             <!-- Gene - Dec, 24, 2026: replace partner Messenger CTA with direct Call Hotline button -->
@@ -669,8 +689,12 @@ import {
   Mail,
   Phone,
   ChevronRight,
-  // Gene - Dec, 24, 2026: icon for interactive map button
-  Map as MapIcon
+  // Gene - Dec, 24, 2026: icons for interactive map button and Trip Vibe quick-picks
+  Map as MapIcon,
+  Droplets,
+  Palmtree,
+  Camera,
+  SunMedium
 } from 'lucide-vue-next'
 import TourCard from '../components/tours/TourCard.vue'
 import HeroSlider from '../components/home/HeroSlider.vue'
@@ -692,6 +716,46 @@ const { openBookingModal } = useBookingModal()
 const featuredTours = getFeaturedTours()
 const showAllReviews = ref(false)
 const visibleReviews = computed(() => (showAllReviews.value ? reviews : reviews.slice(0, 6)))
+
+// Gene - Dec, 24, 2026: quick-pick mood links on the homepage
+const tripVibes = [
+  {
+    id: 'lagoons-falls',
+    title: 'Turquoise Lagoons & Falls',
+    subtitle: 'Kawasan, Tumalog & Cambugahay',
+    link: '/tours?search=Falls',
+    icon: Droplets,
+    bgClass: 'bg-gradient-to-br from-ocean-50 to-jungle-50 border-ocean-200/70',
+    iconClass: 'text-ocean-600'
+  },
+  {
+    id: 'island-hopping',
+    title: 'Island Hopping & Reefs',
+    subtitle: 'Mactan, Sumilon & Pescador',
+    link: '/tours?category=island-hopping',
+    icon: Palmtree,
+    bgClass: 'bg-gradient-to-br from-jungle-50 to-ocean-50 border-jungle-200/70',
+    iconClass: 'text-jungle-600'
+  },
+  {
+    id: 'instagram-views',
+    title: 'Instagram & Mountain Views',
+    subtitle: 'Sirao, Temple of Leah & Heritage',
+    link: '/tours?search=Sirao',
+    icon: Camera,
+    bgClass: 'bg-gradient-to-br from-coral-50 to-amber-50 border-coral-200/70',
+    iconClass: 'text-coral-500'
+  },
+  {
+    id: 'multi-day',
+    title: 'Multi-Day Island Escapes',
+    subtitle: '2D1N to 4D3N private combos',
+    link: '/tours?category=combo',
+    icon: SunMedium,
+    bgClass: 'bg-gradient-to-br from-sand-100 to-ocean-50 border-sand-200',
+    iconClass: 'text-ocean-700'
+  }
+]
 
 // Gene - Dec, 24, 2026: highlight all 4 islands and mix 6 destinations across Cebu, Bohol, Negros, and Siquijor
 const fourIslands = [

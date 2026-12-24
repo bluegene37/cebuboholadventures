@@ -98,7 +98,9 @@
         <!--
         <div class="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/12 to-slate-950/55"></div>
         -->
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/12 to-slate-950/55"></div>
+        <!-- Gene - Dec, 24, 2026: soft deep-lagoon atmospheric tint keeps blue ocean photos vivid -->
+        <!-- <div class="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/12 to-slate-950/55"></div> -->
+        <div class="absolute inset-0 bg-gradient-to-b from-ocean-950/45 via-ocean-950/10 to-ocean-950/60"></div>
       </div>
     </div>
 
@@ -155,7 +157,7 @@
         <span class="text-ocean-200">100% Private Tours</span>
       </div>
       -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/35 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-950/40 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
         <!-- Gene - Dec, 24, 2026: match original Est. 2016 branding -->
         <!-- <span>DOT-Accredited · Est. 2017 · Cebu, Bohol, Negros &amp; Siquijor</span> -->
@@ -178,13 +180,16 @@
           </p>
         -->
         <div :key="currentSlideIndex" class="flex flex-col items-center text-center max-w-5xl">
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white tracking-tight leading-[1.1] [text-shadow:0_2px_20px_rgba(0,0,0,0.65)]">
+          <!-- Gene - Dec, 24, 2026: editorial serif hero headline with lagoon-emerald-coral accent bar -->
+          <!-- <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white tracking-tight leading-[1.1] [text-shadow:0_2px_20px_rgba(0,0,0,0.65)]"> -->
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white tracking-tight leading-[1.08] [text-shadow:0_2px_22px_rgba(6,50,64,0.65)]">
             {{ currentSlide.title }}
           </h1>
 
-          <div class="w-20 h-1 bg-coral-500 rounded-full my-5 shadow-md" aria-hidden="true"></div>
+          <!-- <div class="w-20 h-1 bg-coral-500 rounded-full my-5 shadow-md" aria-hidden="true"></div> -->
+          <div class="w-24 h-1 bg-gradient-to-r from-ocean-300 via-jungle-300 to-coral-400 rounded-full my-5 shadow-md" aria-hidden="true"></div>
 
-          <p class="text-lg sm:text-xl lg:text-2xl text-white/95 max-w-3xl font-semibold leading-relaxed [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
+          <p class="text-lg sm:text-xl lg:text-2xl text-white/95 max-w-3xl font-medium leading-relaxed [text-shadow:0_2px_14px_rgba(6,50,64,0.65)]">
             {{ currentSlide.subtitle }}
           </p>
 
@@ -192,7 +197,7 @@
           <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
             <RouterLink
               :to="currentSlide.primaryBtnUrl"
-              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-extrabold text-base shadow-lg hover:shadow-coral-500/30 transition-all duration-200 flex items-center justify-center gap-2"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-95 text-white font-bold text-base shadow-lg sunset-btn-glow transition-all duration-200 flex items-center justify-center gap-2"
             >
               <span>{{ currentSlide.primaryBtnText }}</span>
               <ArrowRight class="w-5 h-5" />
@@ -201,19 +206,19 @@
             <button
               v-if="currentSlide.secondaryBtnAction === 'modal'"
               type="button"
-              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/25 shadow-md transition-all duration-200 flex items-center justify-center gap-2"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/18 hover:bg-white/28 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/35 shadow-md transition-all duration-200 flex items-center justify-center gap-2"
               @click="openBookingModal()"
             >
-              <Calendar class="w-5 h-5 text-ocean-300" />
+              <Calendar class="w-5 h-5 text-ocean-200" />
               <span>{{ currentSlide.secondaryBtnText }}</span>
             </button>
 
             <RouterLink
               v-else-if="currentSlide.secondaryBtnUrl"
               :to="currentSlide.secondaryBtnUrl"
-              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/25 shadow-md transition-all duration-200 flex items-center justify-center gap-2"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/18 hover:bg-white/28 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/35 shadow-md transition-all duration-200 flex items-center justify-center gap-2"
             >
-              <Sparkles class="w-5 h-5 text-amber-300" />
+              <Sparkles class="w-5 h-5 text-amber-200" />
               <span>{{ currentSlide.secondaryBtnText }}</span>
             </RouterLink>
           </div>
@@ -225,7 +230,7 @@
       <!--
       <div class="mt-12 sm:mt-16 pt-6 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl text-left w-full">
       -->
-      <div class="mt-12 sm:mt-16 bg-slate-950/35 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-4 sm:px-6 sm:py-5 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-5xl text-left w-full shadow-lg">
+      <div class="mt-12 sm:mt-16 bg-ocean-950/40 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-4 sm:px-6 sm:py-5 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-5xl text-left w-full shadow-lg">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-ocean-300 shrink-0">
             <CheckCircle class="w-4 h-4 sm:w-5 sm:h-5" />

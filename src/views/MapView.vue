@@ -2,7 +2,7 @@
 <template>
   <div class="pb-16 sm:pb-24 space-y-8 sm:space-y-10">
     <!-- Hero Header Banner -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-ocean-950 via-ocean-900 to-slate-900 text-white">
+    <section class="relative overflow-hidden bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white">
       <div
         class="pointer-events-none absolute inset-0 opacity-20"
         style="background-image: radial-gradient(circle at 20% 20%, #38bdf8 0, transparent 42%), radial-gradient(circle at 82% 72%, #f97316 0, transparent 36%);"
@@ -13,7 +13,7 @@
             <Compass class="w-3.5 h-3.5 text-coral-400" />
             <span>Interactive Island Map</span>
           </span>
-          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
             Pin Your Next Visayas Adventure
           </h1>
           <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">

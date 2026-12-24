@@ -12,7 +12,7 @@
         Cebu & Bohol Tour Packages
       </h1>
       -->
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-3">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight mt-3">
         Cebu, Bohol, Negros &amp; Siquijor Tour Packages
       </h1>
       <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -21,7 +21,7 @@
     </div>
 
     <!-- Tour Filters & Search Bar Component -->
-    <div class="sticky top-20 z-30 pt-2 pb-1 bg-slate-50/95 backdrop-blur-sm">
+    <div class="sticky top-20 z-30 pt-2 pb-1 bg-sand-50/95 backdrop-blur-sm">
       <TourFilters />
     </div>
 
@@ -125,7 +125,7 @@
     </section>
 
     <!-- Custom Tour Callout Banner -->
-    <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl text-white p-6 sm:p-10 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="bg-gradient-to-r from-ocean-950 via-ocean-900 to-jungle-900 rounded-3xl text-white p-6 sm:p-10 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="max-w-xl space-y-2">
         <div class="flex items-center gap-2 text-xs font-bold text-amber-300">
           <Sparkles class="w-4 h-4" />
@@ -142,7 +142,7 @@
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
         <RouterLink
           to="/customize-itinerary"
-          class="px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow transition-all flex items-center justify-center gap-2"
+          class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-95 text-white font-bold text-sm shadow sunset-btn-glow transition-all flex items-center justify-center gap-2"
         >
           <Calendar class="w-4 h-4" />
           <span>Customize Itinerary</span>

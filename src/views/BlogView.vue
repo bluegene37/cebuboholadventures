@@ -9,7 +9,7 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
         Stories, Tips &amp; Guides
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
         Blog, News &amp; Guests Corner
       </h1>
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed">

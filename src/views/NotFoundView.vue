@@ -16,7 +16,7 @@
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1 rounded-full border border-ocean-100">
         Page Not Found
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
         Looks Like This Island Isn't on Our Map!
       </h1>
       <p class="text-sm sm:text-base text-slate-600 max-w-lg mx-auto leading-relaxed">

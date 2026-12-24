@@ -2,6 +2,8 @@
 import { describe, it, expect } from 'vitest'
 import { useTours } from '../src/composables/useTours'
 import { useBookingModal } from '../src/composables/useBookingModal'
+// Gene - Dec, 24, 2026: test Saved Trips wishlist composable
+import { useFavorites } from '../src/composables/useFavorites'
 import { siteConfig } from '../src/data/siteConfig'
 import { tourPackages } from '../src/data/tours'
 
@@ -148,5 +150,48 @@ describe('Composables Test', () => {
     expect(link).toContain('General%20Inquiry')
     expect(link).toContain('Jane%20Smith')
     expect(link).not.toContain(encodeURIComponent("Gene's website recommendation"))
+  })
+
+  it('useFavorites toggles, removes, clears saved tours and controls drawer state', () => {
+    const {
+      favoriteCount,
+      favoriteTours,
+      isFavorite,
+      toggleFavorite,
+      removeFavorite,
+      clearFavorites,
+      isFavoritesOpen,
+      openFavoritesDrawer,
+      closeFavoritesDrawer
+    } = useFavorites()
+
+    clearFavorites()
+    expect(favoriteCount.value).toBe(0)
+    expect(favoriteTours.value).toEqual([])
+
+    const first = tourPackages[0]
+    const second = tourPackages[1]
+
+    toggleFavorite(first.id)
+    expect(isFavorite(first.id)).toBe(true)
+    expect(favoriteCount.value).toBe(1)
+
+    toggleFavorite(second.id)
+    expect(favoriteCount.value).toBe(2)
+    expect(favoriteTours.value.map(t => t.id)).toEqual([first.id, second.id])
+
+    removeFavorite(first.id)
+    expect(isFavorite(first.id)).toBe(false)
+    expect(favoriteCount.value).toBe(1)
+
+    toggleFavorite(second.id)
+    expect(favoriteCount.value).toBe(0)
+
+    openFavoritesDrawer()
+    expect(isFavoritesOpen.value).toBe(true)
+    closeFavoritesDrawer()
+    expect(isFavoritesOpen.value).toBe(false)
+
+    clearFavorites()
   })
 })

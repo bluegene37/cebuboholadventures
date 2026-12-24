@@ -9,7 +9,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
         Tailor-Made Island Adventures
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 mt-4 tracking-tight">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 mt-4 tracking-tight">
         Design Your Own Tour Itinerary
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -444,7 +444,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
 
       <!-- Right: Summary Sidebar -->
       <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-        <div class="bg-gradient-to-br from-slate-900 to-ocean-950 text-white rounded-3xl p-6 shadow-lg border border-slate-800 space-y-4">
+        <div class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-3xl p-6 shadow-lg border border-ocean-800/50 space-y-4">
           <div class="flex items-center gap-2 text-ocean-300 text-xs font-bold uppercase tracking-wider">
             <Sparkles class="w-4 h-4 text-amber-400" />
             <span>Your Custom Summary</span>

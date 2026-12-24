@@ -41,7 +41,7 @@
       </div>
 
       <!-- Tour Title -->
-      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
         {{ tour.title }}
       </h1>
 
@@ -49,6 +49,35 @@
       <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
         {{ tour.tagline }}
       </p>
+
+      <!-- Gene - Dec, 24, 2026: Save Trip and Share/Copy Link actions for trip planners -->
+      <div class="flex flex-wrap items-center gap-2.5 pt-1">
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all"
+          :class="isSaved
+            ? 'bg-coral-50 text-coral-600 border-coral-200'
+            : 'bg-white text-ocean-900 border-sand-200 hover:border-coral-300 hover:text-coral-600'"
+          :aria-pressed="isSaved"
+          @click="toggleFavorite(tour.id)"
+        >
+          <Heart class="w-4 h-4" :class="isSaved ? 'fill-coral-500 text-coral-500' : ''" />
+          <span>{{ isSaved ? 'Saved in Wishlist' : 'Save Trip' }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all"
+          :class="shareCopied
+            ? 'bg-jungle-50 text-jungle-700 border-jungle-200'
+            : 'bg-white text-ocean-900 border-sand-200 hover:border-ocean-300 hover:text-ocean-700'"
+          @click="shareTourLink"
+        >
+          <Check v-if="shareCopied" class="w-4 h-4" />
+          <Share2 v-else class="w-4 h-4" />
+          <span>{{ shareCopied ? 'Link Copied!' : 'Share Tour' }}</span>
+        </button>
+      </div>
 
       <!-- Quick Metrics Bar -->
       <div class="pt-3 flex items-center flex-wrap gap-4 sm:gap-6 text-xs sm:text-sm font-semibold text-slate-700">
@@ -69,7 +98,7 @@
       </div>
 
       <!-- Gene - Dec, 24, 2026: quick mobile price and booking bar above the fold -->
-      <div class="lg:hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-ocean-950 text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
+      <div class="lg:hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-ocean-950 via-ocean-900 to-jungle-900 text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
         <div>
           <span class="text-[11px] uppercase tracking-wider text-ocean-200 font-bold block">
             {{ isQuoteOnly ? 'Private Island Quote' : 'Starting Rate' }}
@@ -79,6 +108,15 @@
           </span>
         </div>
         <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/20 transition-colors"
+            :aria-pressed="isSaved"
+            :aria-label="isSaved ? 'Remove from saved trips' : 'Save trip to wishlist'"
+            @click="toggleFavorite(tour.id)"
+          >
+            <Heart class="w-4 h-4" :class="isSaved ? 'fill-coral-400 text-coral-400' : ''" />
+          </button>
           <a
             href="#tour-pricing"
             class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 transition-colors"
@@ -87,7 +125,7 @@
           </a>
           <button
             type="button"
-            class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold shadow transition-colors"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white text-xs font-bold shadow transition-colors"
             @click="openBookingModal(tour)"
           >
             {{ isQuoteOnly ? 'Get Quote' : 'Book Now' }}
@@ -549,7 +587,7 @@
 
 <script setup lang="ts">
 // Gene - Oct 1, 2026: TourDetailView controller dynamic slug resolution, breadcrumbs, and WhatsApp link generation.
-import { computed, watch } from 'vue'
+import { computed, watch, ref } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import {
   ChevronRight,
@@ -573,11 +611,15 @@ import {
   // MessageSquare,
   Mail,
   Phone,
-  AlertTriangle
+  AlertTriangle,
+  // Gene - Dec, 24, 2026: icons for Save Trip and Share Tour actions
+  Heart,
+  Share2
 } from 'lucide-vue-next'
 import { useTours } from '../composables/useTours'
-// Gene - Dec, 24, 2026: connect mobile quick-book strip to BookingModal
+// Gene - Dec, 24, 2026: connect mobile quick-book strip to BookingModal and Save button to wishlist
 import { useBookingModal } from '../composables/useBookingModal'
+import { useFavorites } from '../composables/useFavorites'
 import ImageGallery from '../components/common/ImageGallery.vue'
 import VideoCard from '../components/common/VideoCard.vue'
 import PricingTable from '../components/tours/PricingTable.vue'
@@ -589,6 +631,10 @@ import { applySeo, buildTourSchema } from '../composables/useSeo'
 const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
 const { openBookingModal } = useBookingModal()
+const { isFavorite, toggleFavorite } = useFavorites()
+
+const shareCopied = ref(false)
+let shareTimer: ReturnType<typeof setTimeout> | null = null
 
 const slug = computed(() => {
   const param = route.params.slug
@@ -598,6 +644,30 @@ const slug = computed(() => {
 const tour = computed(() => {
   return getTourBySlug(slug.value)
 })
+
+const isSaved = computed(() => (tour.value ? isFavorite(tour.value.id) : false))
+
+async function shareTourLink() {
+  if (!tour.value || typeof window === 'undefined') return
+  const url = window.location.href
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      await navigator.share({ title: tour.value.title, text: tour.value.tagline, url })
+      return
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url)
+    }
+    shareCopied.value = true
+    if (shareTimer) clearTimeout(shareTimer)
+    shareTimer = setTimeout(() => {
+      shareCopied.value = false
+      shareTimer = null
+    }, 2500)
+  } catch {
+    // Ignore user-cancelled share dialog
+  }
+}
 
 const isQuoteOnly = computed(() => Boolean(tour.value?.quoteOnly) || (tour.value?.priceFrom ?? 0) <= 0)
 

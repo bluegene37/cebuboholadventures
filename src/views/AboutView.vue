@@ -11,8 +11,8 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <ShieldCheck class="w-4 h-4 text-emerald-600" />
         <span>DOT-Accredited · Est. {{ siteConfig.foundedYear }} · {{ siteConfig.legalOperator }}</span>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-        More Than Just Tours. We Are a <span class="text-ocean-600">Family With a Purpose</span>.
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
+        More Than Just Tours. We Are a <span class="text-ocean-600 italic">Family With a Purpose</span>.
       </h1>
       <!-- Gene - Dec, 24, 2026: drop Pastor title from hero intro -->
       <!--
@@ -26,7 +26,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
     </div>
 
     <!-- STATS BAR -->
-    <div class="bg-gradient-to-r from-slate-900 to-ocean-950 text-white rounded-3xl p-6 sm:p-10 shadow-lg grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div class="bg-gradient-to-r from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       <div class="space-y-1">
         <p class="text-3xl sm:text-4xl font-black text-ocean-300">15+ Yrs</p>
         <p class="text-xs sm:text-sm font-semibold text-slate-200">Collective Experience</p>
@@ -416,7 +416,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
     -->
 
     <!-- BOTTOM CTA BANNER -->
-    <section class="bg-ocean-900 text-white rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-5 shadow-xl">
+    <section class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-5 shadow-xl">
       <!-- Gene - Dec, 24, 2026: include all 4 islands in bottom CTA -->
       <!--
       <h2 class="text-2xl sm:text-4xl font-black tracking-tight">

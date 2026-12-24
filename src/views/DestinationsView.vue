@@ -9,7 +9,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
         Visitor Guides &amp; Travel Helps
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 mt-4 tracking-tight">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 mt-4 tracking-tight">
         Popular Destinations &amp; Travel Helps
       </h1>
       <!-- Gene - Dec, 24, 2026: list all 4 islands in destinations subtitle -->
@@ -224,7 +224,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
     </div>
 
     <!-- Customized Request CTA -->
-    <div class="bg-gradient-to-r from-ocean-600 to-sky-700 rounded-3xl p-8 sm:p-12 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+    <div class="bg-gradient-to-r from-ocean-700 via-teal-600 to-jungle-700 rounded-3xl p-8 sm:p-12 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
       <div class="space-y-2 text-center sm:text-left">
         <h3 class="text-2xl sm:text-3xl font-black text-white">Have More Questions?</h3>
         <p class="text-xs sm:text-sm text-ocean-100 max-w-xl">

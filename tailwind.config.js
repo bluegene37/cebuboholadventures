@@ -29,6 +29,8 @@ export default {
         }
       }
       */
+      // Gene - Dec, 24, 2026: lagoon blue, emerald river, sunset coral-rose, warm sand palette, and serif display font
+      /*
       colors: {
         ocean: {
           50: '#f0f9ff',
@@ -55,6 +57,55 @@ export default {
           600: '#ea580c',
           700: '#c2410c',
         }
+      }
+      */
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Playfair Display', 'Georgia', 'serif'],
+      },
+      colors: {
+        ocean: {
+          50: '#ecfeff',
+          100: '#cffafe',
+          200: '#a5f3fc',
+          300: '#67e8f9',
+          400: '#22d3ee',
+          500: '#06b6d4',
+          600: '#0891b2',
+          700: '#0e7490',
+          800: '#155e75',
+          900: '#0c4a5e',
+          950: '#063240',
+        },
+        jungle: {
+          50: '#ecfdf5',
+          100: '#d1fae5',
+          200: '#a7f3d0',
+          300: '#6ee7b7',
+          400: '#34d399',
+          500: '#10b981',
+          600: '#059669',
+          700: '#047857',
+          800: '#065f46',
+          900: '#064e3b',
+          950: '#022c22',
+        },
+        coral: {
+          50: '#fff1f0',
+          100: '#ffe1de',
+          200: '#ffc4be',
+          300: '#ffa096',
+          400: '#fb7b6e',
+          500: '#f26257',
+          600: '#df4a40',
+          700: '#bd362e',
+        },
+        sand: {
+          50: '#fbfaf7',
+          100: '#f5f1e8',
+          200: '#ebe4d6',
+          300: '#dcd2be',
+        },
       }
     },
   },

@@ -91,7 +91,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
     <!-- Active Calculation Summary Banner or Quote Request Banner -->
     <div
       v-if="isQuoteOnly"
-      class="bg-gradient-to-br from-slate-900 to-ocean-950 text-white rounded-2xl p-5 shadow-lg space-y-4"
+      class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-2xl p-5 shadow-lg space-y-4"
     >
       <div class="space-y-2">
         <span class="px-2.5 py-0.5 rounded-md bg-teal-500/20 text-teal-200 text-xs font-bold border border-teal-400/30 inline-block">
@@ -109,7 +109,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
 
       <button
         type="button"
-        class="w-full py-3.5 px-5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-95 text-white font-bold text-sm shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
         @click="handleBookTier"
       >
         <span>Request Quote for {{ guestCount }} {{ guestCount === 1 ? 'Guest' : 'Guests' }}</span>
@@ -123,7 +123,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
 
     <div
       v-else-if="activeTier"
-      class="bg-gradient-to-br from-slate-900 to-ocean-950 text-white rounded-2xl p-5 shadow-lg space-y-4"
+      class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-2xl p-5 shadow-lg space-y-4"
     >
       <div class="space-y-1">
         <div class="flex items-center flex-wrap gap-2">
@@ -152,7 +152,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
 
       <button
         type="button"
-        class="w-full py-3.5 px-5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-95 text-white font-bold text-sm shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
         @click="handleBookTier"
       >
         <span>Book for {{ guestCount }} {{ guestCount === 1 ? 'Guest' : 'Guests' }}</span>
@@ -180,7 +180,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
               v-for="(tier, idx) in activeTiers"
               :key="tier.pax"
               class="cursor-pointer transition-colors"
-              :class="selectedTierIndex === idx ? 'bg-ocean-50 font-bold text-ocean-900' : 'hover:bg-slate-50 text-slate-700'"
+              :class="selectedTierIndex === idx ? 'bg-ocean-50/90 font-bold text-ocean-950' : 'hover:bg-sand-50 text-slate-700'"
               @click="selectTier(idx)"
             >
               <td class="py-2.5 px-3 flex items-center gap-2">

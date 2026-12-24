@@ -18,11 +18,12 @@
     aria-label="Contact and social information"
   >
   -->
+  <!-- Gene - Dec, 24, 2026: lagoon-to-emerald solid top bar gradient -->
   <div
     class="hidden md:block transition-all duration-300"
     :class="isTransparent
-      ? 'bg-slate-950/20 text-white border-b border-white/15 backdrop-blur-[2px] [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]'
-      : 'bg-ocean-950 text-slate-200 border-b border-ocean-900/80'"
+      ? 'bg-ocean-950/25 text-white border-b border-white/15 backdrop-blur-[2px] [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]'
+      : 'bg-gradient-to-r from-ocean-950 via-ocean-900 to-jungle-950 text-slate-100 border-b border-ocean-800/60'"
     aria-label="Contact information"
   >
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-10 flex items-center justify-between gap-4 text-xs">
@@ -151,13 +152,14 @@
   <!--
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-200">
   -->
+  <!-- Gene - Dec, 24, 2026: use solid color transitions so scrolled header never flashes transparent -->
   <header
-    class="transition-all duration-300"
+    class="transition-colors duration-200"
     :class="[
       !isHomeRoute ? 'sticky top-0 z-40' : '',
       isTransparent
-        ? 'bg-gradient-to-b from-slate-950/35 to-transparent border-b border-white/10 shadow-none'
-        : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-md'
+        ? 'bg-ocean-950/25 border-b border-white/10 shadow-none'
+        : 'bg-white/[0.98] backdrop-blur-md border-b border-ocean-100 shadow-md'
     ]"
   >
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
@@ -415,10 +417,31 @@
           </a>
           -->
 
-          <!-- Book Now Primary Action Button -->
+          <!-- Gene - Dec, 24, 2026: Saved Trips heart button with badge on desktop -->
           <button
             type="button"
-            class="inline-flex items-center gap-2 bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white px-4 xl:px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 whitespace-nowrap shrink-0"
+            class="relative inline-flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+            :class="isTransparent
+              ? 'bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-sm'
+              : 'bg-sand-100 hover:bg-coral-50 text-ocean-900 hover:text-coral-600 border border-sand-200'"
+            aria-label="Open saved tours wishlist"
+            @click="openFavoritesDrawer"
+          >
+            <Heart class="w-4 h-4" :class="favoriteCount > 0 ? 'fill-coral-500 text-coral-500' : ''" />
+            <span
+              v-if="favoriteCount > 0"
+              class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-coral-500 text-white text-[10px] font-bold flex items-center justify-center shadow-sm tabular-nums"
+            >
+              {{ favoriteCount }}
+            </span>
+          </button>
+
+          <!-- Book Now Primary Action Button -->
+          <!-- Gene - Dec, 24, 2026: sunset coral-rose gradient CTA -->
+          <!-- <button type="button" class="inline-flex items-center gap-2 bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white px-4 xl:px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 whitespace-nowrap shrink-0" @click="openBookingModal()"> -->
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white px-4 xl:px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm sunset-btn-glow transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 whitespace-nowrap shrink-0"
             @click="openBookingModal()"
           >
             <Calendar class="w-4 h-4 shrink-0" />
@@ -426,8 +449,23 @@
           </button>
         </div>
 
-        <!-- Mobile Hamburger Toggle -->
-        <div class="flex items-center gap-2 md:hidden">
+        <!-- Mobile Saved Trips & Hamburger Toggle -->
+        <div class="flex items-center gap-1.5 md:hidden">
+          <button
+            type="button"
+            class="relative p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-coral-400 transition-colors"
+            :class="isTransparent ? 'text-white hover:bg-white/15' : 'text-ocean-900 hover:bg-coral-50 hover:text-coral-600'"
+            aria-label="Open saved tours wishlist"
+            @click="openFavoritesDrawer"
+          >
+            <Heart class="w-5 h-5" :class="favoriteCount > 0 ? 'fill-coral-500 text-coral-500' : ''" />
+            <span
+              v-if="favoriteCount > 0"
+              class="absolute top-1 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-coral-500 text-white text-[9px] font-bold flex items-center justify-center shadow-sm tabular-nums"
+            >
+              {{ favoriteCount }}
+            </span>
+          </button>
           <button
             type="button"
             class="p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-colors"
@@ -495,7 +533,7 @@
           <!-- Mobile Book Now CTA -->
           <button
             type="button"
-            class="w-full flex items-center justify-center gap-2 bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white py-3 px-4 rounded-xl font-bold text-base shadow-sm active:scale-[0.99] transition-all"
+            class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white py-3 px-4 rounded-xl font-bold text-base shadow-sm active:scale-[0.99] transition-all"
             @click="handleMobileBookNow"
           >
             <Calendar class="w-5 h-5" />
@@ -608,9 +646,10 @@ import {
   Users,
   // Gene - Dec, 24, 2026: icon for interactive Maps menu link
   Map as MapIcon,
-  // Gene - Dec, 24, 2026: icons for top contact bar (WhatsApp hidden for now)
+  // Gene - Dec, 24, 2026: icons for top contact bar and Saved Trips wishlist
   Mail,
-  Clock
+  Clock,
+  Heart
   // MessageSquare
   // Gene - Dec, 24, 2026: unused after removing partner social links
   // Facebook,
@@ -619,10 +658,13 @@ import {
   // Youtube
 } from 'lucide-vue-next'
 import { useBookingModal } from '../../composables/useBookingModal'
+// Gene - Dec, 24, 2026: connect navbar heart button to Saved Trips drawer
+import { useFavorites } from '../../composables/useFavorites'
 // Gene - Dec, 24, 2026: import shared siteConfig for hotline display
 import { siteConfig } from '../../data/siteConfig'
 
 const { openBookingModal } = useBookingModal()
+const { favoriteCount, openFavoritesDrawer } = useFavorites()
 
 // Gene - Dec, 24, 2026: hide WhatsApp shortcut in top bar for now
 // const whatsappUrl = siteConfig.buildWhatsAppUrl(

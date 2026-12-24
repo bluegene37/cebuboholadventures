@@ -6,7 +6,7 @@
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1 rounded-full border border-ocean-100">
         Direct Local Assistance
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
         Contact & Trip Planning
       </h1>
       <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
@@ -545,7 +545,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Mission</span>
           <p class="text-sm text-slate-700 leading-relaxed">{{ siteConfig.mission }}</p>
         </div>
-        <div class="bg-ocean-900 text-white rounded-3xl p-6 shadow-sm flex-1 space-y-2">
+        <div class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-3xl p-6 shadow-sm flex-1 space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-300">Vision</span>
           <p class="text-sm text-ocean-50 leading-relaxed">{{ siteConfig.vision }}</p>
         </div>

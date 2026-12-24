@@ -11,7 +11,9 @@
 -->
 
 <template>
-  <div class="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-ocean-500 selection:text-white">
+  <!-- Gene - Dec, 24, 2026: warm pearl-sand shell and lazy-mounted Saved Trips drawer -->
+  <!-- <div class="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-ocean-500 selection:text-white"> -->
+  <div class="min-h-screen flex flex-col bg-sand-50 text-slate-900 font-sans antialiased selection:bg-ocean-500 selection:text-white">
     <!-- Gene - Dec, 24, 2026: skip link for keyboard users and lazy-mount BookingModal on first open -->
     <a
       href="#main-content"
@@ -36,6 +38,9 @@
     <!-- <BookingModal /> -->
     <BookingModal v-if="hasOpenedModal" />
 
+    <!-- Saved Trips Wishlist Drawer -->
+    <FavoritesDrawer v-if="hasOpenedFavorites" />
+
     <!-- Floating phone/email buttons (desktop) and Quick Action Bar (mobile) -->
     <FloatingContact />
   </div>
@@ -55,14 +60,25 @@ import Navbar from './components/layout/Navbar.vue'
 import Footer from './components/layout/Footer.vue'
 import FloatingContact from './components/layout/FloatingContact.vue'
 import { useBookingModal } from './composables/useBookingModal'
+// Gene - Dec, 24, 2026: lazy-load Saved Trips drawer on first open
+import { useFavorites } from './composables/useFavorites'
 
 const BookingModal = defineAsyncComponent(() => import('./components/common/BookingModal.vue'))
+const FavoritesDrawer = defineAsyncComponent(() => import('./components/common/FavoritesDrawer.vue'))
 const { isModalOpen } = useBookingModal()
+const { isFavoritesOpen } = useFavorites()
 const hasOpenedModal = ref(false)
+const hasOpenedFavorites = ref(false)
 
 watch(isModalOpen, (open) => {
   if (open) {
     hasOpenedModal.value = true
+  }
+})
+
+watch(isFavoritesOpen, (open) => {
+  if (open) {
+    hasOpenedFavorites.value = true
   }
 })
 </script>

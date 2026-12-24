@@ -4,8 +4,8 @@
   "description": "DOT-accredited private day tours and multi-day packages across Cebu, Bohol, Negros, and Siquijor.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#082f49",
+  "background_color": "#fbfaf7",
+  "theme_color": "#063240",
   "icons": [
     {
       "src": "/images/logo.png",

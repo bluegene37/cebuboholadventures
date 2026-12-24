@@ -3,12 +3,14 @@
 Previous Footer.vue replaced to swap out placeholder phone/email/DOT license numbers for authentic WordPress details.
 -->
 <template>
-  <footer class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800" aria-labelledby="footer-heading">
+  <!-- Gene - Dec, 24, 2026: deep lagoon-to-emerald twilight footer -->
+  <!-- <footer class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800" aria-labelledby="footer-heading"> -->
+  <footer class="bg-gradient-to-br from-ocean-950 via-[#083847] to-jungle-950 text-ocean-100/85 pt-16 pb-12 border-t border-ocean-900/70" aria-labelledby="footer-heading">
     <h2 id="footer-heading" class="sr-only">Footer</h2>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- 4-Column Grid on Desktop, 1-Column on Mobile -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-white/10">
         <!-- Column 1: Brand Overview & Social Links -->
         <div class="flex flex-col gap-4">
           <!-- Gene - Dec, 24, 2026: show the refined horizontal logo on a clean light badge for dark-footer contrast -->
@@ -62,7 +64,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
 
           <div class="mt-1 space-y-2.5">
             <!-- Gene - Dec, 24, 2026: show legal operator and DOT accreditation from legitimacy corner -->
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-800/80 border border-slate-700/60">
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">
               <ShieldCheck class="w-5 h-5 text-jungle-400 shrink-0 mt-0.5" />
               <div class="text-xs">
                 <span class="font-bold text-white block">DOT-Accredited · {{ siteConfig.legalOperator }}</span>
