@@ -93,7 +93,9 @@ export const teamMembers: TeamMember[] = [
     id: 'pastor-gene',
     name: 'Pastor Gene',
     role: 'Computer Programmer & Website Founder',
-    bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
+    // Gene - Dec, 24, 2026: rebrand founder bio to Genexis Travel
+    // bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
+    bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Genexis Travel.',
     image: '/images/team/gene.jpg'
   }
   */
@@ -102,7 +104,9 @@ export const teamMembers: TeamMember[] = [
     id: 'gene',
     name: 'Gene',
     role: 'Computer Programmer & Website Founder',
-    bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
+    // Gene - Dec, 24, 2026: rebrand founder bio to Genexis Travel
+    // bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
+    bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Genexis Travel.',
     // Gene - Dec, 24, 2026: add specialty tags to match all team cards
     highlights: ['Web Founder', 'Full-Stack Dev', 'Booking Flow', 'Site Systems'],
     image: '/images/team/gene.jpg',

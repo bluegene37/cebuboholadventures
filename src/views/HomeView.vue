@@ -658,7 +658,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             <!-- Gene - Dec, 24, 2026: hide email CTA if env email is unset -->
             <a
               v-if="siteConfig.email"
-              :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+              :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
               class="px-6 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
             >
               <Mail class="w-5 h-5" />

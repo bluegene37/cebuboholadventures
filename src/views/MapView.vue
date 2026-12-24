@@ -2311,7 +2311,9 @@ watch(searchQuery, () => {
 
 onMounted(async () => {
   applySeo({
-    title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
+    // Gene - Dec, 24, 2026: rebrand /maps SEO title to Genexis Travel
+    // title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
+    title: 'Interactive Island Map | Genexis Travel',
     // Gene - Dec, 24, 2026: mention arrival airports, seaports/RoRo, and hotels in /maps description
     description:
       'Explore 24 pinned spots, 4 arrival airports, 8 seaports and RoRo terminals, and 12 well-known hotels connecting Cebu, Bohol, Negros, and Siquijor.',

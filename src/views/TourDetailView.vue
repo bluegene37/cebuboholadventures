@@ -363,7 +363,9 @@
                   <Camera class="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 class="text-xs font-bold text-slate-900">GoPro / Waterproof Case</h3>
+                  <!-- Gene - Dec, 25, 2026: soften GoPro packing label to generic action camera -->
+                  <!-- <h3 class="text-xs font-bold text-slate-900">GoPro / Waterproof Case</h3> -->
+                  <h3 class="text-xs font-bold text-slate-900">Action Camera / Waterproof Case</h3>
                   <p class="text-[11px] text-slate-500 mt-0.5">Our guides are happy to take photos and videos for you!</p>
                 </div>
               </div>
@@ -677,7 +679,9 @@ watch(
     // Gene - Dec, 24, 2026: emit noindex for unknown tour slugs to avoid soft 404s
     if (!activeTour) {
       applySeo({
-        title: 'Tour Package Not Found | Cebu Bohol Adventure',
+        // Gene - Dec, 24, 2026: rebrand missing tour title to Genexis Travel
+        // title: 'Tour Package Not Found | Cebu Bohol Adventure',
+        title: 'Tour Package Not Found | Genexis Travel',
         description:
           'The requested tour package could not be found. Browse our private tours in Cebu, Bohol, Negros, and Siquijor.',
         canonicalPath: route.path,
@@ -803,7 +807,7 @@ const emailInquiryUrl = computed(() => {
   const code = tour.value?.code ? `${tour.value.code} - ` : ''
   return siteConfig.buildMailtoUrl(
     `Tour Inquiry: ${code}${title}`,
-    `Hello Cebu Bohol Adventure! I would like to inquire about the "${code}${title}" package.`
+    `Hello Genexis Travel! I would like to inquire about the "${code}${title}" package.`
   )
 })
 </script>

@@ -2,12 +2,17 @@
 import { ref, computed } from 'vue'
 import { tourPackages, type TourPackage } from '../data/tours'
 
-const STORAGE_KEY = 'cba_saved_tours_v1'
+// Gene - Dec, 24, 2026: migrate saved tours to genexistravel key with fallback read from old cba key
+// const STORAGE_KEY = 'cba_saved_tours_v1'
+const STORAGE_KEY = 'genexistravel_saved_tours_v1'
+const LEGACY_STORAGE_KEY = 'cba_saved_tours_v1'
 
 function loadSavedIds(): string[] {
   if (typeof window === 'undefined') return []
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY)
     if (!raw) return []
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []

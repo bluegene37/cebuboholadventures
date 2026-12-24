@@ -109,9 +109,9 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         </div>
 
         <a
-          :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+          :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
           class="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white shadow-lg sunset-btn-glow transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-coral-400/40"
-          aria-label="Email Cebu Bohol Adventure"
+          aria-label="Email Genexis Travel"
         >
           <Mail class="w-6 h-6" />
         </a>

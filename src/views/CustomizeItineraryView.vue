@@ -764,7 +764,7 @@ async function handleEmailSubmit() {
 
 const customRequestText = computed(() => {
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
-  return `Hello Cebu Bohol Adventure! I would like to request a Custom Itinerary quote:
+  return `Hello Genexis Travel! I would like to request a Custom Itinerary quote:
 - Lead Guest: ${leadName.value || 'Inquirer'}
 - Phone: ${contactPhone.value || 'N/A'}
 - Email: ${contactEmail.value || 'N/A'}

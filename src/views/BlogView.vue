@@ -431,7 +431,9 @@ watch(
       })
     } else if (route.name === 'blog') {
       applySeo({
-        title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
+        // Gene - Dec, 24, 2026: rebrand /blog SEO title to Genexis Travel
+        // title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
+        title: 'Blog, News & Guests Corner | Genexis Travel',
         description: 'Travel guides, stories, and tips covering Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
         canonicalPath: '/blog'
       })

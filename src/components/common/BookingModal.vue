@@ -723,7 +723,9 @@ async function handleEmailInquiry() {
     : (customSubject.value || 'General Inquiry')
   const subject = `Booking Inquiry: ${tourTitle} (${refCode})`
   const plainBody = [
-    'Hello Cebu Bohol Adventure!',
+    // Gene - Dec, 24, 2026: rebrand inquiry greeting to Genexis Travel
+    // 'Hello Cebu Bohol Adventure!',
+    'Hello Genexis Travel!',
     `Reference ID: ${refCode}`,
     `Tour / Service: ${tourTitle}`,
     `Name: ${form.name}`,

@@ -98,9 +98,17 @@ describe('SEO Helpers & Static Files', () => {
     expect(existsSync('vercel.json')).toBe(true)
     expect(existsSync('scripts/prerender-seo.mjs')).toBe(true)
 
+    // Gene - Dec, 24, 2026: verify Genexis Travel brand, default URL, and zero old domain links
     const manifest = JSON.parse(readFileSync('public/site.webmanifest', 'utf-8'))
-    expect(manifest.name).toBe('Cebu Bohol Adventure')
+    expect(manifest.name).toBe('Genexis Travel')
+    expect(manifest.short_name).toBe('Genexis Travel')
     expect(manifest.icons[0].src).toBe('/images/logo.png')
+
+    const activeHtml = readFileSync('index.html', 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
+    expect(activeHtml).toContain('<title>Genexis Travel')
+    expect(activeHtml).toContain(SITE_URL)
+    expect(activeHtml).not.toContain('cebuboholadventure.com')
+    expect(activeHtml).not.toContain('Cebu Bohol Adventure')
 
     const vercel = JSON.parse(readFileSync('vercel.json', 'utf-8'))
     expect(vercel.cleanUrls).toBe(true)
@@ -113,10 +121,12 @@ describe('SEO Helpers & Static Files', () => {
 
     const robots = readFileSync('public/robots.txt', 'utf-8')
     expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
+    expect(robots).not.toContain('cebuboholadventure.com')
 
     const sitemap = readFileSync('public/sitemap.xml', 'utf-8')
     // Gene - Dec, 24, 2026: verify hidden /payment URL is excluded and /maps is included
     const activeSitemap = sitemap.replace(/<!--[\s\S]*?-->/g, '')
+    expect(activeSitemap).not.toContain('cebuboholadventure.com')
     expect(activeSitemap).not.toContain(`${SITE_URL}/payment`)
     expect(activeSitemap).toContain(`${SITE_URL}/maps`)
     for (const hiddenSlug of [

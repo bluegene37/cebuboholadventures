@@ -73,7 +73,7 @@
         <!-- Gene - Dec, 24, 2026: hide direct email link if env email is unset -->
         <a
           v-if="siteConfig.email"
-          :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+          :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
           :title="`Email ${siteConfig.inquiryEmailDisplay}`"
           class="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
         >
@@ -163,43 +163,33 @@
     ]"
   >
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-      <div class="flex items-center justify-between gap-4 xl:gap-6 h-20">
+      <div class="flex items-center justify-between gap-2 sm:gap-4 xl:gap-6 h-20">
         <!-- Brand Logo & Name -->
         <RouterLink
           to="/"
-          class="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500 rounded-xl py-1"
-          aria-label="Cebu Bohol Adventure Home"
+          class="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500 rounded-xl py-1"
+          aria-label="Genexis Travel Home"
           @click="closeMobileMenu"
         >
-          <!-- Gene - Dec, 24, 2026: restore original palm-tree logo + Est. 2016 wordmark to match tab icon -->
-          <!--
-          <img
-            src="/images/cba-logo-horizontal.png"
-            alt="Cebu Bohol Adventure"
-            width="720"
-            height="249"
-            class="h-11 sm:h-12 lg:h-[52px] w-auto shrink-0 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-          -->
+          <!-- Gene - Dec, 24, 2026: rebrand navbar wordmark and alt text to Genexis Travel -->
           <div class="relative flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <!-- Gene - Dec, 24, 2026: explicit dimensions prevent navbar logo layout shift -->
-            <!-- <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" /> -->
-            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" width="44" height="44" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" />
+            <!-- <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" width="44" height="44" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" /> -->
+            <img src="/images/logo.png" alt="Genexis Travel Logo" width="44" height="44" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 object-contain drop-shadow-sm" />
           </div>
           <div class="flex flex-col whitespace-nowrap">
             <span
               class="text-base sm:text-lg font-extrabold tracking-tight leading-none transition-colors"
               :class="isTransparent ? 'text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]' : 'text-slate-900 group-hover:text-ocean-600'"
             >
-              Cebu Bohol <span :class="isTransparent ? 'text-ocean-300' : 'text-ocean-600'">Adventure</span>
+              Genexis <span :class="isTransparent ? 'text-ocean-300' : 'text-ocean-600'">Travel</span>
             </span>
             <span
-              class="text-[10px] font-bold tracking-widest uppercase mt-1 flex items-center gap-1.5 transition-colors"
+              class="text-[9.5px] sm:text-[10px] font-bold tracking-wider sm:tracking-widest uppercase mt-1 flex items-center gap-1 sm:gap-1.5 transition-colors"
               :class="isTransparent ? 'text-white/85' : 'text-slate-500'"
             >
               <span>Est. {{ siteConfig.foundedYear }}</span>
               <span class="w-1 h-1 rounded-full" :class="isTransparent ? 'bg-ocean-300' : 'bg-ocean-400'"></span>
-              <span :class="isTransparent ? 'text-ocean-200' : 'text-ocean-700'">Private Tours</span>
+              <span :class="isTransparent ? 'text-ocean-200' : 'text-ocean-700'"><span class="hidden sm:inline">Visayas </span>Private Tours</span>
             </span>
           </div>
           <!-- Gene - Dec, 24, 2026: previous icon + HTML wordmark kept commented out below -->
@@ -564,7 +554,7 @@
 
           <a
             v-if="siteConfig.email"
-            :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+            :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
             class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
             @click="closeMobileMenu"
           >

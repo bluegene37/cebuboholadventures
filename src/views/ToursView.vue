@@ -240,7 +240,9 @@ function syncRouteQueries() {
 onMounted(() => {
   syncRouteQueries()
   applySeo({
-    title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
+    // Gene - Dec, 24, 2026: rebrand /tours SEO title to Genexis Travel
+    // title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
+    title: 'Rates & Tour Packages (2026) | Genexis Travel',
     description:
       `Browse ${tourPackages.length} private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.`,
     canonicalPath: '/tours',

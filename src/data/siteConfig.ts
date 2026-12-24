@@ -201,14 +201,16 @@ export function resolvePhoneConfig(env?: {
 
 const inquiryEmailConfig = resolveInquiryEmailConfig(import.meta.env)
 const phoneConfig = resolvePhoneConfig(import.meta.env)
-// Gene - Dec, 24, 2026: allow overriding site URL at build time when deploying to a new domain
-const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://cebuboholadventure.com')
+// Gene - Dec, 24, 2026: default canonical URL to travel.genexis.dev with VITE_SITE_URL override
+// const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://cebuboholadventure.com')
+const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://travel.genexis.dev')
   .trim()
   .replace(/\/+$/, '')
 
-// Gene - Dec, 24, 2026: updated live site contacts, operator permits, and referral helpers for Pastor Gene
+// Gene - Dec, 24, 2026: rebrand siteConfig to Genexis Travel while keeping DOT legal operator intact
 export const siteConfig = {
-  brandName: 'Cebu Bohol Adventure',
+  // brandName: 'Cebu Bohol Adventure',
+  brandName: 'Genexis Travel',
   legalOperator: 'E.S. Happy Tours and Transport Services',
   // siteUrl: 'https://cebuboholadventure.com',
   siteUrl: resolvedSiteUrl,
@@ -342,7 +344,8 @@ export const siteConfig = {
       accountType: 'Savings Account'
     },
     gcash: {
-      accountName: 'Rosalie F. / Cebu Bohol Adventure',
+      // accountName: 'Rosalie F. / Cebu Bohol Adventure',
+      accountName: 'Rosalie F. / Genexis Travel',
       mobileDisplay: phoneConfig.primaryPhone,
       mobileRaw: phoneConfig.primaryDigits
     },
@@ -387,7 +390,8 @@ export const siteConfig = {
     body?: string,
     overrides?: { to?: string; cc?: string }
   ): string {
-    const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
+    // const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
+    const defaultBody = 'Hello Genexis Travel,\n\nI would like to inquire about a tour package.'
     const to = (overrides?.to ?? this.inquiryEmailTo).trim()
     if (!to) return ''
     const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()
@@ -404,7 +408,8 @@ export const siteConfig = {
     body?: string,
     overrides?: { to?: string; cc?: string }
   ): string {
-    const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
+    // const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
+    const defaultBody = 'Hello Genexis Travel,\n\nI would like to inquire about a tour package.'
     const to = (overrides?.to ?? this.inquiryEmailTo).trim()
     if (!to) return ''
     const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()

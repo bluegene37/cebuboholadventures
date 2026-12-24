@@ -62,7 +62,9 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
           Built as a Bridge Between Travelers &amp; Local Families
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Cebu Bohol Adventure began in {{ siteConfig.foundedYear }} from a simple conversation between Ely, a tour operator and car rental owner ({{ siteConfig.legalOperator }}) who knew every road and waterfall in Cebu and Bohol, and Rose, a tourist police officer whose heart was to protect and guide every visitor. They wanted to bridge two needs: helping travelers avoid scams and confusing routes, and giving honest local drivers, guides, and boatmen steady work.
+          <!-- Gene - Dec, 24, 2026: rebrand About story to Genexis Travel partnered with E.S. Happy Tours -->
+          <!-- Cebu Bohol Adventure began in {{ siteConfig.foundedYear }} ... -->
+          Genexis Travel began in {{ siteConfig.foundedYear }} (formerly Cebu Bohol Adventure, operated with {{ siteConfig.legalOperator }}) from a simple conversation between Ely, a tour operator and car rental owner who knew every road and waterfall in Cebu and Bohol, and Rose, a tourist police officer whose heart was to protect and guide every visitor. They wanted to bridge two needs: helping travelers avoid scams and confusing routes, and giving honest local drivers, guides, and boatmen steady work.
         </p>
         <!-- Gene - Dec, 24, 2026: include Negros in local family impact line -->
         <!--
@@ -77,7 +79,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         </p>
         -->
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          That bridge became complete when they met Gene, a computer programmer who offered his service for free to build Cebu Bohol Adventure online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, Negros, and Siquijor.
+          That bridge became complete when they met Gene, a computer programmer who offered his service to build Genexis Travel online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, Negros, and Siquijor.
         </p>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">

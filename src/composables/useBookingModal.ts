@@ -204,7 +204,9 @@ export function useBookingModal() {
     const tourTitle = formatTourLabel()
 
     const messageLines = [
-      'Hello Cebu Bohol Adventure!',
+      // Gene - Dec, 24, 2026: rebrand inquiry greeting to Genexis Travel
+      // 'Hello Cebu Bohol Adventure!',
+      'Hello Genexis Travel!',
       ...(refNumber ? [`Reference ID: ${refNumber}`] : []),
       `Tour / Service: ${tourTitle}`,
       `Name: ${form.name}`,

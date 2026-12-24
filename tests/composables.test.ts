@@ -1,5 +1,6 @@
 // Gene - Oct 1, 2026: Unit tests for useTours and useBookingModal composables.
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { useTours } from '../src/composables/useTours'
 import { useBookingModal } from '../src/composables/useBookingModal'
 // Gene - Dec, 24, 2026: test Saved Trips wishlist composable
@@ -193,6 +194,10 @@ describe('Composables Test', () => {
     expect(isFavoritesOpen.value).toBe(true)
     closeFavoritesDrawer()
     expect(isFavoritesOpen.value).toBe(false)
+
+    // Gene - Dec, 24, 2026: check useFavorites storage key uses genexistravel_saved_tours_v1
+    const favSource = readFileSync('src/composables/useFavorites.ts', 'utf-8')
+    expect(favSource).toContain("const STORAGE_KEY = 'genexistravel_saved_tours_v1'")
 
     clearFavorites()
   })

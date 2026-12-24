@@ -18,6 +18,7 @@ const bundled = await build({
       export { mapSpots, mapHotels, mapPorts } from './src/data/mapSpots.ts'
       export { siteConfig } from './src/data/siteConfig.ts'
       export {
+        SITE_URL,
         buildCanonicalUrl,
         toAbsoluteUrl,
         buildBreadcrumbSchema,
@@ -51,6 +52,7 @@ const {
   mapHotels,
   mapPorts,
   siteConfig,
+  SITE_URL,
   buildCanonicalUrl,
   toAbsoluteUrl,
   buildBreadcrumbSchema,
@@ -94,7 +96,7 @@ function renderPage({
   const absImage = toAbsoluteUrl(image || '/images/slider/slide-1-welcome.jpg')
   const alt = imageAlt || title
 
-  let html = template
+  let html = template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL)
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
   html = replaceMeta(html, 'name', 'description', description)
   html = html.replace(
@@ -142,18 +144,19 @@ function writeRoute(routePath, html) {
 
 let count = 0
 
-// Homepage <noscript> summary (keeps existing base JSON-LD and meta tags intact)
+// Gene - Dec, 24, 2026: rewrite default origin so VITE_SITE_URL updates homepage canonicals and JSON-LD too
+const baseTemplate = template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL)
 const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>DOT-accredited private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav></main>`
 writeRoute(
   '/',
-  template.replace('<div id="app"></div>', `<div id="app"></div>\n    <noscript>${homeNoscript}</noscript>`)
+  baseTemplate.replace('<div id="app"></div>', `<div id="app"></div>\n    <noscript>${homeNoscript}</noscript>`)
 )
 count++
 
 const staticPages = [
   {
     path: '/tours',
-    title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
+    title: `Rates & Tour Packages (2026) | ${siteConfig.brandName}`,
     description:
       `Browse ${tourPackages.length} private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.`,
     schema: buildTourListSchema(tourPackages),
@@ -163,7 +166,7 @@ const staticPages = [
   },
   {
     path: '/customize-itinerary',
-    title: 'Customize Itinerary | Cebu Bohol Adventure',
+    title: `Customize Itinerary | ${siteConfig.brandName}`,
     description:
       'Build a custom private tour across Cebu, Bohol, Negros, and Siquijor. Send your dates, group size, and desired stops for a tailored quote.',
     schema: {
@@ -180,7 +183,7 @@ const staticPages = [
   },
   {
     path: '/destinations',
-    title: 'Travel Helps & Popular Destinations | Cebu Bohol Adventure',
+    title: `Travel Helps & Popular Destinations | ${siteConfig.brandName}`,
     description:
       'Explore top destinations across Cebu, Bohol, Negros, and Siquijor including Paliton Beach, Cambugahay Falls, Oslob, Kawasan, and Chocolate Hills.',
     schema: {
@@ -197,7 +200,7 @@ const staticPages = [
   },
   {
     path: '/maps',
-    title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
+    title: `Interactive Island Map | ${siteConfig.brandName}`,
     // Gene - Dec, 24, 2026: include seaports and RoRo terminals in static /maps snapshot
     description:
       `Explore 24 pinned spots, 4 arrival airports, ${mapPorts.length} seaports and RoRo terminals, and ${mapHotels.length} well-known hotels connecting Cebu, Bohol, Negros, and Siquijor.`,
@@ -212,7 +215,7 @@ const staticPages = [
   },
   {
     path: '/about',
-    title: 'About Us & Permits | Cebu Bohol Adventure',
+    title: `About Us & Permits | ${siteConfig.brandName}`,
     description:
       'Started in 2016 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
     schema: {
@@ -228,9 +231,9 @@ const staticPages = [
   },
   {
     path: '/contact',
-    title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
+    title: `Contact, Bookings & FAQ | ${siteConfig.brandName}`,
     description:
-      'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+      `Call or email ${siteConfig.brandName} in Lapu-Lapu City. Send your travel date, pickup point, and group size.`,
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -241,11 +244,11 @@ const staticPages = [
       ]
     },
     noscriptHtml:
-      '<main><h1>Contact &amp; Trip Planning</h1><p>Reach Cebu Bohol Adventure in Lapu-Lapu City for private tour quotes, pickup timing, and custom itineraries.</p></main>'
+      `<main><h1>Contact &amp; Trip Planning</h1><p>Reach ${escapeHtml(siteConfig.brandName)} in Lapu-Lapu City for private tour quotes, pickup timing, and custom itineraries.</p></main>`
   },
   {
     path: '/blog',
-    title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
+    title: `Blog, News & Guests Corner | ${siteConfig.brandName}`,
     description:
       'Travel stories, guides, and tips for Cebu, Bohol, Negros, and Siquijor including Oslob whale sharks, Sumilon Island, Dumaguete, Sipalay, and Simala Shrine.',
     schema: {
@@ -319,3 +322,31 @@ for (const post of blogPosts) {
 }
 
 console.log(`prerender-seo: generated ${count} HTML route files in dist/`)
+
+// Gene - Dec, 24, 2026: write dist/robots.txt and dist/sitemap.xml from active SITE_URL and routes
+const lastmod = '2026-12-24'
+const sitemapEntries = [
+  { loc: '/', changefreq: 'weekly', priority: '1.0' },
+  { loc: '/tours', changefreq: 'weekly', priority: '0.9' },
+  { loc: '/customize-itinerary', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/destinations', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/maps', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/about', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/contact', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/blog', changefreq: 'weekly', priority: '0.8' },
+  ...tourPackages.map(t => ({ loc: `/tours/${t.slug}`, changefreq: 'weekly', priority: '0.8' })),
+  ...blogPosts.map(p => ({ loc: `/blog/${p.slug}`, changefreq: 'monthly', priority: '0.6' }))
+]
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries
+  .map(
+    e =>
+      `  <url><loc>${escapeHtml(buildCanonicalUrl(e.loc))}</loc><lastmod>${lastmod}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`
+  )
+  .join('\n')}\n</urlset>\n`
+writeFileSync(join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
+writeFileSync(
+  join(distDir, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+  'utf-8'
+)
+console.log(`prerender-seo: generated dist/sitemap.xml (${sitemapEntries.length} URLs) and dist/robots.txt`)

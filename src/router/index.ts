@@ -130,7 +130,8 @@ export const routes: RouteRecordRaw[] = [
       // Gene - Dec, 24, 2026: update home metadata to cover all 4 islands
       // title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol & Siquijor',
       // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, and Siquijor. Whale sharks, Kawasan canyoneering, Moalboal, Chocolate Hills, and custom itineraries.',
-      title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol, Negros & Siquijor',
+      // Gene - Dec, 24, 2026: rebrand route titles and descriptions to Genexis Travel
+      title: 'Genexis Travel | Private Tours in Cebu, Bohol, Negros & Siquijor',
       // Gene - Dec, 24, 2026: reflect Dumaguete and Sipalay coverage for Negros
       // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Manjuyod Sand Bar, Apo Island, and Paliton Beach.',
       description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Dumaguete, Sipalay, and Paliton Beach.',
@@ -147,7 +148,7 @@ export const routes: RouteRecordRaw[] = [
       // description: 'Browse 22 private Cebu and Bohol tour packages from 1 day to 4D3N with updated 2026 per-person group rates, hotel pickup, and optional add-ons.',
       // Gene - Dec, 24, 2026: reflect 21 active packages after hiding 5 old 2021 classic tours
       // description: 'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
-      title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
+      title: 'Rates & Tour Packages (2026) | Genexis Travel',
       description: 'Browse 21 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
       canonicalPath: '/tours'
     }
@@ -158,8 +159,8 @@ export const routes: RouteRecordRaw[] = [
     component: TourDetailView,
     props: true,
     meta: {
-      title: 'Tour Itinerary & Details | Cebu Bohol Adventure',
-      description: 'Private tour itinerary, inclusions, group rates, and booking details from Cebu Bohol Adventure.'
+      title: 'Tour Itinerary & Details | Genexis Travel',
+      description: 'Private tour itinerary, inclusions, group rates, and booking details from Genexis Travel.'
     }
   },
   {
@@ -167,7 +168,7 @@ export const routes: RouteRecordRaw[] = [
     name: 'customize-itinerary',
     component: CustomizeItineraryView,
     meta: {
-      title: 'Customize Itinerary | Cebu Bohol Adventure',
+      title: 'Customize Itinerary | Genexis Travel',
       description: 'Build a custom private tour across Cebu, Bohol, Negros, and Siquijor. Send your dates, group size, and desired stops for a tailored quote.',
       canonicalPath: '/customize-itinerary'
     }
@@ -201,7 +202,7 @@ export const routes: RouteRecordRaw[] = [
     name: 'blog',
     component: BlogView,
     meta: {
-      title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
+      title: 'Blog, News & Guests Corner | Genexis Travel',
       // Gene - Dec, 24, 2026: include Siquijor in blog description
       // description: 'Travel stories, guides, and tips for Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
       // Gene - Dec, 24, 2026: reflect Dumaguete and Sipalay coverage in blog meta description
@@ -216,8 +217,8 @@ export const routes: RouteRecordRaw[] = [
     component: BlogView,
     props: true,
     meta: {
-      title: 'Travel Story | Cebu Bohol Adventure',
-      description: 'Travel story and guide from Cebu Bohol Adventure.'
+      title: 'Travel Story | Genexis Travel',
+      description: 'Travel story and guide from Genexis Travel.'
     }
   },
   {
@@ -226,7 +227,7 @@ export const routes: RouteRecordRaw[] = [
     name: 'destinations',
     component: DestinationsView,
     meta: {
-      title: 'Travel Helps & Popular Destinations | Cebu Bohol Adventure',
+      title: 'Travel Helps & Popular Destinations | Genexis Travel',
       description: 'Explore top destinations across Cebu, Bohol, Negros, and Siquijor including Paliton Beach, Cambugahay Falls, Oslob, Kawasan, and Chocolate Hills.',
       canonicalPath: '/destinations'
     }
@@ -238,7 +239,7 @@ export const routes: RouteRecordRaw[] = [
     name: 'maps',
     component: () => import('../views/MapView.vue'),
     meta: {
-      title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
+      title: 'Interactive Island Map | Genexis Travel',
       // Gene - Dec, 24, 2026: mention seaports and RoRo terminals in /maps route meta
       // description: 'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports and 12 well-known hotels across Cebu, Bohol, Negros, and Siquijor.',
       description: 'Explore 24 pinned spots, 4 arrival airports, 8 seaports and RoRo terminals, and 12 well-known hotels connecting Cebu, Bohol, Negros, and Siquijor.',
@@ -251,7 +252,7 @@ export const routes: RouteRecordRaw[] = [
     name: 'about',
     component: AboutView,
     meta: {
-      title: 'About Us & Permits | Cebu Bohol Adventure',
+      title: 'About Us & Permits | Genexis Travel',
       // Gene - Dec, 24, 2026: drop Pastor title from about meta description
       // description: 'Started in 2017 by Ely, Rose, and Pastor Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
       // Gene - Dec, 24, 2026: match Est. 2016 branding in About meta description
@@ -266,9 +267,9 @@ export const routes: RouteRecordRaw[] = [
     name: 'contact',
     component: ContactView,
     meta: {
-      title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
+      title: 'Contact, Bookings & FAQ | Genexis Travel',
       // description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
-      description: 'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+      description: 'Call or email Genexis Travel in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
       canonicalPath: '/contact'
     }
   },
@@ -278,7 +279,7 @@ export const routes: RouteRecordRaw[] = [
     name: 'not-found',
     component: NotFoundView,
     meta: {
-      title: 'Page Not Found | Cebu Bohol Adventure',
+      title: 'Page Not Found | Genexis Travel',
       // Gene - Dec, 24, 2026: include Negros in 404 description
       // description: 'The requested page could not be found. Browse our private Cebu, Bohol, and Siquijor tour packages.',
       description: 'The requested page could not be found. Browse our private Cebu, Bohol, Negros, and Siquijor tour packages.',

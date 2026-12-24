@@ -6,7 +6,7 @@
     class="relative w-full min-h-[620px] lg:min-h-[720px] h-[85vh] max-h-[860px] flex items-center justify-center overflow-hidden bg-slate-950 select-none"
     role="region"
     aria-roledescription="carousel"
-    aria-label="Cebu Bohol Adventure Featured Highlights"
+    aria-label="Genexis Travel Featured Highlights"
     tabindex="0"
     @keydown.left="prevSlide"
     @keydown.right="nextSlide"
@@ -27,7 +27,7 @@
     class="relative w-full min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden bg-slate-950 select-none"
     role="region"
     aria-roledescription="carousel"
-    aria-label="Cebu Bohol Adventure Featured Highlights"
+    aria-label="Genexis Travel Featured Highlights"
     tabindex="0"
     @keydown.left="prevSlide"
     @keydown.right="nextSlide"
@@ -385,8 +385,10 @@ const slides: Slide[] = [
     id: 1,
     image: '/images/slider/slide-1-welcome.jpg',
     webpImage: '/images/slider/slide-1-welcome.webp',
-    title: 'Welcome to Cebu Bohol Adventure',
-    subtitle: 'Feel free to look around',
+    // Gene - Dec, 24, 2026: rebrand hero slide 1 and slide 2 titles to Genexis Travel across 4 islands
+    // title: 'Welcome to Cebu Bohol Adventure',
+    title: 'Welcome to Genexis Travel',
+    subtitle: 'Private tours across Cebu, Bohol, Negros & Siquijor',
     primaryBtnText: 'Check Rates & Packages',
     primaryBtnUrl: '/tours',
     secondaryBtnText: 'Customize Itinerary',
@@ -398,7 +400,8 @@ const slides: Slide[] = [
     id: 2,
     image: '/images/slider/slide-2-kawasan.jpg',
     webpImage: '/images/slider/slide-2-kawasan.webp',
-    title: 'We Offer Cebu Tour Packages & Car Rental',
+    // title: 'We Offer Cebu Tour Packages & Car Rental',
+    title: 'We Offer Visayas Tour Packages & Car Rental',
     subtitle: 'The More... The Cheaper...',
     primaryBtnText: 'View All Rates',
     primaryBtnUrl: '/tours',

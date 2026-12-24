@@ -19,12 +19,13 @@
         @click="isPlaying = true"
       >
         <img
-          v-if="thumbnailUrl"
+          v-if="thumbnailUrl && !thumbnailFailed"
           :src="thumbnailUrl"
           :alt="title"
           loading="lazy"
           decoding="async"
           class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
+          @error="thumbnailFailed = true"
         />
         <div
           v-else
@@ -87,6 +88,11 @@ interface Props {
 
 const props = defineProps<Props>()
 const isPlaying = ref(false)
+// Gene - Dec, 24, 2026: fall back to a local photo or icon when a YouTube thumbnail 404s
+const thumbnailFailed = ref(false)
+const FALLBACK_THUMBNAILS: Record<string, string> = {
+  K2U0RdILSPw: '/images/tours/kawasan-falls.jpg'
+}
 
 const youtubeId = computed(() => {
   const match = props.url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/)
@@ -106,6 +112,9 @@ const providerLabel = computed(() => {
 
 const thumbnailUrl = computed(() => {
   if (youtubeId.value) {
+    if (FALLBACK_THUMBNAILS[youtubeId.value]) {
+      return FALLBACK_THUMBNAILS[youtubeId.value]
+    }
     return `https://img.youtube.com/vi/${youtubeId.value}/hqdefault.jpg`
   }
   return ''

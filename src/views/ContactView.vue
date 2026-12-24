@@ -131,7 +131,7 @@
           <!-- Gene - Dec, 24, 2026: hide email card if env email is unset -->
           <a
             v-if="siteConfig.email"
-            :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+            :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex items-start gap-4 group"
           >
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white transition-colors">
@@ -533,7 +533,7 @@
         </div>
         <iframe
           :src="siteConfig.mapEmbedUrl"
-          title="Cebu Bohol Adventure Location Map"
+          title="Genexis Travel Location Map"
           class="w-full flex-1 min-h-[280px] border-0"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
@@ -725,9 +725,11 @@ onMounted(() => {
     }
   }
   applySeo({
-    title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
-    // description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
-    description: 'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
+    // Gene - Dec, 24, 2026: rebrand /contact SEO title and description to Genexis Travel
+    // title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
+    // description: 'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
+    title: 'Contact, Bookings & FAQ | Genexis Travel',
+    description: 'Call or email Genexis Travel in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
     canonicalPath: '/contact',
     schema: buildFaqSchema(faqs)
   })

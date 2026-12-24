@@ -44,16 +44,15 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
             </span>
           </RouterLink>
           -->
-          <RouterLink to="/" class="flex items-center gap-3 group w-fit" aria-label="Cebu Bohol Adventure Home">
-            <!-- Gene - Dec, 24, 2026: add explicit dimensions and async decode on footer logo -->
-            <!-- <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 object-contain drop-shadow shrink-0" /> -->
-            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 object-contain drop-shadow shrink-0" />
+          <RouterLink to="/" class="flex items-center gap-3 group w-fit" aria-label="Genexis Travel Home">
+            <!-- Gene - Dec, 24, 2026: rebrand footer logo alt text and wordmark to Genexis Travel -->
+            <img src="/images/logo.png" alt="Genexis Travel Logo" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 object-contain drop-shadow shrink-0" />
             <div class="flex flex-col">
               <span class="text-lg font-extrabold text-white tracking-tight">
-                Cebu Bohol <span class="text-ocean-400">Adventure</span>
+                Genexis <span class="text-ocean-400">Travel</span>
               </span>
               <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">
-                Est. {{ siteConfig.foundedYear }} - Private Tours
+                Est. {{ siteConfig.foundedYear }} - Visayas Private Tours
               </span>
             </div>
           </RouterLink>
@@ -240,7 +239,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
             <!-- Gene - Dec, 24, 2026: hide email row when env email is unset -->
             <li v-if="siteConfig.email">
               <a
-                :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+                :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
                 class="flex items-start gap-3 hover:text-ocean-400 transition-colors group"
               >
                 <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 group-hover:bg-ocean-600 group-hover:text-white transition-colors shrink-0">

@@ -1,4 +1,4 @@
-// Gene - Dec, 24, 2026: SEO metadata helper and JSON-LD schema builders for Cebu Bohol Adventure
+// Gene - Dec, 24, 2026: SEO metadata helper and JSON-LD schema builders for Genexis Travel
 import type { TourPackage } from '../data/tours'
 import type { BlogPost } from '../data/blog'
 import { siteConfig } from '../data/siteConfig'

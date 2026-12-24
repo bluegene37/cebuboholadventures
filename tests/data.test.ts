@@ -129,6 +129,12 @@ describe('Data Integrity Tests', () => {
   })
 
   it('should have valid siteConfig, permits, team, and 50-unit fleet data', () => {
+    // Gene - Dec, 24, 2026: verify rebranded brandName and clean blog authors/links
+    expect(siteConfig.brandName).toBe('Genexis Travel')
+    for (const post of blogPosts) {
+      expect(post.author).not.toBe('Cebu Bohol Adventure')
+      expect(post.content).not.toMatch(/cebuboholadventure\.com|cebuboholadventures/i)
+    }
     // Gene - Dec, 24, 2026: guard env-driven phone checks for CI and block old agency numbers
     if (siteConfig.whatsappNumber) {
       expect(siteConfig.whatsappNumber).toMatch(/^63\d{10}$/)
@@ -371,5 +377,22 @@ describe('Data Integrity Tests', () => {
     expect(routeIds).toContain('liloan-sibulan-roro')
     expect(routeIds).toContain('dumaguete-siquijor-ferry')
     expect(routeIds).toContain('tagbilaran-larena-ferry')
+  })
+
+  // Gene - Dec, 25, 2026: block old promo freebies from creeping back into active tour copy
+  it('hides outdated promo inclusions across active tour packages', () => {
+    const blockedPattern = /gopro|go pro|souvenir t-shirt|complimentary towel|\btowel\b|travel kit|energy bar|\bdry bag\b/i
+    for (const tour of tourPackages) {
+      const fields = [
+        tour.tagline,
+        tour.rateNote ?? '',
+        ...(tour.pricingVariants?.map(v => v.label) ?? []),
+        ...tour.highlights,
+        ...tour.inclusions
+      ]
+      for (const value of fields) {
+        expect(value, `${tour.code}: ${value}`).not.toMatch(blockedPattern)
+      }
+    }
   })
 })

@@ -519,7 +519,8 @@ import { siteConfig } from '../data/siteConfig'
 const copiedKey = ref<string | null>(null)
 
 const proofWhatsAppUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I have sent my deposit payment. Here is my proof of payment:'
+  // 'Hello Cebu Bohol Adventure! I have sent my deposit payment. Here is my proof of payment:'
+  'Hello Genexis Travel! I have sent my deposit payment. Here is my proof of payment:'
 )
 
 function copyValue(key: string, text: string) {
