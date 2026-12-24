@@ -339,6 +339,8 @@ export const siteConfig = {
       palawanUrl: 'https://www.palawanpawnshop.com/pera-padala'
     }
   },
+  // Gene - Dec, 24, 2026: stop appending modifiable referral taglines; track via GENE-TP codes and GENE-xxxxxx refs
+  /*
   appendReferral(message: string): string {
     const trimmed = message.trim()
     if (!trimmed) return this.referralLine
@@ -347,6 +349,13 @@ export const siteConfig = {
   },
   buildWhatsAppUrl(message: string): string {
     return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.appendReferral(message))}`
+  },
+  */
+  appendReferral(message: string): string {
+    return message.trim()
+  },
+  buildWhatsAppUrl(message: string): string {
+    return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(message.trim())}`
   },
   /*
   buildMailtoUrl(subject: string, body?: string): string {
@@ -364,7 +373,7 @@ export const siteConfig = {
     const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
     const to = (overrides?.to ?? this.inquiryEmailTo).trim()
     const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()
-    const finalBody = this.appendReferral(body || defaultBody)
+    const finalBody = (body || defaultBody).trim()
     const params: string[] = []
     if (cc) params.push(`cc=${encodeURIComponent(cc)}`)
     params.push(`subject=${encodeURIComponent(subject)}`)
@@ -380,7 +389,7 @@ export const siteConfig = {
     const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
     const to = (overrides?.to ?? this.inquiryEmailTo).trim()
     const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()
-    const finalBody = this.appendReferral(body || defaultBody)
+    const finalBody = (body || defaultBody).trim()
     const params: string[] = [
       'view=cm',
       'fs=1',

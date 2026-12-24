@@ -35,8 +35,14 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             </p>
             -->
             <h2 class="text-2xl font-black text-slate-900">Custom Request Sent!</h2>
+            <!-- Gene - Dec, 24, 2026: drop modifiable referral line on confirmation card -->
+            <!--
             <p class="text-sm text-slate-600 max-w-md mx-auto">
               Reference <span class="font-mono font-bold text-slate-900">{{ refId }}</span> was emailed to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong> for <strong>{{ leadName || 'your group' }}</strong> ({{ paxCount }} pax, {{ selectedSpots.length }} spots). {{ siteConfig.referralLine }}.
+            </p>
+            -->
+            <p class="text-sm text-slate-600 max-w-md mx-auto">
+              Reference <span class="font-mono font-bold text-slate-900">{{ refId }}</span> was emailed to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong> for <strong>{{ leadName || 'your group' }}</strong> ({{ paxCount }} pax, {{ selectedSpots.length }} spots).
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -65,6 +71,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <Mail class="w-4 h-4" />
               <span>Open Email App</span>
             </a>
+            <!-- Gene - Dec, 24, 2026: remove partner FB Messenger button from confirmation -->
+            <!--
             <a
               :href="siteConfig.social.messenger"
               target="_blank"
@@ -74,6 +82,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <Send class="w-4 h-4" />
               <span>Open FB Messenger</span>
             </a>
+            -->
             <button
               type="button"
               class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50"
@@ -350,6 +359,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <span>{{ isSending ? 'Sending...' : 'Send Email Request' }}</span>
             </button>
 
+            <!-- Gene - Dec, 24, 2026: remove partner FB Messenger button from form bar -->
+            <!--
             <a
               :href="siteConfig.social.messenger"
               target="_blank"
@@ -359,6 +370,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <Send class="w-4 h-4" />
               <span>Messenger</span>
             </a>
+            -->
 
             <button
               type="button"
@@ -368,9 +380,14 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               Reset
             </button>
           </div>
-          <!-- Gene - Dec, 24, 2026: display Pastor Gene attribution under custom request buttons -->
+          <!-- Gene - Dec, 24, 2026: keep deposit note only; drop modifiable referral line -->
+          <!--
           <p class="text-xs text-slate-500 text-center">
             {{ siteConfig.referralLine }} · {{ siteConfig.depositNotice }}
+          </p>
+          -->
+          <p class="text-xs text-slate-500 text-center">
+            {{ siteConfig.depositNotice }}
           </p>
         </template>
       </div>
@@ -463,7 +480,7 @@ import {
   CheckCircle,
   Phone,
   Mail,
-  Send,
+  // Send,
   Loader2,
   AlertCircle
 } from 'lucide-vue-next'
@@ -614,7 +631,9 @@ async function handleEmailSubmit() {
   }
 
   isSending.value = true
-  const generatedRef = `CBA-${Math.floor(100000 + Math.random() * 900000)}`
+  // Gene - Dec, 24, 2026: switch custom itinerary ref prefix to GENE-
+  // const generatedRef = `CBA-${Math.floor(100000 + Math.random() * 900000)}`
+  const generatedRef = `GENE-${Math.floor(100000 + Math.random() * 900000)}`
   refId.value = generatedRef
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
 

@@ -192,11 +192,16 @@ export function useBookingModal() {
   }
   */
 
-  // Gene - Dec, 24, 2026: include Referred by: Pastor Gene in both WhatsApp and email booking links
+  // Gene - Dec, 24, 2026: include GENE-TP package code and drop modifiable referral tagline
+  function formatTourLabel(): string {
+    if (!selectedTour.value) return customSubject.value || 'General Inquiry'
+    return selectedTour.value.code
+      ? `${selectedTour.value.code} - ${selectedTour.value.title}`
+      : selectedTour.value.title
+  }
+
   function buildBookingMessage(form: BookingFormData, refNumber?: string): string {
-    const tourTitle = selectedTour.value
-      ? selectedTour.value.title
-      : (customSubject.value || 'General Inquiry')
+    const tourTitle = formatTourLabel()
 
     const messageLines = [
       'Hello Cebu Bohol Adventure!',
@@ -213,7 +218,8 @@ export function useBookingModal() {
       messageLines.push(`Notes: ${form.notes.trim()}`)
     }
 
-    return siteConfig.appendReferral(messageLines.join('\n'))
+    // return siteConfig.appendReferral(messageLines.join('\n'))
+    return messageLines.join('\n')
   }
 
   function generateWhatsAppLink(
@@ -229,9 +235,7 @@ export function useBookingModal() {
   }
 
   function generateMailtoLink(form: BookingFormData, refNumber?: string): string {
-    const tourTitle = selectedTour.value
-      ? selectedTour.value.title
-      : (customSubject.value || 'General Inquiry')
+    const tourTitle = formatTourLabel()
     const subject = `Booking Inquiry: ${tourTitle}${refNumber ? ` (${refNumber})` : ''}`
     return siteConfig.buildMailtoUrl(subject, buildBookingMessage(form, refNumber))
   }

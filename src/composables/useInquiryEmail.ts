@@ -47,7 +47,6 @@ export function buildFormSubmitBody(
   config?: { cc?: string; referralLine?: string }
 ): Record<string, string> {
   const cc = (config?.cc ?? siteConfig.inquiryEmailCc ?? '').trim()
-  const referralLine = (config?.referralLine ?? siteConfig.referralLine).trim()
 
   const body: Record<string, string> = {
     _subject: payload.subject,
@@ -55,7 +54,8 @@ export function buildFormSubmitBody(
     _captcha: 'false',
     _honey: '',
     'Reference ID': payload.referenceId,
-    Source: referralLine,
+    // Gene - Dec, 24, 2026: omit modifiable source line; track via GENE-xxxxxx ref and GENE-TPxx code
+    // Source: (config?.referralLine ?? siteConfig.referralLine).trim(),
     Form: payload.formType,
     'Tour / Service': payload.tourOrService,
     'Customer Name': payload.customerName,

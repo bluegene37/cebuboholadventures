@@ -1511,7 +1511,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "1-day-cebu-city-unli-lechon",
     "slug": "1-day-cebu-city-unli-lechon",
-    "code": "PKG-1D",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "PKG-1D",
+    "code": "GENE-TP11",
     "legacySlugs": [
       "tp-city"
     ],
@@ -1644,7 +1646,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "oslob-whale-shark-tumalog-falls",
     "slug": "oslob-whale-shark-tumalog-falls",
-    "code": "TP01",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP01",
+    "code": "GENE-TP01",
     "legacySlugs": [
       "cebu-tour-package-oslob-whale-sumilon-island-tumalog-falls",
       "package-oslob-whaleshark",
@@ -1921,7 +1925,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "kawasan-falls-canyoneering",
     "slug": "kawasan-falls-canyoneering",
-    "code": "TP07",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP07",
+    "code": "GENE-TP07",
     "legacySlugs": [
       "cebu-tour-package-kawasan-falls-canyoneering",
       "package-south-cebu-island-tour"
@@ -2078,7 +2084,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "moalboal-sardine-run-turtle-snorkeling",
     "slug": "moalboal-sardine-run-turtle-snorkeling",
-    "code": "TP09",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP09",
+    "code": "GENE-TP09",
     "legacySlugs": [
       "cebu-tour-pescador-island-hopping",
       "package-moalboal-pescador-turtles-sardines",
@@ -2371,7 +2379,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "bohol-countryside-tour",
     "slug": "bohol-countryside-tour",
-    "code": "TP06",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP06",
+    "code": "GENE-TP06",
     "legacySlugs": [
       "bohol-tour-package-bohol-day-tour",
       "package-bohol-fullday",
@@ -2632,7 +2642,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "cebu-mactan-twin-city-tour",
     "slug": "cebu-mactan-twin-city-tour",
-    "code": "TP08",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP08",
+    "code": "GENE-TP08",
     "legacySlugs": [
       "cebu-tour-package-cebu-mactan-twin-city-tour",
       "package-cebu-city-mountain-tour",
@@ -2878,6 +2890,8 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "cebu-safari-adventure-park",
     "slug": "cebu-safari-adventure-park",
+    // Gene - Dec, 24, 2026: add standardized GENE-TP package code
+    "code": "GENE-TP12",
     "legacySlugs": [
       "package-cebu-safari-adventure-park"
     ],
@@ -3006,6 +3020,8 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "3-day-bohol-countryside-island-hopping",
     "slug": "3-day-bohol-countryside-island-hopping",
+    // Gene - Dec, 24, 2026: add standardized GENE-TP package code
+    "code": "GENE-TP13",
     "legacySlugs": [
       "package-3-day-bohol-tour-countryside-island-hopping"
     ],
@@ -3112,7 +3128,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "2d1n-cebu-city-moalboal",
     "slug": "2d1n-cebu-city-moalboal",
-    "code": "2D1N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "2D1N",
+    "code": "GENE-TP14",
     "legacySlugs": [
       "tp-city-moalboal"
     ],
@@ -3216,7 +3234,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "2d1n-cebu-city-oslob",
     "slug": "2d1n-cebu-city-oslob",
-    "code": "2D1N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "2D1N",
+    "code": "GENE-TP15",
     "legacySlugs": [
       "tp-city-oslob"
     ],
@@ -3320,7 +3340,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "2d1n-cebu-city-bohol",
     "slug": "2d1n-cebu-city-bohol",
-    "code": "2D1N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "2D1N",
+    "code": "GENE-TP16",
     "legacySlugs": [
       "tp-city-bohol"
     ],
@@ -3423,7 +3445,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "2d1n-moalboal-oslob",
     "slug": "2d1n-moalboal-oslob",
-    "code": "2D1N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "2D1N",
+    "code": "GENE-TP17",
     "legacySlugs": [
       "package-south-cebu-2-day-package",
       "tp-moalboal-oslob"
@@ -3639,7 +3663,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "2d1n-moalboal-bohol",
     "slug": "2d1n-moalboal-bohol",
-    "code": "2D1N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "2D1N",
+    "code": "GENE-TP18",
     "legacySlugs": [
       "tp-moalboal-bohol"
     ],
@@ -3741,7 +3767,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "2d1n-oslob-bohol",
     "slug": "2d1n-oslob-bohol",
-    "code": "2D1N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "2D1N",
+    "code": "GENE-TP19",
     "legacySlugs": [
       "tp-oslob-bohol"
     ],
@@ -3845,7 +3873,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "3d2n-cebu-city-moalboal-oslob",
     "slug": "3d2n-cebu-city-moalboal-oslob",
-    "code": "3D2N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "3D2N",
+    "code": "GENE-TP20",
     "legacySlugs": [
       "package-cebu-city-south-3-day-package",
       "tp-city-moalboal-oslob"
@@ -4068,7 +4098,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "3d2n-cebu-bohol-twin-island-tour",
     "slug": "3d2n-cebu-bohol-twin-island-tour",
-    "code": "3D2N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "3D2N",
+    "code": "GENE-TP21",
     "legacySlugs": [
       "tp-moalboal-oslob-bohol"
     ],
@@ -4177,7 +4209,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "4d3n-cebu-moalboal-oslob-bohol",
     "slug": "4d3n-cebu-moalboal-oslob-bohol",
-    "code": "4D3N",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "4D3N",
+    "code": "GENE-TP22",
     "legacySlugs": [
       "tp-full"
     ],
@@ -4293,7 +4327,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "oslob-whale-shark-kawasan-canyoneering",
     "slug": "oslob-whale-shark-kawasan-canyoneering",
-    "code": "TP02",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP02",
+    "code": "GENE-TP02",
     "legacySlugs": [
       "cebu-tour-package-canyoneering-tumalog-kawasan"
     ],
@@ -4413,7 +4449,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "mactan-island-hopping-day-tour",
     "slug": "mactan-island-hopping-day-tour",
-    "code": "TP03",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP03",
+    "code": "GENE-TP03",
     "legacySlugs": [
       "cebu-tour-package-mactan-island-hopping"
     ],
@@ -4536,7 +4574,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "simala-shrine-oslob-whale-shark-tumalog-falls",
     "slug": "simala-shrine-oslob-whale-shark-tumalog-falls",
-    "code": "TP04",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP04",
+    "code": "GENE-TP04",
     "legacySlugs": [
       "cebu-tour-package-simala-church-oslob-whale-shark-tumlog-falls"
     ],
@@ -4649,7 +4689,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "sumilon-bluewater-island-whale-shark-tumalog",
     "slug": "sumilon-bluewater-island-whale-shark-tumalog",
-    "code": "TP05",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP05",
+    "code": "GENE-TP05",
     "legacySlugs": [
       "cebu-tour-package-sumilon-bluewater-island-day-tour"
     ],
@@ -4764,7 +4806,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "oslob-whale-shark-sumilon-kawasan-falls",
     "slug": "oslob-whale-shark-sumilon-kawasan-falls",
-    "code": "TP10",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "TP10",
+    "code": "GENE-TP10",
     "legacySlugs": [
       "oslob-whale-sumilon-kawasan-falls"
     ],
@@ -4880,7 +4924,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "negros-bais-manjuyod-sandbar-dolphin-watching",
     "slug": "negros-bais-manjuyod-sandbar-dolphin-watching",
-    "code": "NEG-01",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "NEG-01",
+    "code": "GENE-TP23",
     "title": "Bais Dolphin Watching & Manjuyod White Sand Bar Tour",
     "category": "negros",
     "badge": "Popular",
@@ -4954,7 +5000,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "negros-apo-island-valencia-dumaguete",
     "slug": "negros-apo-island-valencia-dumaguete",
-    "code": "NEG-02",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "NEG-02",
+    "code": "GENE-TP24",
     "title": "Apo Island Sea Turtles, Valencia Falls & Dumaguete Tour",
     "category": "negros",
     "badge": "Adventure",
@@ -5028,7 +5076,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "siquijor-island-highlights-day-tour",
     "slug": "siquijor-island-highlights-day-tour",
-    "code": "SIQ-01",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "SIQ-01",
+    "code": "GENE-TP25",
     "title": "Siquijor Island Day Tour: Paliton Beach, Cambugahay Falls & Lazi Convent",
     "category": "siquijor",
     "badge": "Popular",
@@ -5101,7 +5151,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "siquijor-waterfalls-coastal-escape",
     "slug": "siquijor-waterfalls-coastal-escape",
-    "code": "SIQ-02",
+    // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
+    // "code": "SIQ-02",
+    "code": "GENE-TP26",
     "title": "Siquijor Waterfalls, Salagdoong Beach & Coastal Heritage Tour",
     "category": "siquijor",
     "badge": "Relaxing",

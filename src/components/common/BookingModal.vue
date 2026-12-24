@@ -129,11 +129,13 @@
                   <span>Email Confirmation:</span>
                   <span class="font-bold text-slate-800 truncate max-w-[180px]">{{ form.email }}</span>
                 </div>
-                <!-- Gene - Dec, 24, 2026: show Pastor Gene referral in confirmation card -->
+                <!-- Gene - Dec, 24, 2026: hide modifiable referral line; inquiries track via GENE-xxxxxx and GENE-TPxx -->
+                <!--
                 <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-200/80">
                   <span>Referred By:</span>
                   <span class="font-bold text-ocean-700">{{ siteConfig.referralName }}</span>
                 </div>
+                -->
               </div>
 
               <!-- Gene - Dec, 24, 2026: confirm real background send and offer Gmail web / mailto fallbacks -->
@@ -380,9 +382,14 @@
                 </button>
               </div>
 
-              <!-- Gene - Dec, 24, 2026: display referral attribution under booking buttons -->
+              <!-- Gene - Dec, 24, 2026: keep deposit note only; drop modifiable referral line -->
+              <!--
               <p class="text-[11px] text-slate-500 text-center pt-1">
                 {{ siteConfig.referralLine }} · {{ siteConfig.depositNotice }}
+              </p>
+              -->
+              <p class="text-[11px] text-slate-500 text-center pt-1">
+                {{ siteConfig.depositNotice }}
               </p>
             </form>
           </div>
@@ -683,10 +690,12 @@ async function handleEmailInquiry() {
   }
   sendError.value = ''
   isSending.value = true
-  const refCode = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  // Gene - Dec, 24, 2026: use GENE-xxxxxx ref and GENE-TPxx code in subject and payload
+  // const refCode = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  const refCode = `GENE-${Math.floor(100000 + Math.random() * 900000)}`
   inquiryRefNumber.value = refCode
   const tourTitle = selectedTour.value
-    ? selectedTour.value.title
+    ? (selectedTour.value.code ? `${selectedTour.value.code} - ${selectedTour.value.title}` : selectedTour.value.title)
     : (customSubject.value || 'General Inquiry')
   const subject = `Booking Inquiry: ${tourTitle} (${refCode})`
   const plainBody = [

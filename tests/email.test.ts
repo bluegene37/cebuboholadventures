@@ -9,12 +9,12 @@ import {
 
 const samplePayload: InquiryEmailPayload = {
   formType: 'Booking Modal',
-  referenceId: 'CB-102030',
-  subject: 'Booking Inquiry: Bohol Day Tour (CB-102030)',
+  referenceId: 'GENE-102030',
+  subject: 'Booking Inquiry: GENE-TP06 - Bohol Countryside Tour (GENE-102030)',
   customerName: 'Maria Santos',
   customerEmail: 'maria@example.com',
   customerPhone: '+639170001111',
-  tourOrService: 'Bohol Countryside Tour',
+  tourOrService: 'GENE-TP06 - Bohol Countryside Tour',
   travelDate: '2026-12-30',
   guests: 4,
   notes: 'Pickup at hotel lobby',
@@ -36,18 +36,17 @@ describe('useInquiryEmail (FormSubmit AJAX)', () => {
     )
   })
 
-  it('builds FormSubmit payload with CC, reply-to, source referral, and extra fields', () => {
+  it('builds FormSubmit payload with CC, reply-to, GENE reference, and extra fields (no modifiable source line)', () => {
     const body = buildFormSubmitBody(samplePayload, {
-      cc: 'partner@example.com',
-      referralLine: "Source: Gene's website recommendation"
+      cc: 'partner@example.com'
     })
     expect(body._subject).toBe(samplePayload.subject)
     expect(body._cc).toBe('partner@example.com')
     expect(body._replyto).toBe('maria@example.com')
     expect(body._template).toBe('table')
     expect(body._captcha).toBe('false')
-    expect(body['Reference ID']).toBe('CB-102030')
-    expect(body.Source).toBe("Source: Gene's website recommendation")
+    expect(body['Reference ID']).toBe('GENE-102030')
+    expect(body.Source).toBeUndefined()
     expect(body['Preferred Vehicle']).toBe('Van')
     expect(body.Notes).toBe('Pickup at hotel lobby')
   })

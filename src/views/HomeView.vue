@@ -313,8 +313,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             <Sparkles class="w-6 h-6" />
           </div>
           <h3 class="text-lg font-bold text-slate-900">Best Rates Ever</h3>
+          <!-- Gene - Dec, 24, 2026: update code range to GENE-TP01..GENE-TP26 -->
+          <!--
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             The more people in your group, the cheaper the per-head rate. Clear per-pax tables with zero guesswork across TP01 to TP10.
+          </p>
+          -->
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The more people in your group, the cheaper the per-head rate. Clear per-pax tables with zero guesswork across GENE-TP01 to GENE-TP26.
           </p>
           <RouterLink to="/tours" class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:underline pt-1">
             <span>View Rates</span>
@@ -432,6 +438,8 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             {{ showAllReviews ? 'Show Fewer Reviews' : `Show All ${reviews.length} Reviews` }}
           </button>
 
+          <!-- Gene - Dec, 24, 2026: remove partner Facebook link from reviews section -->
+          <!--
           <a
             :href="siteConfig.social.facebook"
             target="_blank"
@@ -440,6 +448,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           >
             Read More on Facebook
           </a>
+          -->
         </div>
       </div>
     </section>
@@ -521,8 +530,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
               Ready for Your Next Cebu, Bohol, Negros or Siquijor Trip?
             </h2>
+            <!-- Gene - Dec, 24, 2026: replace partner Messenger CTA with direct Call Hotline button -->
+            <!--
             <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
               Message us on WhatsApp or Facebook Messenger for routes, vehicle quotes, and customized itineraries.
+            </p>
+            -->
+            <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
+              Message us on WhatsApp, call our hotline, or send a web inquiry for routes, vehicle quotes, and customized itineraries.
             </p>
           </div>
 
@@ -537,6 +552,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               <span>WhatsApp</span>
             </a>
 
+            <!--
             <a
               :href="siteConfig.social.messenger"
               target="_blank"
@@ -545,6 +561,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             >
               <Send class="w-5 h-5" />
               <span>Messenger</span>
+            </a>
+            -->
+            <a
+              :href="`tel:+${siteConfig.whatsappNumber}`"
+              class="px-6 py-4 rounded-2xl bg-ocean-500 hover:bg-ocean-400 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
+            >
+              <Phone class="w-5 h-5" />
+              <span>Call Hotline</span>
             </a>
 
             <button
@@ -574,7 +598,7 @@ import {
   Car,
   Users,
   MessageSquare,
-  Send,
+  Phone,
   ChevronRight
 } from 'lucide-vue-next'
 import TourCard from '../components/tours/TourCard.vue'

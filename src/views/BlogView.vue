@@ -156,6 +156,8 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
         />
       </div>
 
+      <!-- Gene - Dec, 24, 2026: remove partner social link cards from blog -->
+      <!--
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
         <a
           :href="siteConfig.social.facebook"
@@ -206,6 +208,7 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
           </div>
         </a>
       </div>
+      -->
     </section>
 
     <!-- Article Detail Modal -->
@@ -305,11 +308,12 @@ import {
   Clock,
   ArrowRight,
   X,
-  Search,
-  Facebook,
-  Instagram,
-  Twitter,
-  Youtube
+  Search
+  // Gene - Dec, 24, 2026: unused after removing partner social links
+  // Facebook,
+  // Instagram,
+  // Twitter,
+  // Youtube
 } from 'lucide-vue-next'
 import VideoCard from '../components/common/VideoCard.vue'
 import { blogPosts, coolStuffVideos, type BlogPost } from '../data/blog'

@@ -68,16 +68,18 @@ export const teamMembers: TeamMember[] = [
     name: 'Ely',
     role: 'Tour Operator & Car Rental Owner',
     bio: 'A local who knew every road, hidden waterfall, and best lechon spot in Cebu and Bohol. Founder of E.S. Happy Tours and Transport Services.',
-    image: '/images/team/ely.jpg',
-    link: 'https://www.facebook.com/elyboy.sumaya.3'
+    image: '/images/team/ely.jpg'
+    // Gene - Dec, 24, 2026: remove direct partner Facebook link
+    // link: 'https://www.facebook.com/elyboy.sumaya.3'
   },
   {
     id: 'rose',
     name: 'Rose',
     role: 'Tourist Police Officer & Tour Specialist',
     bio: 'Her heart was to protect, guide, and make every traveler feel safe, even far from home, while coordinating smooth itineraries across Cebu and Bohol.',
-    image: '/images/team/rosa.jpg',
-    link: 'https://www.facebook.com/rosalie.b.flores'
+    image: '/images/team/rosa.jpg'
+    // Gene - Dec, 24, 2026: remove direct partner Facebook link
+    // link: 'https://www.facebook.com/rosalie.b.flores'
   },
   /*
   {

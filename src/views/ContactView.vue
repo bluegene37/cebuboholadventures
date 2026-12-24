@@ -28,7 +28,8 @@
         <!-- Cards List -->
         <div class="space-y-4">
           <!-- Gene - Dec, 24, 2026: replace placeholder contacts with real numbers, email, Messenger, and Lapu-Lapu address -->
-          <!-- Facebook Messenger Card -->
+          <!-- Gene - Dec, 24, 2026: remove partner Facebook Messenger card so inquiries go to our phone/email -->
+          <!--
           <a
             :href="siteConfig.social.messenger"
             target="_blank"
@@ -47,6 +48,7 @@
               <p class="text-[11px] text-slate-400 mt-1">Message us directly on FB Messenger</p>
             </div>
           </a>
+          -->
 
           <!-- WhatsApp Card -->
           <a
@@ -187,11 +189,13 @@
               <span>Travel Date:</span>
               <span class="font-bold text-slate-800">{{ form.date }}</span>
             </div>
-            <!-- Gene - Dec, 24, 2026: show Pastor Gene referral in contact confirmation -->
+            <!-- Gene - Dec, 24, 2026: drop modifiable referral line on confirmation card -->
+            <!--
             <div class="flex justify-between text-slate-500 pt-1 border-t border-slate-200">
               <span>Referred By:</span>
               <span class="font-bold text-ocean-700">{{ siteConfig.referralName }}</span>
             </div>
+            -->
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
@@ -297,8 +301,18 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all bg-white"
               >
                 <option value="">Custom Multi-Day / General Inquiry</option>
+                <!-- Gene - Dec, 24, 2026: include GENE-TP package codes in dropdown values and labels -->
+                <!--
                 <option v-for="t in tourPackages" :key="t.id" :value="t.title">
                   {{ t.title }}
+                </option>
+                -->
+                <option
+                  v-for="t in tourPackages"
+                  :key="t.id"
+                  :value="t.code ? `${t.code} - ${t.title}` : t.title"
+                >
+                  {{ t.code ? `${t.code} - ` : '' }}{{ t.title }}
                 </option>
               </select>
             </div>
@@ -422,9 +436,14 @@
               <span>Send via WhatsApp</span>
             </button>
           </div>
-          <!-- Gene - Dec, 24, 2026: display referral attribution under contact buttons -->
+          <!-- Gene - Dec, 24, 2026: keep deposit note only; drop modifiable referral line -->
+          <!--
           <p class="text-[11px] text-slate-500 text-center pt-1">
             {{ siteConfig.referralLine }} · {{ siteConfig.depositNotice }}
+          </p>
+          -->
+          <p class="text-[11px] text-slate-500 text-center pt-1">
+            {{ siteConfig.depositNotice }}
           </p>
         </form>
       </div>
@@ -535,7 +554,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   ChevronDown,
-  Send,
+  // Send,
   Loader2,
   AlertCircle
 } from 'lucide-vue-next'
@@ -681,7 +700,9 @@ async function handleSubmit() {
   if (isSending.value || !validate()) return
   sendError.value = ''
   isSending.value = true
-  const generatedRef = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  // Gene - Dec, 24, 2026: switch contact inquiry ref prefix to GENE-
+  // const generatedRef = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  const generatedRef = `GENE-${Math.floor(100000 + Math.random() * 900000)}`
   refId.value = generatedRef
   const tourTitle = form.tour || 'Custom Multi-Day / General Inquiry'
   const subject = `Tour Inquiry (${generatedRef}) from ${form.name}`

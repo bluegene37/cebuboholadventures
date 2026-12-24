@@ -9,7 +9,8 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3"
       aria-label="Quick chat options"
     >
-      <!-- Facebook Messenger Button -->
+      <!-- Gene - Dec, 24, 2026: replace partner FB Messenger with direct Call Hotline button -->
+      <!--
       <div class="relative flex items-center group">
         <div
           class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
@@ -26,6 +27,23 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
           aria-label="Open Facebook Messenger chat"
         >
           <Send class="w-5 h-5" />
+        </a>
+      </div>
+      -->
+      <div class="relative flex items-center group">
+        <div
+          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
+          role="tooltip"
+        >
+          Call Hotline ({{ siteConfig.whatsappDisplay }})
+        </div>
+
+        <a
+          :href="`tel:+${siteConfig.whatsappNumber}`"
+          class="flex items-center justify-center w-12 h-12 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-ocean-400/40"
+          aria-label="Call booking hotline"
+        >
+          <Phone class="w-5 h-5" />
         </a>
       </div>
 
@@ -68,6 +86,8 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         <span>Tours</span>
       </RouterLink>
 
+      <!-- Gene - Dec, 24, 2026: replace mobile Messenger shortcut with direct Call button -->
+      <!--
       <a
         :href="siteConfig.social.messenger"
         target="_blank"
@@ -76,6 +96,14 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       >
         <Send class="w-4 h-4" />
         <span>Messenger</span>
+      </a>
+      -->
+      <a
+        :href="`tel:+${siteConfig.whatsappNumber}`"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
+      >
+        <Phone class="w-4 h-4" />
+        <span>Call</span>
       </a>
 
       <a
@@ -93,8 +121,9 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire WhatsApp and Messenger buttons to siteConfig
+// Gene - Dec, 24, 2026: route floating buttons to direct phone and WhatsApp
 import { RouterLink } from 'vue-router'
-import { Compass, MessageSquare, Send } from 'lucide-vue-next'
+import { Compass, MessageSquare, Phone } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 
 const whatsappUrl = siteConfig.buildWhatsAppUrl(

@@ -22,8 +22,8 @@ describe('Layout Components', () => {
     expect(typeof FloatingContact).toBe('object')
   })
 
-  // Gene - Dec, 24, 2026: cover fields used by the Navbar top utility bar and mobile drawer
-  it('siteConfig provides contact, hours, WhatsApp builder, and social links for Navbar', () => {
+  // Gene - Dec, 24, 2026: cover fields used by the Navbar top utility bar and mobile drawer without referral text
+  it('siteConfig provides contact, hours, WhatsApp, and mailto builders for Navbar', () => {
     expect(siteConfig.whatsappNumber).toBeTruthy()
     expect(siteConfig.whatsappDisplay).toBeTruthy()
     expect(siteConfig.email).toContain('@')
@@ -33,25 +33,20 @@ describe('Layout Components', () => {
     const url = siteConfig.buildWhatsAppUrl('Hello!')
     expect(url).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(url).toContain('text=Hello!')
-    expect(url).toContain(encodeURIComponent(siteConfig.referralLine))
+    expect(url).not.toContain(encodeURIComponent("Gene's website recommendation"))
 
     const mailto = siteConfig.buildMailtoUrl('Test Inquiry', 'Hi team')
     expect(mailto).toContain(`mailto:${siteConfig.inquiryEmailTo}`)
     if (siteConfig.inquiryEmailCc) {
       expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
     }
-    expect(mailto).toContain(encodeURIComponent(siteConfig.referralLine))
+    expect(mailto).not.toContain(encodeURIComponent("Gene's website recommendation"))
 
     const overrideMailto = siteConfig.buildMailtoUrl('Test Override', 'Hello', {
       to: 'agent1@example.com',
       cc: 'agent2@example.com'
     })
     expect(overrideMailto).toContain('mailto:agent1@example.com?cc=agent2%40example.com&')
-    expect(overrideMailto).toContain(encodeURIComponent(siteConfig.referralLine))
-
-    expect(siteConfig.social.facebook).toMatch(/^https:\/\//)
-    expect(siteConfig.social.instagram).toMatch(/^https:\/\//)
-    expect(siteConfig.social.twitter).toMatch(/^https:\/\//)
-    expect(siteConfig.social.youtube).toMatch(/^https:\/\//)
+    expect(overrideMailto).not.toContain(encodeURIComponent("Gene's website recommendation"))
   })
 })

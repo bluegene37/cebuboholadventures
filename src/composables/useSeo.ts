@@ -256,7 +256,8 @@ export function applySeo(options: SeoOptions) {
   setMetaTag('meta[property="og:image"]', { property: 'og:image' }, imageUrl)
 
   setMetaTag('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image')
-  setMetaTag('meta[name="twitter:site"]', { name: 'twitter:site' }, siteConfig.social.twitterHandle)
+  // Gene - Dec, 24, 2026: omit partner twitter:site handle
+  // setMetaTag('meta[name="twitter:site"]', { name: 'twitter:site' }, siteConfig.social.twitterHandle)
   setMetaTag('meta[name="twitter:title"]', { name: 'twitter:title' }, options.title)
   setMetaTag('meta[name="twitter:description"]', { name: 'twitter:description' }, options.description)
   setMetaTag('meta[name="twitter:image"]', { name: 'twitter:image' }, imageUrl)

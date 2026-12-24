@@ -8,15 +8,17 @@ import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../sr
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
 
 describe('Data Integrity Tests', () => {
-  // Gene - Dec, 24, 2026: updated assertions for 26 tours including quote-only Negros and Siquijor packages
-  it('should have 26 unique tour packages including TP01-TP10, Negros, and Siquijor packages', () => {
+  // Gene - Dec, 24, 2026: verify all 26 tours have unique GENE-TP01..GENE-TP26 codes
+  it('should have 26 unique tour packages with GENE-TP01 to GENE-TP26 codes', () => {
     expect(tourPackages.length).toBe(26)
     const slugs = new Set(tourPackages.map(t => t.slug))
     expect(slugs.size).toBe(tourPackages.length)
 
     const codes = tourPackages.map(t => t.code).filter(Boolean)
-    for (let i = 1; i <= 10; i++) {
-      const code = `TP${String(i).padStart(2, '0')}`
+    expect(codes.length).toBe(26)
+    expect(new Set(codes).size).toBe(26)
+    for (let i = 1; i <= 26; i++) {
+      const code = `GENE-TP${String(i).padStart(2, '0')}`
       expect(codes).toContain(code)
     }
 
@@ -48,7 +50,7 @@ describe('Data Integrity Tests', () => {
       expect(tour.images.hero).toBeTruthy()
     })
 
-    const tp08 = tourPackages.find(t => t.code === 'TP08')
+    const tp08 = tourPackages.find(t => t.code === 'GENE-TP08')
     expect(tp08?.pricingVariants?.length).toBe(2)
   })
 
@@ -79,18 +81,16 @@ describe('Data Integrity Tests', () => {
     expect(coolStuffVideos.length).toBe(2)
   })
 
-  it('should have valid siteConfig, permits, referral, team, and 50-unit fleet data', () => {
+  it('should have valid siteConfig, permits, team, and 50-unit fleet data', () => {
     expect(siteConfig.whatsappNumber).toMatch(/^63\d{10}$/)
     expect(siteConfig.phoneNumbers.length).toBeGreaterThanOrEqual(2)
     expect(siteConfig.email).toContain('@')
     expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)
-    // Gene - Dec, 24, 2026: drop Pastor from referral check and verify 4 team members including Bry
-    // expect(siteConfig.referralLine).toBe("Source: Gene's website recommendation (Pastor Gene)")
-    expect(siteConfig.referralLine).toBe("Source: Gene's website recommendation")
     expect(siteConfig.permits.length).toBe(7)
-    // expect(teamMembers.length).toBe(3)
     expect(teamMembers.length).toBe(4)
     expect(teamMembers.some(m => /pastor/i.test(m.name))).toBe(false)
+    expect(teamMembers.find(m => m.id === 'ely')?.link).toBeUndefined()
+    expect(teamMembers.find(m => m.id === 'rose')?.link).toBeUndefined()
     expect(teamMembers.find(m => m.id === 'gene')).toMatchObject({
       name: 'Gene',
       link: 'http://genexis.dev/',
@@ -124,8 +124,8 @@ describe('Data Integrity Tests', () => {
     expect(custom.display).toBe('agent1@example.com / agent2@example.com')
   })
 
-  // Gene - Dec, 24, 2026: verify Gmail web compose URL helper with synthetic addresses
-  it('builds Gmail web compose URL with To, CC, subject, body, and referral line', () => {
+  // Gene - Dec, 24, 2026: verify Gmail web compose URL helper omits modifiable referral line
+  it('builds Gmail web compose URL with To, CC, subject, and body without referral tagline', () => {
     const url = siteConfig.buildGmailComposeUrl('Test Inquiry', 'Hello world', {
       to: 'primary@example.com',
       cc: 'partner@example.com'
@@ -134,7 +134,7 @@ describe('Data Integrity Tests', () => {
     expect(url).toContain(`to=${encodeURIComponent('primary@example.com')}`)
     expect(url).toContain(`cc=${encodeURIComponent('partner@example.com')}`)
     expect(url).toContain(`su=${encodeURIComponent('Test Inquiry')}`)
-    expect(url).toContain(encodeURIComponent(siteConfig.referralLine))
+    expect(url).not.toContain(encodeURIComponent("Gene's website recommendation"))
   })
 
   // Gene - Dec, 24, 2026: test env-driven phone formatter/resolver with synthetic placeholders

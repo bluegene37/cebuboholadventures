@@ -54,7 +54,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
               </div>
             </div>
 
-            <!-- Social Links -->
+            <!-- Gene - Dec, 24, 2026: remove partner social links from footer -->
+            <!--
             <div class="flex items-center gap-2 pt-1">
               <a
                 :href="siteConfig.social.facebook"
@@ -93,6 +94,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                 <Youtube class="w-4 h-4" />
               </a>
             </div>
+            -->
           </div>
         </div>
 
@@ -277,11 +279,12 @@ import {
   MessageSquare,
   Mail,
   Clock,
-  MapPin,
-  Facebook,
-  Instagram,
-  Twitter,
-  Youtube
+  MapPin
+  // Gene - Dec, 24, 2026: unused after removing partner social links
+  // Facebook,
+  // Instagram,
+  // Twitter,
+  // Youtube
 } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 import { totalFleetUnits } from '../../data/fleet'
@@ -290,41 +293,42 @@ const whatsappUrl = siteConfig.buildWhatsAppUrl(
   'Hello Cebu Bohol Adventure! I would like to inquire about a tour.'
 )
 
+// Gene - Dec, 24, 2026: update footer badges to standardized GENE-TP codes
 const signatureTours = [
   {
     name: 'Oslob + Tumalog + Sumilon',
     slug: 'oslob-whale-shark-tumalog-falls',
-    badge: 'TP01'
+    badge: 'GENE-TP01'
   },
   {
     name: 'Whale Shark + Canyoneering',
     slug: 'oslob-whale-shark-kawasan-canyoneering',
-    badge: 'TP02'
+    badge: 'GENE-TP02'
   },
   {
     name: 'Mactan Island Hopping',
     slug: 'mactan-island-hopping-day-tour',
-    badge: 'TP03'
+    badge: 'GENE-TP03'
   },
   {
     name: 'Bohol Countryside Day Tour',
     slug: 'bohol-countryside-tour',
-    badge: 'TP06'
+    badge: 'GENE-TP06'
   },
   {
     name: 'Canyoneering + Kawasan Falls',
     slug: 'kawasan-falls-canyoneering',
-    badge: 'TP07'
+    badge: 'GENE-TP07'
   },
   {
     name: 'Cebu & Mactan Twin City',
     slug: 'cebu-mactan-twin-city-tour',
-    badge: 'TP08'
+    badge: 'GENE-TP08'
   },
   {
     name: 'Pescador + Sardine Run',
     slug: 'moalboal-sardine-run-turtle-snorkeling',
-    badge: 'TP09'
+    badge: 'GENE-TP09'
   }
 ]
 

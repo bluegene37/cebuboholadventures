@@ -151,7 +151,9 @@ export const routes: RouteRecordRaw[] = [
     component: PaymentView,
     meta: {
       title: 'Pay Here & Deposit Options | Cebu Bohol Adventure',
-      description: 'Secure your confirmed tour date with a 20% deposit via BPI, GCash, PayPal, Xoom, or Palawan Express.',
+      // Gene - Dec, 24, 2026: update payment description for contact-first flow
+      // description: 'Secure your confirmed tour date with a 20% deposit via BPI, GCash, PayPal, Xoom, or Palawan Express.',
+      description: 'Confirm your tour date and group rate via phone, WhatsApp, or email to receive official 20% deposit payment instructions.',
       canonicalPath: '/payment'
     }
   },

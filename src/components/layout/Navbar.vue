@@ -49,6 +49,8 @@
           <span>Cebu, Bohol, Negros &amp; Siquijor</span>
         </div>
 
+        <!-- Gene - Dec, 24, 2026: remove partner social links so traffic stays on our phone/email -->
+        <!--
         <span class="hidden 2xl:block h-3.5 w-px bg-ocean-800" aria-hidden="true"></span>
 
         <div class="flex items-center gap-1.5">
@@ -89,6 +91,7 @@
             <Youtube class="w-3.5 h-3.5" />
           </a>
         </div>
+        -->
       </div>
     </div>
   </div>
@@ -439,6 +442,8 @@
               <Clock class="w-3.5 h-3.5 text-ocean-600 shrink-0" />
               <span class="truncate">{{ siteConfig.operatingHours }}</span>
             </div>
+            <!-- Gene - Dec, 24, 2026: remove partner social links from mobile drawer -->
+            <!--
             <div class="flex items-center gap-1 shrink-0">
               <a
                 :href="siteConfig.social.facebook"
@@ -477,6 +482,7 @@
                 <Youtube class="w-3.5 h-3.5" />
               </a>
             </div>
+            -->
           </div>
         </div>
       </div>
@@ -504,11 +510,12 @@ import {
   // Gene - Dec, 24, 2026: icons for top contact and social bar
   Mail,
   Clock,
-  MessageSquare,
-  Facebook,
-  Instagram,
-  Twitter,
-  Youtube
+  MessageSquare
+  // Gene - Dec, 24, 2026: unused after removing partner social links
+  // Facebook,
+  // Instagram,
+  // Twitter,
+  // Youtube
 } from 'lucide-vue-next'
 import { useBookingModal } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: import shared siteConfig for hotline display

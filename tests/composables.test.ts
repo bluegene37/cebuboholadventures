@@ -75,10 +75,10 @@ describe('Composables Test', () => {
     expect(oslobTour).toBeDefined()
     expect(oslobTour?.title).toContain('Oslob Whale Shark')
 
-    // Gene - Dec, 24, 2026: verify legacy WordPress slug lookup
+    // Gene - Dec, 24, 2026: verify legacy WordPress slug lookup returns GENE-TP03
     const legacyTp03 = getTourBySlug('cebu-tour-package-mactan-island-hopping')
     expect(legacyTp03).toBeDefined()
-    expect(legacyTp03?.code).toBe('TP03')
+    expect(legacyTp03?.code).toBe('GENE-TP03')
 
     const nonExistent = getTourBySlug('non-existent-tour')
     expect(nonExistent).toBeUndefined()
@@ -92,7 +92,7 @@ describe('Composables Test', () => {
     expect(related.every(t => t.id !== 'oslob-whale-shark-tumalog-falls')).toBe(true)
   })
 
-  it('useBookingModal handles open/close and generates WhatsApp and mailto links with referral', () => {
+  it('useBookingModal handles open/close and generates WhatsApp and mailto links with GENE code and ref', () => {
     const { isModalOpen, selectedTour, openBookingModal, closeBookingModal, generateWhatsAppLink, generateMailtoLink } = useBookingModal()
     expect(isModalOpen.value).toBe(false)
 
@@ -107,10 +107,11 @@ describe('Composables Test', () => {
       phone: '+639170001111',
       notes: 'Need hotel pickup'
     })
-    // Gene - Dec, 24, 2026: assert configured WhatsApp number and Gene's website recommendation source
+    // Gene - Dec, 24, 2026: assert configured WhatsApp number and GENE-TP code without modifiable referral text
     expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(link).toContain('John%20Doe')
-    expect(link).toContain(encodeURIComponent(siteConfig.referralLine))
+    expect(link).toContain(encodeURIComponent(tourPackages[0].code!))
+    expect(link).not.toContain(encodeURIComponent("Gene's website recommendation"))
 
     const mailto = generateMailtoLink({
       name: 'John Doe',
@@ -119,13 +120,14 @@ describe('Composables Test', () => {
       date: '2026-11-20',
       phone: '+639170001111',
       notes: 'Need hotel pickup'
-    }, 'CB-123456')
+    }, 'GENE-123456')
     expect(mailto).toContain(`mailto:${siteConfig.inquiryEmailTo}`)
     if (siteConfig.inquiryEmailCc) {
       expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
     }
-    expect(mailto).toContain('CB-123456')
-    expect(mailto).toContain(encodeURIComponent(siteConfig.referralLine))
+    expect(mailto).toContain('GENE-123456')
+    expect(mailto).toContain(encodeURIComponent(tourPackages[0].code!))
+    expect(mailto).not.toContain(encodeURIComponent("Gene's website recommendation"))
 
     closeBookingModal()
     expect(isModalOpen.value).toBe(false)
@@ -144,6 +146,6 @@ describe('Composables Test', () => {
     expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(link).toContain('General%20Inquiry')
     expect(link).toContain('Jane%20Smith')
-    expect(link).toContain(encodeURIComponent(siteConfig.referralLine))
+    expect(link).not.toContain(encodeURIComponent("Gene's website recommendation"))
   })
 })

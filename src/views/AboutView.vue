@@ -177,12 +177,10 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               :href="member.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-xs font-bold hover:underline pt-2 border-t border-slate-100"
-              :class="member.linkType === 'website' ? 'text-ocean-600' : 'text-[#1877F2]'"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 hover:underline pt-2 border-t border-slate-100"
             >
-              <Globe v-if="member.linkType === 'website'" class="w-3.5 h-3.5" />
-              <Facebook v-else class="w-3.5 h-3.5" />
-              <span>{{ member.linkLabel || (member.linkType === 'website' ? 'Visit Website' : 'Connect on Facebook') }}</span>
+              <Globe class="w-3.5 h-3.5" />
+              <span>{{ member.linkLabel || 'Visit Website' }}</span>
             </a>
           </div>
         </div>
@@ -354,7 +352,8 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
       </Teleport>
     </section>
 
-    <!-- CONNECT ON SOCIAL -->
+    <!-- Gene - Dec, 24, 2026: remove partner social links section -->
+    <!--
     <section class="bg-slate-100 rounded-3xl p-8 sm:p-10 border border-slate-200 space-y-6 text-center">
       <div class="space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Our Social</span>
@@ -399,6 +398,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         </a>
       </div>
     </section>
+    -->
 
     <!-- BOTTOM CTA BANNER -->
     <section class="bg-ocean-900 text-white rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-5 shadow-xl">
@@ -442,11 +442,12 @@ import {
   ArrowRight,
   Car,
   X,
-  Facebook,
-  Globe,
-  Instagram,
-  Twitter,
-  Youtube
+  Globe
+  // Gene - Dec, 24, 2026: unused after removing partner social links
+  // Facebook,
+  // Instagram,
+  // Twitter,
+  // Youtube
 } from 'lucide-vue-next'
 import { siteConfig, type PermitDocument } from '../data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../data/fleet'
