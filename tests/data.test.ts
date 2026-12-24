@@ -83,6 +83,8 @@ describe('Data Integrity Tests', () => {
 
   it('should have valid siteConfig, permits, team, and 50-unit fleet data', () => {
     expect(siteConfig.whatsappNumber).toMatch(/^63\d{10}$/)
+    // Gene - Dec, 24, 2026: match restored Est. 2016 founding year
+    expect(siteConfig.foundedYear).toBe(2016)
     expect(siteConfig.phoneNumbers.length).toBeGreaterThanOrEqual(2)
     expect(siteConfig.email).toContain('@')
     expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)

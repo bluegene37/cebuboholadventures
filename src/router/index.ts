@@ -200,7 +200,9 @@ export const routes: RouteRecordRaw[] = [
       title: 'About Us & Permits | Cebu Bohol Adventure',
       // Gene - Dec, 24, 2026: drop Pastor title from about meta description
       // description: 'Started in 2017 by Ely, Rose, and Pastor Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
-      description: 'Started in 2017 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      // Gene - Dec, 24, 2026: match Est. 2016 branding in About meta description
+      // description: 'Started in 2017 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      description: 'Started in 2016 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
       canonicalPath: '/about'
     }
   },

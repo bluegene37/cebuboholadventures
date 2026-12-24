@@ -25,6 +25,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
             </div>
           </RouterLink>
           -->
+          <!-- Gene - Dec, 24, 2026: restore original palm-tree logo + Est. 2016 wordmark in footer -->
+          <!--
           <RouterLink to="/" class="flex flex-col items-start gap-2 group w-fit" aria-label="Cebu Bohol Adventure Home">
             <div class="bg-white/95 group-hover:bg-white rounded-2xl px-3.5 py-2 shadow-sm transition-colors">
               <img
@@ -38,6 +40,18 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
             <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400 pl-1">
               Est. {{ siteConfig.foundedYear }} - Private Tours
             </span>
+          </RouterLink>
+          -->
+          <RouterLink to="/" class="flex items-center gap-3 group w-fit" aria-label="Cebu Bohol Adventure Home">
+            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 object-contain drop-shadow shrink-0" />
+            <div class="flex flex-col">
+              <span class="text-lg font-extrabold text-white tracking-tight">
+                Cebu Bohol <span class="text-ocean-400">Adventure</span>
+              </span>
+              <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">
+                Est. {{ siteConfig.foundedYear }} - Private Tours
+              </span>
+            </div>
           </RouterLink>
 
           <p class="text-sm text-slate-400 leading-relaxed">

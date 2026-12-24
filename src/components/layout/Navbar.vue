@@ -113,7 +113,8 @@
           aria-label="Cebu Bohol Adventure Home"
           @click="closeMobileMenu"
         >
-          <!-- Gene - Dec, 24, 2026: use the refined horizontal logo from cebuboholadventure.com -->
+          <!-- Gene - Dec, 24, 2026: restore original palm-tree logo + Est. 2016 wordmark to match tab icon -->
+          <!--
           <img
             src="/images/cba-logo-horizontal.png"
             alt="Cebu Bohol Adventure"
@@ -121,6 +122,20 @@
             height="249"
             class="h-11 sm:h-12 lg:h-[52px] w-auto shrink-0 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
           />
+          -->
+          <div class="relative flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" />
+          </div>
+          <div class="flex flex-col whitespace-nowrap">
+            <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none group-hover:text-ocean-600 transition-colors">
+              Cebu Bohol <span class="text-ocean-600">Adventure</span>
+            </span>
+            <span class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1 flex items-center gap-1.5">
+              <span>Est. {{ siteConfig.foundedYear }}</span>
+              <span class="w-1 h-1 rounded-full bg-ocean-400"></span>
+              <span class="text-ocean-700">Private Tours</span>
+            </span>
+          </div>
           <!-- Gene - Dec, 24, 2026: previous icon + HTML wordmark kept commented out below -->
           <!--
           <div class="relative flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">

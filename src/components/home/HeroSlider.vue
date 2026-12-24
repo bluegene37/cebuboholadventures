@@ -114,7 +114,9 @@
       -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/35 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
-        <span>DOT-Accredited · Est. 2017 · Cebu, Bohol, Negros &amp; Siquijor</span>
+        <!-- Gene - Dec, 24, 2026: match original Est. 2016 branding -->
+        <!-- <span>DOT-Accredited · Est. 2017 · Cebu, Bohol, Negros &amp; Siquijor</span> -->
+        <span>DOT-Accredited · Est. 2016 · Cebu, Bohol, Negros &amp; Siquijor</span>
         <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
         <span class="text-ocean-200">100% Private Tours</span>
       </div>

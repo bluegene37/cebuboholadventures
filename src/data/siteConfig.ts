@@ -196,7 +196,9 @@ export const siteConfig = {
   legalOperator: 'E.S. Happy Tours and Transport Services',
   siteUrl: 'https://cebuboholadventure.com',
   tagline: 'Where travel lets you have your best selfies to show off',
-  foundedYear: 2017,
+  // Gene - Dec, 24, 2026: keep original founding year 2016 across header, footer, and About page
+  // foundedYear: 2017,
+  foundedYear: 2016,
   // Gene - Dec, 24, 2026: load phone and WhatsApp numbers from Vite env vars with agency defaults
   /*
   whatsappNumber: '639171621642',
