@@ -159,8 +159,14 @@
             <h3 class="text-2xl font-extrabold text-slate-900">
               Inquiry Sent Successfully!
             </h3>
+            <!-- Gene - Dec, 24, 2026: show confirmed recipient list and Gmail web / mailto fallbacks -->
+            <!--
             <p class="text-sm text-slate-600 mt-1.5 max-w-md mx-auto">
               Thank you, <strong>{{ form.name }}</strong>. We have received your inquiry and will email you back within 1-2 hours.
+            </p>
+            -->
+            <p class="text-sm text-slate-600 mt-1.5 max-w-md mx-auto">
+              Thank you, <strong>{{ form.name }}</strong>. Your inquiry was sent to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong> and we will reply within 1-2 hours.
             </p>
           </div>
 
@@ -190,14 +196,6 @@
 
           <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
             <a
-              v-if="lastMailtoUrl"
-              :href="lastMailtoUrl"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs flex items-center justify-center gap-2"
-            >
-              <Mail class="w-4 h-4" />
-              <span>Open Email App</span>
-            </a>
-            <a
               :href="whatsappFollowupUrl"
               target="_blank"
               rel="noopener noreferrer"
@@ -205,6 +203,24 @@
             >
               <MessageSquare class="w-4 h-4" />
               <span>Follow Up via WhatsApp</span>
+            </a>
+            <a
+              v-if="lastGmailUrl"
+              :href="lastGmailUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs flex items-center justify-center gap-2"
+            >
+              <Mail class="w-4 h-4" />
+              <span>Open Gmail Web</span>
+            </a>
+            <a
+              v-if="lastMailtoUrl"
+              :href="lastMailtoUrl"
+              class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center gap-2"
+            >
+              <Mail class="w-4 h-4" />
+              <span>Open Email App</span>
             </a>
             <button
               type="button"
@@ -346,14 +362,55 @@
             </span>
           </div>
 
+          <!-- Send Error / Activation Pending Fallback -->
+          <div
+            v-if="sendError"
+            role="alert"
+            class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 space-y-2.5 text-xs text-rose-900"
+          >
+            <div class="flex items-start gap-2">
+              <AlertCircle class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <span>{{ sendError }}</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a
+                v-if="lastGmailUrl"
+                :href="lastGmailUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white font-bold"
+              >
+                Open in Gmail Web
+              </a>
+              <a
+                v-if="lastMailtoUrl"
+                :href="lastMailtoUrl"
+                class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold"
+              >
+                Open Email App
+              </a>
+            </div>
+          </div>
+
           <!-- Submit Buttons -->
           <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <!--
             <button
               type="submit"
               class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
             >
               <Mail class="w-4 h-4" />
               <span>Submit Inquiry</span>
+            </button>
+            -->
+            <button
+              type="submit"
+              :disabled="isSending"
+              class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-coral-500 hover:bg-coral-600 disabled:opacity-60 disabled:cursor-wait active:scale-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <Loader2 v-if="isSending" class="w-4 h-4 animate-spin" />
+              <Mail v-else class="w-4 h-4" />
+              <span>{{ isSending ? 'Sending...' : 'Submit Inquiry' }}</span>
             </button>
 
             <button
@@ -478,12 +535,16 @@ import {
   ShieldCheck,
   CheckCircle2,
   ChevronDown,
-  Send
+  Send,
+  Loader2,
+  AlertCircle
 } from 'lucide-vue-next'
 import { tourPackages } from '../data/tours'
 // Gene - Dec, 24, 2026: wire ContactView WhatsApp, mailto referral, and FAQPage SEO schema
 import { siteConfig } from '../data/siteConfig'
 import { applySeo, buildFaqSchema } from '../composables/useSeo'
+// Gene - Dec, 24, 2026: send contact form emails directly through FormSubmit AJAX
+import { sendInquiryEmail } from '../composables/useInquiryEmail'
 
 const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
   'Hello Cebu Bohol Adventure! I have an inquiry.'
@@ -513,8 +574,11 @@ const errors = reactive({
 })
 
 const isSubmitted = ref(false)
+const isSending = ref(false)
+const sendError = ref('')
 const refId = ref('')
 const lastMailtoUrl = ref('')
+const lastGmailUrl = ref('')
 
 const openFaqIndex = ref<number | null>(0)
 
@@ -588,6 +652,7 @@ function validate(): boolean {
   return valid
 }
 
+/*
 function handleSubmit() {
   if (!validate()) return
   refId.value = `CB-${Math.floor(100000 + Math.random() * 900000)}`
@@ -610,6 +675,50 @@ function handleSubmit() {
     window.location.href = lastMailtoUrl.value
   }
 }
+*/
+// Gene - Dec, 24, 2026: send contact form inquiry via FormSubmit AJAX with Gmail web/mailto fallbacks
+async function handleSubmit() {
+  if (isSending.value || !validate()) return
+  sendError.value = ''
+  isSending.value = true
+  const generatedRef = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  refId.value = generatedRef
+  const tourTitle = form.tour || 'Custom Multi-Day / General Inquiry'
+  const subject = `Tour Inquiry (${generatedRef}) from ${form.name}`
+  const body = [
+    `Reference ID: ${generatedRef}`,
+    `Name: ${form.name}`,
+    `Email: ${form.email}`,
+    `Phone / WhatsApp: ${form.phone}`,
+    `Tour: ${tourTitle}`,
+    `Travel Date: ${form.date}`,
+    `Guests: ${form.guests}`,
+    ...(form.notes.trim() ? [`Notes: ${form.notes.trim()}`] : [])
+  ].join('\n')
+
+  lastMailtoUrl.value = siteConfig.buildMailtoUrl(subject, body)
+  lastGmailUrl.value = siteConfig.buildGmailComposeUrl(subject, body)
+
+  const result = await sendInquiryEmail({
+    formType: 'Contact Form',
+    referenceId: generatedRef,
+    subject,
+    customerName: form.name,
+    customerEmail: form.email,
+    customerPhone: form.phone,
+    tourOrService: tourTitle,
+    travelDate: form.date,
+    guests: form.guests,
+    notes: form.notes
+  })
+
+  isSending.value = false
+  if (result.ok) {
+    isSubmitted.value = true
+  } else {
+    sendError.value = result.message
+  }
+}
 
 function resetForm() {
   form.name = ''
@@ -620,6 +729,8 @@ function resetForm() {
   form.guests = 2
   form.notes = ''
   isSubmitted.value = false
+  isSending.value = false
+  sendError.value = ''
 }
 
 /*

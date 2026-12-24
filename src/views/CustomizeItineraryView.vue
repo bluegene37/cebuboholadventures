@@ -27,19 +27,19 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             <CheckCircle class="w-10 h-10" />
           </div>
           <div class="space-y-2">
+            <!-- Gene - Dec, 24, 2026: confirm real FormSubmit delivery and keep fallback links -->
+            <!--
             <h2 class="text-2xl font-black text-slate-900">Custom Request Ready!</h2>
             <p class="text-sm text-slate-600 max-w-md mx-auto">
               Reference <span class="font-mono font-bold text-slate-900">{{ refId }}</span> prepared for <strong>{{ leadName || 'your group' }}</strong> ({{ paxCount }} pax, {{ selectedSpots.length }} spots). {{ siteConfig.referralLine }}. Send it now via email, WhatsApp, or Messenger.
             </p>
+            -->
+            <h2 class="text-2xl font-black text-slate-900">Custom Request Sent!</h2>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">
+              Reference <span class="font-mono font-bold text-slate-900">{{ refId }}</span> was emailed to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong> for <strong>{{ leadName || 'your group' }}</strong> ({{ paxCount }} pax, {{ selectedSpots.length }} spots). {{ siteConfig.referralLine }}.
+            </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <a
-              :href="emailCustomUrl"
-              class="px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm inline-flex items-center gap-2"
-            >
-              <Mail class="w-4 h-4" />
-              <span>Open in Email App</span>
-            </a>
             <a
               :href="whatsappCustomUrl"
               target="_blank"
@@ -47,13 +47,29 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center gap-2"
             >
               <MessageCircle class="w-4 h-4" />
-              <span>Send via WhatsApp</span>
+              <span>Follow Up on WhatsApp</span>
+            </a>
+            <a
+              :href="gmailCustomUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm inline-flex items-center gap-2"
+            >
+              <Mail class="w-4 h-4" />
+              <span>Open Gmail Web</span>
+            </a>
+            <a
+              :href="emailCustomUrl"
+              class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-sm inline-flex items-center gap-2"
+            >
+              <Mail class="w-4 h-4" />
+              <span>Open Email App</span>
             </a>
             <a
               :href="siteConfig.social.messenger"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-6 py-3 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm inline-flex items-center gap-2"
+              class="px-5 py-3 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm inline-flex items-center gap-2"
             >
               <Send class="w-4 h-4" />
               <span>Open FB Messenger</span>
@@ -256,6 +272,42 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             </div>
           </div>
 
+          <!-- Validation / Email Send Error Alert -->
+          <div
+            v-if="validationError || sendError"
+            role="alert"
+            class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2.5 text-xs text-rose-900"
+          >
+            <div class="flex items-start gap-2">
+              <AlertCircle class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <span>{{ validationError || sendError }}</span>
+            </div>
+            <div v-if="sendError" class="flex flex-wrap gap-2">
+              <a
+                :href="gmailCustomUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white font-bold"
+              >
+                Open in Gmail Web
+              </a>
+              <a
+                :href="emailCustomUrl"
+                class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold"
+              >
+                Open Email App
+              </a>
+              <a
+                :href="whatsappCustomUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+              >
+                Send via WhatsApp
+              </a>
+            </div>
+          </div>
+
           <!-- Action Buttons -->
           <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <a
@@ -268,6 +320,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <span>Send via WhatsApp</span>
             </a>
 
+            <!-- Gene - Dec, 24, 2026: send custom itinerary directly via FormSubmit instead of mailto/stub buttons -->
+            <!--
             <a
               :href="emailCustomUrl"
               class="flex-1 bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
@@ -283,6 +337,17 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             >
               <CheckCircle class="w-5 h-5" />
               <span>Prepare Web Request</span>
+            </button>
+            -->
+            <button
+              type="button"
+              :disabled="isSending"
+              class="flex-1 bg-ocean-600 hover:bg-ocean-700 disabled:opacity-60 disabled:cursor-wait active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              @click="handleEmailSubmit"
+            >
+              <Loader2 v-if="isSending" class="w-5 h-5 animate-spin" />
+              <Mail v-else class="w-5 h-5" />
+              <span>{{ isSending ? 'Sending...' : 'Send Email Request' }}</span>
             </button>
 
             <a
@@ -398,9 +463,13 @@ import {
   CheckCircle,
   Phone,
   Mail,
-  Send
+  Send,
+  Loader2,
+  AlertCircle
 } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
+// Gene - Dec, 24, 2026: send custom itinerary requests through FormSubmit AJAX
+import { sendInquiryEmail } from '../composables/useInquiryEmail'
 
 const spotGroups = [
   {
@@ -488,6 +557,9 @@ const otherContact = ref('')
 const specialNotes = ref('')
 const isSubmitted = ref(false)
 const refId = ref('')
+const isSending = ref(false)
+const sendError = ref('')
+const validationError = ref('')
 
 function toggleSpot(spot: string) {
   const index = selectedSpots.value.indexOf(spot)
@@ -511,11 +583,67 @@ function resetForm() {
   otherContact.value = ''
   specialNotes.value = ''
   isSubmitted.value = false
+  isSending.value = false
+  sendError.value = ''
+  validationError.value = ''
 }
 
+/*
 function handleWebSubmit() {
   refId.value = `CBA-${Math.floor(100000 + Math.random() * 900000)}`
   isSubmitted.value = true
+}
+*/
+// Gene - Dec, 24, 2026: validate required fields and send custom itinerary email via FormSubmit
+async function handleEmailSubmit() {
+  if (isSending.value) return
+  validationError.value = ''
+  sendError.value = ''
+
+  if (!leadName.value.trim()) {
+    validationError.value = 'Please enter the lead traveler name before sending.'
+    return
+  }
+  if (!contactPhone.value.trim() || contactPhone.value.trim().length < 7) {
+    validationError.value = 'Please enter a valid WhatsApp or phone number.'
+    return
+  }
+  if (!contactEmail.value.trim() || !contactEmail.value.includes('@') || !contactEmail.value.includes('.')) {
+    validationError.value = 'Please enter a valid email address so we can reply with your quote.'
+    return
+  }
+
+  isSending.value = true
+  const generatedRef = `CBA-${Math.floor(100000 + Math.random() * 900000)}`
+  refId.value = generatedRef
+  const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
+
+  const result = await sendInquiryEmail({
+    formType: 'Custom Itinerary',
+    referenceId: generatedRef,
+    subject: `Custom Itinerary Request (${generatedRef}) from ${leadName.value.trim()}`,
+    customerName: leadName.value.trim(),
+    customerEmail: contactEmail.value.trim(),
+    customerPhone: contactPhone.value.trim(),
+    tourOrService: 'Custom Multi-Spot Itinerary',
+    travelDate: travelDate.value || 'Flexible',
+    guests: paxCount.value,
+    notes: specialNotes.value,
+    extraFields: {
+      Duration: `${durationDays.value} day(s)`,
+      'Foreign Guests': foreignGuests.value,
+      'Preferred Vehicle': vehicleType.value,
+      'Selected Spots': spotsText,
+      'Other Contact': otherContact.value.trim() || 'None'
+    }
+  })
+
+  isSending.value = false
+  if (result.ok) {
+    isSubmitted.value = true
+  } else {
+    sendError.value = result.message
+  }
 }
 
 const customRequestText = computed(() => {
@@ -536,6 +664,13 @@ const whatsappCustomUrl = computed(() => siteConfig.buildWhatsAppUrl(customReque
 
 const emailCustomUrl = computed(() =>
   siteConfig.buildMailtoUrl(
+    `Custom Itinerary Request${leadName.value ? ` from ${leadName.value}` : ''}`,
+    customRequestText.value
+  )
+)
+
+const gmailCustomUrl = computed(() =>
+  siteConfig.buildGmailComposeUrl(
     `Custom Itinerary Request${leadName.value ? ` from ${leadName.value}` : ''}`,
     customRequestText.value
   )

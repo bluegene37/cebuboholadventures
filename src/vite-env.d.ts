@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_PRIMARY_PHONE?: string
   readonly VITE_SECONDARY_PHONE?: string
   readonly VITE_WHATSAPP_NUMBER?: string
+  // Gene - Dec, 24, 2026: optional FormSubmit endpoint or activation token
+  readonly VITE_FORMSUBMIT_ENDPOINT?: string
 }
 
 interface ImportMeta {
