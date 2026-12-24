@@ -593,7 +593,9 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               <span>Messenger</span>
             </a>
             -->
+            <!-- Gene - Dec, 24, 2026: hide call CTA if env phone is unset -->
             <a
+              v-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
               class="px-6 py-4 rounded-2xl bg-ocean-500 hover:bg-ocean-400 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
             >

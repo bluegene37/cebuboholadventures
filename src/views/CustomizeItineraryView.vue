@@ -59,6 +59,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             </a>
             -->
             <a
+              v-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
               class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center gap-2"
             >
@@ -249,7 +250,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
                     id="contact-phone"
                     v-model="contactPhone"
                     type="tel"
-                    :placeholder="siteConfig.primaryPhone"
+                    :placeholder="siteConfig.primaryPhone || '+63 9XX XXX XXXX'"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
                   />
                 </div>
@@ -345,6 +346,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               </a>
               -->
               <a
+                v-if="siteConfig.primaryPhone"
                 :href="`tel:+${siteConfig.primaryDigits}`"
                 class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
               >
@@ -368,6 +370,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             </a>
             -->
             <a
+              v-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
               class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
             >
@@ -492,12 +495,12 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             Our tour specialist is ready to suggest a realistic schedule based on ferry times, driving distances, and your budget.
           </p>
           <div class="space-y-2 text-xs">
-            <!-- Gene - Dec, 24, 2026: make both sidebar phone numbers clickable -->
-            <a :href="`tel:+${siteConfig.primaryDigits}`" class="flex items-center gap-2 font-bold text-ocean-700 hover:text-ocean-900">
+            <!-- Gene - Dec, 24, 2026: make both sidebar phone numbers clickable and guard when env vars are unset -->
+            <a v-if="siteConfig.primaryPhone" :href="`tel:+${siteConfig.primaryDigits}`" class="flex items-center gap-2 font-bold text-ocean-700 hover:text-ocean-900">
               <Phone class="w-4 h-4" />
               <span>{{ siteConfig.primaryPhone }}</span>
             </a>
-            <a :href="`tel:+${siteConfig.secondaryDigits}`" class="block text-[11px] font-semibold text-ocean-700 hover:text-ocean-900 hover:underline pl-6">
+            <a v-if="siteConfig.secondaryPhone" :href="`tel:+${siteConfig.secondaryDigits}`" class="block text-[11px] font-semibold text-ocean-700 hover:text-ocean-900 hover:underline pl-6">
               Also: {{ siteConfig.secondaryPhone }}
             </a>
             <!-- Gene - Dec, 24, 2026: hide sidebar email link if env email is unset -->

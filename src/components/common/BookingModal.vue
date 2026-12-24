@@ -162,6 +162,7 @@
                 </button>
                 -->
                 <a
+                  v-if="siteConfig.primaryPhone"
                   :href="`tel:+${siteConfig.primaryDigits}`"
                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
@@ -254,7 +255,7 @@
                       v-model="form.phone"
                       type="tel"
                       required
-                      :placeholder="siteConfig.primaryPhone"
+                      :placeholder="siteConfig.primaryPhone || '+63 9XX XXX XXXX'"
                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all"
                       :class="{ 'border-rose-400 ring-1 ring-rose-400': errors.phone }"
                     />
@@ -389,6 +390,7 @@
                 </button>
 
                 <a
+                  v-if="siteConfig.primaryPhone"
                   :href="`tel:+${siteConfig.primaryDigits}`"
                   class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
                 >

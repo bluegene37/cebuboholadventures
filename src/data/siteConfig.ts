@@ -4,10 +4,6 @@ export const siteConfig = {
   brandName: 'Cebu Bohol Adventure',
   tagline: 'Where travel lets you have your best selfies to show off',
   foundedYear: 2016,
-  whatsappNumber: '639175207191',
-  whatsappDisplay: '+63 917 520 7191',
-  primaryPhone: '0917-520-7191',
-  phoneNumbers: ['0917-520-7191', '0967-291-7074', '0943-339-1881'],
   address: 'So. Capillis, Brgy. Suba Bas Bas, Lapu-Lapu City, Cebu 6015',
   operatingHours: 'Daily: 6:00 AM - 10:00 PM PHT',
   mapEmbedUrl:
@@ -64,8 +60,8 @@ export const siteConfig = {
     },
     gcash: {
       accountName: 'Rosalie F. / Cebu Bohol Adventure',
-      mobileDisplay: '0917 520 7191',
-      mobileRaw: '09175207191'
+      mobileDisplay: '',
+      mobileRaw: ''
     },
     paypal: {
       hostedButtonId: '5EYRLDHRRL89N',
@@ -146,11 +142,13 @@ export interface PhoneConfig {
   phoneNumbers: string[]
 }
 
-const DEFAULT_PRIMARY_PHONE = '+63 917 162 1642'
-const DEFAULT_SECONDARY_PHONE = '+63 960 860 5034'
+// Gene - Dec, 24, 2026: never fall back to old agency phone numbers when env vars are unset
+const DEFAULT_PRIMARY_PHONE = ''
+const DEFAULT_SECONDARY_PHONE = ''
 
 function formatPhPhone(raw: string): { digits: string; display: string } {
   const trimmed = raw.trim()
+  if (!trimmed) return { digits: '', display: '' }
   const onlyDigits = trimmed.replace(/[^0-9]/g, '')
   let normalized = onlyDigits
   if (onlyDigits.length === 11 && onlyDigits.startsWith('09')) {
@@ -179,8 +177,14 @@ export function resolvePhoneConfig(env?: {
   VITE_SECONDARY_PHONE?: string
   VITE_WHATSAPP_NUMBER?: string
 }): PhoneConfig {
-  const primary = formatPhPhone((env?.VITE_PRIMARY_PHONE || '').trim() || DEFAULT_PRIMARY_PHONE)
-  const secondary = formatPhPhone((env?.VITE_SECONDARY_PHONE || '').trim() || DEFAULT_SECONDARY_PHONE)
+  let rawPrimary = (env?.VITE_PRIMARY_PHONE || '').trim() || DEFAULT_PRIMARY_PHONE
+  let rawSecondary = (env?.VITE_SECONDARY_PHONE || '').trim() || DEFAULT_SECONDARY_PHONE
+  if (!rawPrimary && rawSecondary) {
+    rawPrimary = rawSecondary
+    rawSecondary = ''
+  }
+  const primary = formatPhPhone(rawPrimary)
+  const secondary = formatPhPhone(rawSecondary)
   const whatsappRaw = (env?.VITE_WHATSAPP_NUMBER || '').trim()
   const whatsapp = whatsappRaw ? formatPhPhone(whatsappRaw) : primary
 
@@ -191,7 +195,7 @@ export function resolvePhoneConfig(env?: {
     primaryDigits: primary.digits,
     secondaryPhone: secondary.display,
     secondaryDigits: secondary.digits,
-    phoneNumbers: [primary.display, secondary.display]
+    phoneNumbers: [primary.display, secondary.display].filter(Boolean)
   }
 }
 
@@ -207,14 +211,7 @@ export const siteConfig = {
   // Gene - Dec, 24, 2026: keep original founding year 2016 across header, footer, and About page
   // foundedYear: 2017,
   foundedYear: 2016,
-  // Gene - Dec, 24, 2026: load phone and WhatsApp numbers from Vite env vars with agency defaults
-  /*
-  whatsappNumber: '639171621642',
-  whatsappDisplay: '+63 917 162 1642',
-  primaryPhone: '+63 917 162 1642',
-  secondaryPhone: '+63 960 860 5034',
-  phoneNumbers: ['+63 917 162 1642', '+63 960 860 5034'],
-  */
+  // Gene - Dec, 24, 2026: load phone and WhatsApp numbers from Vite env vars without old agency fallbacks
   whatsappNumber: phoneConfig.whatsappNumber,
   whatsappDisplay: phoneConfig.whatsappDisplay,
   primaryPhone: phoneConfig.primaryPhone,
@@ -341,8 +338,8 @@ export const siteConfig = {
     },
     gcash: {
       accountName: 'Rosalie F. / Cebu Bohol Adventure',
-      mobileDisplay: '0917 162 1642',
-      mobileRaw: '09171621642'
+      mobileDisplay: phoneConfig.primaryPhone,
+      mobileRaw: phoneConfig.primaryDigits
     },
     paypal: {
       hostedButtonId: '5EYRLDHRRL89N',

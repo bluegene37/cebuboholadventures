@@ -294,7 +294,8 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
           Permits &amp; Registrations
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
-          Posted for {{ siteConfig.legalOperator }}. Click any document to inspect the full watermarked copy, or call {{ siteConfig.primaryPhone }} with questions.
+          <!-- Gene - Dec, 24, 2026: omit call phrase if env phone is unset -->
+          Posted for {{ siteConfig.legalOperator }}. Click any document to inspect the full watermarked copy{{ siteConfig.primaryPhone ? `, or call ${siteConfig.primaryPhone} with questions` : '' }}.
         </p>
       </div>
 

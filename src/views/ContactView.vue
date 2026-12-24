@@ -101,7 +101,8 @@
             </div>
           </a>
           -->
-          <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-ocean-300 transition-all flex items-start gap-4 group">
+          <!-- Gene - Dec, 24, 2026: guard Mobile Hotlines card when env phone vars are unset -->
+          <div v-if="siteConfig.primaryPhone" class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-ocean-300 transition-all flex items-start gap-4 group">
             <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center shrink-0">
               <Phone class="w-6 h-6" />
             </div>
@@ -117,6 +118,7 @@
                 {{ siteConfig.primaryPhone }}
               </a>
               <a
+                v-if="siteConfig.secondaryPhone"
                 :href="`tel:+${siteConfig.secondaryDigits}`"
                 class="block text-xs text-slate-600 hover:text-ocean-700 hover:underline tabular-nums font-semibold"
               >
@@ -247,6 +249,7 @@
             </a>
             -->
             <a
+              v-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
               class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2"
             >
@@ -335,7 +338,7 @@
                 v-model="form.phone"
                 type="tel"
                 required
-                :placeholder="siteConfig.primaryPhone"
+                :placeholder="siteConfig.primaryPhone || '+63 9XX XXX XXXX'"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all"
                 :class="{ 'border-rose-400 ring-1 ring-rose-400': errors.phone }"
               />
@@ -490,6 +493,7 @@
             </button>
             -->
             <a
+              v-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
               class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
             >

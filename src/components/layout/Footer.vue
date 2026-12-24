@@ -166,8 +166,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
           </h3>
           <ul class="space-y-3.5 text-sm text-slate-400" role="list">
             <!-- Phone Lines -->
-            <!-- Gene - Dec, 24, 2026: make both phone numbers clickable and hide WhatsApp row -->
-            <li>
+            <!-- Gene - Dec, 24, 2026: make both phone numbers clickable and guard when env vars are unset -->
+            <li v-if="siteConfig.primaryPhone">
               <!--
               <a
                 :href="`tel:+${siteConfig.whatsappNumber}`"
@@ -200,6 +200,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                     {{ siteConfig.primaryPhone }}
                   </a>
                   <a
+                    v-if="siteConfig.secondaryPhone"
                     :href="`tel:+${siteConfig.secondaryDigits}`"
                     class="text-[11px] text-slate-400 hover:text-ocean-400 tabular-nums block transition-colors"
                   >

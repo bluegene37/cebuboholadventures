@@ -70,7 +70,9 @@
       </a>
       -->
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <!-- Gene - Dec, 24, 2026: guard phone links when env phone vars are unset -->
         <a
+          v-if="siteConfig.primaryPhone"
           :href="`tel:+${siteConfig.primaryDigits}`"
           class="inline-flex items-center gap-1.5 font-bold text-ocean-600 hover:text-ocean-700 hover:underline"
         >
@@ -78,6 +80,7 @@
           <span>Call {{ siteConfig.primaryPhone }}</span>
         </a>
         <a
+          v-if="siteConfig.secondaryPhone"
           :href="`tel:+${siteConfig.secondaryDigits}`"
           class="inline-flex items-center gap-1.5 font-bold text-ocean-600 hover:text-ocean-700 hover:underline"
         >

@@ -415,7 +415,9 @@
             <span>Call Hotline: +63 917 123 4567</span>
           </a>
           -->
+          <!-- Gene - Dec, 24, 2026: guard hotline links when env phone vars are unset -->
           <a
+            v-if="siteConfig.primaryPhone"
             :href="`tel:+${siteConfig.primaryDigits}`"
             class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
           >
@@ -423,6 +425,7 @@
             <span>Call Hotline: {{ siteConfig.primaryPhone }}</span>
           </a>
           <a
+            v-if="siteConfig.secondaryPhone"
             :href="`tel:+${siteConfig.secondaryDigits}`"
             class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
           >

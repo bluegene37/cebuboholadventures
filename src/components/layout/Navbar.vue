@@ -48,7 +48,8 @@
           <span>WhatsApp Chat</span>
         </a>
         -->
-        <div class="inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+        <!-- Gene - Dec, 24, 2026: guard top bar phone links when env vars are unset -->
+        <div v-if="siteConfig.primaryPhone" class="inline-flex items-center gap-2 whitespace-nowrap shrink-0">
           <a
             :href="`tel:+${siteConfig.primaryDigits}`"
             class="inline-flex items-center gap-1.5 text-slate-100 hover:text-ocean-300 font-semibold transition-colors whitespace-nowrap shrink-0"
@@ -57,8 +58,9 @@
             <Phone class="w-3.5 h-3.5 text-ocean-400 shrink-0" />
             <span class="tabular-nums">{{ siteConfig.primaryPhone }}</span>
           </a>
-          <span class="text-slate-400/70" aria-hidden="true">/</span>
+          <span v-if="siteConfig.secondaryPhone" class="text-slate-400/70" aria-hidden="true">/</span>
           <a
+            v-if="siteConfig.secondaryPhone"
             :href="`tel:+${siteConfig.secondaryDigits}`"
             class="inline-flex items-center text-slate-100 hover:text-ocean-300 font-semibold transition-colors whitespace-nowrap shrink-0"
             title="Call Secondary Hotline"
@@ -499,29 +501,9 @@
           </button>
 
           <!-- Direct Hotline Call Button -->
-          <!-- Gene - Dec, 24, 2026: read hotline from siteConfig and show hours plus social icons on mobile -->
-          <!--
+          <!-- Gene - Dec, 24, 2026: show both direct phone numbers and email link in mobile drawer when configured -->
           <a
-            href="tel:+639175207191"
-            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
-            @click="closeMobileMenu"
-          >
-            <Phone class="w-4 h-4 text-ocean-600" />
-            <span>Call Hotline: +63 917 520 7191</span>
-          </a>
-          -->
-          <!-- Gene - Dec, 24, 2026: show both direct phone numbers and email link in mobile drawer -->
-          <!--
-          <a
-            :href="`tel:+${siteConfig.whatsappNumber}`"
-            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
-            @click="closeMobileMenu"
-          >
-            <Phone class="w-4 h-4 text-ocean-600" />
-            <span>Call Hotline: {{ siteConfig.whatsappDisplay }}</span>
-          </a>
-          -->
-          <a
+            v-if="siteConfig.primaryPhone"
             :href="`tel:+${siteConfig.primaryDigits}`"
             class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
             @click="closeMobileMenu"
@@ -531,6 +513,7 @@
           </a>
 
           <a
+            v-if="siteConfig.secondaryPhone"
             :href="`tel:+${siteConfig.secondaryDigits}`"
             class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
             @click="closeMobileMenu"

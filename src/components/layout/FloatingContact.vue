@@ -55,12 +55,13 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         </a>
       </div>
       -->
-      <div class="relative flex items-center group">
+      <!-- Gene - Dec, 24, 2026: guard call button if env phone numbers are unset -->
+      <div v-if="siteConfig.primaryPhone" class="relative flex items-center group">
         <div
           class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
           role="tooltip"
         >
-          Call Us ({{ siteConfig.primaryPhone }} / {{ siteConfig.secondaryPhone }})
+          Call Us ({{ siteConfig.phoneNumbers.join(' / ') }})
         </div>
 
         <a
@@ -143,6 +144,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       </a>
       -->
       <a
+        v-if="siteConfig.primaryPhone"
         :href="`tel:+${siteConfig.primaryDigits}`"
         class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
       >

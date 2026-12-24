@@ -171,7 +171,9 @@
           <span>WhatsApp Us</span>
         </a>
         -->
+        <!-- Gene - Dec, 24, 2026: hide call button if env phone is unset -->
         <a
+          v-if="siteConfig.primaryPhone"
           :href="`tel:+${siteConfig.primaryDigits}`"
           class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold text-sm border border-white/20 transition-all flex items-center justify-center gap-2"
         >

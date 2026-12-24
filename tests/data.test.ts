@@ -91,10 +91,16 @@ describe('Data Integrity Tests', () => {
   })
 
   it('should have valid siteConfig, permits, team, and 50-unit fleet data', () => {
-    expect(siteConfig.whatsappNumber).toMatch(/^63\d{10}$/)
+    // Gene - Dec, 24, 2026: guard env-driven phone checks for CI and block old agency numbers
+    if (siteConfig.whatsappNumber) {
+      expect(siteConfig.whatsappNumber).toMatch(/^63\d{10}$/)
+    }
+    expect(siteConfig.phoneNumbers.join(' ')).not.toMatch(/520[- ]?7191|162[- ]?1642|860[- ]?5034|291[- ]?7074|339[- ]?1881/)
     // Gene - Dec, 24, 2026: match restored Est. 2016 founding year
     expect(siteConfig.foundedYear).toBe(2016)
-    expect(siteConfig.phoneNumbers.length).toBeGreaterThanOrEqual(2)
+    if (siteConfig.phoneNumbers.length > 0) {
+      expect(siteConfig.primaryPhone).toBe(siteConfig.phoneNumbers[0])
+    }
     // Gene - Dec, 24, 2026: never fall back to the old agency Gmail address
     expect(siteConfig.email).not.toContain('cebuboholadventure')
     if (siteConfig.email) {
@@ -174,12 +180,25 @@ describe('Data Integrity Tests', () => {
     expect(url).not.toContain(encodeURIComponent("Gene's website recommendation"))
   })
 
-  // Gene - Dec, 24, 2026: test env-driven phone formatter/resolver with synthetic placeholders
-  it('resolves phone and WhatsApp config with defaults and PH formatting', () => {
+  // Gene - Dec, 24, 2026: test env-driven phone resolver with empty fallback and synthetic numbers
+  it('resolves phone and WhatsApp config with empty fallback and PH formatting', () => {
     const fallback = resolvePhoneConfig({})
-    expect(fallback.whatsappNumber).toBe('639171621642')
-    expect(fallback.primaryPhone).toBe('+63 917 162 1642')
-    expect(fallback.secondaryPhone).toBe('+63 960 860 5034')
+    expect(fallback).toEqual({
+      whatsappNumber: '',
+      whatsappDisplay: '',
+      primaryPhone: '',
+      primaryDigits: '',
+      secondaryPhone: '',
+      secondaryDigits: '',
+      phoneNumbers: []
+    })
+
+    const secondaryOnly = resolvePhoneConfig({
+      VITE_SECONDARY_PHONE: '09180002222'
+    })
+    expect(secondaryOnly.primaryPhone).toBe('+63 918 000 2222')
+    expect(secondaryOnly.secondaryPhone).toBe('')
+    expect(secondaryOnly.phoneNumbers).toEqual(['+63 918 000 2222'])
 
     const custom = resolvePhoneConfig({
       VITE_PRIMARY_PHONE: '09170001111',
