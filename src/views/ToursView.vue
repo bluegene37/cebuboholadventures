@@ -58,9 +58,9 @@
         <Compass class="w-8 h-8" />
       </div>
 
-      <h3 class="text-xl font-bold text-slate-900">
+      <h2 class="text-xl font-bold text-slate-900">
         No Tours Match Your Criteria
-      </h3>
+      </h2>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
         We couldn't find any tours matching "<span class="font-semibold text-slate-800">{{ searchQuery }}</span>". Try clearing your search or switching categories.
       </p>
@@ -131,9 +131,9 @@
           <Sparkles class="w-4 h-4" />
           <span>Tailor-Made Island Tours</span>
         </div>
-        <h3 class="text-xl sm:text-2xl font-black">
+        <h2 class="text-xl sm:text-2xl font-black">
           Need a Custom Route or Different Group Size?
-        </h3>
+        </h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           Have special destinations in mind, early flight arrivals, or large corporate groups? We build custom private itineraries around your budget and schedule.
         </p>
@@ -204,6 +204,9 @@ import TourFilters from '../components/tours/TourFilters.vue'
 import TourCard from '../components/tours/TourCard.vue'
 import { useTours } from '../composables/useTours'
 import { useBookingModal } from '../composables/useBookingModal'
+// Gene - Dec, 24, 2026: import tourPackages and ItemList schema helper for /tours SEO
+import { tourPackages } from '../data/tours'
+import { applySeo, buildTourListSchema } from '../composables/useSeo'
 // Gene - Dec, 24, 2026: import fleetCategories and siteConfig for rentals and real WhatsApp link
 import { fleetCategories, totalFleetUnits } from '../data/fleet'
 import { siteConfig } from '../data/siteConfig'
@@ -217,7 +220,8 @@ const { openBookingModal } = useBookingModal()
 //   'Hello Cebu Bohol Adventure! I would like to inquire about a custom tour itinerary.'
 // )
 
-// Sync route queries on mount and on route changes
+// Gene - Dec, 24, 2026: always sync query params so navigating back to /tours clears previous filters
+/*
 function syncRouteQueries() {
   if (route.query.category && typeof route.query.category === 'string') {
     selectedCategory.value = route.query.category
@@ -226,9 +230,22 @@ function syncRouteQueries() {
     searchQuery.value = route.query.search
   }
 }
+*/
+function syncRouteQueries() {
+  selectedCategory.value =
+    typeof route.query.category === 'string' && route.query.category ? route.query.category : 'all'
+  searchQuery.value = typeof route.query.search === 'string' ? route.query.search : ''
+}
 
 onMounted(() => {
   syncRouteQueries()
+  applySeo({
+    title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
+    description:
+      'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
+    canonicalPath: '/tours',
+    schema: buildTourListSchema(tourPackages)
+  })
 })
 
 watch(() => route.query, () => {

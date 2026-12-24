@@ -23,6 +23,7 @@
           :src="thumbnailUrl"
           :alt="title"
           loading="lazy"
+          decoding="async"
           class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
         />
         <div

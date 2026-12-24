@@ -1,0 +1,314 @@
+// Gene - Dec, 24, 2026: write per-route static HTML snapshots in dist/ for crawlers and social cards
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { build } from 'esbuild'
+
+const cwd = process.cwd()
+const distDir = join(cwd, 'dist')
+// Gene - Dec, 24, 2026: strip HTML comments from the dist template so replacements only hit active head tags
+const template = readFileSync(join(distDir, 'index.html'), 'utf-8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\n\s*\n/g, '\n')
+
+const bundled = await build({
+  stdin: {
+    contents: `
+      export { tourPackages } from './src/data/tours.ts'
+      export { blogPosts } from './src/data/blog.ts'
+      export { mapSpots } from './src/data/mapSpots.ts'
+      export { siteConfig } from './src/data/siteConfig.ts'
+      export {
+        buildCanonicalUrl,
+        toAbsoluteUrl,
+        buildBreadcrumbSchema,
+        buildTourSchema,
+        buildTourListSchema,
+        buildBlogPostSchema,
+        buildMapSpotsSchema
+      } from './src/composables/useSeo.ts'
+    `,
+    resolveDir: cwd,
+    loader: 'ts'
+  },
+  bundle: true,
+  format: 'esm',
+  platform: 'node',
+  write: false,
+  define: {
+    'import.meta.env': JSON.stringify({
+      VITE_SITE_URL: process.env.VITE_SITE_URL || ''
+    })
+  }
+})
+
+const dataUrl = `data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`
+const mod = await import(dataUrl)
+
+const {
+  tourPackages,
+  blogPosts,
+  mapSpots,
+  siteConfig,
+  buildCanonicalUrl,
+  toAbsoluteUrl,
+  buildBreadcrumbSchema,
+  buildTourSchema,
+  buildTourListSchema,
+  buildBlogPostSchema,
+  buildMapSpotsSchema
+} = mod
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function replaceMeta(html, attrName, attrVal, content) {
+  const escaped = escapeHtml(content)
+  const re = new RegExp(`<meta\\s+${attrName}="${escapeRegExp(attrVal)}"\\s+content="[^"]*"\\s*/?>`, 'i')
+  const tag = `<meta ${attrName}="${attrVal}" content="${escaped}" />`
+  if (re.test(html)) return html.replace(re, tag)
+  return html.replace('</head>', `    ${tag}\n  </head>`)
+}
+
+function renderPage({
+  title,
+  description,
+  canonicalPath,
+  image,
+  imageAlt,
+  ogType = 'website',
+  schema,
+  noscriptHtml
+}) {
+  const canonicalUrl = buildCanonicalUrl(canonicalPath)
+  const absImage = toAbsoluteUrl(image || '/images/slider/slide-1-welcome.jpg')
+  const alt = imageAlt || title
+
+  let html = template
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
+  html = replaceMeta(html, 'name', 'description', description)
+  html = html.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
+  )
+  html = replaceMeta(html, 'property', 'og:type', ogType)
+  html = replaceMeta(html, 'property', 'og:title', title)
+  html = replaceMeta(html, 'property', 'og:description', description)
+  html = replaceMeta(html, 'property', 'og:url', canonicalUrl)
+  html = replaceMeta(html, 'property', 'og:image', absImage)
+  html = replaceMeta(html, 'property', 'og:image:alt', alt)
+  if (image && image !== '/images/slider/slide-1-welcome.jpg') {
+    html = html.replace(/\s*<meta\s+property="og:image:(?:width|height)"\s+content="[^"]*"\s*\/?>/gi, '')
+  }
+  html = replaceMeta(html, 'name', 'twitter:title', title)
+  html = replaceMeta(html, 'name', 'twitter:description', description)
+  html = replaceMeta(html, 'name', 'twitter:image', absImage)
+  html = replaceMeta(html, 'name', 'twitter:image:alt', alt)
+
+  if (schema) {
+    const jsonLd = JSON.stringify(schema).replace(/</g, '\\u003c')
+    html = html.replace(
+      '</head>',
+      `    <script type="application/ld+json" id="seo-page-schema">${jsonLd}</script>\n  </head>`
+    )
+  }
+
+  if (noscriptHtml) {
+    html = html.replace(
+      '<div id="app"></div>',
+      `<div id="app"></div>\n    <noscript>${noscriptHtml}</noscript>`
+    )
+  }
+
+  return html
+}
+
+function writeRoute(routePath, html) {
+  const clean = routePath.replace(/^\/+|\/+$/g, '')
+  const outFile = clean ? join(distDir, clean, 'index.html') : join(distDir, 'index.html')
+  mkdirSync(dirname(outFile), { recursive: true })
+  writeFileSync(outFile, html, 'utf-8')
+}
+
+let count = 0
+
+// Homepage <noscript> summary (keeps existing base JSON-LD and meta tags intact)
+const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>DOT-accredited private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav></main>`
+writeRoute(
+  '/',
+  template.replace('<div id="app"></div>', `<div id="app"></div>\n    <noscript>${homeNoscript}</noscript>`)
+)
+count++
+
+const staticPages = [
+  {
+    path: '/tours',
+    title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
+    description:
+      'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
+    schema: buildTourListSchema(tourPackages),
+    noscriptHtml: `<main><h1>Cebu, Bohol, Negros &amp; Siquijor Tour Packages</h1><ul>${tourPackages
+      .map(t => `<li><a href="/tours/${escapeHtml(t.slug)}">${escapeHtml(t.title)}</a></li>`)
+      .join('')}</ul></main>`
+  },
+  {
+    path: '/customize-itinerary',
+    title: 'Customize Itinerary | Cebu Bohol Adventure',
+    description:
+      'Build a custom private tour across Cebu, Bohol, Negros, and Siquijor. Send your dates, group size, and desired stops for a tailored quote.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Customize Itinerary', path: '/customize-itinerary' }
+        ])
+      ]
+    },
+    noscriptHtml:
+      '<main><h1>Design Your Own Tour Itinerary</h1><p>Pick destinations across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor for a custom private tour quote.</p></main>'
+  },
+  {
+    path: '/destinations',
+    title: 'Travel Helps & Popular Destinations | Cebu Bohol Adventure',
+    description:
+      'Explore top destinations across Cebu, Bohol, Negros, and Siquijor including Paliton Beach, Cambugahay Falls, Oslob, Kawasan, and Chocolate Hills.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Travel Helps & Destinations', path: '/destinations' }
+        ])
+      ]
+    },
+    noscriptHtml:
+      '<main><h1>Popular Destinations &amp; Travel Helps</h1><p>Regional travel guides, ferry tips, and photo highlights across Cebu, Bohol, Negros, and Siquijor.</p></main>'
+  },
+  {
+    path: '/maps',
+    title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
+    description:
+      'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor with photos and tour links.',
+    schema: buildMapSpotsSchema(mapSpots),
+    noscriptHtml: `<main><h1>Interactive Island Map</h1><p>24 pinned spots across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor.</p><ul>${mapSpots
+      .map(s => `<li>${escapeHtml(s.name)} (${escapeHtml(s.location)})</li>`)
+      .join('')}</ul></main>`
+  },
+  {
+    path: '/about',
+    title: 'About Us & Permits | Cebu Bohol Adventure',
+    description:
+      'Started in 2016 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About Us & Permits', path: '/about' }
+        ])
+      ]
+    },
+    noscriptHtml: `<main><h1>About ${escapeHtml(siteConfig.brandName)}</h1><p>Operated by ${escapeHtml(siteConfig.legalOperator)} since ${siteConfig.foundedYear} with a 50-unit private fleet serving Cebu, Bohol, Negros, and Siquijor.</p></main>`
+  },
+  {
+    path: '/contact',
+    title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
+    description:
+      'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact & FAQ', path: '/contact' }
+        ])
+      ]
+    },
+    noscriptHtml:
+      '<main><h1>Contact &amp; Trip Planning</h1><p>Reach Cebu Bohol Adventure in Lapu-Lapu City for private tour quotes, pickup timing, and custom itineraries.</p></main>'
+  },
+  {
+    path: '/blog',
+    title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
+    description:
+      'Travel stories, guides, and tips for Cebu, Bohol, Negros, and Siquijor including Oslob whale sharks, Sumilon Island, Dumaguete, Sipalay, and Simala Shrine.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' }
+        ])
+      ]
+    },
+    noscriptHtml: `<main><h1>Blog, News &amp; Guests Corner</h1><ul>${blogPosts
+      .map(p => `<li><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
+      .join('')}</ul></main>`
+  }
+]
+
+for (const page of staticPages) {
+  writeRoute(
+    page.path,
+    renderPage({
+      title: page.title,
+      description: page.description,
+      canonicalPath: page.path,
+      schema: page.schema,
+      noscriptHtml: page.noscriptHtml
+    })
+  )
+  count++
+}
+
+for (const tour of tourPackages) {
+  const rateSummary =
+    tour.quoteOnly || tour.priceFrom <= 0
+      ? 'Custom private rate based on group size and pickup island.'
+      : `Starting from PHP ${tour.priceFrom.toLocaleString()}/pax.`
+  const path = `/tours/${tour.slug}`
+  writeRoute(
+    path,
+    renderPage({
+      title: `${tour.title} | ${siteConfig.brandName}`,
+      description: `${tour.tagline} ${rateSummary}`,
+      canonicalPath: path,
+      image: tour.images.hero,
+      imageAlt: tour.title,
+      schema: buildTourSchema(tour),
+      noscriptHtml: `<main><h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tagline)}</p><p>${escapeHtml(rateSummary)}</p><ul>${tour.highlights
+        .map(h => `<li>${escapeHtml(h)}</li>`)
+        .join('')}</ul><p><a href="/tours">Browse all tour packages</a></p></main>`
+    })
+  )
+  count++
+}
+
+for (const post of blogPosts) {
+  const path = `/blog/${post.slug}`
+  writeRoute(
+    path,
+    renderPage({
+      title: `${post.title} | ${siteConfig.brandName}`,
+      description: post.excerpt,
+      canonicalPath: path,
+      image: post.image,
+      imageAlt: post.title,
+      ogType: 'article',
+      schema: buildBlogPostSchema(post),
+      noscriptHtml: `<article><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.excerpt)}</p><p><a href="/blog">Back to all articles</a></p></article>`
+    })
+  )
+  count++
+}
+
+console.log(`prerender-seo: generated ${count} HTML route files in dist/`)

@@ -14,6 +14,7 @@
       <img
         :src="currentImage"
         :alt="`${title || 'Tour'} photo ${activeIndex + 1}`"
+        fetchpriority="high"
         class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         @error="handleImageError"
       />
@@ -81,6 +82,7 @@
           :alt="`${title || 'Gallery'} thumbnail ${idx + 1}`"
           class="w-full h-full object-cover"
           loading="lazy"
+          decoding="async"
           @error="handleImageError"
         />
         <div

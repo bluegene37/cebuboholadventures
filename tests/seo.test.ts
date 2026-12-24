@@ -8,10 +8,14 @@ import {
   buildBreadcrumbSchema,
   buildTourSchema,
   buildBlogPostSchema,
-  buildFaqSchema
+  buildFaqSchema,
+  // Gene - Dec, 24, 2026: test ItemList builders for tours and map spots
+  buildTourListSchema,
+  buildMapSpotsSchema
 } from '../src/composables/useSeo'
 import { tourPackages } from '../src/data/tours'
 import { blogPosts } from '../src/data/blog'
+import { mapSpots } from '../src/data/mapSpots'
 
 describe('SEO Helpers & Static Files', () => {
   it('builds absolute image URLs and canonical paths cleanly', () => {
@@ -72,6 +76,30 @@ describe('SEO Helpers & Static Files', () => {
     const faqSchema = buildFaqSchema([{ question: 'Q?', answer: 'A.' }]) as { '@graph': Record<string, any>[] }
     const faqNode = faqSchema['@graph'].find(node => node['@type'] === 'FAQPage')
     expect(faqNode?.mainEntity.length).toBe(1)
+
+    const tourList = buildTourListSchema(tourPackages) as { '@graph': Record<string, any>[] }
+    const tourListNode = tourList['@graph'].find(node => node['@type'] === 'ItemList')
+    expect(tourListNode?.itemListElement.length).toBe(26)
+
+    const mapList = buildMapSpotsSchema(mapSpots) as { '@graph': Record<string, any>[] }
+    const mapListNode = mapList['@graph'].find(node => node['@type'] === 'ItemList')
+    expect(mapListNode?.itemListElement.length).toBe(24)
+    expect(mapListNode?.itemListElement[0].item['@type']).toBe('TouristAttraction')
+  })
+
+  it('includes valid manifest, hosting headers, vercel config, and prerender script', () => {
+    expect(existsSync('public/site.webmanifest')).toBe(true)
+    expect(existsSync('public/_headers')).toBe(true)
+    expect(existsSync('vercel.json')).toBe(true)
+    expect(existsSync('scripts/prerender-seo.mjs')).toBe(true)
+
+    const manifest = JSON.parse(readFileSync('public/site.webmanifest', 'utf-8'))
+    expect(manifest.name).toBe('Cebu Bohol Adventure')
+    expect(manifest.icons[0].src).toBe('/images/logo.png')
+
+    const vercel = JSON.parse(readFileSync('vercel.json', 'utf-8'))
+    expect(vercel.cleanUrls).toBe(true)
+    expect(Array.isArray(vercel.rewrites)).toBe(true)
   })
 
   it('includes valid robots.txt and sitemap.xml containing every tour and blog slug', () => {

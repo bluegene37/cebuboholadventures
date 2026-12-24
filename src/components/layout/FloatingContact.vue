@@ -131,6 +131,16 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         <span>Tours</span>
       </RouterLink>
 
+      <!-- Gene - Dec, 24, 2026: one-tap mobile Book button opening BookingModal from any page -->
+      <button
+        type="button"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm transition-colors"
+        @click="openBookingModal()"
+      >
+        <Calendar class="w-4 h-4" />
+        <span>Book</span>
+      </button>
+
       <!-- Gene - Dec, 24, 2026: replace mobile Messenger shortcut with direct Call button -->
       <!--
       <a
@@ -179,9 +189,13 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: route floating buttons to direct phone and email (WhatsApp hidden for now)
 import { RouterLink } from 'vue-router'
-import { Compass, Mail, Phone } from 'lucide-vue-next'
+// Gene - Dec, 24, 2026: add Calendar icon and booking modal launcher for mobile quick bar
+import { Compass, Calendar, Mail, Phone } from 'lucide-vue-next'
 // import { MessageSquare } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
+import { useBookingModal } from '../../composables/useBookingModal'
+
+const { openBookingModal } = useBookingModal()
 
 // const whatsappUrl = siteConfig.buildWhatsAppUrl(
 //   'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'

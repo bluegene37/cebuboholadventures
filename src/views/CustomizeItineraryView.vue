@@ -150,6 +150,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
                   id="travel-date"
                   v-model="travelDate"
                   type="date"
+                  :min="minDate"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-white"
                 />
               </div>
@@ -523,7 +524,9 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
 
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire full WP spot catalog, foreign guest field, and siteConfig links
-import { ref, computed } from 'vue'
+// Gene - Dec, 24, 2026: block past dates and allow ?spot= preselection from map/tour links
+import { ref, computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import {
   Check,
   Plus,
@@ -633,6 +636,27 @@ const selectedSpots = ref<string[]>([
   'Oslob Whale Watching',
   'Kawasan Falls'
 ])
+
+const route = useRoute()
+const allKnownSpots = spotGroups.flatMap(g => g.spots)
+const minDate = computed(() => {
+  const tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  const y = tomorrow.getFullYear()
+  const m = String(tomorrow.getMonth() + 1).padStart(2, '0')
+  const d = String(tomorrow.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+})
+
+onMounted(() => {
+  const spotParam = route.query.spot
+  if (typeof spotParam === 'string' && spotParam.trim()) {
+    const match = allKnownSpots.find(s => s.toLowerCase() === spotParam.trim().toLowerCase())
+    if (match && !selectedSpots.value.includes(match)) {
+      selectedSpots.value.push(match)
+    }
+  }
+})
 
 const travelDate = ref('')
 const durationDays = ref('1')

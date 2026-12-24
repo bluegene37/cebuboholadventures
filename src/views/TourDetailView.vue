@@ -67,6 +67,33 @@
           <span>100% Private Charter</span>
         </div>
       </div>
+
+      <!-- Gene - Dec, 24, 2026: quick mobile price and booking bar above the fold -->
+      <div class="lg:hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-ocean-950 text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-ocean-200 font-bold block">
+            {{ isQuoteOnly ? 'Private Island Quote' : 'Starting Rate' }}
+          </span>
+          <span class="text-lg font-black">
+            {{ isQuoteOnly ? 'Custom Quote' : `From ₱${tour.priceFrom.toLocaleString()} / pax` }}
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            href="#tour-pricing"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 transition-colors"
+          >
+            See Rates
+          </a>
+          <button
+            type="button"
+            class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold shadow transition-colors"
+            @click="openBookingModal(tour)"
+          >
+            {{ isQuoteOnly ? 'Get Quote' : 'Book Now' }}
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Main Two-Column Layout -->
@@ -278,7 +305,7 @@
                   <Sun class="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 class="text-xs font-bold text-slate-900">Swimwear & Rashguard</h4>
+                  <h3 class="text-xs font-bold text-slate-900">Swimwear & Rashguard</h3>
                   <p class="text-[11px] text-slate-500 mt-0.5">Wear beneath your clothes before morning pickup.</p>
                 </div>
               </div>
@@ -288,7 +315,7 @@
                   <Footprints class="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 class="text-xs font-bold text-slate-900">Aqua Shoes / Booties</h4>
+                  <h3 class="text-xs font-bold text-slate-900">Aqua Shoes / Booties</h3>
                   <p class="text-[11px] text-slate-500 mt-0.5">Recommended for river trekking and pebbled beaches.</p>
                 </div>
               </div>
@@ -298,7 +325,7 @@
                   <Camera class="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 class="text-xs font-bold text-slate-900">GoPro / Waterproof Case</h4>
+                  <h3 class="text-xs font-bold text-slate-900">GoPro / Waterproof Case</h3>
                   <p class="text-[11px] text-slate-500 mt-0.5">Our guides are happy to take photos and videos for you!</p>
                 </div>
               </div>
@@ -308,7 +335,7 @@
                   <ShieldAlert class="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 class="text-xs font-bold text-slate-900">Reef-Safe Sunscreen</h4>
+                  <h3 class="text-xs font-bold text-slate-900">Reef-Safe Sunscreen</h3>
                   <p class="text-[11px] text-slate-500 mt-0.5">Strictly no chemical sunscreen before whale sharks.</p>
                 </div>
               </div>
@@ -318,7 +345,7 @@
                   <Briefcase class="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 class="text-xs font-bold text-slate-900">Dry Bag & Towel</h4>
+                  <h3 class="text-xs font-bold text-slate-900">Dry Bag & Towel</h3>
                   <p class="text-[11px] text-slate-500 mt-0.5">Keeps clothes, wallets, and gadgets dry during boat rides.</p>
                 </div>
               </div>
@@ -328,7 +355,7 @@
                   <Coins class="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 class="text-xs font-bold text-slate-900">Pocket Cash (PHP)</h4>
+                  <h3 class="text-xs font-bold text-slate-900">Pocket Cash (PHP)</h3>
                   <p class="text-[11px] text-slate-500 mt-0.5">Small shops and coconut stalls in rural areas only take cash.</p>
                 </div>
               </div>
@@ -338,7 +365,9 @@
       </div>
 
       <!-- RIGHT COLUMN: Sticky Pricing Table & Support Card (Span 5 or 4) -->
-      <div class="lg:col-span-5 xl:col-span-4 space-y-6 lg:sticky lg:top-24">
+      <!-- Gene - Dec, 24, 2026: anchor target for mobile See Rates button -->
+      <!-- <div class="lg:col-span-5 xl:col-span-4 space-y-6 lg:sticky lg:top-24"> -->
+      <div id="tour-pricing" class="lg:col-span-5 xl:col-span-4 space-y-6 lg:sticky lg:top-24 scroll-mt-24">
         <!-- Interactive Pricing Table -->
         <!-- Gene - Dec, 24, 2026: pass quoteOnly flag to PricingTable -->
         <!--
@@ -547,6 +576,8 @@ import {
   AlertTriangle
 } from 'lucide-vue-next'
 import { useTours } from '../composables/useTours'
+// Gene - Dec, 24, 2026: connect mobile quick-book strip to BookingModal
+import { useBookingModal } from '../composables/useBookingModal'
 import ImageGallery from '../components/common/ImageGallery.vue'
 import VideoCard from '../components/common/VideoCard.vue'
 import PricingTable from '../components/tours/PricingTable.vue'
@@ -557,6 +588,7 @@ import { applySeo, buildTourSchema } from '../composables/useSeo'
 
 const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
+const { openBookingModal } = useBookingModal()
 
 const slug = computed(() => {
   const param = route.params.slug
@@ -567,29 +599,33 @@ const tour = computed(() => {
   return getTourBySlug(slug.value)
 })
 
+const isQuoteOnly = computed(() => Boolean(tour.value?.quoteOnly) || (tour.value?.priceFrom ?? 0) <= 0)
+
 watch(
   tour,
   (activeTour) => {
-    if (!activeTour) return
+    // Gene - Dec, 24, 2026: emit noindex for unknown tour slugs to avoid soft 404s
+    if (!activeTour) {
+      applySeo({
+        title: 'Tour Package Not Found | Cebu Bohol Adventure',
+        description:
+          'The requested tour package could not be found. Browse our private tours in Cebu, Bohol, Negros, and Siquijor.',
+        canonicalPath: route.path,
+        robots: 'noindex, follow'
+      })
+      return
+    }
     // Gene - Dec, 24, 2026: avoid printing PHP 0/pax in SEO description for quote-only tours
     const rateSummary =
       activeTour.quoteOnly || activeTour.priceFrom <= 0
         ? 'Custom private rate based on group size and pickup island.'
         : `Starting from PHP ${activeTour.priceFrom.toLocaleString()}/pax.`
-    /*
-    applySeo({
-      title: `${activeTour.title} | ${siteConfig.brandName}`,
-      description: `${activeTour.tagline} Starting from PHP ${activeTour.priceFrom.toLocaleString()}/pax.`,
-      canonicalPath: `/tours/${activeTour.slug}`,
-      image: activeTour.images.hero,
-      schema: buildTourSchema(activeTour)
-    })
-    */
     applySeo({
       title: `${activeTour.title} | ${siteConfig.brandName}`,
       description: `${activeTour.tagline} ${rateSummary}`,
       canonicalPath: `/tours/${activeTour.slug}`,
       image: activeTour.images.hero,
+      imageAlt: activeTour.title,
       schema: buildTourSchema(activeTour)
     })
   },

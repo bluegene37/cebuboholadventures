@@ -31,7 +31,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
         class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm flex flex-col"
       >
         <div class="h-52 overflow-hidden bg-slate-100">
-          <img :src="guide.image" :alt="guide.title" class="w-full h-full object-cover" loading="lazy" />
+          <img :src="guide.image" :alt="guide.title" class="w-full h-full object-cover" loading="lazy" decoding="async" />
         </div>
         <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
@@ -133,6 +133,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
               :alt="dest.name"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
+              decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
             <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -186,6 +187,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
             :src="photo.src"
             :alt="photo.title"
             loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/75 to-transparent text-left text-white opacity-0 group-hover:opacity-100 transition-opacity">
@@ -250,7 +252,8 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
 
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire regionalGuides, 10 spot videos, destinations, and lightbox photo gallery
-import { ref } from 'vue'
+// Gene - Dec, 24, 2026: close lightbox with Escape and lock background scroll while open
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Sun, Ship, Luggage, ArrowRight, ExternalLink, X } from 'lucide-vue-next'
 import VideoCard from '../components/common/VideoCard.vue'
@@ -263,4 +266,26 @@ import {
 } from '../data/destinations'
 
 const activePhoto = ref<GalleryPhoto | null>(null)
+
+function onLightboxKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && activePhoto.value) {
+    activePhoto.value = null
+  }
+}
+
+watch(activePhoto, (photo) => {
+  if (typeof document === 'undefined') return
+  document.body.style.overflow = photo ? 'hidden' : ''
+})
+
+onMounted(() => {
+  window.addEventListener('keydown', onLightboxKeyDown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onLightboxKeyDown)
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
+})
 </script>

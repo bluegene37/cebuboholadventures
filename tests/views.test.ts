@@ -96,6 +96,10 @@ describe('Vue Router Configuration', () => {
       const savedPos = { top: 250, left: 0 }
       const restoredScroll = scrollFn(dummyRoute, dummyRoute, savedPos)
       expect(restoredScroll).toEqual(savedPos)
+
+      // Gene - Dec, 24, 2026: verify hash links scroll smoothly to section anchors
+      const hashScroll = scrollFn({ ...dummyRoute, hash: '#legitimacy' }, dummyRoute, null)
+      expect(hashScroll).toEqual({ el: '#legitimacy', behavior: 'smooth' })
     }
   })
 })

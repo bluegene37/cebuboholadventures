@@ -25,6 +25,8 @@
     <link rel="apple-touch-icon" href="/images/logo.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#082f49" />
+    <!-- Gene - Dec, 24, 2026: add web manifest for installability and richer mobile metadata -->
+    <link rel="manifest" href="/site.webmanifest" />
     <!-- Gene - Dec, 24, 2026: list Cebu, Bohol, Negros, and Siquijor in page title and social tags -->
     <!--
     <title>Cebu Bohol Adventure | Private Tours in Cebu, Bohol &amp; Siquijor</title>
@@ -52,6 +54,10 @@
     -->
     <meta property="og:description" content="DOT-accredited private tours and car rentals in Cebu, Bohol, Negros, and Siquijor. Whale shark watching, Kawasan canyoneering, Chocolate Hills, Dumaguete, Sipalay, and Siquijor waterfalls." />
     <meta property="og:image" content="https://cebuboholadventure.com/images/slider/slide-1-welcome.jpg" />
+    <!-- Gene - Dec, 24, 2026: add image dimensions and alt text for social link previews -->
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="576" />
+    <meta property="og:image:alt" content="Cebu Bohol Adventure private tours in Cebu, Bohol, Negros, and Siquijor" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Gene - Dec, 24, 2026: remove partner Twitter handle -->
     <!--
@@ -64,7 +70,10 @@
     <meta name="twitter:title" content="Cebu Bohol Adventure | Private Tours in Cebu, Bohol, Negros &amp; Siquijor" />
     <meta name="twitter:description" content="DOT-accredited private tours and car rentals across Cebu, Bohol, Negros, and Siquijor." />
     <meta name="twitter:image" content="https://cebuboholadventure.com/images/slider/slide-1-welcome.jpg" />
-    <link rel="preload" as="image" href="/images/slider/slide-1-welcome.jpg" fetchpriority="high" />
+    <meta name="twitter:image:alt" content="Cebu Bohol Adventure private tours in Cebu, Bohol, Negros, and Siquijor" />
+    <!-- Gene - Dec, 24, 2026: preload WebP LCP hero image -->
+    <!-- <link rel="preload" as="image" href="/images/slider/slide-1-welcome.jpg" fetchpriority="high" /> -->
+    <link rel="preload" as="image" type="image/webp" href="/images/slider/slide-1-welcome.webp" fetchpriority="high" />
     <script type="application/ld+json" id="seo-base-schema">
       {
         "@context": "https://schema.org",
@@ -124,7 +133,10 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Gene - Dec, 24, 2026: load Google Fonts asynchronously so it does not block first paint -->
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"> -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   </head>
   <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-ocean-500 selection:text-white">
     <div id="app"></div>

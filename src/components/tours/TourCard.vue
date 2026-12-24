@@ -4,11 +4,18 @@
     class="group bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col overflow-hidden h-full"
   >
     <!-- Card Image Container with Hover Zoom -->
-    <div class="relative overflow-hidden aspect-[16/10] bg-slate-100">
+    <!-- Gene - Dec, 24, 2026: make tour card image clickable to open tour details -->
+    <!-- <div class="relative overflow-hidden aspect-[16/10] bg-slate-100"> -->
+    <RouterLink
+      :to="`/tours/${tour.slug}`"
+      class="block relative overflow-hidden aspect-[16/10] bg-slate-100"
+      :aria-label="`View details for ${tour.title}`"
+    >
       <img
         :src="tour.images.hero"
         :alt="tour.title"
         loading="lazy"
+        decoding="async"
         class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         @error="handleImageError"
       />
@@ -56,7 +63,7 @@
           <span class="truncate">{{ shortPickup }}</span>
         </span>
       </div>
-    </div>
+    </RouterLink>
 
     <!-- Card Content Body -->
     <div class="p-5 flex-1 flex flex-col">

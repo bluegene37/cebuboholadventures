@@ -69,6 +69,8 @@
           :loading="index === 0 ? 'eager' : 'lazy'"
         />
         -->
+        <!-- Gene - Dec, 24, 2026: defer off-screen slides and serve WebP via picture for faster LCP -->
+        <!--
         <img
           :src="slide.image"
           :alt="slide.title"
@@ -76,6 +78,21 @@
           :class="slideZoomClass(index)"
           :loading="index === 0 ? 'eager' : 'lazy'"
         />
+        -->
+        <picture v-if="loadedSlides.has(index)" class="block w-full h-full">
+          <source :srcset="slide.webpImage" type="image/webp" />
+          <img
+            :src="slide.image"
+            :alt="slide.title"
+            width="1024"
+            height="576"
+            class="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.05] saturate-[1.08] will-change-transform"
+            :class="slideZoomClass(index)"
+            :loading="index === 0 ? 'eager' : 'lazy'"
+            :fetchpriority="index === 0 ? 'high' : 'low'"
+            :decoding="index === 0 ? 'sync' : 'async'"
+          />
+        </picture>
 
         <!-- Light Sydney-style scrim with slightly darker top band for transparent nav contrast -->
         <!--
@@ -345,6 +362,8 @@ function scrollToIntro() {
 interface Slide {
   id: number
   image: string
+  // Gene - Dec, 24, 2026: WebP hero sibling for faster LCP
+  webpImage: string
   title: string
   subtitle: string
   primaryBtnText: string
@@ -360,6 +379,7 @@ const slides: Slide[] = [
   {
     id: 1,
     image: '/images/slider/slide-1-welcome.jpg',
+    webpImage: '/images/slider/slide-1-welcome.webp',
     title: 'Welcome to Cebu Bohol Adventure',
     subtitle: 'Feel free to look around',
     primaryBtnText: 'Check Rates & Packages',
@@ -372,6 +392,7 @@ const slides: Slide[] = [
   {
     id: 2,
     image: '/images/slider/slide-2-kawasan.jpg',
+    webpImage: '/images/slider/slide-2-kawasan.webp',
     title: 'We Offer Cebu Tour Packages & Car Rental',
     subtitle: 'The More... The Cheaper...',
     primaryBtnText: 'View All Rates',
@@ -383,6 +404,7 @@ const slides: Slide[] = [
   {
     id: 3,
     image: '/images/slider/slide-3-whaleshark.jpg',
+    webpImage: '/images/slider/slide-3-whaleshark.webp',
     // Gene - Dec, 24, 2026: list all 4 islands in slide 3 headline
     // title: 'We Customize Your Itinerary to Cebu, Bohol & Neighboring Islands',
     title: 'We Customize Your Itinerary to Cebu, Bohol, Negros & Siquijor',
@@ -396,6 +418,7 @@ const slides: Slide[] = [
   {
     id: 4,
     image: '/images/slider/slide-4-chocohills.jpg',
+    webpImage: '/images/slider/slide-4-chocohills.webp',
     title: 'Years of Experience Traveling with Hundreds of Adventurers',
     subtitle: 'We want you also in our adventure',
     primaryBtnText: 'Explore Tour Packages',
@@ -410,14 +433,27 @@ const slides: Slide[] = [
 const currentSlideIndex = ref(0)
 // Gene - Dec, 24, 2026: keep outgoing slide zoomed while it fades out so scale never snaps
 const leavingSlideIndex = ref<number | null>(null)
+// Gene - Dec, 24, 2026: load only slide 0 up front so slides 1-3 do not fight for bandwidth
+const loadedSlides = ref<Set<number>>(new Set([0]))
 const currentSlide = computed(() => slides[currentSlideIndex.value])
 
 let autoplayTimer: ReturnType<typeof setInterval> | null = null
 let leaveTimer: ReturnType<typeof setTimeout> | null = null
+let preloadTimer: ReturnType<typeof setTimeout> | null = null
 const SLIDER_SPEED = 5000 // 5000ms authentic Sydney slider speed
+
+function ensureSlideLoaded(idx: number) {
+  if (!loadedSlides.value.has(idx)) {
+    const next = new Set(loadedSlides.value)
+    next.add(idx)
+    loadedSlides.value = next
+  }
+}
 
 function transitionToSlide(nextIndex: number) {
   if (nextIndex === currentSlideIndex.value) return
+  ensureSlideLoaded(nextIndex)
+  ensureSlideLoaded((nextIndex + 1) % slides.length)
   leavingSlideIndex.value = currentSlideIndex.value
   currentSlideIndex.value = nextIndex
   if (leaveTimer) {
@@ -505,6 +541,11 @@ function handleSwipe() {
 
 onMounted(() => {
   startAutoplay()
+  // Gene - Dec, 24, 2026: warm up slide 1 after initial paint settles
+  preloadTimer = setTimeout(() => {
+    ensureSlideLoaded(1)
+    preloadTimer = null
+  }, 1800)
 })
 
 onUnmounted(() => {
@@ -512,6 +553,10 @@ onUnmounted(() => {
   if (leaveTimer) {
     clearTimeout(leaveTimer)
     leaveTimer = null
+  }
+  if (preloadTimer) {
+    clearTimeout(preloadTimer)
+    preloadTimer = null
   }
 })
 </script>

@@ -565,7 +565,9 @@ import {
 } from '../data/mapSpots'
 import { tourPackages } from '../data/tours'
 import { useBookingModal } from '../composables/useBookingModal'
-import { applySeo } from '../composables/useSeo'
+// Gene - Dec, 24, 2026: include TouristAttraction ItemList schema on /maps
+// import { applySeo } from '../composables/useSeo'
+import { applySeo, buildMapSpotsSchema } from '../composables/useSeo'
 
 type BasemapId = 'coastal' | 'satellite' | 'night'
 
@@ -1040,7 +1042,8 @@ onMounted(async () => {
     title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
     description:
       'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor with photos and tour links.',
-    canonicalPath: '/maps'
+    canonicalPath: '/maps',
+    schema: buildMapSpotsSchema(mapSpots)
   })
 
   if (typeof window === 'undefined' || !mapContainerRef.value) return

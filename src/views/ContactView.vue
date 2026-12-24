@@ -623,6 +623,8 @@ import {
   Loader2,
   AlertCircle
 } from 'lucide-vue-next'
+// Gene - Dec, 24, 2026: support ?tour= preselection when arriving from tour or map links
+import { useRoute } from 'vue-router'
 import { tourPackages } from '../data/tours'
 // Gene - Dec, 24, 2026: wire ContactView WhatsApp, mailto referral, and FAQPage SEO schema
 import { siteConfig } from '../data/siteConfig'
@@ -635,10 +637,23 @@ import { sendInquiryEmail } from '../composables/useInquiryEmail'
 //   'Hello Cebu Bohol Adventure! I have an inquiry.'
 // )
 
+const route = useRoute()
+
+// Gene - Dec, 24, 2026: use local calendar date instead of UTC to avoid off-by-one min dates
+/*
 const minDate = computed(() => {
   const tomorrow = new Date()
   tomorrow.setDate(tomorrow.getDate() + 1)
   return tomorrow.toISOString().split('T')[0]
+})
+*/
+const minDate = computed(() => {
+  const tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  const y = tomorrow.getFullYear()
+  const m = String(tomorrow.getMonth() + 1).padStart(2, '0')
+  const d = String(tomorrow.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
 })
 
 const form = reactive({
@@ -699,6 +714,16 @@ const faqs = [
 ]
 
 onMounted(() => {
+  const tourParam = route.query.tour
+  if (typeof tourParam === 'string' && tourParam.trim()) {
+    const q = tourParam.trim().toLowerCase()
+    const match = tourPackages.find(
+      t => t.slug.toLowerCase() === q || t.code?.toLowerCase() === q || t.title.toLowerCase() === q
+    )
+    if (match) {
+      form.tour = match.code ? `${match.code} - ${match.title}` : match.title
+    }
+  }
   applySeo({
     title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
     // description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',

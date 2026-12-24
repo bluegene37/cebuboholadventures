@@ -229,6 +229,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               :src="island.image"
               :alt="island.name"
               loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               @error="handleImageError"
             />
@@ -268,6 +269,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
                 :src="dest.image"
                 :alt="dest.name"
                 loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 @error="handleImageError"
               />
@@ -439,6 +441,8 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
                   v-if="review.avatar"
                   :src="review.avatar"
                   :alt="review.name"
+                  loading="lazy"
+                  decoding="async"
                   class="w-10 h-10 rounded-full object-cover border border-slate-600 shrink-0"
                 />
                 <div
@@ -502,14 +506,24 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           to="/blog"
           class="inline-flex items-center gap-1.5 text-sm font-bold text-ocean-600 hover:text-ocean-700 hover:underline shrink-0"
         >
-          <span>Read All {{ blogPosts.length }} Articles</span>
+          <!-- Gene - Dec, 24, 2026: use lightweight blog preview count instead of full blogPosts bundle -->
+          <!-- <span>Read All {{ blogPosts.length }} Articles</span> -->
+          <span>Read All {{ totalBlogPostsCount }} Articles</span>
           <ArrowRight class="w-4 h-4" />
         </RouterLink>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!--
         <RouterLink
           v-for="post in blogPosts.slice(0, 3)"
+          :key="post.id"
+          :to="`/blog/${post.slug}`"
+          class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+        >
+        -->
+        <RouterLink
+          v-for="post in featuredBlogPreviews"
           :key="post.id"
           :to="`/blog/${post.slug}`"
           class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
@@ -519,6 +533,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               :src="post.image"
               :alt="post.title"
               loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               @error="handleImageError"
             />
@@ -665,7 +680,9 @@ import { useBookingModal } from '../composables/useBookingModal'
 import { tourPackages } from '../data/tours'
 import { destinations, popularSpotVideos } from '../data/destinations'
 import { reviews } from '../data/reviews'
-import { blogPosts } from '../data/blog'
+// Gene - Dec, 24, 2026: import 3 preview entries instead of all 15 full blog post bodies
+// import { blogPosts } from '../data/blog'
+import { featuredBlogPreviews, totalBlogPostsCount } from '../data/blogPreviews'
 import { totalFleetUnits } from '../data/fleet'
 import { siteConfig } from '../data/siteConfig'
 

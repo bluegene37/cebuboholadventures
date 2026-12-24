@@ -3,6 +3,8 @@
 Previous router/index.ts replaced to add blog detail routing and legacy WordPress package redirects.
 */
 import { createRouter, createWebHistory, createMemoryHistory, type RouteRecordRaw } from 'vue-router'
+// Gene - Dec, 24, 2026: lazy-load route views so initial JS bundle stays small
+/*
 import HomeView from '../views/HomeView.vue'
 import ToursView from '../views/ToursView.vue'
 import TourDetailView from '../views/TourDetailView.vue'
@@ -14,6 +16,16 @@ import CustomizeItineraryView from '../views/CustomizeItineraryView.vue'
 // import PaymentView from '../views/PaymentView.vue'
 import BlogView from '../views/BlogView.vue'
 import DestinationsView from '../views/DestinationsView.vue'
+*/
+const HomeView = () => import('../views/HomeView.vue')
+const ToursView = () => import('../views/ToursView.vue')
+const TourDetailView = () => import('../views/TourDetailView.vue')
+const AboutView = () => import('../views/AboutView.vue')
+const ContactView = () => import('../views/ContactView.vue')
+const NotFoundView = () => import('../views/NotFoundView.vue')
+const CustomizeItineraryView = () => import('../views/CustomizeItineraryView.vue')
+const BlogView = () => import('../views/BlogView.vue')
+const DestinationsView = () => import('../views/DestinationsView.vue')
 // Gene - Dec, 24, 2026: wire SEO metadata helper and breadcrumb schema into route navigation
 import { applySeo, buildBreadcrumbSchema, SITE_URL } from '../composables/useSeo'
 
@@ -263,9 +275,21 @@ export const routes: RouteRecordRaw[] = [
 export const router = createRouter({
   history: typeof window !== 'undefined' ? createWebHistory() : createMemoryHistory(),
   routes,
+  // Gene - Dec, 24, 2026: scroll smoothly to hash anchors like #legitimacy
+  /*
   scrollBehavior(_to, _from, savedPosition) {
     if (savedPosition) {
       return savedPosition
+    }
+    return { top: 0, left: 0 }
+  }
+  */
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
     }
     return { top: 0, left: 0 }
   }

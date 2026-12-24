@@ -99,9 +99,15 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
             </div>
 
             <h2 class="text-lg font-bold text-slate-900 group-hover:text-ocean-600 transition-colors leading-snug">
+              <!-- Gene - Dec, 24, 2026: use real links so search crawlers can index every blog post -->
+              <!--
               <button type="button" class="text-left" @click="openArticle(post)">
                 {{ post.title }}
               </button>
+              -->
+              <RouterLink :to="`/blog/${post.slug}`" class="hover:text-ocean-600 transition-colors">
+                {{ post.title }}
+              </RouterLink>
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
@@ -111,6 +117,7 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
 
           <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-500">By {{ post.author }}</span>
+            <!--
             <button
               type="button"
               class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700 transition-colors"
@@ -119,6 +126,14 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
               <span>Read Full Article</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </button>
+            -->
+            <RouterLink
+              :to="`/blog/${post.slug}`"
+              class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700 transition-colors"
+            >
+              <span>Read Full Article</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </RouterLink>
           </div>
         </div>
       </article>
@@ -217,7 +232,24 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
       -->
     </section>
 
+    <!-- Missing Article Notice (avoids soft 404 on unknown /blog/:slug) -->
+    <div
+      v-if="missingSlug"
+      class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 text-sm text-amber-900"
+      role="alert"
+    >
+      <span>That article link could not be found. Browse our latest travel stories below.</span>
+      <RouterLink
+        to="/blog"
+        class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors"
+      >
+        Back to All Articles
+      </RouterLink>
+    </div>
+
     <!-- Article Detail Modal -->
+    <!-- Gene - Dec, 24, 2026: teleport modal to body for clean stacking and keyboard handling -->
+    <Teleport to="body">
     <div
       v-if="activePost"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
@@ -308,12 +340,14 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
         </div>
       </div>
     </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: sync active post modal with /blog/:slug route and add search filtering
-import { ref, computed, watch } from 'vue'
+// Gene - Dec, 24, 2026: handle Escape key, body scroll lock, and missing slug noindex state
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import {
   Calendar,
@@ -339,6 +373,11 @@ const router = useRouter()
 const selectedCategory = ref('all')
 const searchQuery = ref('')
 const activePost = ref<BlogPost | null>(null)
+const missingSlug = computed(() => {
+  const slugParam = route.params.slug
+  const slug = Array.isArray(slugParam) ? slugParam[0] : slugParam
+  return Boolean(slug) && !activePost.value
+})
 
 const categories = Array.from(new Set(blogPosts.map(p => p.category)))
 
@@ -368,16 +407,27 @@ function syncPostFromRoute() {
 watch(() => route.params.slug, syncPostFromRoute, { immediate: true })
 
 watch(
-  activePost,
-  (post) => {
+  [activePost, missingSlug],
+  ([post, isMissing]) => {
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = post ? 'hidden' : ''
+    }
     if (post) {
       applySeo({
         title: `${post.title} | ${siteConfig.brandName}`,
         description: post.excerpt,
         canonicalPath: `/blog/${post.slug}`,
         image: post.image,
+        imageAlt: post.title,
         type: 'article',
         schema: buildBlogPostSchema(post)
+      })
+    } else if (isMissing) {
+      applySeo({
+        title: `Article Not Found | ${siteConfig.brandName}`,
+        description: 'The requested article could not be found. Browse our travel guides and stories across Cebu, Bohol, Negros, and Siquijor.',
+        canonicalPath: route.path,
+        robots: 'noindex, follow'
       })
     } else if (route.name === 'blog') {
       applySeo({
@@ -389,6 +439,23 @@ watch(
   },
   { immediate: true }
 )
+
+function handleBlogKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && activePost.value) {
+    closeArticle()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleBlogKeyDown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleBlogKeyDown)
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
+  }
+})
 
 // Gene - Dec, 24, 2026: hide legacy Facebook CTAs and old partner phone lines when rendering blog posts
 function formatPostContent(content: string): string {

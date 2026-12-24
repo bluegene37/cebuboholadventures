@@ -180,7 +180,9 @@
           />
           -->
           <div class="relative flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" />
+            <!-- Gene - Dec, 24, 2026: explicit dimensions prevent navbar logo layout shift -->
+            <!-- <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" /> -->
+            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" width="44" height="44" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" />
           </div>
           <div class="flex flex-col whitespace-nowrap">
             <span
@@ -652,6 +654,13 @@ function handleScroll() {
   isScrolled.value = window.scrollY > 40
 }
 
+// Gene - Dec, 24, 2026: close mobile drawer and More menu with Escape
+function handleKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && (isMobileMenuOpen.value || isMoreOpen.value)) {
+    closeMobileMenu()
+  }
+}
+
 watch(
   () => route.fullPath,
   () => {
@@ -664,10 +673,12 @@ watch(
 onMounted(() => {
   handleScroll()
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('keydown', handleKeyDown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('keydown', handleKeyDown)
 })
 
 /*

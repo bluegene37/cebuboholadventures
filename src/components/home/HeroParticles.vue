@@ -79,6 +79,9 @@ let width = 0
 let height = 0
 let rafId: number | null = null
 let resizeObserver: ResizeObserver | null = null
+// Gene - Dec, 24, 2026: pause canvas animation when scrolled past the hero
+let intersectionObserver: IntersectionObserver | null = null
+let isInViewport = true
 let mediaQuery: MediaQueryList | null = null
 let prefersReducedMotion = false
 let sunsetBlend = props.theme === 'sunset' ? 1 : 0
@@ -324,7 +327,7 @@ function drawFrame(advance: boolean) {
 }
 
 function tick() {
-  if (prefersReducedMotion || document.hidden) {
+  if (prefersReducedMotion || document.hidden || !isInViewport) {
     rafId = null
     return
   }
@@ -333,7 +336,7 @@ function tick() {
 }
 
 function startLoop() {
-  if (prefersReducedMotion || document.hidden || rafId !== null) return
+  if (prefersReducedMotion || document.hidden || !isInViewport || rafId !== null) return
   rafId = window.requestAnimationFrame(tick)
 }
 
@@ -390,6 +393,22 @@ onMounted(() => {
     resizeObserver = new ResizeObserver(() => resizeCanvas())
     resizeObserver.observe(canvas)
   }
+  if (typeof IntersectionObserver !== 'undefined') {
+    intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (!entry) return
+        isInViewport = entry.isIntersecting
+        if (isInViewport) {
+          startLoop()
+        } else {
+          stopLoop()
+        }
+      },
+      { threshold: 0.01 }
+    )
+    intersectionObserver.observe(canvas)
+  }
   window.addEventListener('resize', resizeCanvas, { passive: true })
   document.addEventListener('visibilitychange', handleVisibilityChange)
 
@@ -400,6 +419,8 @@ onUnmounted(() => {
   stopLoop()
   resizeObserver?.disconnect()
   resizeObserver = null
+  intersectionObserver?.disconnect()
+  intersectionObserver = null
   window.removeEventListener('resize', resizeCanvas)
   document.removeEventListener('visibilitychange', handleVisibilityChange)
   if (mediaQuery && typeof mediaQuery.removeEventListener === 'function') {

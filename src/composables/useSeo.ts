@@ -16,6 +16,8 @@ export interface SeoOptions {
   description: string
   canonicalPath?: string
   image?: string
+  // Gene - Dec, 24, 2026: optional alt text for OG and Twitter preview images
+  imageAlt?: string
   type?: 'website' | 'article'
   robots?: string
   schema?: Record<string, unknown>
@@ -198,6 +200,68 @@ export function buildFaqSchema(faqs: { question: string; answer: string }[]): Re
   }
 }
 
+// Gene - Dec, 24, 2026: structured data builders for the tours catalog and interactive map spots
+export function buildTourListSchema(tours: TourPackage[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ItemList',
+        name: 'Cebu, Bohol, Negros & Siquijor Tour Packages',
+        itemListElement: tours.map((tour, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: tour.title,
+          url: buildCanonicalUrl(`/tours/${tour.slug}`),
+          image: toAbsoluteUrl(tour.images.hero)
+        }))
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Rates & Tour Packages', path: '/tours' }
+      ])
+    ]
+  }
+}
+
+export function buildMapSpotsSchema(
+  spots: { name: string; location: string; description: string; image: string; coords: [number, number] }[]
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ItemList',
+        name: 'Pinned Tourist Spots Across Cebu, Bohol, Negros & Siquijor',
+        itemListElement: spots.map((spot, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'TouristAttraction',
+            name: spot.name,
+            description: spot.description,
+            image: toAbsoluteUrl(spot.image),
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: spot.location,
+              addressCountry: 'PH'
+            },
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: spot.coords[0],
+              longitude: spot.coords[1]
+            }
+          }
+        }))
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Interactive Island Map', path: '/maps' }
+      ])
+    ]
+  }
+}
+
 function setMetaTag(selector: string, attrs: Record<string, string>, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector)
   if (!el) {
@@ -254,6 +318,8 @@ export function applySeo(options: SeoOptions) {
   setMetaTag('meta[property="og:description"]', { property: 'og:description' }, options.description)
   setMetaTag('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl)
   setMetaTag('meta[property="og:image"]', { property: 'og:image' }, imageUrl)
+  const imageAlt = options.imageAlt || options.title
+  setMetaTag('meta[property="og:image:alt"]', { property: 'og:image:alt' }, imageAlt)
 
   setMetaTag('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image')
   // Gene - Dec, 24, 2026: omit partner twitter:site handle
@@ -261,6 +327,7 @@ export function applySeo(options: SeoOptions) {
   setMetaTag('meta[name="twitter:title"]', { name: 'twitter:title' }, options.title)
   setMetaTag('meta[name="twitter:description"]', { name: 'twitter:description' }, options.description)
   setMetaTag('meta[name="twitter:image"]', { name: 'twitter:image' }, imageUrl)
+  setMetaTag('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt' }, imageAlt)
 
   setPageSchema(options.schema)
 }

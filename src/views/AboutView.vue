@@ -140,6 +140,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               :alt="member.name"
               class="w-full h-full object-cover object-top"
               loading="lazy"
+              decoding="async"
             />
             <div
               v-else
@@ -248,6 +249,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               :alt="vehicle.name"
               class="w-full h-full object-cover"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -313,6 +315,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               :alt="`${permit.title} - ${siteConfig.legalOperator}`"
               class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <div class="p-4 space-y-0.5">

@@ -5,6 +5,8 @@ import { tourPackages } from '../src/data/tours'
 import { destinations, popularSpotVideos, regionalGuides } from '../src/data/destinations'
 import { reviews } from '../src/data/reviews'
 import { blogPosts, coolStuffVideos } from '../src/data/blog'
+// Gene - Dec, 24, 2026: verify homepage blog previews stay synced with blog.ts
+import { featuredBlogPreviews, totalBlogPostsCount } from '../src/data/blogPreviews'
 import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
 // Gene - Dec, 24, 2026: validate interactive map dataset, images, coords, and tour links
@@ -90,6 +92,15 @@ describe('Data Integrity Tests', () => {
   it('should have all 15 WordPress blog posts and cool stuff videos', () => {
     expect(blogPosts.length).toBe(15)
     expect(coolStuffVideos.length).toBe(2)
+    expect(totalBlogPostsCount).toBe(blogPosts.length)
+    expect(featuredBlogPreviews.length).toBe(3)
+    featuredBlogPreviews.forEach((preview, idx) => {
+      const full = blogPosts[idx]
+      expect(preview.slug).toBe(full.slug)
+      expect(preview.title).toBe(full.title)
+      expect(preview.image).toBe(full.image)
+      expect(preview.excerpt).toBe(full.excerpt)
+    })
   })
 
   it('should have valid siteConfig, permits, team, and 50-unit fleet data', () => {

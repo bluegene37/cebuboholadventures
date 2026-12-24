@@ -201,12 +201,17 @@ export function resolvePhoneConfig(env?: {
 
 const inquiryEmailConfig = resolveInquiryEmailConfig(import.meta.env)
 const phoneConfig = resolvePhoneConfig(import.meta.env)
+// Gene - Dec, 24, 2026: allow overriding site URL at build time when deploying to a new domain
+const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://cebuboholadventure.com')
+  .trim()
+  .replace(/\/+$/, '')
 
 // Gene - Dec, 24, 2026: updated live site contacts, operator permits, and referral helpers for Pastor Gene
 export const siteConfig = {
   brandName: 'Cebu Bohol Adventure',
   legalOperator: 'E.S. Happy Tours and Transport Services',
-  siteUrl: 'https://cebuboholadventure.com',
+  // siteUrl: 'https://cebuboholadventure.com',
+  siteUrl: resolvedSiteUrl,
   tagline: 'Where travel lets you have your best selfies to show off',
   // Gene - Dec, 24, 2026: keep original founding year 2016 across header, footer, and About page
   // foundedYear: 2017,

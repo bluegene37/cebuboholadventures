@@ -43,7 +43,9 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
           </RouterLink>
           -->
           <RouterLink to="/" class="flex items-center gap-3 group w-fit" aria-label="Cebu Bohol Adventure Home">
-            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 object-contain drop-shadow shrink-0" />
+            <!-- Gene - Dec, 24, 2026: add explicit dimensions and async decode on footer logo -->
+            <!-- <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 object-contain drop-shadow shrink-0" /> -->
+            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 object-contain drop-shadow shrink-0" />
             <div class="flex flex-col">
               <span class="text-lg font-extrabold text-white tracking-tight">
                 Cebu Bohol <span class="text-ocean-400">Adventure</span>
