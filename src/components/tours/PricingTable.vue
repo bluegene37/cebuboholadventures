@@ -6,6 +6,8 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
   <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-6 sm:p-7 space-y-6">
     <!-- Header -->
     <div class="space-y-4 pb-5 border-b border-slate-100">
+      <!-- Gene - Dec, 24, 2026: swap heading and copy for custom-quoted tours -->
+      <!--
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           Transparent Rates
@@ -15,6 +17,22 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
         </h3>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
           Private charter rates for {{ tourTitle }}. The more guests in your group, the lower the rate per person.
+        </p>
+      </div>
+      -->
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          {{ isQuoteOnly ? 'Custom Quote' : 'Transparent Rates' }}
+        </span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+          {{ isQuoteOnly ? 'Private Island Quote' : 'Pricing & Group Rates' }}
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          {{
+            isQuoteOnly
+              ? `Tell us your group size for a custom private rate on ${tourTitle}.`
+              : `Private charter rates for ${tourTitle}. The more guests in your group, the lower the rate per person.`
+          }}
         </p>
       </div>
 
@@ -70,9 +88,41 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
       </div>
     </div>
 
-    <!-- Active Calculation Summary Banner -->
+    <!-- Active Calculation Summary Banner or Quote Request Banner -->
     <div
-      v-if="activeTier"
+      v-if="isQuoteOnly"
+      class="bg-gradient-to-br from-slate-900 to-ocean-950 text-white rounded-2xl p-5 shadow-lg space-y-4"
+    >
+      <div class="space-y-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-teal-500/20 text-teal-200 text-xs font-bold border border-teal-400/30 inline-block">
+          Custom Private Rate
+        </span>
+        <div class="pt-1">
+          <span class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+            Request a Quote
+          </span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Rates depend on your travel dates, pickup island or ferry transfer, and group size ({{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}).
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        @click="handleBookTier"
+      >
+        <span>Request Quote for {{ guestCount }} {{ guestCount === 1 ? 'Guest' : 'Guests' }}</span>
+        <ArrowRight class="w-4 h-4" />
+      </button>
+
+      <p v-if="rateNote" class="text-[11px] text-amber-200 bg-white/10 border border-white/15 rounded-xl p-2.5 leading-relaxed">
+        {{ rateNote }}
+      </p>
+    </div>
+
+    <div
+      v-else-if="activeTier"
       class="bg-gradient-to-br from-slate-900 to-ocean-950 text-white rounded-2xl p-5 shadow-lg space-y-4"
     >
       <div class="space-y-1">
@@ -111,7 +161,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
     </div>
 
     <!-- Clickable Per-Pax Rate Breakdown Table -->
-    <div>
+    <div v-if="!isQuoteOnly">
       <div class="flex items-center justify-between mb-2.5">
         <h4 class="text-sm font-bold text-slate-800">Complete Per-Pax Rate Table</h4>
         <span class="text-[11px] text-slate-400">Tap row to select</span>
@@ -173,12 +223,14 @@ interface Props {
   rateNote?: string
   tourTitle: string
   tour?: TourPackage
+  quoteOnly?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   tiers: () => [],
   variants: () => [],
-  tourTitle: 'Tour Package'
+  tourTitle: 'Tour Package',
+  quoteOnly: false
 })
 
 const { openBookingModal } = useBookingModal()
@@ -204,6 +256,9 @@ const activeTiers = computed<PricingTier[]>(() => {
   }
   return props.tiers
 })
+
+// Gene - Dec, 24, 2026: treat tours without tiers as quote-only
+const isQuoteOnly = computed(() => Boolean(props.quoteOnly) || activeTiers.value.length === 0)
 
 function parsePaxRange(paxStr: string): { min: number; max: number } {
   const digits = paxStr.match(/\d+/g)

@@ -8,11 +8,21 @@
         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
           <Search class="w-4 h-4" />
         </div>
+        <!-- Gene - Dec, 24, 2026: include Negros and Siquijor in search placeholder -->
+        <!--
         <input
           id="tour-search-input"
           v-model="searchQuery"
           type="search"
           placeholder="Search by tour, destination, or activity (e.g. Oslob, Kawasan, Bohol)..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:bg-white transition-all"
+        />
+        -->
+        <input
+          id="tour-search-input"
+          v-model="searchQuery"
+          type="search"
+          placeholder="Search by tour, destination, or activity (e.g. Oslob, Bohol, Negros, Siquijor)..."
           class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:bg-white transition-all"
         />
         <button
@@ -99,12 +109,24 @@ interface CategoryTab {
   label: string
 }
 
+// Gene - Dec, 24, 2026: add Negros and Siquijor filter tabs and label multi-day combos
+/*
 const categories: CategoryTab[] = [
   { id: 'all', label: 'All Tours' },
   { id: 'cebu', label: 'Cebu Tours' },
   { id: 'bohol', label: 'Bohol Tours' },
   { id: 'island-hopping', label: 'Island Hopping' },
   { id: 'combo', label: 'Combo Packages' }
+]
+*/
+const categories: CategoryTab[] = [
+  { id: 'all', label: 'All Tours' },
+  { id: 'cebu', label: 'Cebu Tours' },
+  { id: 'bohol', label: 'Bohol Tours' },
+  { id: 'negros', label: 'Negros Tours' },
+  { id: 'siquijor', label: 'Siquijor Tours' },
+  { id: 'island-hopping', label: 'Island Hopping' },
+  { id: 'combo', label: 'Multi-Day Combos' }
 ]
 
 const hasActiveFilters = computed(() => {

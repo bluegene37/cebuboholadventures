@@ -61,7 +61,10 @@ export const legacyTourRedirects: RouteRecordRaw[] = [
   { path: '/packages.html', redirect: '/tours' },
   { path: '/cebu.html', redirect: '/tours?category=cebu' },
   { path: '/bohol.html', redirect: '/tours?category=bohol' },
-  { path: '/siquijor.html', redirect: '/destinations' },
+  // Gene - Dec, 24, 2026: redirect siquijor.html and negros.html directly to filtered tour categories
+  // { path: '/siquijor.html', redirect: '/destinations' },
+  { path: '/negros.html', redirect: '/tours?category=negros' },
+  { path: '/siquijor.html', redirect: '/tours?category=siquijor' },
   { path: '/about.html', redirect: '/about' },
   { path: '/legitimacy.html', redirect: '/about#legitimacy' },
   { path: '/contact.html', redirect: '/contact' },
@@ -100,8 +103,11 @@ export const routes: RouteRecordRaw[] = [
     name: 'home',
     component: HomeView,
     meta: {
-      title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol & Siquijor',
-      description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, and Siquijor. Whale sharks, Kawasan canyoneering, Moalboal, Chocolate Hills, and custom itineraries.',
+      // Gene - Dec, 24, 2026: update home metadata to cover all 4 islands
+      // title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol & Siquijor',
+      // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, and Siquijor. Whale sharks, Kawasan canyoneering, Moalboal, Chocolate Hills, and custom itineraries.',
+      title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol, Negros & Siquijor',
+      description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Manjuyod Sand Bar, Apo Island, and Paliton Beach.',
       canonicalPath: '/'
     }
   },
@@ -111,8 +117,10 @@ export const routes: RouteRecordRaw[] = [
     name: 'tours',
     component: ToursView,
     meta: {
+      // Gene - Dec, 24, 2026: update tours metadata for 26 packages across 4 islands
+      // description: 'Browse 22 private Cebu and Bohol tour packages from 1 day to 4D3N with updated 2026 per-person group rates, hotel pickup, and optional add-ons.',
       title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
-      description: 'Browse 22 private Cebu and Bohol tour packages from 1 day to 4D3N with updated 2026 per-person group rates, hotel pickup, and optional add-ons.',
+      description: 'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
       canonicalPath: '/tours'
     }
   },
@@ -154,7 +162,9 @@ export const routes: RouteRecordRaw[] = [
     component: BlogView,
     meta: {
       title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
-      description: 'Travel stories, guides, and tips for Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
+      // Gene - Dec, 24, 2026: include Siquijor in blog description
+      // description: 'Travel stories, guides, and tips for Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
+      description: 'Travel stories, guides, and tips for Cebu, Bohol, Negros, and Siquijor including Oslob whale sharks, Sumilon Island, Manjuyod Sand Bar, Apo Island, and Simala Shrine.',
       canonicalPath: '/blog'
     }
   },
@@ -186,7 +196,9 @@ export const routes: RouteRecordRaw[] = [
     component: AboutView,
     meta: {
       title: 'About Us & Permits | Cebu Bohol Adventure',
-      description: 'Started in 2017 by Ely, Rose, and Pastor Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      // Gene - Dec, 24, 2026: drop Pastor title from about meta description
+      // description: 'Started in 2017 by Ely, Rose, and Pastor Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      description: 'Started in 2017 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
       canonicalPath: '/about'
     }
   },
@@ -208,7 +220,9 @@ export const routes: RouteRecordRaw[] = [
     component: NotFoundView,
     meta: {
       title: 'Page Not Found | Cebu Bohol Adventure',
-      description: 'The requested page could not be found. Browse our private Cebu, Bohol, and Siquijor tour packages.',
+      // Gene - Dec, 24, 2026: include Negros in 404 description
+      // description: 'The requested page could not be found. Browse our private Cebu, Bohol, and Siquijor tour packages.',
+      description: 'The requested page could not be found. Browse our private Cebu, Bohol, Negros, and Siquijor tour packages.',
       robots: 'noindex, follow'
     }
   }
@@ -236,7 +250,9 @@ router.afterEach((to) => {
 router.afterEach((to) => {
   if (typeof document === 'undefined') return
   const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
-  const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, and Siquijor.'
+  // Gene - Dec, 24, 2026: include Negros in fallback meta description
+  // const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, and Siquijor.'
+  const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, Negros, and Siquijor.'
   const canonicalPath = (to.meta.canonicalPath as string) || to.path
   const robots = to.meta.robots as string | undefined
   const breadcrumb =

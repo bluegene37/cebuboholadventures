@@ -340,12 +340,23 @@
       <!-- RIGHT COLUMN: Sticky Pricing Table & Support Card (Span 5 or 4) -->
       <div class="lg:col-span-5 xl:col-span-4 space-y-6 lg:sticky lg:top-24">
         <!-- Interactive Pricing Table -->
+        <!-- Gene - Dec, 24, 2026: pass quoteOnly flag to PricingTable -->
+        <!--
         <PricingTable
           :tiers="tour.pricingTiers"
           :variants="tour.pricingVariants"
           :rate-note="tour.rateNote"
           :tour-title="tour.title"
           :tour="tour"
+        />
+        -->
+        <PricingTable
+          :tiers="tour.pricingTiers"
+          :variants="tour.pricingVariants"
+          :rate-note="tour.rateNote"
+          :tour-title="tour.title"
+          :tour="tour"
+          :quote-only="tour.quoteOnly"
         />
 
         <!-- Quick Help & WhatsApp Card -->
@@ -448,8 +459,14 @@
     <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
       Tour Package Not Found
     </h2>
+    <!-- Gene - Dec, 24, 2026: list all four islands in fallback copy -->
+    <!--
     <p class="text-sm text-slate-600 max-w-md mx-auto">
       The tour package you requested may have been renamed or moved. Browse our complete catalog of Cebu and Bohol packages.
+    </p>
+    -->
+    <p class="text-sm text-slate-600 max-w-md mx-auto">
+      The tour package you requested may have been renamed or moved. Browse our complete catalog of Cebu, Bohol, Negros, and Siquijor packages.
     </p>
 
     <div class="pt-4 flex items-center justify-center gap-3">
@@ -522,9 +539,23 @@ watch(
   tour,
   (activeTour) => {
     if (!activeTour) return
+    // Gene - Dec, 24, 2026: avoid printing PHP 0/pax in SEO description for quote-only tours
+    const rateSummary =
+      activeTour.quoteOnly || activeTour.priceFrom <= 0
+        ? 'Custom private rate based on group size and pickup island.'
+        : `Starting from PHP ${activeTour.priceFrom.toLocaleString()}/pax.`
+    /*
     applySeo({
       title: `${activeTour.title} | ${siteConfig.brandName}`,
       description: `${activeTour.tagline} Starting from PHP ${activeTour.priceFrom.toLocaleString()}/pax.`,
+      canonicalPath: `/tours/${activeTour.slug}`,
+      image: activeTour.images.hero,
+      schema: buildTourSchema(activeTour)
+    })
+    */
+    applySeo({
+      title: `${activeTour.title} | ${siteConfig.brandName}`,
+      description: `${activeTour.tagline} ${rateSummary}`,
       canonicalPath: `/tours/${activeTour.slug}`,
       image: activeTour.images.hero,
       schema: buildTourSchema(activeTour)
@@ -538,6 +569,8 @@ const relatedTours = computed(() => {
   return getRelatedTours(tour.value.category, tour.value.id, 3)
 })
 
+// Gene - Dec, 24, 2026: add negros, siquijor, and multi-day combo labels/badges
+/*
 const formattedCategory = computed(() => {
   if (!tour.value) return ''
   switch (tour.value.category) {
@@ -561,6 +594,46 @@ const categoryBadgeClasses = computed(() => {
       return 'bg-ocean-100 text-ocean-800 border border-ocean-200'
     case 'bohol':
       return 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+    case 'combo':
+      return 'bg-purple-100 text-purple-800 border border-purple-200'
+    case 'island-hopping':
+      return 'bg-cyan-100 text-cyan-800 border border-cyan-200'
+    default:
+      return 'bg-slate-100 text-slate-800'
+  }
+})
+*/
+const formattedCategory = computed(() => {
+  if (!tour.value) return ''
+  switch (tour.value.category) {
+    case 'cebu':
+      return 'Cebu Adventure'
+    case 'bohol':
+      return 'Bohol Adventure'
+    case 'negros':
+      return 'Negros Adventure'
+    case 'siquijor':
+      return 'Siquijor Adventure'
+    case 'combo':
+      return 'Multi-Day Combo'
+    case 'island-hopping':
+      return 'Island Hopping'
+    default:
+      return tour.value.category
+  }
+})
+
+const categoryBadgeClasses = computed(() => {
+  if (!tour.value) return 'bg-slate-100 text-slate-800'
+  switch (tour.value.category) {
+    case 'cebu':
+      return 'bg-ocean-100 text-ocean-800 border border-ocean-200'
+    case 'bohol':
+      return 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+    case 'negros':
+      return 'bg-amber-100 text-amber-800 border border-amber-200'
+    case 'siquijor':
+      return 'bg-teal-100 text-teal-800 border border-teal-200'
     case 'combo':
       return 'bg-purple-100 text-purple-800 border border-purple-200'
     case 'island-hopping':

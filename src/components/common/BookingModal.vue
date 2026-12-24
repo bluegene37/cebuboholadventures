@@ -43,8 +43,14 @@
             </div>
 
             <!-- Modal Title -->
+            <!-- Gene - Dec, 24, 2026: include all 4 islands in default modal heading -->
+            <!--
             <h2 id="booking-modal-title" class="text-xl sm:text-2xl font-black text-white tracking-tight pr-8">
               {{ selectedTour ? selectedTour.title : (customSubject || 'Design Your Cebu & Bohol Trip') }}
+            </h2>
+            -->
+            <h2 id="booking-modal-title" class="text-xl sm:text-2xl font-black text-white tracking-tight pr-8">
+              {{ selectedTour ? selectedTour.title : (customSubject || 'Design Your Cebu, Bohol, Negros & Siquijor Trip') }}
             </h2>
 
             <!-- Selected Tour Mini Card -->
@@ -65,7 +71,11 @@
                     {{ selectedTour.duration }}
                   </span>
                   <span>•</span>
+                  <!-- Gene - Dec, 24, 2026: show Custom Quote for quote-only tours in booking modal -->
+                  <!--
                   <span>From ₱{{ selectedTour.priceFrom.toLocaleString() }} / pax</span>
+                  -->
+                  <span>{{ selectedTour.quoteOnly || selectedTour.priceFrom <= 0 ? 'Custom Quote' : `From ₱${selectedTour.priceFrom.toLocaleString()} / pax` }}</span>
                 </div>
                 <p class="truncate font-medium text-white text-xs mt-0.5">
                   {{ selectedTour.pickupLocation }}

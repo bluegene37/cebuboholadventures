@@ -166,14 +166,15 @@ export const destinations: Destination[] = [
     tourCount: 1,
     tourLink: '/tours?category=island-hopping'
   },
+  // Gene - Dec, 24, 2026: link Negros and Siquijor cards to their new filtered tour categories
   {
     id: 'negros-siquijor',
     name: 'Negros & Dumaguete',
     tag: 'Neighboring Island',
     description: 'Custom trips to Manjuyod White Sand Bar, Apo Island sea turtles, Dumaguete City, and Valencia waterfalls.',
     image: '/images/destinations/negros.jpg',
-    tourCount: 1,
-    tourLink: '/customize-itinerary'
+    tourCount: 2,
+    tourLink: '/tours?category=negros'
   },
   // Gene - Dec, 24, 2026: add dedicated Siquijor Island card with stops from live siquijor.html
   {
@@ -182,8 +183,8 @@ export const destinations: Destination[] = [
     tag: 'Beaches & Waterfalls',
     description: 'Custom day routes to Paliton Beach, Cambugahay Falls, Cangbangag Falls, and the historic Lazi Convent. Ask us for a quote.',
     image: '/images/destinations/siquijor-paliton.jpg',
-    tourCount: 1,
-    tourLink: '/customize-itinerary'
+    tourCount: 2,
+    tourLink: '/tours?category=siquijor'
   }
 ]
 
@@ -212,6 +213,30 @@ export const regionalGuides: RegionalGuide[] = [
       { label: 'Bohol Popular Spots', url: 'https://www.bohol-philippines.com/bohol-attractions.html' },
       { label: 'Bohol Hotels', url: 'https://www.booking.com/region/ph/bohol.en-gb.html' },
       { label: 'Bohol Flights', url: 'https://www.cheapoair.com/flights/booknow/destinations/city?city-code=tag' }
+    ]
+  },
+  // Gene - Dec, 24, 2026: add Negros and Siquijor regional travel guides
+  {
+    id: 'negros-guide',
+    title: 'About Negros',
+    summary:
+      'Negros sits west of Cebu across Tañon Strait. On the Oriental side, travelers base in Dumaguete City for Bais Bay dolphin watching, Manjuyod White Sand Bar, sea turtle snorkeling at Apo Island, and Pulangbato Falls in Valencia. Across the island, Negros Occidental offers heritage mansions and sugar-estate towns.',
+    image: '/images/blog/manjuyod-sandbar.jpg',
+    links: [
+      { label: 'Dumaguete & Negros Guide', url: 'https://wikitravel.org/en/Dumaguete' },
+      { label: 'Negros Oriental Hotels', url: 'https://www.booking.com/region/ph/negros-oriental.en.html' },
+      { label: 'Dumaguete Flights (DGT)', url: 'https://www.cheapoair.com/flights/booknow/destinations/city?city-code=dgt' }
+    ]
+  },
+  {
+    id: 'siquijor-guide',
+    title: 'About Siquijor',
+    summary:
+      'Siquijor is a compact island province south of Cebu and east of Dumaguete known for quiet white-sand beaches and clear freshwater falls. Popular day stops include Paliton Beach in San Juan, the three-tiered pools of Cambugahay Falls, Cangbangag Falls, Salagdoong Beach, and the 19th-century Lazi Convent.',
+    image: '/images/destinations/siquijor-paliton.jpg',
+    links: [
+      { label: 'Siquijor Travel Guide', url: 'https://wikitravel.org/en/Siquijor' },
+      { label: 'Siquijor Hotels', url: 'https://www.booking.com/region/ph/siquijor.en.html' }
     ]
   }
 ]

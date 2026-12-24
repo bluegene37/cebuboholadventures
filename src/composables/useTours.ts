@@ -3,7 +3,9 @@ import { ref, computed } from 'vue'
 import { tourPackages, type TourPackage } from '../data/tours'
 
 export type TourSortOption = 'popularity' | 'price-asc' | 'price-desc' | 'duration'
-export type TourCategoryOption = 'all' | 'cebu' | 'bohol' | 'combo' | 'island-hopping'
+// Gene - Dec, 24, 2026: add negros and siquijor category filter options
+// export type TourCategoryOption = 'all' | 'cebu' | 'bohol' | 'combo' | 'island-hopping'
+export type TourCategoryOption = 'all' | 'cebu' | 'bohol' | 'negros' | 'siquijor' | 'combo' | 'island-hopping'
 
 function getDurationHours(durationStr: string): number {
   const dayMatch = durationStr.match(/(\d+)\s*Day/i)
@@ -127,10 +129,31 @@ const filteredTours = computed<TourPackage[]>(() => {
   }
 
   // Sort tours
+  // Gene - Dec, 24, 2026: push quote-only tours after priced tours when sorting by price
+  /*
   if (sortBy.value === 'price-asc') {
     result.sort((a, b) => a.priceFrom - b.priceFrom)
   } else if (sortBy.value === 'price-desc') {
     result.sort((a, b) => b.priceFrom - a.priceFrom)
+  } else if (sortBy.value === 'duration') {
+  */
+  const isQuoteOnly = (tour: TourPackage) => Boolean(tour.quoteOnly) || tour.priceFrom <= 0
+  if (sortBy.value === 'price-asc') {
+    result.sort((a, b) => {
+      const aQuote = isQuoteOnly(a)
+      const bQuote = isQuoteOnly(b)
+      if (aQuote !== bQuote) return aQuote ? 1 : -1
+      if (aQuote && bQuote) return (tourIndexMap.get(a.id) ?? 0) - (tourIndexMap.get(b.id) ?? 0)
+      return a.priceFrom - b.priceFrom
+    })
+  } else if (sortBy.value === 'price-desc') {
+    result.sort((a, b) => {
+      const aQuote = isQuoteOnly(a)
+      const bQuote = isQuoteOnly(b)
+      if (aQuote !== bQuote) return aQuote ? 1 : -1
+      if (aQuote && bQuote) return (tourIndexMap.get(a.id) ?? 0) - (tourIndexMap.get(b.id) ?? 0)
+      return b.priceFrom - a.priceFrom
+    })
   } else if (sortBy.value === 'duration') {
     result.sort((a, b) => getDurationHours(a.duration) - getDurationHours(b.duration))
   } else if (sortBy.value === 'popularity') {

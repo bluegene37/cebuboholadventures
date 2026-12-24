@@ -89,8 +89,22 @@
 
       <!-- Price & CTA Action Section -->
       <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <!-- Gene - Dec, 24, 2026: show Custom Quote for quote-only Negros and Siquijor tours -->
         <!-- Price Display -->
+        <!--
         <div class="flex flex-col">
+          <span class="text-[11px] text-slate-500 font-medium leading-none">From</span>
+          <div class="flex items-baseline gap-1 mt-0.5">
+            <span class="text-xl font-extrabold text-slate-900 tracking-tight">₱{{ tour.priceFrom.toLocaleString() }}</span>
+            <span class="text-xs text-slate-500 font-medium">/ pax</span>
+          </div>
+        </div>
+        -->
+        <div v-if="isQuoteOnly" class="flex flex-col">
+          <span class="text-base font-extrabold text-slate-900 tracking-tight leading-tight">Custom Quote</span>
+          <span class="text-[11px] text-slate-500 font-medium leading-tight">Ask for rate</span>
+        </div>
+        <div v-else class="flex flex-col">
           <span class="text-[11px] text-slate-500 font-medium leading-none">From</span>
           <div class="flex items-baseline gap-1 mt-0.5">
             <span class="text-xl font-extrabold text-slate-900 tracking-tight">₱{{ tour.priceFrom.toLocaleString() }}</span>
@@ -109,12 +123,21 @@
           </RouterLink>
 
           <!-- Book Now Primary Action -->
+          <!--
           <button
             type="button"
             class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-coral-500 hover:bg-coral-600 shadow-sm hover:shadow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 active:scale-95"
             @click="openBookingModal(tour)"
           >
             Book Now
+          </button>
+          -->
+          <button
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-coral-500 hover:bg-coral-600 shadow-sm hover:shadow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 active:scale-95"
+            @click="openBookingModal(tour)"
+          >
+            {{ isQuoteOnly ? 'Get Quote' : 'Book Now' }}
           </button>
         </div>
       </div>
@@ -147,6 +170,10 @@ function handleImageError(event: Event) {
   }
 }
 
+// Gene - Dec, 24, 2026: support negros, siquijor, multi-day combo labels and quote-only pricing
+const isQuoteOnly = computed(() => Boolean(props.tour.quoteOnly) || props.tour.priceFrom <= 0)
+
+/*
 const formattedCategory = computed(() => {
   switch (props.tour.category) {
     case 'cebu':
@@ -168,6 +195,44 @@ const categoryBadgeClasses = computed(() => {
       return 'bg-ocean-600/90 text-white border-ocean-400/30'
     case 'bohol':
       return 'bg-emerald-600/90 text-white border-emerald-400/30'
+    case 'combo':
+      return 'bg-purple-600/90 text-white border-purple-400/30'
+    case 'island-hopping':
+      return 'bg-cyan-600/90 text-white border-cyan-400/30'
+    default:
+      return 'bg-slate-700/90 text-white border-slate-500/30'
+  }
+})
+*/
+const formattedCategory = computed(() => {
+  switch (props.tour.category) {
+    case 'cebu':
+      return 'Cebu Tour'
+    case 'bohol':
+      return 'Bohol Tour'
+    case 'negros':
+      return 'Negros Tour'
+    case 'siquijor':
+      return 'Siquijor Tour'
+    case 'combo':
+      return 'Multi-Day Combo'
+    case 'island-hopping':
+      return 'Island Hopping'
+    default:
+      return props.tour.category
+  }
+})
+
+const categoryBadgeClasses = computed(() => {
+  switch (props.tour.category) {
+    case 'cebu':
+      return 'bg-ocean-600/90 text-white border-ocean-400/30'
+    case 'bohol':
+      return 'bg-emerald-600/90 text-white border-emerald-400/30'
+    case 'negros':
+      return 'bg-amber-600/90 text-white border-amber-400/30'
+    case 'siquijor':
+      return 'bg-teal-600/90 text-white border-teal-400/30'
     case 'combo':
       return 'bg-purple-600/90 text-white border-purple-400/30'
     case 'island-hopping':

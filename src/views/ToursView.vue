@@ -6,8 +6,14 @@
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1 rounded-full border border-ocean-100">
         100% Private Charters
       </span>
+      <!-- Gene - Dec, 24, 2026: add Negros and Siquijor to tours heading -->
+      <!--
       <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-3">
         Cebu & Bohol Tour Packages
+      </h1>
+      -->
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-3">
+        Cebu, Bohol, Negros &amp; Siquijor Tour Packages
       </h1>
       <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
         Choose from hand-crafted day adventures, marine safaris, and multi-day twin island escapes. All tours include dedicated private transportation, licensed guides, and all entrance permits.
@@ -79,8 +85,14 @@
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
             Private Vehicle Charter &amp; Transfers
           </h2>
+          <!-- Gene - Dec, 24, 2026: add Siquijor to vehicle rental copy -->
+          <!--
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Need a car, SUV, van, or coaster with a driver for airport pickups, business trips, or a custom Cebu, Bohol, or Negros route? Request a quote below.
+          </p>
+          -->
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Need a car, SUV, van, or coaster with a driver for airport pickups, business trips, or a custom Cebu, Bohol, Negros, or Siquijor route? Request a quote below.
           </p>
         </div>
 

@@ -1479,7 +1479,10 @@ export interface TourPackage {
   code?: string
   legacySlugs?: string[]
   title: string
-  category: 'cebu' | 'bohol' | 'combo' | 'island-hopping'
+  // Gene - Dec, 24, 2026: add negros/siquijor categories and quoteOnly flag for custom-quoted trips
+  // category: 'cebu' | 'bohol' | 'combo' | 'island-hopping'
+  category: 'cebu' | 'bohol' | 'negros' | 'siquijor' | 'combo' | 'island-hopping'
+  quoteOnly?: boolean
   badge?: 'Best Seller' | 'Adventure' | 'Popular' | 'Relaxing'
   tagline: string
   duration: string
@@ -4869,6 +4872,301 @@ export const tourPackages: TourPackage[] = [
         "/images/tours/whale-shark-2.jpg",
         "/images/tours/sumilon-sandbar.jpg",
         "/images/tours/kawasan-falls-2.jpg"
+      ]
+    },
+    "featured": false
+  },
+  // Gene - Dec, 24, 2026: add 4 quote-based Negros and Siquijor packages without hardcoded prices
+  {
+    "id": "negros-bais-manjuyod-sandbar-dolphin-watching",
+    "slug": "negros-bais-manjuyod-sandbar-dolphin-watching",
+    "code": "NEG-01",
+    "title": "Bais Dolphin Watching & Manjuyod White Sand Bar Tour",
+    "category": "negros",
+    "badge": "Popular",
+    "quoteOnly": true,
+    "tagline": "Private Negros Oriental boat trip to Bais Bay dolphin watching, the sweeping Manjuyod White Sand Bar, and coastal heritage stops.",
+    "duration": "Full Day (10-12 Hours)",
+    "pickupLocation": "Dumaguete City, Sibulan Port, or South Cebu Ferry Transfer",
+    "priceFrom": 0,
+    "pricingTiers": [],
+    "rateNote": "Custom private island rate. Tell us your travel dates, pickup island, and group size for today's quote before paying.",
+    "highlights": [
+      "Morning dolphin watching cruise across Tañon Strait",
+      "Stroll and swim on Manjuyod White Sand Bar at low tide",
+      "Scenic boat ride past wooden stilt cottages over turquoise flats",
+      "Optional stop in Dumaguete City or Silay heritage landmarks",
+      "Flexible private transport timed to ferry and hotel schedules"
+    ],
+    "inclusions": [
+      "Private air-conditioned land transfer from Dumaguete City or Sibulan Port",
+      "Private boat charter for Bais Bay dolphin watching and Manjuyod Sand Bar",
+      "Environmental and wharf docking fees",
+      "Local boat crew and trip coordination"
+    ],
+    "exclusions": [
+      "Meals, cottage rentals on the sandbar, and snorkel gear",
+      "Round-trip ferry tickets if connecting from Cebu",
+      "Personal expenses and optional heritage stops"
+    ],
+    "itinerary": [
+      {
+        "time": "05:30 AM",
+        "activity": "Hotel or Port Pickup",
+        "notes": "Meet your driver in Dumaguete City or Sibulan Port and drive north to Bais."
+      },
+      {
+        "time": "07:00 AM",
+        "activity": "Bais Bay Dolphin Watching",
+        "notes": "Cruise into Tañon Strait during calmer morning water to spot wild dolphins."
+      },
+      {
+        "time": "09:00 AM",
+        "activity": "Manjuyod White Sand Bar",
+        "notes": "Free time to swim, relax, and take photos along the shallow white sandbar."
+      },
+      {
+        "time": "12:00 PM",
+        "activity": "Lunch Break",
+        "notes": "Optional seafood lunch on the boat or at a restaurant on the way back."
+      },
+      {
+        "time": "02:00 PM",
+        "activity": "Coastal Drive & Dumaguete Stop",
+        "notes": "Return toward Dumaguete with optional stop at Rizal Boulevard or heritage spots."
+      },
+      {
+        "time": "04:30 PM",
+        "activity": "Return Drop-off",
+        "notes": "Drop-off at your hotel or port for your next island transfer."
+      }
+    ],
+    "images": {
+      "hero": "/images/blog/manjuyod-sandbar.jpg",
+      "gallery": [
+        "/images/blog/manjuyod-sandbar.jpg",
+        "/images/destinations/negros.jpg",
+        "/images/blog/balay-negrense.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "negros-apo-island-valencia-dumaguete",
+    "slug": "negros-apo-island-valencia-dumaguete",
+    "code": "NEG-02",
+    "title": "Apo Island Sea Turtles, Valencia Falls & Dumaguete Tour",
+    "category": "negros",
+    "badge": "Adventure",
+    "quoteOnly": true,
+    "tagline": "Snorkel beside sea turtles at Apo Island Marine Sanctuary, cool off at Valencia waterfalls, and explore Dumaguete at your own pace.",
+    "duration": "Full Day (10-12 Hours)",
+    "pickupLocation": "Dumaguete City, Dauin Resorts, or Sibulan Port",
+    "priceFrom": 0,
+    "pricingTiers": [],
+    "rateNote": "Custom private island rate. Tell us your travel dates, pickup island, and group size for today's quote before paying.",
+    "highlights": [
+      "Guided snorkeling with sea turtles at Apo Island Marine Sanctuary",
+      "Coral garden reefs around a protected volcanic island",
+      "Refresh at Pulangbato Falls and Valencia highland viewpoints",
+      "Easy add-on stop along Dumaguete Rizal Boulevard",
+      "Private vehicle and boat charter coordinated for your group"
+    ],
+    "inclusions": [
+      "Private air-conditioned transfer between Dumaguete, Malatapay Port, and Valencia",
+      "Private boat transfer to and from Apo Island",
+      "Apo Island sanctuary entrance and mandatory local turtle guide fees",
+      "Trip coordination with your driver and boat crew"
+    ],
+    "exclusions": [
+      "Meals, snorkel mask/fins rental, and underwater camera rental",
+      "Hot spring or optional park side-trip fees in Valencia",
+      "Round-trip ferry tickets if connecting from Cebu or Siquijor"
+    ],
+    "itinerary": [
+      {
+        "time": "06:30 AM",
+        "activity": "Hotel or Port Pickup",
+        "notes": "Drive south from Dumaguete City or Dauin toward Malatapay Port."
+      },
+      {
+        "time": "07:30 AM",
+        "activity": "Boat Crossing to Apo Island",
+        "notes": "Short outrigger ride across to the marine sanctuary beach."
+      },
+      {
+        "time": "08:30 AM",
+        "activity": "Sea Turtle & Reef Snorkeling",
+        "notes": "Swim with green sea turtles along the shallow reef with a local spotter."
+      },
+      {
+        "time": "12:00 PM",
+        "activity": "Return to Mainland & Lunch",
+        "notes": "Head back to Malatapay and break for lunch near Dauin or Dumaguete."
+      },
+      {
+        "time": "02:00 PM",
+        "activity": "Valencia & Pulangbato Falls",
+        "notes": "Visit the red-rock waterfall and nearby mountain road viewpoints."
+      },
+      {
+        "time": "05:00 PM",
+        "activity": "Dumaguete Drop-off",
+        "notes": "Back at your hotel, resort, or port."
+      }
+    ],
+    "images": {
+      "hero": "/images/blog/apo-island.jpg",
+      "gallery": [
+        "/images/blog/apo-island.jpg",
+        "/images/blog/valencia-pulang-bato.jpg",
+        "/images/blog/manjuyod-sandbar.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "siquijor-island-highlights-day-tour",
+    "slug": "siquijor-island-highlights-day-tour",
+    "code": "SIQ-01",
+    "title": "Siquijor Island Day Tour: Paliton Beach, Cambugahay Falls & Lazi Convent",
+    "category": "siquijor",
+    "badge": "Popular",
+    "quoteOnly": true,
+    "tagline": "Private coastal loop covering Siquijor's best white beach, turquoise waterfall tiers, century-old Balete tree, and Spanish-era Lazi Convent.",
+    "duration": "Full Day (8-10 Hours)",
+    "pickupLocation": "Siquijor Port, Larena Port, or San Juan Resorts",
+    "priceFrom": 0,
+    "pricingTiers": [],
+    "rateNote": "Custom private island rate. Tell us your travel dates, pickup island, and group size for today's quote before paying.",
+    "highlights": [
+      "White sand and palm-lined sunset shore at Paliton Beach",
+      "Three-tiered turquoise swimming pools at Cambugahay Falls",
+      "Historic San Isidro Labrador Church and Lazi Convent",
+      "Photo stop at the 400-year-old Enchanted Balete Tree",
+      "Private vehicle with flexible pacing around ferry arrival times"
+    ],
+    "inclusions": [
+      "Private air-conditioned car or van with local Siquijor driver",
+      "Fuel and parking fees around the coastal loop",
+      "Port or San Juan resort pickup and drop-off",
+      "Flexible itinerary pacing for your group"
+    ],
+    "exclusions": [
+      "Ferry tickets to and from Siquijor or Larena Port",
+      "Meals, rope swing fees, and individual spot entrance tickets",
+      "Tour guide fee if requested separately"
+    ],
+    "itinerary": [
+      {
+        "time": "08:30 AM",
+        "activity": "Port or Resort Pickup",
+        "notes": "Meet your driver upon ferry arrival or at your San Juan accommodation."
+      },
+      {
+        "time": "09:15 AM",
+        "activity": "Old Enchanted Balete Tree",
+        "notes": "Quick heritage stop and fish spa pond along the Lazi road."
+      },
+      {
+        "time": "10:00 AM",
+        "activity": "Lazi Church & Convent",
+        "notes": "Walk through one of the largest heritage convents in the Philippines."
+      },
+      {
+        "time": "11:00 AM",
+        "activity": "Cambugahay Falls",
+        "notes": "Swim and enjoy the multi-tier pools and optional bamboo rope swings."
+      },
+      {
+        "time": "01:00 PM",
+        "activity": "Coastal Lunch Break",
+        "notes": "Stop at a San Juan beachfront cafe or local eatery."
+      },
+      {
+        "time": "03:00 PM",
+        "activity": "Paliton Beach & Return Drop-off",
+        "notes": "Unwind by the water before heading back to your resort or port."
+      }
+    ],
+    "images": {
+      "hero": "/images/destinations/siquijor-paliton.jpg",
+      "gallery": [
+        "/images/destinations/siquijor-paliton.jpg",
+        "/images/destinations/siquijor-cambugahay.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "siquijor-waterfalls-coastal-escape",
+    "slug": "siquijor-waterfalls-coastal-escape",
+    "code": "SIQ-02",
+    "title": "Siquijor Waterfalls, Salagdoong Beach & Coastal Heritage Tour",
+    "category": "siquijor",
+    "badge": "Relaxing",
+    "quoteOnly": true,
+    "tagline": "Chasing Siquijor's quieter inland cascades, rocky turquoise coves, Salagdoong Beach, and scenic coastal viewpoints at an unhurried pace.",
+    "duration": "Full Day (8-10 Hours)",
+    "pickupLocation": "Siquijor Port, Larena Port, or San Juan Resorts",
+    "priceFrom": 0,
+    "pricingTiers": [],
+    "rateNote": "Custom private island rate. Tell us your travel dates, pickup island, and group size for today's quote before paying.",
+    "highlights": [
+      "Morning swim at Cambugahay Falls and quieter Cangbangag Falls",
+      "Cliffside coastal views and turquoise cove at Salagdoong Beach",
+      "Drive beneath the tree canopy of the Salagdoong Man-Made Forest",
+      "Chill afternoon stretch along Paliton Beach in San Juan",
+      "100% private driver route with no rushed group stops"
+    ],
+    "inclusions": [
+      "Private air-conditioned car or van with local driver",
+      "Fuel and coastal loop parking fees",
+      "Pickup and drop-off at Siquijor Port, Larena Port, or San Juan",
+      "Route adjustments based on weather and ferry timing"
+    ],
+    "exclusions": [
+      "Ferry tickets and terminal fees",
+      "Spot entrance tickets, cliff-dive platform fees, and meals",
+      "Personal expenses and optional activities"
+    ],
+    "itinerary": [
+      {
+        "time": "08:00 AM",
+        "activity": "Pickup & Coastal Drive",
+        "notes": "Start early to beat midday crowds at the waterfalls."
+      },
+      {
+        "time": "09:00 AM",
+        "activity": "Cambugahay Falls",
+        "notes": "Relaxing morning dip across the turquoise cascade pools."
+      },
+      {
+        "time": "10:45 AM",
+        "activity": "Cangbangag Falls",
+        "notes": "Quieter inland waterfall stop surrounded by forest greenery."
+      },
+      {
+        "time": "12:15 PM",
+        "activity": "Lunch & Salagdoong Forest Drive",
+        "notes": "Eat in Maria or Lazi, then pass the shaded mahogany forest road."
+      },
+      {
+        "time": "01:30 PM",
+        "activity": "Salagdoong Beach",
+        "notes": "Swim in the clear rocky cove and take in the ocean cliffs."
+      },
+      {
+        "time": "04:00 PM",
+        "activity": "Paliton Beach & Drop-off",
+        "notes": "Easy afternoon wind-down before returning to your resort or port."
+      }
+    ],
+    "images": {
+      "hero": "/images/destinations/siquijor-cambugahay.jpg",
+      "gallery": [
+        "/images/destinations/siquijor-cambugahay.jpg",
+        "/images/destinations/siquijor-paliton.jpg"
       ]
     },
     "featured": false

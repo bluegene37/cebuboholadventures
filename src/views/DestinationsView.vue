@@ -12,8 +12,14 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
       <h1 class="text-3xl sm:text-5xl font-black text-slate-900 mt-4 tracking-tight">
         Popular Destinations &amp; Travel Helps
       </h1>
+      <!-- Gene - Dec, 24, 2026: list all 4 islands in destinations subtitle -->
+      <!--
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
         Regional guides, video previews, photo gallery, and practical tips for planning your trip around Cebu, Bohol, and neighboring Central Visayas islands.
+      </p>
+      -->
+      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+        Regional guides, video previews, photo gallery, and practical tips for planning your trip around Cebu, Bohol, Negros, and Siquijor.
       </p>
     </div>
 
@@ -65,9 +71,16 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
         <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
           <Ship class="w-5 h-5" />
         </div>
+        <!-- Gene - Dec, 24, 2026: expand ferry tips to cover Bohol, Negros, and Siquijor -->
+        <!--
         <h3 class="text-base font-bold text-slate-900">Cebu to Bohol Ferries</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
           Fastcraft ferries (OceanJet, SuperCat) run from Cebu Pier 1 to Tagbilaran Port in about 2 hours. Our team can coordinate ferry tickets with your Bohol day tour.
+        </p>
+        -->
+        <h3 class="text-base font-bold text-slate-900">Inter-Island Ferries (Bohol, Negros &amp; Siquijor)</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Fastcraft ferries run from Cebu Pier 1 to Tagbilaran (Bohol), with onward sea links connecting Bohol, Dumaguete (Negros Oriental), and Siquijor, plus RoRo crossings from South Cebu. Our team can line up pickup timing with your ferry arrival.
         </p>
       </div>
 

@@ -328,11 +328,22 @@ const signatureTours = [
   }
 ]
 
+// Gene - Dec, 24, 2026: split Negros and Siquijor into dedicated category links
+/*
 const destinationsList = [
   { name: 'Oslob & Sumilon', tag: 'Whale Sharks & Sandbar', link: '/tours?search=Oslob' },
   { name: 'Badian & Kawasan', tag: 'Canyoneering & Waterfalls', link: '/tours?search=Kawasan' },
   { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
   { name: 'Bohol & Panglao', tag: 'Chocolate Hills & Tarsiers', link: '/tours?category=bohol' },
   { name: 'Negros & Siquijor', tag: 'Custom Neighboring Island Tours', link: '/customize-itinerary' }
+]
+*/
+const destinationsList = [
+  { name: 'Oslob & Sumilon', tag: 'Whale Sharks & Sandbar', link: '/tours?search=Oslob' },
+  { name: 'Badian & Kawasan', tag: 'Canyoneering & Waterfalls', link: '/tours?search=Kawasan' },
+  { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
+  { name: 'Bohol & Panglao', tag: 'Chocolate Hills & Tarsiers', link: '/tours?category=bohol' },
+  { name: 'Negros & Dumaguete', tag: 'Manjuyod Sand Bar & Apo Island', link: '/tours?category=negros' },
+  { name: 'Siquijor Island', tag: 'Paliton Beach & Cambugahay Falls', link: '/tours?category=siquijor' }
 ]
 </script>

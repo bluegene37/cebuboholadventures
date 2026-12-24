@@ -58,9 +58,18 @@
         <span class="text-ocean-200">100% Private Tours</span>
       </div>
       -->
+      <!-- Gene - Dec, 24, 2026: include Negros in hero trust pill -->
+      <!--
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
         <span>DOT-Accredited · Est. 2017 · Cebu, Bohol &amp; Siquijor</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+        <span class="text-ocean-200">100% Private Tours</span>
+      </div>
+      -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
+        <ShieldCheck class="w-4 h-4 text-emerald-400" />
+        <span>DOT-Accredited · Est. 2017 · Cebu, Bohol, Negros &amp; Siquijor</span>
         <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
         <span class="text-ocean-200">100% Private Tours</span>
       </div>
@@ -245,7 +254,9 @@ const slides: Slide[] = [
   {
     id: 3,
     image: '/images/slider/slide-3-whaleshark.jpg',
-    title: 'We Customize Your Itinerary to Cebu, Bohol & Neighboring Islands',
+    // Gene - Dec, 24, 2026: list all 4 islands in slide 3 headline
+    // title: 'We Customize Your Itinerary to Cebu, Bohol & Neighboring Islands',
+    title: 'We Customize Your Itinerary to Cebu, Bohol, Negros & Siquijor',
     subtitle: 'Tell us your travel concerns, your budget, your needs.',
     primaryBtnText: 'Design Your Itinerary',
     primaryBtnUrl: '/customize-itinerary',

@@ -14,8 +14,14 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
       <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
         More Than Just Tours. We Are a <span class="text-ocean-600">Family With a Purpose</span>.
       </h1>
+      <!-- Gene - Dec, 24, 2026: drop Pastor title from hero intro -->
+      <!--
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
         Started in {{ siteConfig.foundedYear }} by Ely, Rose, and Pastor Gene to offer safe, hassle-free private tours across Cebu, Bohol, Negros, and Siquijor while giving honest local drivers, guides, and boatmen steady work.
+      </p>
+      -->
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+        Started in {{ siteConfig.foundedYear }} by Ely, Rose, and Gene to offer safe, hassle-free private tours across Cebu, Bohol, Negros, and Siquijor while giving honest local drivers, guides, and boatmen steady work.
       </p>
     </div>
 
@@ -58,8 +64,20 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           Cebu Bohol Adventure began in {{ siteConfig.foundedYear }} from a simple conversation between Ely, a tour operator and car rental owner ({{ siteConfig.legalOperator }}) who knew every road and waterfall in Cebu and Bohol, and Rose, a tourist police officer whose heart was to protect and guide every visitor. They wanted to bridge two needs: helping travelers avoid scams and confusing routes, and giving honest local drivers, guides, and boatmen steady work.
         </p>
+        <!-- Gene - Dec, 24, 2026: include Negros in local family impact line -->
+        <!--
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           That bridge became complete when they met Pastor Gene, a computer programmer who offered his service for free to build Cebu Bohol Adventure online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, and Siquijor.
+        </p>
+        -->
+        <!-- Gene - Dec, 24, 2026: drop Pastor title from story paragraph -->
+        <!--
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          That bridge became complete when they met Pastor Gene, a computer programmer who offered his service for free to build Cebu Bohol Adventure online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, Negros, and Siquijor.
+        </p>
+        -->
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          That bridge became complete when they met Gene, a computer programmer who offered his service for free to build Cebu Bohol Adventure online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, Negros, and Siquijor.
         </p>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -105,7 +123,11 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         </h2>
       </div>
 
+      <!-- Gene - Dec, 24, 2026: switch to 4-column desktop grid and avatar fallback for Bry -->
+      <!--
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div
           v-for="member in teamMembers"
           :key="member.id"
@@ -113,11 +135,23 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         >
           <div class="aspect-[4/3] bg-slate-100 overflow-hidden">
             <img
+              v-if="member.image"
               :src="member.image"
               :alt="member.name"
               class="w-full h-full object-cover object-top"
               loading="lazy"
             />
+            <div
+              v-else
+              class="w-full h-full bg-gradient-to-br from-ocean-600 via-ocean-700 to-slate-900 flex flex-col items-center justify-center text-white p-6 gap-2"
+            >
+              <div class="w-16 h-16 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-2xl font-black">
+                {{ member.name.charAt(0) }}
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-100 bg-white/10 px-2.5 py-0.5 rounded-full">
+                {{ member.role }}
+              </span>
+            </div>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
             <div class="space-y-1.5">
@@ -149,8 +183,14 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
           Private Air-Conditioned Vehicles
         </h2>
+        <!-- Gene - Dec, 24, 2026: list Cebu, Bohol, Negros, and Siquijor for fleet coverage -->
+        <!--
         <p class="text-sm sm:text-base text-slate-600">
           We run private sedans, SUVs, Hi-Ace vans, and mini-buses across Cebu, Bohol, Negros Oriental, and Negros Occidental.
+        </p>
+        -->
+        <p class="text-sm sm:text-base text-slate-600">
+          We run private sedans, SUVs, Hi-Ace vans, and mini-buses across Cebu, Bohol, Negros, and Siquijor.
         </p>
       </div>
 
@@ -347,8 +387,14 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
 
     <!-- BOTTOM CTA BANNER -->
     <section class="bg-ocean-900 text-white rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-5 shadow-xl">
+      <!-- Gene - Dec, 24, 2026: include all 4 islands in bottom CTA -->
+      <!--
       <h2 class="text-2xl sm:text-4xl font-black tracking-tight">
         Ready to Plan Your Cebu or Bohol Trip?
+      </h2>
+      -->
+      <h2 class="text-2xl sm:text-4xl font-black tracking-tight">
+        Ready to Plan Your Cebu, Bohol, Negros or Siquijor Trip?
       </h2>
       <p class="text-sm sm:text-base text-ocean-200 max-w-xl mx-auto leading-relaxed">
         Reach out to our team for tour packages, custom multi-island routes, or private vehicle rentals.

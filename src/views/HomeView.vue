@@ -14,8 +14,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
             Who We Are & What We Do
           </span>
+          <!-- Gene - Dec, 24, 2026: list Cebu, Bohol, Negros, and Siquijor in main heading -->
+          <!--
           <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Affordable Private Tours Across Cebu, Bohol &amp; Siquijor
+          </h2>
+          -->
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Affordable Private Tours Across Cebu, Bohol, Negros &amp; Siquijor
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             Operated by {{ siteConfig.legalOperator }} since {{ siteConfig.foundedYear }}, we arrange private tour packages, car and van rentals, and custom itineraries across Cebu, Bohol, Siquijor, and Negros. Pickups cover Cebu City, Mactan / Lapu-Lapu, and Tagbilaran so you can enjoy a safe, flexible trip with plenty of great selfies to bring home.
@@ -60,8 +66,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
             Signature Adventures
           </h2>
+          <!-- Gene - Dec, 24, 2026: mention all 4 islands under Signature Adventures -->
+          <!--
           <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-xl">
             Our most booked private day tours across Cebu and Bohol.
+          </p>
+          -->
+          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-xl">
+            Our most booked private tours across Cebu, Bohol, Negros, and Siquijor.
           </p>
         </div>
 
@@ -170,19 +182,64 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-            Explore Visayas
+            Explore 4 Islands
           </span>
+          <!-- Gene - Dec, 24, 2026: feature all 4 islands and a 6-spot mix across Cebu, Bohol, Negros, and Siquijor -->
+          <!--
           <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
             Top Destinations in Cebu, Bohol &amp; Beyond
+          </h2>
+          -->
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+            Explore Cebu, Bohol, Negros &amp; Siquijor
           </h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
             Coastal sanctuaries, waterfalls, heritage landmarks, and white sandbars across Central Visayas.
           </p>
         </div>
 
+        <!-- 4-Island Explorer Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <RouterLink
+            v-for="island in fourIslands"
+            :key="island.id"
+            :to="island.link"
+            class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300"
+          >
+            <img
+              :src="island.image"
+              :alt="island.name"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              @error="handleImageError"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
+            <div class="absolute top-3 left-3">
+              <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold">
+                {{ island.badge }}
+              </span>
+            </div>
+            <div class="absolute bottom-3.5 left-4 right-4 text-white space-y-0.5">
+              <h3 class="text-xl font-black tracking-tight group-hover:text-ocean-200 transition-colors">
+                {{ island.name }}
+              </h3>
+              <p class="text-xs text-slate-200 line-clamp-1">{{ island.tagline }}</p>
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold text-ocean-300 pt-1">
+                <span>View {{ island.name }} Tours</span>
+                <ChevronRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </div>
+          </RouterLink>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!--
           <RouterLink
             v-for="dest in destinations.slice(0, 6)"
+            :key="dest.id"
+          -->
+          <RouterLink
+            v-for="dest in featuredDestinations"
             :key="dest.id"
             :to="dest.tourLink"
             class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col"
@@ -451,8 +508,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               <Sparkles class="w-3.5 h-3.5" />
               <span>Plan With Our Team</span>
             </span>
+            <!-- Gene - Dec, 24, 2026: include all 4 islands in bottom CTA heading -->
+            <!--
             <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
               Ready for Your Next Cebu or Bohol Trip?
+            </h2>
+            -->
+            <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              Ready for Your Next Cebu, Bohol, Negros or Siquijor Trip?
             </h2>
             <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
               Message us on WhatsApp or Facebook Messenger for routes, vehicle quotes, and customized itineraries.
@@ -528,6 +591,49 @@ const { openBookingModal } = useBookingModal()
 const featuredTours = getFeaturedTours()
 const showAllReviews = ref(false)
 const visibleReviews = computed(() => (showAllReviews.value ? reviews : reviews.slice(0, 6)))
+
+// Gene - Dec, 24, 2026: highlight all 4 islands and mix 6 destinations across Cebu, Bohol, Negros, and Siquijor
+const fourIslands = [
+  {
+    id: 'cebu',
+    name: 'Cebu',
+    badge: 'Day & Multi-Day',
+    tagline: 'Oslob, Kawasan, Moalboal & City',
+    image: '/images/tours/whale-shark.jpg',
+    link: '/tours?category=cebu'
+  },
+  {
+    id: 'bohol',
+    name: 'Bohol',
+    badge: 'Countryside & Panglao',
+    tagline: 'Chocolate Hills, Tarsiers & Loboc',
+    image: '/images/tours/chocolate-hills.jpg',
+    link: '/tours?category=bohol'
+  },
+  {
+    id: 'negros',
+    name: 'Negros',
+    badge: 'Custom Quote',
+    tagline: 'Manjuyod Sand Bar, Apo Island & Valencia',
+    image: '/images/blog/manjuyod-sandbar.jpg',
+    link: '/tours?category=negros'
+  },
+  {
+    id: 'siquijor',
+    name: 'Siquijor',
+    badge: 'Custom Quote',
+    tagline: 'Paliton Beach, Cambugahay & Lazi',
+    image: '/images/destinations/siquijor-paliton.jpg',
+    link: '/tours?category=siquijor'
+  }
+]
+
+const featuredDestinationIds = ['oslob', 'badian', 'moalboal', 'bohol', 'negros-siquijor', 'siquijor']
+const featuredDestinations = computed(() =>
+  featuredDestinationIds
+    .map(id => destinations.find(d => d.id === id))
+    .filter((d): d is (typeof destinations)[number] => Boolean(d))
+)
 
 const whatsappUrl = siteConfig.buildWhatsAppUrl(
   'Hello Cebu Bohol Adventure! I would like to plan a private tour.'

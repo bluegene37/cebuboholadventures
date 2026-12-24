@@ -13,15 +13,27 @@ describe('Composables Test', () => {
     selectedCategory.value = 'bohol'
     expect(filteredTours.value.every(t => t.category === 'bohol')).toBe(true)
 
+    // Gene - Dec, 24, 2026: check Negros and Siquijor category filters
+    selectedCategory.value = 'negros'
+    expect(filteredTours.value.length).toBe(2)
+    expect(filteredTours.value.every(t => t.category === 'negros')).toBe(true)
+
+    selectedCategory.value = 'siquijor'
+    expect(filteredTours.value.length).toBe(2)
+    expect(filteredTours.value.every(t => t.category === 'siquijor')).toBe(true)
+
     selectedCategory.value = 'all'
     searchQuery.value = 'Whale Shark'
     expect(filteredTours.value.length).toBeGreaterThan(0)
     expect(filteredTours.value[0].title).toContain('Whale Shark')
+    searchQuery.value = ''
   })
 
   it('useTours handles sorting by price and popularity', () => {
     const { filteredTours, sortBy } = useTours()
 
+    // Gene - Dec, 24, 2026: check priced tours sort first and quote-only tours stay at the end
+    /*
     sortBy.value = 'price-asc'
     const pricesAsc = filteredTours.value.map(t => t.priceFrom)
     for (let i = 0; i < pricesAsc.length - 1; i++) {
@@ -33,6 +45,27 @@ describe('Composables Test', () => {
     for (let i = 0; i < pricesDesc.length - 1; i++) {
       expect(pricesDesc[i]).toBeGreaterThanOrEqual(pricesDesc[i + 1])
     }
+    */
+    sortBy.value = 'price-asc'
+    const firstQuoteAsc = filteredTours.value.findIndex(t => t.quoteOnly || t.priceFrom <= 0)
+    expect(firstQuoteAsc).toBeGreaterThan(0)
+    const pricedAsc = filteredTours.value.slice(0, firstQuoteAsc)
+    const trailingAsc = filteredTours.value.slice(firstQuoteAsc)
+    for (let i = 0; i < pricedAsc.length - 1; i++) {
+      expect(pricedAsc[i].priceFrom).toBeLessThanOrEqual(pricedAsc[i + 1].priceFrom)
+    }
+    expect(trailingAsc.every(t => t.quoteOnly || t.priceFrom <= 0)).toBe(true)
+
+    sortBy.value = 'price-desc'
+    const firstQuoteDesc = filteredTours.value.findIndex(t => t.quoteOnly || t.priceFrom <= 0)
+    expect(firstQuoteDesc).toBeGreaterThan(0)
+    const pricedDesc = filteredTours.value.slice(0, firstQuoteDesc)
+    const trailingDesc = filteredTours.value.slice(firstQuoteDesc)
+    for (let i = 0; i < pricedDesc.length - 1; i++) {
+      expect(pricedDesc[i].priceFrom).toBeGreaterThanOrEqual(pricedDesc[i + 1].priceFrom)
+    }
+    expect(trailingDesc.every(t => t.quoteOnly || t.priceFrom <= 0)).toBe(true)
+    sortBy.value = 'popularity'
   })
 
   it('useTours helper functions return correct data', () => {

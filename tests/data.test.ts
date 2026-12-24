@@ -8,9 +8,9 @@ import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../sr
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
 
 describe('Data Integrity Tests', () => {
-  // Gene - Dec, 24, 2026: updated assertions for full 2026 22-tour catalog, live phone, permits, and Pastor Gene referral
-  it('should have 22 unique tour packages including TP01-TP10 and Oct 2026 packages', () => {
-    expect(tourPackages.length).toBe(22)
+  // Gene - Dec, 24, 2026: updated assertions for 26 tours including quote-only Negros and Siquijor packages
+  it('should have 26 unique tour packages including TP01-TP10, Negros, and Siquijor packages', () => {
+    expect(tourPackages.length).toBe(26)
     const slugs = new Set(tourPackages.map(t => t.slug))
     expect(slugs.size).toBe(tourPackages.length)
 
@@ -24,10 +24,25 @@ describe('Data Integrity Tests', () => {
     expect(slugs).toContain('4d3n-cebu-moalboal-oslob-bohol')
     expect(slugs).toContain('cebu-safari-adventure-park')
     expect(slugs).toContain('3-day-bohol-countryside-island-hopping')
+    expect(slugs).toContain('negros-bais-manjuyod-sandbar-dolphin-watching')
+    expect(slugs).toContain('negros-apo-island-valencia-dumaguete')
+    expect(slugs).toContain('siquijor-island-highlights-day-tour')
+    expect(slugs).toContain('siquijor-waterfalls-coastal-escape')
+
+    const negrosTours = tourPackages.filter(t => t.category === 'negros')
+    const siquijorTours = tourPackages.filter(t => t.category === 'siquijor')
+    expect(negrosTours.length).toBe(2)
+    expect(siquijorTours.length).toBe(2)
+    for (const qt of [...negrosTours, ...siquijorTours]) {
+      expect(qt.quoteOnly).toBe(true)
+      expect(qt.rateNote).toBeTruthy()
+    }
 
     tourPackages.forEach(tour => {
-      expect(tour.priceFrom).toBeGreaterThan(0)
-      expect(tour.pricingTiers.length).toBeGreaterThan(0)
+      if (!tour.quoteOnly) {
+        expect(tour.priceFrom).toBeGreaterThan(0)
+        expect(tour.pricingTiers.length).toBeGreaterThan(0)
+      }
       expect(tour.itinerary.length).toBeGreaterThan(0)
       expect(tour.inclusions.length).toBeGreaterThan(0)
       expect(tour.images.hero).toBeTruthy()
@@ -44,7 +59,9 @@ describe('Data Integrity Tests', () => {
       expect(dest.image).toBeTruthy()
       expect(dest.tourLink).toBeTruthy()
     })
-    expect(regionalGuides.length).toBe(2)
+    // Gene - Dec, 24, 2026: expect all 4 regional guides (Cebu, Bohol, Negros, Siquijor)
+    // expect(regionalGuides.length).toBe(2)
+    expect(regionalGuides.length).toBe(4)
     expect(popularSpotVideos.length).toBe(10)
   })
 
@@ -67,9 +84,18 @@ describe('Data Integrity Tests', () => {
     expect(siteConfig.phoneNumbers.length).toBeGreaterThanOrEqual(2)
     expect(siteConfig.email).toContain('@')
     expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)
-    expect(siteConfig.referralLine).toBe("Source: Gene's website recommendation (Pastor Gene)")
+    // Gene - Dec, 24, 2026: drop Pastor from referral check and verify 4 team members including Bry
+    // expect(siteConfig.referralLine).toBe("Source: Gene's website recommendation (Pastor Gene)")
+    expect(siteConfig.referralLine).toBe("Source: Gene's website recommendation")
     expect(siteConfig.permits.length).toBe(7)
-    expect(teamMembers.length).toBe(3)
+    // expect(teamMembers.length).toBe(3)
+    expect(teamMembers.length).toBe(4)
+    expect(teamMembers.some(m => /pastor/i.test(m.name))).toBe(false)
+    expect(teamMembers.find(m => m.id === 'gene')?.name).toBe('Gene')
+    expect(teamMembers.find(m => m.id === 'bry')).toMatchObject({
+      name: 'Bry',
+      role: 'Website Manager'
+    })
     expect(fleetCategories.length).toBe(4)
     expect(totalFleetUnits).toBe(50)
     expect(fleetVehicles.length).toBe(3)

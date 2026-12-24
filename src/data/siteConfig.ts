@@ -225,8 +225,11 @@ export const siteConfig = {
   referralName: 'Pastor Gene',
   referralLine: 'Referred by: Pastor Gene',
   */
-  referralName: "Gene's Website Recommendation (Pastor Gene)",
-  referralLine: "Source: Gene's website recommendation (Pastor Gene)",
+  // Gene - Dec, 24, 2026: drop Pastor title from referral label
+  // referralName: "Gene's Website Recommendation (Pastor Gene)",
+  // referralLine: "Source: Gene's website recommendation (Pastor Gene)",
+  referralName: "Gene's Website Recommendation",
+  referralLine: "Source: Gene's website recommendation",
   depositNotice: 'Our office confirms your date and current rate before you pay a 20% deposit.',
   mapEmbedUrl:
     'https://www.google.com/maps?q=So.%20Capillis,%20Brgy.%20Suba%20Bas%20Bas,%20Lapu-Lapu%20City,%20Cebu%206015&output=embed',
@@ -283,7 +286,9 @@ export const siteConfig = {
     {
       step: 1,
       title: 'Find Places To Go',
-      description: 'Pick a tour package or ask our tour specialist for the best route around Cebu, Bohol, and Siquijor.',
+      // Gene - Dec, 24, 2026: mention Negros in step 1 description
+      // description: 'Pick a tour package or ask our tour specialist for the best route around Cebu, Bohol, and Siquijor.',
+      description: 'Pick a tour package or ask our tour specialist for the best route around Cebu, Bohol, Negros, and Siquijor.',
       link: '/tours',
       linkLabel: 'Browse Packages'
     },

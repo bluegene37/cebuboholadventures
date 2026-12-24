@@ -48,6 +48,18 @@ describe('SEO Helpers & Static Files', () => {
     expect(product?.offers.lowPrice).toBeLessThanOrEqual(product?.offers.highPrice)
   })
 
+  // Gene - Dec, 24, 2026: verify quote-only tours emit Offer without a zero price
+  it('builds Product Offer without zero price for quote-only tours', () => {
+    const quoteTour = tourPackages.find(t => t.quoteOnly)
+    expect(quoteTour).toBeDefined()
+    const schema = buildTourSchema(quoteTour!) as { '@graph': Record<string, any>[] }
+    const product = schema['@graph'].find(node => node['@type'] === 'Product')
+    expect(product?.offers['@type']).toBe('Offer')
+    expect(product?.offers.priceCurrency).toBe('PHP')
+    expect(product?.offers.lowPrice).toBeUndefined()
+    expect(product?.offers.price).toBeUndefined()
+  })
+
   it('builds BlogPosting and FAQPage schemas', () => {
     const postSchema = buildBlogPostSchema(blogPosts[0]) as { '@graph': Record<string, any>[] }
     const blogNode = postSchema['@graph'].find(node => node['@type'] === 'BlogPosting')

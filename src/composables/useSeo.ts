@@ -54,10 +54,34 @@ export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
     ...(tour.pricingVariants?.flatMap(v => v.tiers.map(t => t.pricePerPax)) || [])
   ].filter(n => typeof n === 'number' && n > 0)
 
-  const lowPrice = allPrices.length > 0 ? Math.min(...allPrices) : tour.priceFrom
-  const highPrice = allPrices.length > 0 ? Math.max(...allPrices) : tour.priceFrom
+  const hasPrices = !tour.quoteOnly && allPrices.length > 0
+  const lowPrice = hasPrices ? Math.min(...allPrices) : tour.priceFrom
+  const highPrice = hasPrices ? Math.max(...allPrices) : tour.priceFrom
   const url = buildCanonicalUrl(`/tours/${tour.slug}`)
   const imageUrl = toAbsoluteUrl(tour.images.hero)
+  // Gene - Dec, 24, 2026: emit a plain Offer without a zero price for quote-only tours
+  const offers = hasPrices
+    ? {
+        '@type': 'AggregateOffer',
+        url,
+        priceCurrency: 'PHP',
+        lowPrice,
+        highPrice,
+        offerCount: allPrices.length,
+        availability: 'https://schema.org/InStock',
+        seller: {
+          '@id': `${SITE_URL}/#business`
+        }
+      }
+    : {
+        '@type': 'Offer',
+        url,
+        priceCurrency: 'PHP',
+        availability: 'https://schema.org/InStock',
+        seller: {
+          '@id': `${SITE_URL}/#business`
+        }
+      }
 
   return {
     '@context': 'https://schema.org',
@@ -92,6 +116,7 @@ export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
           '@type': 'Brand',
           name: siteConfig.brandName
         },
+        /*
         offers: {
           '@type': 'AggregateOffer',
           url,
@@ -104,6 +129,8 @@ export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
             '@id': `${SITE_URL}/#business`
           }
         }
+        */
+        offers
       },
       buildBreadcrumbSchema([
         { name: 'Home', path: '/' },

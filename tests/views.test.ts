@@ -25,9 +25,9 @@ describe('Vue Router Configuration', () => {
     expect(router).toBeDefined()
     expect(routes).toBeDefined()
     expect(Array.isArray(routes)).toBe(true)
-    // Gene - Dec, 24, 2026: 11 primary routes + 10 legacy WP redirects + 33 live .html redirects
-    // expect(routes.length).toBe(21)
-    expect(routes.length).toBe(54)
+    // Gene - Dec, 24, 2026: 11 primary routes + 10 legacy WP redirects + 34 live .html redirects (added /negros.html)
+    // expect(routes.length).toBe(54)
+    expect(routes.length).toBe(55)
   })
 
   it('contains expected route paths and route names', () => {
@@ -44,6 +44,8 @@ describe('Vue Router Configuration', () => {
     expect(paths).toContain('/contact')
     expect(paths).toContain('/cebu-tour-package-mactan-island-hopping')
     expect(paths).toContain('/packages.html')
+    expect(paths).toContain('/negros.html')
+    expect(paths).toContain('/siquijor.html')
     expect(paths).toContain('/legitimacy.html')
     expect(paths).toContain('/package-tp01.html')
     expect(paths).toContain('/:pathMatch(.*)*')
@@ -190,7 +192,10 @@ describe('View Data & Logic Integration', () => {
       expect(found).toBeDefined()
       expect(found?.id).toBe(sample.id)
       expect(found?.title).toBe(sample.title)
-      expect(found?.pricingTiers.length).toBeGreaterThan(0)
+      // Gene - Dec, 24, 2026: skip pricingTiers check for quote-only Negros and Siquijor tours
+      if (!sample.quoteOnly) {
+        expect(found?.pricingTiers.length).toBeGreaterThan(0)
+      }
       expect(found?.itinerary.length).toBeGreaterThan(0)
     }
   })
