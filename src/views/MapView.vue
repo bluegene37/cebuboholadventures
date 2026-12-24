@@ -1,0 +1,1347 @@
+<!-- Gene - Dec, 24, 2026: interactive 4-island Leaflet map with photo pins, island highlight zones, travel arcs, rich popups, and spotlight gallery -->
+<template>
+  <div class="pb-16 sm:pb-24 space-y-8 sm:space-y-10">
+    <!-- Hero Header Banner -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-ocean-950 via-ocean-900 to-slate-900 text-white">
+      <div
+        class="pointer-events-none absolute inset-0 opacity-20"
+        style="background-image: radial-gradient(circle at 20% 20%, #38bdf8 0, transparent 42%), radial-gradient(circle at 82% 72%, #f97316 0, transparent 36%);"
+      ></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+            <Compass class="w-3.5 h-3.5 text-coral-400" />
+            <span>Interactive Island Map</span>
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            Pin Your Next Visayas Adventure
+          </h1>
+          <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
+            Explore every highlighted island across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor. Click any photo pin to preview images, compare spots, and jump straight to its tour package.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
+            <p class="text-xl sm:text-2xl font-black text-white tabular-nums">{{ islandZones.length }}</p>
+            <p class="text-[11px] font-semibold text-ocean-200">Islands</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
+            <p class="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">{{ mapSpots.length }}</p>
+            <p class="text-[11px] font-semibold text-ocean-200">Pinned Spots</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
+            <p class="text-xl sm:text-2xl font-black text-emerald-300 tabular-nums">{{ tourPackages.length }}</p>
+            <p class="text-[11px] font-semibold text-ocean-200">Private Tours</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Explorer -->
+    <section ref="mapExplorerRef" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 scroll-mt-24">
+      <!-- Filter & Control Bar -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <!-- Island Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by island">
+            <button
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border"
+              :class="activeIsland === 'all'
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100'"
+              @click="selectIsland('all')"
+            >
+              <span>All Islands</span>
+              <span
+                class="px-1.5 py-0.5 rounded-md text-[10px] tabular-nums"
+                :class="activeIsland === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'"
+              >
+                {{ mapSpots.length }}
+              </span>
+            </button>
+
+            <button
+              v-for="zone in islandZones"
+              :key="zone.id"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border"
+              :class="activeIsland === zone.id
+                ? 'text-white shadow-sm border-transparent'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'"
+              :style="activeIsland === zone.id ? { backgroundColor: zone.color } : undefined"
+              @click="selectIsland(zone.id)"
+            >
+              <span
+                class="w-2.5 h-2.5 rounded-full shrink-0"
+                :style="{ backgroundColor: activeIsland === zone.id ? '#ffffff' : zone.color }"
+              ></span>
+              <span>{{ zone.name }}</span>
+              <span
+                class="px-1.5 py-0.5 rounded-md text-[10px] tabular-nums"
+                :class="activeIsland === zone.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'"
+              >
+                {{ islandSpotCounts[zone.id] }}
+              </span>
+            </button>
+          </div>
+
+          <!-- Utility Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors"
+              :disabled="filteredSpots.length === 0"
+              title="Previous spot"
+              @click="stepSpot(-1)"
+            >
+              <ChevronLeft class="w-4 h-4" />
+              <span class="hidden sm:inline">Prev Spot</span>
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors"
+              :disabled="filteredSpots.length === 0"
+              title="Next spot"
+              @click="stepSpot(1)"
+            >
+              <span class="hidden sm:inline">Next Spot</span>
+              <ChevronRight class="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors"
+              :class="showRoutes
+                ? 'bg-ocean-50 text-ocean-700 border-ocean-200'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+              @click="toggleRoutes"
+            >
+              <Route class="w-3.5 h-3.5" />
+              <span>Routes</span>
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors"
+              @click="resetView"
+            >
+              <RotateCcw class="w-3.5 h-3.5" />
+              <span>Reset View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-100" role="group" aria-label="Filter by category">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Spot Type:</span>
+          <button
+            type="button"
+            class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+            :class="activeCategory === 'all'
+              ? 'bg-ocean-600 text-white'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+            @click="selectCategory('all')"
+          >
+            All
+          </button>
+          <button
+            v-for="cat in spotCategories"
+            :key="cat"
+            type="button"
+            class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+            :class="activeCategory === cat
+              ? 'bg-ocean-600 text-white'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+            @click="selectCategory(cat)"
+          >
+            {{ cat }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Map + Spot Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Leaflet Map Stage (isolated stacking context so Leaflet stays under fixed Navbar & Modals) -->
+        <div class="lg:col-span-8 xl:col-span-9 relative z-0 isolate rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl bg-ocean-950 h-[500px] sm:h-[580px] lg:h-[680px]">
+          <div ref="mapContainerRef" class="w-full h-full"></div>
+
+          <!-- Loading Overlay -->
+          <div
+            v-if="isMapLoading"
+            class="absolute inset-0 z-[450] bg-ocean-950/90 backdrop-blur-sm flex flex-col items-center justify-center gap-3 text-white"
+          >
+            <Compass class="w-9 h-9 text-ocean-300 animate-spin" />
+            <p class="text-sm font-bold">Loading Visayas Island Map...</p>
+          </div>
+
+          <!-- Floating Basemap Switcher -->
+          <div
+            class="absolute top-3 right-3 z-[400] flex items-center gap-1 p-1 rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/80 shadow-lg"
+            role="group"
+            aria-label="Map style"
+          >
+            <button
+              v-for="style in mapStyles"
+              :key="style.id"
+              type="button"
+              class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all"
+              :class="activeStyle === style.id
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
+              @click="switchBasemap(style.id)"
+            >
+              {{ style.label }}
+            </button>
+          </div>
+
+          <!-- Floating Island Highlight Legend -->
+          <div class="hidden sm:flex absolute bottom-4 left-4 z-[400] items-center gap-2 px-3 py-2 rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/80 shadow-lg">
+            <button
+              v-for="zone in islandZones"
+              :key="'legend-' + zone.id"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-bold transition-colors hover:bg-slate-100"
+              :class="activeIsland === zone.id ? 'bg-slate-100 text-slate-900' : 'text-slate-600'"
+              @click="selectIsland(zone.id)"
+            >
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" :style="{ backgroundColor: zone.color }"></span>
+              <span>{{ zone.name }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Spot Explorer Sidebar -->
+        <aside class="lg:col-span-4 xl:col-span-3 flex flex-col bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden max-h-[520px] lg:max-h-none lg:h-[680px]">
+          <div class="p-4 border-b border-slate-100 space-y-3 shrink-0">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-black text-slate-900 flex items-center gap-2">
+                <MapPin class="w-4 h-4 text-coral-500" />
+                <span>Pinned Spots</span>
+              </h2>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ocean-50 text-ocean-700 border border-ocean-100 tabular-nums">
+                {{ filteredSpots.length }} shown
+              </span>
+            </div>
+
+            <div class="relative">
+              <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                v-model="searchQuery"
+                type="text"
+                placeholder="Search spots, falls, beaches..."
+                aria-label="Search pinned spots"
+                class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-slate-50 focus:bg-white transition-colors"
+              />
+              <button
+                v-if="searchQuery"
+                type="button"
+                aria-label="Clear search"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                @click="searchQuery = ''"
+              >
+                <X class="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div v-if="filteredSpots.length > 0" class="flex-1 overflow-y-auto p-3 space-y-2">
+            <div
+              v-for="spot in filteredSpots"
+              :key="spot.id"
+              :data-spot-card="spot.id"
+              class="group w-full text-left p-2.5 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer"
+              :class="selectedSpotId === spot.id
+                ? 'bg-ocean-50/70 border-ocean-300 shadow-sm'
+                : 'bg-white border-slate-100 hover:border-slate-200 hover:bg-slate-50'"
+              role="button"
+              tabindex="0"
+              @click="focusSpot(spot, true)"
+              @keydown.enter="focusSpot(spot, true)"
+            >
+              <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100">
+                <img
+                  :src="spot.image"
+                  :alt="spot.name"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+                <span
+                  class="w-2.5 h-2.5 rounded-full border-2 border-white absolute top-1 left-1 shadow"
+                  :style="{ backgroundColor: getZoneColor(spot.island) }"
+                ></span>
+              </div>
+
+              <div class="min-w-0 flex-1 space-y-1">
+                <p class="text-xs font-extrabold text-slate-900 leading-snug line-clamp-1 group-hover:text-ocean-700 transition-colors">
+                  {{ spot.name }}
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">{{ spot.location }}</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">
+                    {{ spot.category }}
+                  </span>
+                  <span
+                    v-if="spot.tourCode"
+                    class="px-1.5 py-0.5 rounded-md bg-coral-500/10 text-coral-700 text-[10px] font-bold"
+                  >
+                    {{ spot.tourCode }}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-ocean-600 text-slate-500 hover:text-white flex items-center justify-center shrink-0 transition-colors"
+                :title="`View photos for ${spot.name}`"
+                :aria-label="`View photos for ${spot.name}`"
+                @click.stop="openGallery(spot)"
+              >
+                <Images class="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div v-else class="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-2">
+            <MapPin class="w-8 h-8 text-slate-300" />
+            <p class="text-sm font-bold text-slate-800">No matching spots</p>
+            <p class="text-xs text-slate-500">Try clearing the search or picking another island filter.</p>
+            <button
+              type="button"
+              class="mt-1 px-3.5 py-1.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold"
+              @click="resetView"
+            >
+              Reset Filters
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4-Island Highlight Strip -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          4 Highlighted Islands
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+          Jump Straight to Any Island
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div
+          v-for="zone in islandZones"
+          :key="'card-' + zone.id"
+          class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all flex flex-col"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-900">
+            <img
+              :src="zone.heroImage"
+              :alt="zone.name"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 text-slate-900 text-[11px] font-bold shadow">
+              <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: zone.color }"></span>
+              <span>{{ islandSpotCounts[zone.id] }} Pinned Spots</span>
+            </div>
+            <div class="absolute bottom-3 left-4 right-4 text-white">
+              <h3 class="text-xl font-black">{{ zone.name }}</h3>
+              <p class="text-xs text-slate-200 line-clamp-1">{{ zone.subtitle }}</p>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-xs text-slate-600 leading-relaxed">{{ zone.description }}</p>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+              <button
+                type="button"
+                class="flex-1 px-3 py-2 rounded-xl text-white text-xs font-bold transition-opacity hover:opacity-90"
+                :style="{ backgroundColor: zone.color }"
+                @click="focusIslandFromCard(zone.id)"
+              >
+                Focus on Map
+              </button>
+              <RouterLink
+                :to="zone.tourLink"
+                class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors"
+              >
+                Tours
+              </RouterLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spotlight Photo Gallery Modal -->
+    <Teleport to="body">
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+      >
+        <div
+          v-if="spotlightSpot"
+          class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="spotlightSpot.name"
+          @click.self="closeGallery"
+        >
+          <div class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col">
+            <button
+              type="button"
+              class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-slate-950/65 hover:bg-slate-950 text-white flex items-center justify-center transition-colors"
+              aria-label="Close spotlight gallery"
+              @click="closeGallery"
+            >
+              <X class="w-5 h-5" />
+            </button>
+
+            <!-- Photo Viewer -->
+            <div class="relative aspect-[16/9] sm:aspect-[16/8] bg-slate-950 shrink-0 overflow-hidden">
+              <img
+                :src="spotlightSpot.gallery[activePhotoIndex]"
+                :alt="`${spotlightSpot.name} photo ${activePhotoIndex + 1}`"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/20 pointer-events-none"></div>
+
+              <div class="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+                <span
+                  class="px-2.5 py-1 rounded-full text-white text-[11px] font-bold shadow"
+                  :style="{ backgroundColor: getZoneColor(spotlightSpot.island) }"
+                >
+                  {{ getZoneName(spotlightSpot.island) }}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-white/90 text-slate-900 text-[11px] font-bold shadow">
+                  {{ spotlightSpot.category }}
+                </span>
+                <span
+                  v-if="spotlightSpot.tourCode"
+                  class="px-2.5 py-1 rounded-full bg-coral-500 text-white text-[11px] font-bold shadow"
+                >
+                  {{ spotlightSpot.tourCode }}
+                </span>
+              </div>
+
+              <button
+                v-if="spotlightSpot.gallery.length > 1"
+                type="button"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/60 hover:bg-slate-950 text-white flex items-center justify-center transition-colors"
+                aria-label="Previous photo"
+                @click="stepPhoto(-1)"
+              >
+                <ChevronLeft class="w-5 h-5" />
+              </button>
+              <button
+                v-if="spotlightSpot.gallery.length > 1"
+                type="button"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/60 hover:bg-slate-950 text-white flex items-center justify-center transition-colors"
+                aria-label="Next photo"
+                @click="stepPhoto(1)"
+              >
+                <ChevronRight class="w-5 h-5" />
+              </button>
+
+              <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3 text-white">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-black leading-tight drop-shadow">{{ spotlightSpot.name }}</h2>
+                  <p class="text-xs sm:text-sm text-ocean-100 flex items-center gap-1.5 mt-0.5">
+                    <MapPin class="w-3.5 h-3.5 shrink-0" />
+                    <span>{{ spotlightSpot.location }}</span>
+                  </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-slate-950/70 text-white text-[11px] font-bold shrink-0 tabular-nums">
+                  {{ activePhotoIndex + 1 }} / {{ spotlightSpot.gallery.length }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Thumbnails + Details -->
+            <div class="overflow-y-auto p-5 sm:p-7 space-y-5">
+              <div v-if="spotlightSpot.gallery.length > 1" class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button
+                  v-for="(imgSrc, idx) in spotlightSpot.gallery"
+                  :key="imgSrc + idx"
+                  type="button"
+                  class="relative w-20 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all"
+                  :class="activePhotoIndex === idx ? 'border-ocean-600 scale-[1.03]' : 'border-transparent opacity-70 hover:opacity-100'"
+                  @click="activePhotoIndex = idx"
+                >
+                  <img :src="imgSrc" :alt="`${spotlightSpot.name} thumbnail ${idx + 1}`" class="w-full h-full object-cover" />
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <div class="md:col-span-7 space-y-3">
+                  <p class="text-sm text-slate-700 leading-relaxed">{{ spotlightSpot.description }}</p>
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-900 text-xs font-semibold">
+                    <Clock class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span>Best time to visit: {{ spotlightSpot.bestTime }}</span>
+                  </div>
+                </div>
+
+                <div class="md:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-ocean-700">Spot Highlights</p>
+                  <ul class="space-y-1.5 text-xs text-slate-700">
+                    <li v-for="item in spotlightSpot.highlights" :key="item" class="flex items-start gap-2">
+                      <CheckCircle2 class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{{ item }}</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                <RouterLink
+                  v-if="spotlightSpot.tourSlug"
+                  :to="`/tours/${spotlightSpot.tourSlug}`"
+                  class="px-5 py-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-sm transition-colors"
+                  @click="closeGallery"
+                >
+                  <span>View {{ spotlightSpot.tourCode || 'Tour' }} Package</span>
+                  <ArrowRight class="w-4 h-4" />
+                </RouterLink>
+
+                <button
+                  type="button"
+                  class="px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                  @click="inquireSpot(spotlightSpot)"
+                >
+                  <Calendar class="w-4 h-4" />
+                  <span>Inquire About This Spot</span>
+                </button>
+
+                <RouterLink
+                  to="/customize-itinerary"
+                  class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition-colors"
+                  @click="closeGallery"
+                >
+                  Customize Route
+                </RouterLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
+  </div>
+</template>
+
+<script setup lang="ts">
+// Gene - Dec, 24, 2026: interactive Leaflet map controller with photo pins, island polygons, routes, popups, and spotlight gallery
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
+import 'leaflet/dist/leaflet.css'
+import {
+  Compass,
+  MapPin,
+  Search,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Route,
+  RotateCcw,
+  Images,
+  Clock,
+  CheckCircle2,
+  ArrowRight,
+  Calendar
+} from 'lucide-vue-next'
+import {
+  islandZones,
+  islandRoutes,
+  mapSpots,
+  spotCategories,
+  type IslandKey,
+  type SpotCategory,
+  type MapSpot
+} from '../data/mapSpots'
+import { tourPackages } from '../data/tours'
+import { useBookingModal } from '../composables/useBookingModal'
+import { applySeo } from '../composables/useSeo'
+
+type BasemapId = 'coastal' | 'satellite' | 'night'
+
+// Gene - Dec, 24, 2026: use free Esri basemaps without API key watermarks
+/*
+const mapStyles: { id: BasemapId; label: string; url: string; attribution: string }[] = [
+  {
+    id: 'coastal',
+    label: 'Coastal',
+    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  },
+  {
+    id: 'satellite',
+    label: 'Satellite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri'
+  },
+  {
+    id: 'night',
+    label: 'Night',
+    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  }
+]
+*/
+const mapStyles: {
+  id: BasemapId
+  label: string
+  url: string
+  overlayUrl?: string
+  attribution: string
+  maxZoom?: number
+}[] = [
+  {
+    id: 'coastal',
+    label: 'Coastal',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri'
+  },
+  {
+    id: 'satellite',
+    label: 'Satellite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    overlayUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri'
+  },
+  {
+    id: 'night',
+    label: 'Night',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    overlayUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
+    maxZoom: 16
+  }
+]
+
+const router = useRouter()
+const { openBookingModal } = useBookingModal()
+
+const mapExplorerRef = ref<HTMLElement | null>(null)
+const mapContainerRef = ref<HTMLElement | null>(null)
+const isMapLoading = ref(true)
+
+const activeIsland = ref<'all' | IslandKey>('all')
+const activeCategory = ref<'all' | SpotCategory>('all')
+const searchQuery = ref('')
+const activeStyle = ref<BasemapId>('coastal')
+const showRoutes = ref(true)
+const selectedSpotId = ref<string | null>(null)
+
+const spotlightSpot = ref<MapSpot | null>(null)
+const activePhotoIndex = ref(0)
+
+// Leaflet runtime references populated client-side only
+let L: typeof import('leaflet') | null = null
+let mapInstance: import('leaflet').Map | null = null
+let tileLayer: import('leaflet').TileLayer | null = null
+// Gene - Dec, 24, 2026: optional reference label overlay for Satellite and Night basemaps
+let overlayTileLayer: import('leaflet').TileLayer | null = null
+let zoneLayerGroup: import('leaflet').LayerGroup | null = null
+let routeLayerGroup: import('leaflet').LayerGroup | null = null
+let markerLayerGroup: import('leaflet').LayerGroup | null = null
+const markerById = new Map<string, import('leaflet').Marker>()
+
+const zoneById = new Map(islandZones.map(z => [z.id, z]))
+
+const islandSpotCounts = computed<Record<IslandKey, number>>(() => {
+  const counts: Record<IslandKey, number> = { cebu: 0, bohol: 0, negros: 0, siquijor: 0 }
+  for (const s of mapSpots) {
+    counts[s.island] += 1
+  }
+  return counts
+})
+
+const filteredSpots = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  return mapSpots.filter((spot) => {
+    const matchesIsland = activeIsland.value === 'all' || spot.island === activeIsland.value
+    const matchesCat = activeCategory.value === 'all' || spot.category === activeCategory.value
+    const matchesQuery =
+      !q ||
+      spot.name.toLowerCase().includes(q) ||
+      spot.location.toLowerCase().includes(q) ||
+      spot.tagline.toLowerCase().includes(q) ||
+      (spot.tourCode?.toLowerCase().includes(q) ?? false)
+    return matchesIsland && matchesCat && matchesQuery
+  })
+})
+
+function getZoneColor(island: IslandKey): string {
+  return zoneById.get(island)?.color ?? '#0284c7'
+}
+
+function getZoneName(island: IslandKey): string {
+  return zoneById.get(island)?.name ?? island
+}
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function buildPinIcon(spot: MapSpot, isSelected: boolean) {
+  if (!L) return undefined
+  const color = getZoneColor(spot.island)
+  const size = isSelected ? 52 : 44
+  const pulse = isSelected
+    ? `<span class="cba-pin-pulse" style="border-color:${color}; background:${color}22;"></span>`
+    : ''
+  const html = `
+    <div class="cba-pin-wrapper ${isSelected ? 'is-selected' : ''}" style="--pin-color:${color}; width:${size}px; height:${size + 10}px;">
+      ${pulse}
+      <div class="cba-pin-circle" style="width:${size}px; height:${size}px; border-color:${isSelected ? color : '#ffffff'}; box-shadow:0 6px 18px rgba(15,23,42,0.35), 0 0 0 2px ${color};">
+        <img src="${escapeHtml(spot.image)}" alt="${escapeHtml(spot.name)}" loading="lazy" />
+      </div>
+      <div class="cba-pin-pointer" style="border-top-color:${color};"></div>
+    </div>
+  `
+  return L.divIcon({
+    className: 'cba-pin-icon',
+    html,
+    iconSize: [size, size + 10],
+    iconAnchor: [size / 2, size + 9],
+    popupAnchor: [0, -(size + 4)]
+  })
+}
+
+function buildPopupHtml(spot: MapSpot): string {
+  const color = getZoneColor(spot.island)
+  const islandName = getZoneName(spot.island)
+  const tourLabel = spot.tourCode ? `View ${spot.tourCode} Tour` : 'Customize Trip'
+  const tourBtnAttr = spot.tourSlug
+    ? `data-tour-slug="${escapeHtml(spot.tourSlug)}"`
+    : 'data-customize="true"'
+
+  return `
+    <div class="cba-popup-card">
+      <div class="cba-popup-media">
+        <img src="${escapeHtml(spot.image)}" alt="${escapeHtml(spot.name)}" />
+        <div class="cba-popup-badges">
+          <span class="cba-popup-badge" style="background:${color};">${escapeHtml(islandName)}</span>
+          <span class="cba-popup-badge cba-popup-badge-dark">${escapeHtml(spot.category)}</span>
+        </div>
+        <span class="cba-popup-photos">${spot.gallery.length} photos</span>
+      </div>
+      <div class="cba-popup-body">
+        <h3 class="cba-popup-title">${escapeHtml(spot.name)}</h3>
+        <p class="cba-popup-location">${escapeHtml(spot.location)}</p>
+        <p class="cba-popup-tagline">${escapeHtml(spot.tagline)}</p>
+        <div class="cba-popup-actions">
+          <button type="button" class="cba-popup-btn-primary" data-gallery-spot="${escapeHtml(spot.id)}">
+            Photos &amp; Details
+          </button>
+          <button type="button" class="cba-popup-btn-secondary" ${tourBtnAttr}>
+            ${escapeHtml(tourLabel)}
+          </button>
+        </div>
+      </div>
+    </div>
+  `
+}
+
+function renderZones() {
+  if (!L || !zoneLayerGroup) return
+  zoneLayerGroup.clearLayers()
+  const focused = activeIsland.value
+
+  for (const zone of islandZones) {
+    const isActive = focused === zone.id
+    const fillOpacity = focused === 'all' ? 0.12 : isActive ? 0.22 : 0.03
+    const strokeOpacity = focused === 'all' ? 0.55 : isActive ? 0.9 : 0.18
+    const weight = isActive ? 3 : 1.75
+
+    const poly = L.polygon(zone.polygon, {
+      color: zone.color,
+      weight,
+      opacity: strokeOpacity,
+      fillColor: zone.color,
+      fillOpacity,
+      dashArray: isActive ? undefined : '6 6'
+    })
+    // Gene - Dec, 24, 2026: omit sticky polygon tooltip so it never covers nearby pins on hover
+    /*
+    poly.bindTooltip(`${zone.name} - ${zone.subtitle}`, {
+      sticky: true,
+      direction: 'top',
+      className: 'cba-spot-tooltip'
+    })
+    */
+    poly.on('click', () => {
+      selectIsland(zone.id)
+    })
+    poly.addTo(zoneLayerGroup)
+  }
+}
+
+function renderRoutes() {
+  if (!L || !routeLayerGroup) return
+  routeLayerGroup.clearLayers()
+  if (!showRoutes.value) return
+
+  for (const route of islandRoutes) {
+    const line = L.polyline(route.points, {
+      color: route.color,
+      weight: 2.8,
+      opacity: activeStyle.value === 'night' ? 0.85 : 0.72,
+      dashArray: '8 9',
+      className: 'cba-route-line'
+    })
+    line.bindTooltip(`${route.label} (${route.mode}, ${route.duration})`, {
+      sticky: true,
+      direction: 'top',
+      className: 'cba-spot-tooltip'
+    })
+    line.addTo(routeLayerGroup)
+  }
+}
+
+function renderMarkers() {
+  if (!L || !markerLayerGroup) return
+  markerLayerGroup.clearLayers()
+  markerById.clear()
+
+  for (const spot of filteredSpots.value) {
+    const isSelected = selectedSpotId.value === spot.id
+    const marker = L.marker(spot.coords, {
+      icon: buildPinIcon(spot, isSelected),
+      zIndexOffset: isSelected ? 500 : 0,
+      alt: spot.name,
+      title: spot.name
+    })
+    marker.bindTooltip(spot.name, {
+      direction: 'top',
+      offset: [0, -48],
+      className: 'cba-spot-tooltip'
+    })
+    marker.bindPopup(buildPopupHtml(spot), {
+      maxWidth: 300,
+      minWidth: 268,
+      className: 'cba-map-popup',
+      autoPanPadding: [24, 96]
+    })
+    marker.on('click', () => {
+      selectMarker(spot.id)
+    })
+    marker.on('popupopen', (evt) => {
+      const popupEl = evt.popup.getElement()
+      if (!popupEl) return
+      const galleryBtn = popupEl.querySelector<HTMLButtonElement>('[data-gallery-spot]')
+      if (galleryBtn) {
+        galleryBtn.onclick = () => openGallery(spot)
+      }
+      const tourBtn = popupEl.querySelector<HTMLButtonElement>('[data-tour-slug]')
+      if (tourBtn) {
+        const slug = tourBtn.getAttribute('data-tour-slug')
+        tourBtn.onclick = () => {
+          if (slug) router.push(`/tours/${slug}`)
+        }
+      }
+      const customBtn = popupEl.querySelector<HTMLButtonElement>('[data-customize]')
+      if (customBtn) {
+        customBtn.onclick = () => router.push('/customize-itinerary')
+      }
+    })
+    marker.addTo(markerLayerGroup)
+    markerById.set(spot.id, marker)
+  }
+}
+
+function selectMarker(spotId: string) {
+  const previous = selectedSpotId.value
+  selectedSpotId.value = spotId
+  if (previous && previous !== spotId) {
+    const prevSpot = mapSpots.find(s => s.id === previous)
+    const prevMarker = markerById.get(previous)
+    const prevIcon = prevSpot ? buildPinIcon(prevSpot, false) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(0)
+    }
+  }
+  const nextSpot = mapSpots.find(s => s.id === spotId)
+  const nextMarker = markerById.get(spotId)
+  const nextIcon = nextSpot ? buildPinIcon(nextSpot, true) : undefined
+  if (nextMarker && nextIcon) {
+    nextMarker.setIcon(nextIcon)
+    nextMarker.setZIndexOffset(500)
+  }
+}
+
+function fitToAllSpots() {
+  if (!L || !mapInstance) return
+  const bounds = L.latLngBounds(mapSpots.map(s => s.coords))
+  mapInstance.fitBounds(bounds.pad(0.14), { animate: true, duration: 0.8 })
+}
+
+function selectIsland(island: 'all' | IslandKey) {
+  activeIsland.value = island
+  renderZones()
+  renderMarkers()
+
+  if (!mapInstance || !L) return
+  if (island === 'all') {
+    fitToAllSpots()
+    return
+  }
+  const zone = zoneById.get(island)
+  if (zone) {
+    mapInstance.fitBounds(zone.bounds, { padding: [36, 36], animate: true, duration: 0.8 })
+  }
+}
+
+function selectCategory(category: 'all' | SpotCategory) {
+  activeCategory.value = category
+  renderMarkers()
+}
+
+function focusSpot(spot: MapSpot, openPopup = true) {
+  if (!markerById.has(spot.id)) {
+    activeIsland.value = 'all'
+    activeCategory.value = 'all'
+    searchQuery.value = ''
+    renderZones()
+    renderMarkers()
+  }
+  selectMarker(spot.id)
+  if (mapInstance) {
+    const targetZoom = Math.max(mapInstance.getZoom(), 11)
+    mapInstance.flyTo(spot.coords, targetZoom, { duration: 0.75 })
+  }
+  if (openPopup) {
+    const marker = markerById.get(spot.id)
+    if (marker) {
+      setTimeout(() => {
+        marker.openPopup()
+      }, 280)
+    }
+  }
+}
+
+function focusIslandFromCard(island: IslandKey) {
+  selectIsland(island)
+  mapExplorerRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function stepSpot(delta: number) {
+  const list = filteredSpots.value
+  if (list.length === 0) return
+  const idx = list.findIndex(s => s.id === selectedSpotId.value)
+  const nextIdx = idx === -1 ? (delta > 0 ? 0 : list.length - 1) : (idx + delta + list.length) % list.length
+  const nextSpot = list[nextIdx]
+  focusSpot(nextSpot, true)
+  const el = document.querySelector(`[data-spot-card="${nextSpot.id}"]`)
+  el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+
+function toggleRoutes() {
+  showRoutes.value = !showRoutes.value
+  renderRoutes()
+}
+
+function applyBasemap(styleId: BasemapId) {
+  if (!L || !mapInstance) return
+  const preset = mapStyles.find(s => s.id === styleId)
+  if (!preset) return
+  if (tileLayer) {
+    mapInstance.removeLayer(tileLayer)
+    tileLayer = null
+  }
+  if (overlayTileLayer) {
+    mapInstance.removeLayer(overlayTileLayer)
+    overlayTileLayer = null
+  }
+  tileLayer = L.tileLayer(preset.url, {
+    attribution: preset.attribution,
+    maxZoom: preset.maxZoom ?? 18
+  }).addTo(mapInstance)
+  if (preset.overlayUrl) {
+    overlayTileLayer = L.tileLayer(preset.overlayUrl, {
+      attribution: preset.attribution,
+      maxZoom: preset.maxZoom ?? 18
+    }).addTo(mapInstance)
+  }
+}
+
+function switchBasemap(styleId: BasemapId) {
+  activeStyle.value = styleId
+  applyBasemap(styleId)
+  renderRoutes()
+}
+
+function resetView() {
+  activeIsland.value = 'all'
+  activeCategory.value = 'all'
+  searchQuery.value = ''
+  selectedSpotId.value = null
+  mapInstance?.closePopup()
+  renderZones()
+  renderMarkers()
+  fitToAllSpots()
+}
+
+function openGallery(spot: MapSpot) {
+  spotlightSpot.value = spot
+  activePhotoIndex.value = 0
+}
+
+function closeGallery() {
+  spotlightSpot.value = null
+}
+
+function stepPhoto(delta: number) {
+  if (!spotlightSpot.value) return
+  const len = spotlightSpot.value.gallery.length
+  activePhotoIndex.value = (activePhotoIndex.value + delta + len) % len
+}
+
+function inquireSpot(spot: MapSpot) {
+  const matchedTour = spot.tourSlug
+    ? tourPackages.find(t => t.slug === spot.tourSlug)
+    : undefined
+  closeGallery()
+  openBookingModal(
+    matchedTour,
+    2,
+    matchedTour ? undefined : `Custom Spot Inquiry: ${spot.name}`
+  )
+}
+
+function onKeyDown(e: KeyboardEvent) {
+  if (!spotlightSpot.value) return
+  if (e.key === 'Escape') {
+    closeGallery()
+  } else if (e.key === 'ArrowRight') {
+    stepPhoto(1)
+  } else if (e.key === 'ArrowLeft') {
+    stepPhoto(-1)
+  }
+}
+
+watch(searchQuery, () => {
+  renderMarkers()
+})
+
+onMounted(async () => {
+  applySeo({
+    title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
+    description:
+      'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor with photos and tour links.',
+    canonicalPath: '/maps'
+  })
+
+  if (typeof window === 'undefined' || !mapContainerRef.value) return
+  window.addEventListener('keydown', onKeyDown)
+
+  const leafletModule = await import('leaflet')
+  L = leafletModule.default ?? leafletModule
+
+  mapInstance = L.map(mapContainerRef.value, {
+    center: [9.75, 123.58],
+    zoom: 8,
+    minZoom: 7,
+    maxZoom: 17,
+    zoomControl: true,
+    scrollWheelZoom: true
+  })
+
+  applyBasemap(activeStyle.value)
+
+  zoneLayerGroup = L.layerGroup().addTo(mapInstance)
+  routeLayerGroup = L.layerGroup().addTo(mapInstance)
+  markerLayerGroup = L.layerGroup().addTo(mapInstance)
+
+  renderZones()
+  renderRoutes()
+  renderMarkers()
+  fitToAllSpots()
+  isMapLoading.value = false
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', onKeyDown)
+  }
+  if (mapInstance) {
+    mapInstance.remove()
+    mapInstance = null
+  }
+  tileLayer = null
+  overlayTileLayer = null
+  zoneLayerGroup = null
+  routeLayerGroup = null
+  markerLayerGroup = null
+  markerById.clear()
+})
+</script>
+
+<style scoped>
+:deep(.cba-pin-icon) {
+  background: transparent;
+  border: none;
+}
+
+:deep(.cba-pin-wrapper) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+:deep(.cba-pin-wrapper:hover) {
+  transform: translateY(-4px) scale(1.08);
+  z-index: 650;
+}
+
+:deep(.cba-pin-wrapper.is-selected) {
+  transform: translateY(-4px) scale(1.1);
+}
+
+:deep(.cba-pin-circle) {
+  position: relative;
+  z-index: 2;
+  border-radius: 9999px;
+  border: 3px solid #ffffff;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+:deep(.cba-pin-circle img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+:deep(.cba-pin-pointer) {
+  position: relative;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin-top: -2px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #0284c7;
+}
+
+:deep(.cba-pin-pulse) {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  border-radius: 9999px;
+  border: 2px solid #0284c7;
+  animation: cbaPinPulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cbaPinPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+:deep(.cba-route-line) {
+  animation: cbaRouteDash 22s linear infinite;
+}
+
+@keyframes cbaRouteDash {
+  to {
+    stroke-dashoffset: -170;
+  }
+}
+
+:deep(.cba-spot-tooltip) {
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+}
+
+:deep(.cba-spot-tooltip::before) {
+  border-top-color: rgba(15, 23, 42, 0.92);
+}
+
+:deep(.cba-map-popup .leaflet-popup-content-wrapper) {
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.3);
+}
+
+:deep(.cba-map-popup .leaflet-popup-content) {
+  margin: 0;
+  width: 280px !important;
+}
+
+:deep(.cba-map-popup .leaflet-popup-tip) {
+  background: #ffffff;
+}
+
+:deep(.cba-map-popup a.leaflet-popup-close-button) {
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 17px;
+  text-align: center;
+  padding: 0;
+}
+
+:deep(.cba-map-popup a.leaflet-popup-close-button:hover) {
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+}
+
+:deep(.cba-popup-card) {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+:deep(.cba-popup-media) {
+  position: relative;
+  height: 156px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+:deep(.cba-popup-media img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+:deep(.cba-popup-badges) {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 215px;
+}
+
+:deep(.cba-popup-badge) {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+:deep(.cba-popup-badge-dark) {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+:deep(.cba-popup-photos) {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.76);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+:deep(.cba-popup-body) {
+  padding: 13px 14px 14px;
+}
+
+:deep(.cba-popup-title) {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+:deep(.cba-popup-location) {
+  margin: 3px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+:deep(.cba-popup-tagline) {
+  margin: 6px 0 11px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+:deep(.cba-popup-actions) {
+  display: flex;
+  gap: 7px;
+}
+
+:deep(.cba-popup-btn-primary),
+:deep(.cba-popup-btn-secondary) {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+:deep(.cba-popup-btn-primary) {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+:deep(.cba-popup-btn-primary:hover) {
+  background: #0369a1;
+}
+
+:deep(.cba-popup-btn-secondary) {
+  background: #f97316;
+  color: #ffffff;
+}
+
+:deep(.cba-popup-btn-secondary:hover) {
+  background: #ea580c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :deep(.cba-pin-pulse),
+  :deep(.cba-route-line) {
+    animation: none;
+  }
+}
+</style>

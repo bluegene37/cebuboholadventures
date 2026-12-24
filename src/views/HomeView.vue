@@ -204,6 +204,17 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           <p class="text-sm sm:text-base text-slate-600 mt-2">
             Coastal sanctuaries, waterfalls, heritage landmarks, and white sandbars across Central Visayas.
           </p>
+          <!-- Gene - Dec, 24, 2026: link directly to the interactive 4-island map -->
+          <div class="pt-4">
+            <RouterLink
+              to="/maps"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all"
+            >
+              <MapIcon class="w-4 h-4" />
+              <span>Explore Interactive Island Map</span>
+              <ChevronRight class="w-4 h-4" />
+            </RouterLink>
+          </div>
         </div>
 
         <!-- 4-Island Explorer Grid -->
@@ -642,7 +653,9 @@ import {
   // MessageSquare,
   Mail,
   Phone,
-  ChevronRight
+  ChevronRight,
+  // Gene - Dec, 24, 2026: icon for interactive map button
+  Map as MapIcon
 } from 'lucide-vue-next'
 import TourCard from '../components/tours/TourCard.vue'
 import HeroSlider from '../components/home/HeroSlider.vue'

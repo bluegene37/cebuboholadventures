@@ -299,8 +299,9 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
           <RouterLink to="/" class="hover:text-slate-300 transition-colors">Home</RouterLink>
           <RouterLink to="/tours" class="hover:text-slate-300 transition-colors">Rates & Packages</RouterLink>
           <RouterLink to="/customize-itinerary" class="hover:text-slate-300 transition-colors">Customize Itinerary</RouterLink>
-          <!-- Gene - Dec, 24, 2026: hide Pay Here link for now -->
+          <!-- Gene - Dec, 24, 2026: add interactive Maps link and keep Pay Here hidden for now -->
           <!-- <RouterLink to="/payment" class="hover:text-slate-300 transition-colors">Pay Here</RouterLink> -->
+          <RouterLink to="/maps" class="hover:text-slate-300 transition-colors">Maps</RouterLink>
           <RouterLink to="/blog" class="hover:text-slate-300 transition-colors">Blog</RouterLink>
           <RouterLink to="/destinations" class="hover:text-slate-300 transition-colors">Travel Helps</RouterLink>
           <RouterLink to="/about" class="hover:text-slate-300 transition-colors">About Us</RouterLink>

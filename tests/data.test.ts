@@ -7,6 +7,8 @@ import { reviews } from '../src/data/reviews'
 import { blogPosts, coolStuffVideos } from '../src/data/blog'
 import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
+// Gene - Dec, 24, 2026: validate interactive map dataset, images, coords, and tour links
+import { mapSpots, islandZones, islandRoutes } from '../src/data/mapSpots'
 
 describe('Data Integrity Tests', () => {
   // Gene - Dec, 24, 2026: verify all 26 tours have unique GTP01..GTP26 codes
@@ -209,5 +211,41 @@ describe('Data Integrity Tests', () => {
     expect(custom.primaryPhone).toBe('+63 917 000 1111')
     expect(custom.secondaryPhone).toBe('+63 918 000 2222')
     expect(custom.phoneNumbers).toEqual(['+63 917 000 1111', '+63 918 000 2222'])
+  })
+
+  // Gene - Dec, 24, 2026: verify all 24 map spots, 4 island zones, routes, image assets, and Negros scope
+  it('has valid interactive map spots, island highlight zones, routes, and existing images', () => {
+    expect(islandZones.length).toBe(4)
+    expect(islandRoutes.length).toBeGreaterThanOrEqual(4)
+    expect(mapSpots.length).toBe(24)
+
+    const ids = new Set(mapSpots.map(s => s.id))
+    expect(ids.size).toBe(24)
+
+    const tourSlugs = new Set(tourPackages.map(t => t.slug))
+    const islandsPresent = new Set(mapSpots.map(s => s.island))
+    expect(islandsPresent).toEqual(new Set(['cebu', 'bohol', 'negros', 'siquijor']))
+
+    for (const spot of mapSpots) {
+      const [lat, lng] = spot.coords
+      expect(lat).toBeGreaterThanOrEqual(8.8)
+      expect(lat).toBeLessThanOrEqual(11.5)
+      expect(lng).toBeGreaterThanOrEqual(122.0)
+      expect(lng).toBeLessThanOrEqual(125.0)
+      expect(existsSync(`public${spot.image}`)).toBe(true)
+      expect(spot.gallery.length).toBeGreaterThanOrEqual(2)
+      for (const img of spot.gallery) {
+        expect(existsSync(`public${img}`)).toBe(true)
+      }
+      if (spot.tourSlug) {
+        expect(tourSlugs.has(spot.tourSlug)).toBe(true)
+      }
+    }
+
+    const negrosSpots = mapSpots.filter(s => s.island === 'negros')
+    expect(negrosSpots.length).toBe(4)
+    for (const ns of negrosSpots) {
+      expect(ns.name + ' ' + ns.location).not.toMatch(/bais|manjuyod|lakawon|bacolod/i)
+    }
   })
 })

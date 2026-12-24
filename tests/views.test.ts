@@ -12,6 +12,8 @@ import CustomizeItineraryView from '../src/views/CustomizeItineraryView.vue'
 import PaymentView from '../src/views/PaymentView.vue'
 import BlogView from '../src/views/BlogView.vue'
 import DestinationsView from '../src/views/DestinationsView.vue'
+// Gene - Dec, 24, 2026: import MapView for component export check
+import MapView from '../src/views/MapView.vue'
 import HeroSlider from '../src/components/home/HeroSlider.vue'
 // Gene - Dec, 24, 2026: import HeroParticles for component export check
 import HeroParticles from '../src/components/home/HeroParticles.vue'
@@ -27,9 +29,9 @@ describe('Vue Router Configuration', () => {
     expect(router).toBeDefined()
     expect(routes).toBeDefined()
     expect(Array.isArray(routes)).toBe(true)
-    // Gene - Dec, 24, 2026: 11 primary routes + 10 legacy WP redirects + 34 live .html redirects (added /negros.html)
-    // expect(routes.length).toBe(54)
-    expect(routes.length).toBe(55)
+    // Gene - Dec, 24, 2026: 12 primary routes (added /maps) + 10 legacy WP redirects + 34 live .html redirects
+    // expect(routes.length).toBe(55)
+    expect(routes.length).toBe(56)
   })
 
   it('contains expected route paths and route names', () => {
@@ -44,6 +46,7 @@ describe('Vue Router Configuration', () => {
     expect(paths).toContain('/blog')
     expect(paths).toContain('/blog/:slug')
     expect(paths).toContain('/destinations')
+    expect(paths).toContain('/maps')
     expect(paths).toContain('/about')
     expect(paths).toContain('/contact')
     expect(paths).toContain('/cebu-tour-package-mactan-island-hopping')
@@ -63,6 +66,7 @@ describe('Vue Router Configuration', () => {
     expect(names).toContain('blog')
     expect(names).toContain('blog-detail')
     expect(names).toContain('destinations')
+    expect(names).toContain('maps')
     expect(names).toContain('about')
     expect(names).toContain('contact')
     expect(names).toContain('not-found')
@@ -152,6 +156,11 @@ describe('View Components Exports', () => {
   it('DestinationsView exports a valid Vue component object', () => {
     expect(DestinationsView).toBeDefined()
     expect(typeof DestinationsView).toBe('object')
+  })
+
+  it('MapView exports a valid Vue component object', () => {
+    expect(MapView).toBeDefined()
+    expect(typeof MapView).toBe('object')
   })
 
   it('HeroSlider exports a valid Vue component object', () => {

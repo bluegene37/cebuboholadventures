@@ -82,9 +82,10 @@ describe('SEO Helpers & Static Files', () => {
     expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
 
     const sitemap = readFileSync('public/sitemap.xml', 'utf-8')
-    // Gene - Dec, 24, 2026: verify hidden /payment URL is excluded from active sitemap entries
+    // Gene - Dec, 24, 2026: verify hidden /payment URL is excluded and /maps is included
     const activeSitemap = sitemap.replace(/<!--[\s\S]*?-->/g, '')
     expect(activeSitemap).not.toContain(`${SITE_URL}/payment`)
+    expect(activeSitemap).toContain(`${SITE_URL}/maps`)
     for (const tour of tourPackages) {
       expect(sitemap).toContain(`/tours/${tour.slug}`)
     }

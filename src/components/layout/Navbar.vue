@@ -604,6 +604,8 @@ import {
   BookOpen,
   MapPin,
   Users,
+  // Gene - Dec, 24, 2026: icon for interactive Maps menu link
+  Map as MapIcon,
   // Gene - Dec, 24, 2026: icons for top contact bar (WhatsApp hidden for now)
   Mail,
   Clock
@@ -708,8 +710,9 @@ const allNavLinks: NavItem[] = [
 */
 
 const midNavLinks: NavItem[] = [
-  // Gene - Dec, 24, 2026: hide Pay Here link for now
+  // Gene - Dec, 24, 2026: add interactive Maps menu item and keep Pay Here hidden for now
   // { name: 'Pay Here', to: '/payment', icon: CreditCard },
+  { name: 'Maps', to: '/maps', icon: MapIcon },
   { name: 'Blog', to: '/blog', icon: BookOpen }
 ]
 

@@ -206,6 +206,18 @@ export const routes: RouteRecordRaw[] = [
       canonicalPath: '/destinations'
     }
   },
+  // Gene - Dec, 24, 2026: interactive 4-island Leaflet map route
+  {
+    path: '/maps',
+    alias: ['/map', '/island-map'],
+    name: 'maps',
+    component: () => import('../views/MapView.vue'),
+    meta: {
+      title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
+      description: 'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor with photos and tour links.',
+      canonicalPath: '/maps'
+    }
+  },
   {
     path: '/about',
     alias: ['/about-cebu-tour'],
