@@ -90,6 +90,106 @@ export interface PermitDocument {
   image: string
 }
 
+export interface InquiryEmailConfig {
+  to: string
+  cc: string
+  ccList: string[]
+  all: string[]
+  display: string
+}
+
+const DEFAULT_PUBLIC_EMAIL = 'cebuboholadventure@gmail.com'
+
+// Gene - Dec, 24, 2026: read inquiry To/CC recipients from env so personal emails stay out of git
+export function resolveInquiryEmailConfig(env?: {
+  VITE_INQUIRY_EMAIL_TO?: string
+  VITE_INQUIRY_EMAIL_CC?: string
+}): InquiryEmailConfig {
+  const to = (env?.VITE_INQUIRY_EMAIL_TO || '').trim() || DEFAULT_PUBLIC_EMAIL
+  const seen = new Set([to.toLowerCase()])
+  const ccList = (env?.VITE_INQUIRY_EMAIL_CC || '')
+    .split(',')
+    .map(item => item.trim())
+    .filter((item) => {
+      if (!item) return false
+      const key = item.toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+  const cc = ccList.join(',')
+  const all = [to, ...ccList]
+  return {
+    to,
+    cc,
+    ccList,
+    all,
+    display: all.join(' / ')
+  }
+}
+
+export interface PhoneConfig {
+  whatsappNumber: string
+  whatsappDisplay: string
+  primaryPhone: string
+  primaryDigits: string
+  secondaryPhone: string
+  secondaryDigits: string
+  phoneNumbers: string[]
+}
+
+const DEFAULT_PRIMARY_PHONE = '+63 917 162 1642'
+const DEFAULT_SECONDARY_PHONE = '+63 960 860 5034'
+
+function formatPhPhone(raw: string): { digits: string; display: string } {
+  const trimmed = raw.trim()
+  const onlyDigits = trimmed.replace(/[^0-9]/g, '')
+  let normalized = onlyDigits
+  if (onlyDigits.length === 11 && onlyDigits.startsWith('09')) {
+    normalized = `63${onlyDigits.slice(1)}`
+  } else if (onlyDigits.length === 10 && onlyDigits.startsWith('9')) {
+    normalized = `63${onlyDigits}`
+  }
+
+  if (normalized.length === 12 && normalized.startsWith('639')) {
+    const local = normalized.slice(2)
+    return {
+      digits: normalized,
+      display: `+63 ${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`
+    }
+  }
+
+  return {
+    digits: onlyDigits,
+    display: trimmed
+  }
+}
+
+// Gene - Dec, 24, 2026: read hotline and WhatsApp numbers from env so personal numbers stay out of git
+export function resolvePhoneConfig(env?: {
+  VITE_PRIMARY_PHONE?: string
+  VITE_SECONDARY_PHONE?: string
+  VITE_WHATSAPP_NUMBER?: string
+}): PhoneConfig {
+  const primary = formatPhPhone((env?.VITE_PRIMARY_PHONE || '').trim() || DEFAULT_PRIMARY_PHONE)
+  const secondary = formatPhPhone((env?.VITE_SECONDARY_PHONE || '').trim() || DEFAULT_SECONDARY_PHONE)
+  const whatsappRaw = (env?.VITE_WHATSAPP_NUMBER || '').trim()
+  const whatsapp = whatsappRaw ? formatPhPhone(whatsappRaw) : primary
+
+  return {
+    whatsappNumber: whatsapp.digits,
+    whatsappDisplay: whatsapp.display,
+    primaryPhone: primary.display,
+    primaryDigits: primary.digits,
+    secondaryPhone: secondary.display,
+    secondaryDigits: secondary.digits,
+    phoneNumbers: [primary.display, secondary.display]
+  }
+}
+
+const inquiryEmailConfig = resolveInquiryEmailConfig(import.meta.env)
+const phoneConfig = resolvePhoneConfig(import.meta.env)
+
 // Gene - Dec, 24, 2026: updated live site contacts, operator permits, and referral helpers for Pastor Gene
 export const siteConfig = {
   brandName: 'Cebu Bohol Adventure',
@@ -97,12 +197,27 @@ export const siteConfig = {
   siteUrl: 'https://cebuboholadventure.com',
   tagline: 'Where travel lets you have your best selfies to show off',
   foundedYear: 2017,
+  // Gene - Dec, 24, 2026: load phone and WhatsApp numbers from Vite env vars with agency defaults
+  /*
   whatsappNumber: '639171621642',
   whatsappDisplay: '+63 917 162 1642',
   primaryPhone: '+63 917 162 1642',
   secondaryPhone: '+63 960 860 5034',
   phoneNumbers: ['+63 917 162 1642', '+63 960 860 5034'],
-  email: 'cebuboholadventure@gmail.com',
+  */
+  whatsappNumber: phoneConfig.whatsappNumber,
+  whatsappDisplay: phoneConfig.whatsappDisplay,
+  primaryPhone: phoneConfig.primaryPhone,
+  secondaryPhone: phoneConfig.secondaryPhone,
+  phoneNumbers: phoneConfig.phoneNumbers,
+  // Gene - Dec, 24, 2026: load inquiry email recipients from Vite env vars instead of hardcoding personal addresses
+  // email: 'cebuboholadventure@gmail.com',
+  email: inquiryEmailConfig.to,
+  inquiryEmailTo: inquiryEmailConfig.to,
+  inquiryEmailCc: inquiryEmailConfig.cc,
+  inquiryEmailCcList: inquiryEmailConfig.ccList,
+  inquiryEmails: inquiryEmailConfig.all,
+  inquiryEmailDisplay: inquiryEmailConfig.display,
   address: 'So. Capillis, Brgy. Suba Bas Bas, Lapu-Lapu City, Cebu 6015',
   operatingHours: 'Daily: 6:00 AM - 10:00 PM PHT',
   referralName: 'Pastor Gene',
@@ -221,9 +336,27 @@ export const siteConfig = {
   buildWhatsAppUrl(message: string): string {
     return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.appendReferral(message))}`
   },
+  /*
   buildMailtoUrl(subject: string, body?: string): string {
     const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
     const finalBody = this.appendReferral(body || defaultBody)
     return `mailto:${this.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(finalBody)}`
+  }
+  */
+  // Gene - Dec, 24, 2026: include CC recipient(s) when configured via VITE_INQUIRY_EMAIL_CC
+  buildMailtoUrl(
+    subject: string,
+    body?: string,
+    overrides?: { to?: string; cc?: string }
+  ): string {
+    const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
+    const to = (overrides?.to ?? this.inquiryEmailTo).trim()
+    const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()
+    const finalBody = this.appendReferral(body || defaultBody)
+    const params: string[] = []
+    if (cc) params.push(`cc=${encodeURIComponent(cc)}`)
+    params.push(`subject=${encodeURIComponent(subject)}`)
+    params.push(`body=${encodeURIComponent(finalBody)}`)
+    return `mailto:${to}?${params.join('&')}`
   }
 }

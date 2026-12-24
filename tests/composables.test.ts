@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { useTours } from '../src/composables/useTours'
 import { useBookingModal } from '../src/composables/useBookingModal'
+import { siteConfig } from '../src/data/siteConfig'
 import { tourPackages } from '../src/data/tours'
 
 describe('Composables Test', () => {
@@ -70,11 +71,11 @@ describe('Composables Test', () => {
       name: 'John Doe',
       guests: 4,
       date: '2026-11-20',
-      phone: '+639171621642',
+      phone: '+639170001111',
       notes: 'Need hotel pickup'
     })
-    // Gene - Dec, 24, 2026: assert live WhatsApp number and Pastor Gene referral
-    expect(link).toContain('https://wa.me/639171621642')
+    // Gene - Dec, 24, 2026: assert configured WhatsApp number and Pastor Gene referral
+    expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(link).toContain('John%20Doe')
     expect(link).toContain('Referred%20by%3A%20Pastor%20Gene')
 
@@ -83,10 +84,13 @@ describe('Composables Test', () => {
       email: 'john@example.com',
       guests: 4,
       date: '2026-11-20',
-      phone: '+639171621642',
+      phone: '+639170001111',
       notes: 'Need hotel pickup'
     }, 'CB-123456')
-    expect(mailto).toContain('mailto:cebuboholadventure@gmail.com')
+    expect(mailto).toContain(`mailto:${siteConfig.inquiryEmailTo}`)
+    if (siteConfig.inquiryEmailCc) {
+      expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
+    }
     expect(mailto).toContain('CB-123456')
     expect(mailto).toContain('Referred%20by%3A%20Pastor%20Gene')
 
@@ -104,7 +108,7 @@ describe('Composables Test', () => {
       date: '2026-12-01',
       phone: '+639189876543'
     })
-    expect(link).toContain('https://wa.me/639171621642')
+    expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(link).toContain('General%20Inquiry')
     expect(link).toContain('Jane%20Smith')
     expect(link).toContain('Referred%20by%3A%20Pastor%20Gene')

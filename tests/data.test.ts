@@ -4,7 +4,7 @@ import { tourPackages } from '../src/data/tours'
 import { destinations, popularSpotVideos, regionalGuides } from '../src/data/destinations'
 import { reviews } from '../src/data/reviews'
 import { blogPosts, coolStuffVideos } from '../src/data/blog'
-import { siteConfig } from '../src/data/siteConfig'
+import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
 
 describe('Data Integrity Tests', () => {
@@ -63,13 +63,50 @@ describe('Data Integrity Tests', () => {
   })
 
   it('should have valid siteConfig, permits, referral, team, and 50-unit fleet data', () => {
-    expect(siteConfig.whatsappNumber).toBe('639171621642')
-    expect(siteConfig.email).toBe('cebuboholadventure@gmail.com')
+    expect(siteConfig.whatsappNumber).toMatch(/^63\d{10}$/)
+    expect(siteConfig.phoneNumbers.length).toBeGreaterThanOrEqual(2)
+    expect(siteConfig.email).toContain('@')
+    expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)
     expect(siteConfig.referralLine).toBe('Referred by: Pastor Gene')
     expect(siteConfig.permits.length).toBe(7)
     expect(teamMembers.length).toBe(3)
     expect(fleetCategories.length).toBe(4)
     expect(totalFleetUnits).toBe(50)
     expect(fleetVehicles.length).toBe(3)
+  })
+
+  // Gene - Dec, 24, 2026: test env-driven To/CC resolver with synthetic placeholders
+  it('resolves inquiry To/CC email config with fallback and deduping', () => {
+    const fallback = resolveInquiryEmailConfig({})
+    expect(fallback.to).toBe('cebuboholadventure@gmail.com')
+    expect(fallback.cc).toBe('')
+    expect(fallback.all).toEqual(['cebuboholadventure@gmail.com'])
+
+    const custom = resolveInquiryEmailConfig({
+      VITE_INQUIRY_EMAIL_TO: 'agent1@example.com',
+      VITE_INQUIRY_EMAIL_CC: 'agent2@example.com, agent1@example.com'
+    })
+    expect(custom.to).toBe('agent1@example.com')
+    expect(custom.cc).toBe('agent2@example.com')
+    expect(custom.all).toEqual(['agent1@example.com', 'agent2@example.com'])
+    expect(custom.display).toBe('agent1@example.com / agent2@example.com')
+  })
+
+  // Gene - Dec, 24, 2026: test env-driven phone formatter/resolver with synthetic placeholders
+  it('resolves phone and WhatsApp config with defaults and PH formatting', () => {
+    const fallback = resolvePhoneConfig({})
+    expect(fallback.whatsappNumber).toBe('639171621642')
+    expect(fallback.primaryPhone).toBe('+63 917 162 1642')
+    expect(fallback.secondaryPhone).toBe('+63 960 860 5034')
+
+    const custom = resolvePhoneConfig({
+      VITE_PRIMARY_PHONE: '09170001111',
+      VITE_SECONDARY_PHONE: '09180002222'
+    })
+    expect(custom.whatsappNumber).toBe('639170001111')
+    expect(custom.whatsappDisplay).toBe('+63 917 000 1111')
+    expect(custom.primaryPhone).toBe('+63 917 000 1111')
+    expect(custom.secondaryPhone).toBe('+63 918 000 2222')
+    expect(custom.phoneNumbers).toEqual(['+63 917 000 1111', '+63 918 000 2222'])
   })
 })

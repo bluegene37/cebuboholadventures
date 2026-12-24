@@ -36,8 +36,18 @@ describe('Layout Components', () => {
     expect(url).toContain('Referred%20by%3A%20Pastor%20Gene')
 
     const mailto = siteConfig.buildMailtoUrl('Test Inquiry', 'Hi team')
-    expect(mailto).toContain(`mailto:${siteConfig.email}`)
+    expect(mailto).toContain(`mailto:${siteConfig.inquiryEmailTo}`)
+    if (siteConfig.inquiryEmailCc) {
+      expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
+    }
     expect(mailto).toContain('Referred%20by%3A%20Pastor%20Gene')
+
+    const overrideMailto = siteConfig.buildMailtoUrl('Test Override', 'Hello', {
+      to: 'agent1@example.com',
+      cc: 'agent2@example.com'
+    })
+    expect(overrideMailto).toContain('mailto:agent1@example.com?cc=agent2%40example.com&')
+    expect(overrideMailto).toContain('Referred%20by%3A%20Pastor%20Gene')
 
     expect(siteConfig.social.facebook).toMatch(/^https:\/\//)
     expect(siteConfig.social.instagram).toMatch(/^https:\/\//)

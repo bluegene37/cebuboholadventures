@@ -126,8 +126,14 @@
                 </div>
               </div>
 
+              <!-- Gene - Dec, 24, 2026: show both To and CC inquiry emails when configured -->
+              <!--
               <p class="text-xs text-slate-400">
                 Your email app should open a pre-filled message to <strong>{{ siteConfig.email }}</strong>. Our office confirms availability and rates before any deposit.
+              </p>
+              -->
+              <p class="text-xs text-slate-400">
+                Your email app should open a pre-filled message to <strong>{{ siteConfig.inquiryEmailDisplay }}</strong>. Our office confirms availability and rates before any deposit.
               </p>
 
               <!-- Actions on Confirmation -->

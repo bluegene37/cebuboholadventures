@@ -370,8 +370,15 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             </a>
             <p class="text-[11px] text-slate-500 pl-6">Also: {{ siteConfig.secondaryPhone }}</p>
             <a :href="siteConfig.buildMailtoUrl('Custom Itinerary Inquiry')" class="block text-ocean-700 font-semibold hover:underline pl-6 break-all">
-              {{ siteConfig.email }}
+              {{ siteConfig.inquiryEmailTo }}
             </a>
+            <p
+              v-for="ccEmail in siteConfig.inquiryEmailCcList"
+              :key="ccEmail"
+              class="text-[11px] text-slate-500 pl-6 break-all"
+            >
+              CC: {{ ccEmail }}
+            </p>
           </div>
         </div>
       </div>

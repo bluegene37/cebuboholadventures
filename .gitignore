@@ -8,6 +8,11 @@ dist/
 dist-ssr/
 *.local
 
+# Local environment files (keep personal emails, keys, and secrets strictly local)
+.env
+.env.*
+!.env.example
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

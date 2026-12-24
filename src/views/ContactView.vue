@@ -103,7 +103,18 @@
               <h3 class="text-base font-bold text-slate-900 group-hover:text-slate-700 transition-colors">
                 Email Desk
               </h3>
+              <!-- Gene - Dec, 24, 2026: show primary and CC inquiry emails from siteConfig -->
+              <!--
               <p class="text-xs text-slate-600 mt-0.5 font-medium break-all">{{ siteConfig.email }}</p>
+              -->
+              <p class="text-xs text-slate-600 mt-0.5 font-medium break-all">{{ siteConfig.inquiryEmailTo }}</p>
+              <p
+                v-for="ccEmail in siteConfig.inquiryEmailCcList"
+                :key="ccEmail"
+                class="text-[11px] text-slate-500 break-all"
+              >
+                CC: {{ ccEmail }}
+              </p>
               <p class="text-[11px] text-slate-400 mt-1">Most messages answered within 1 business day</p>
             </div>
           </a>

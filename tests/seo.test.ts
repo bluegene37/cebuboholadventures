@@ -15,7 +15,10 @@ import { blogPosts } from '../src/data/blog'
 
 describe('SEO Helpers & Static Files', () => {
   it('builds absolute image URLs and canonical paths cleanly', () => {
-    expect(toAbsoluteUrl('/images/logo.png')).toBe(`${SITE_URL}/images/logo.png`)
+    expect(toAbsoluteUrl('/images/cba-logo.png')).toBe(`${SITE_URL}/images/cba-logo.png`)
+    expect(existsSync('public/images/cba-logo-horizontal.png')).toBe(true)
+    expect(existsSync('public/images/cba-logo.png')).toBe(true)
+    expect(existsSync('public/images/cba-favicon.png')).toBe(true)
     expect(toAbsoluteUrl('https://cdn.example.com/a.jpg')).toBe('https://cdn.example.com/a.jpg')
     expect(buildCanonicalUrl('/')).toBe(`${SITE_URL}/`)
     expect(buildCanonicalUrl('/tours/')).toBe(`${SITE_URL}/tours`)

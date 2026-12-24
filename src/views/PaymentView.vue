@@ -229,8 +229,15 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
       </div>
 
       <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Gene - Dec, 24, 2026: link payment proof email directly through buildMailtoUrl with configured To/CC -->
         <div class="text-xs text-slate-400">
-          Questions or already sent your deposit? Reach us at <strong class="text-slate-200">{{ siteConfig.primaryPhone }}</strong> or <strong class="text-slate-200">{{ siteConfig.email }}</strong>
+          Questions or already sent your deposit? Reach us at <strong class="text-slate-200">{{ siteConfig.primaryPhone }}</strong> or
+          <a
+            :href="siteConfig.buildMailtoUrl('Payment Deposit Proof')"
+            class="font-bold text-slate-200 hover:text-ocean-300 underline break-all"
+          >
+            {{ siteConfig.inquiryEmailDisplay }}
+          </a>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <a

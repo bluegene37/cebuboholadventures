@@ -11,6 +11,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-slate-800">
         <!-- Column 1: Brand Overview & Social Links -->
         <div class="flex flex-col gap-4">
+          <!-- Gene - Dec, 24, 2026: show the refined horizontal logo on a clean light badge for dark-footer contrast -->
+          <!--
           <RouterLink to="/" class="flex items-center gap-3 group w-fit">
             <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-10 h-10 object-contain drop-shadow" />
             <div class="flex flex-col">
@@ -21,6 +23,21 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                 Est. {{ siteConfig.foundedYear }} - Private Tours
               </span>
             </div>
+          </RouterLink>
+          -->
+          <RouterLink to="/" class="flex flex-col items-start gap-2 group w-fit" aria-label="Cebu Bohol Adventure Home">
+            <div class="bg-white/95 group-hover:bg-white rounded-2xl px-3.5 py-2 shadow-sm transition-colors">
+              <img
+                src="/images/cba-logo-horizontal.png"
+                alt="Cebu Bohol Adventure"
+                width="720"
+                height="249"
+                class="h-10 sm:h-11 w-auto object-contain"
+              />
+            </div>
+            <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400 pl-1">
+              Est. {{ siteConfig.foundedYear }} - Private Tours
+            </span>
           </RouterLink>
 
           <p class="text-sm text-slate-400 leading-relaxed">
@@ -185,8 +202,21 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                 </div>
                 <div class="min-w-0">
                   <span class="block text-xs text-slate-500">Email Inquiries</span>
+                  <!-- Gene - Dec, 24, 2026: show primary and CC inquiry addresses from siteConfig -->
+                  <!--
                   <span class="font-medium text-slate-200 group-hover:text-white text-xs break-all">
                     {{ siteConfig.email }}
+                  </span>
+                  -->
+                  <span class="font-medium text-slate-200 group-hover:text-white text-xs break-all block">
+                    {{ siteConfig.inquiryEmailTo }}
+                  </span>
+                  <span
+                    v-for="ccEmail in siteConfig.inquiryEmailCcList"
+                    :key="ccEmail"
+                    class="block text-[11px] text-slate-400 break-all"
+                  >
+                    {{ ccEmail }}
                   </span>
                 </div>
               </a>

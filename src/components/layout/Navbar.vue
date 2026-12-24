@@ -29,6 +29,7 @@
         <!-- Gene - Dec, 24, 2026: use buildMailtoUrl so email links include Pastor Gene referral -->
         <a
           :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+          :title="`Email ${siteConfig.inquiryEmailDisplay}`"
           class="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
         >
           <Mail class="w-3.5 h-3.5 text-ocean-400 shrink-0" />
@@ -109,19 +110,20 @@
           aria-label="Cebu Bohol Adventure Home"
           @click="closeMobileMenu"
         >
+          <!-- Gene - Dec, 24, 2026: use the refined horizontal logo from cebuboholadventure.com -->
+          <img
+            src="/images/cba-logo-horizontal.png"
+            alt="Cebu Bohol Adventure"
+            width="720"
+            height="249"
+            class="h-11 sm:h-12 lg:h-[52px] w-auto shrink-0 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+          <!-- Gene - Dec, 24, 2026: previous icon + HTML wordmark kept commented out below -->
+          <!--
           <div class="relative flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <!-- Gene - Oct 1, 2026: Replaced generic placeholder SVG with original Cebu Bohol Adventure palm tree logo from WordPress backup -->
             <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" />
-            <!--
-            // Gene - Oct 1, 2026: Previous generic placeholder SVG preserved below
-            <svg class="w-10 h-10 drop-shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="36" height="36" rx="10" fill="#0284c7" />
-              <path d="M6 24C10 18 15 18 19 22C23 26 27 22 30 19" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="23" cy="11.5" r="4.5" fill="#ea580c" />
-              <path d="M8 27C12 23 16 23 20 25.5C23 27.5 26 26.5 28 25" stroke="#e0f2fe" stroke-width="1.75" stroke-linecap="round" />
-            </svg>
-            -->
           </div>
+          -->
           <!-- Gene - Dec, 24, 2026: keep brand text from wrapping and pull Est. year from siteConfig -->
           <!--
           <div class="flex flex-col">
@@ -130,24 +132,18 @@
               Cebu Bohol <span class="text-ocean-600">Adventure</span>
             </span>
           -->
+          <!--
           <div class="flex flex-col whitespace-nowrap">
             <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none group-hover:text-ocean-600 transition-colors">
               Cebu Bohol <span class="text-ocean-600">Adventure</span>
             </span>
-            <!-- Gene - Dec, 24, 2026: replace unverified DOT text with Est. 2016 -->
-            <!--
-            <span class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1 flex items-center gap-1.5">
-              <span>Premier Tours</span>
-              <span class="w-1 h-1 rounded-full bg-ocean-400"></span>
-              <span class="text-ocean-700">DOT Accredited</span>
-            </span>
-            -->
             <span class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1 flex items-center gap-1.5">
               <span>Est. {{ siteConfig.foundedYear }}</span>
               <span class="w-1 h-1 rounded-full bg-ocean-400"></span>
               <span class="text-ocean-700">Private Tours</span>
             </span>
           </div>
+          -->
         </RouterLink>
 
         <!--
