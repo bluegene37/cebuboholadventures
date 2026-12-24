@@ -59,11 +59,21 @@
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/50 to-black/35"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-slate-950/70"></div>
         -->
+        <!-- Gene - Dec, 24, 2026: alternate slow Ken Burns zoom-in and zoom-out across hero slides -->
+        <!--
         <img
           :src="slide.image"
           :alt="slide.title"
           class="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.05] saturate-[1.08] transition-transform duration-[7000ms] ease-out"
           :class="currentSlideIndex === index ? 'scale-[1.02]' : 'scale-100'"
+          :loading="index === 0 ? 'eager' : 'lazy'"
+        />
+        -->
+        <img
+          :src="slide.image"
+          :alt="slide.title"
+          class="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.05] saturate-[1.08] will-change-transform"
+          :class="slideZoomClass(index)"
           :loading="index === 0 ? 'eager' : 'lazy'"
         />
 
@@ -398,11 +408,35 @@ const slides: Slide[] = [
 ]
 
 const currentSlideIndex = ref(0)
+// Gene - Dec, 24, 2026: keep outgoing slide zoomed while it fades out so scale never snaps
+const leavingSlideIndex = ref<number | null>(null)
 const currentSlide = computed(() => slides[currentSlideIndex.value])
 
 let autoplayTimer: ReturnType<typeof setInterval> | null = null
+let leaveTimer: ReturnType<typeof setTimeout> | null = null
 const SLIDER_SPEED = 5000 // 5000ms authentic Sydney slider speed
 
+function transitionToSlide(nextIndex: number) {
+  if (nextIndex === currentSlideIndex.value) return
+  leavingSlideIndex.value = currentSlideIndex.value
+  currentSlideIndex.value = nextIndex
+  if (leaveTimer) {
+    clearTimeout(leaveTimer)
+  }
+  leaveTimer = setTimeout(() => {
+    leavingSlideIndex.value = null
+    leaveTimer = null
+  }, 1050)
+}
+
+function slideZoomClass(index: number): string {
+  if (index !== currentSlideIndex.value && index !== leavingSlideIndex.value) {
+    return index % 2 === 0 ? 'scale-100' : 'scale-[1.14]'
+  }
+  return index % 2 === 0 ? 'hero-zoom-in' : 'hero-zoom-out'
+}
+
+/*
 function nextSlide() {
   currentSlideIndex.value = (currentSlideIndex.value + 1) % slides.length
 }
@@ -413,6 +447,18 @@ function prevSlide() {
 
 function goToSlide(index: number) {
   currentSlideIndex.value = index
+}
+*/
+function nextSlide() {
+  transitionToSlide((currentSlideIndex.value + 1) % slides.length)
+}
+
+function prevSlide() {
+  transitionToSlide((currentSlideIndex.value - 1 + slides.length) % slides.length)
+}
+
+function goToSlide(index: number) {
+  transitionToSlide(index)
 }
 
 function startAutoplay() {
@@ -463,10 +509,48 @@ onMounted(() => {
 
 onUnmounted(() => {
   stopAutoplay()
+  if (leaveTimer) {
+    clearTimeout(leaveTimer)
+    leaveTimer = null
+  }
 })
 </script>
 
 <style scoped>
+/* Gene - Dec, 24, 2026: slow Ken Burns zoom-in and zoom-out keyframes for hero slides */
+@keyframes heroKenBurnsIn {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(0, -1.2%, 0);
+  }
+}
+
+@keyframes heroKenBurnsOut {
+  from {
+    transform: scale(1.14) translate3d(0, -1%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-zoom-in {
+  animation: heroKenBurnsIn 9s ease-in-out infinite alternate;
+}
+
+.hero-zoom-out {
+  animation: heroKenBurnsOut 9s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom-in,
+  .hero-zoom-out {
+    animation: none;
+  }
+}
+
 .slide-fade-enter-active {
   transition: all 0.5s ease-out;
 }
