@@ -98,7 +98,8 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         </a>
       </div>
       -->
-      <div class="relative flex items-center group">
+      <!-- Gene - Dec, 24, 2026: hide floating email button if env email is unset -->
+      <div v-if="siteConfig.email" class="relative flex items-center group">
         <div
           class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
           role="tooltip"
@@ -162,6 +163,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       </a>
       -->
       <a
+        v-if="siteConfig.email"
         :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
         class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-xs shadow-sm transition-colors"
       >

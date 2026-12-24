@@ -396,7 +396,9 @@
             <span>Chat About This Tour</span>
           </a>
           -->
+          <!-- Gene - Dec, 24, 2026: hide email tour button if env email is unset -->
           <a
+            v-if="emailInquiryUrl"
             :href="emailInquiryUrl"
             class="w-full py-3 px-4 rounded-xl bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
           >

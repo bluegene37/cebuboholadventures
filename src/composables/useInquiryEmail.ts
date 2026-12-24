@@ -24,6 +24,7 @@ export interface InquiryEmailResult {
 
 export interface SendInquiryOptions {
   endpoint?: string
+  fallbackToEmail?: string
   cc?: string
   referralLine?: string
   fetchImpl?: typeof fetch
@@ -39,6 +40,8 @@ export function resolveFormSubmitEndpoint(
     return configured
   }
   const target = configured || (fallbackToEmail ?? siteConfig.inquiryEmailTo).trim()
+  // Gene - Dec, 24, 2026: return empty string when no recipient email or endpoint is set
+  if (!target) return ''
   return `https://formsubmit.co/ajax/${encodeURIComponent(target)}`
 }
 
@@ -88,7 +91,16 @@ export async function sendInquiryEmail(
   payload: InquiryEmailPayload,
   options?: SendInquiryOptions
 ): Promise<InquiryEmailResult> {
-  const endpoint = resolveFormSubmitEndpoint(options?.endpoint)
+  const endpoint = resolveFormSubmitEndpoint(options?.endpoint, options?.fallbackToEmail)
+  // Gene - Dec, 24, 2026: avoid posting to an empty FormSubmit URL when env vars are missing
+  if (!endpoint) {
+    return {
+      ok: false,
+      status: 'error',
+      message: 'Inquiry email recipient is not configured yet. Please call our phone hotlines.',
+      endpoint: ''
+    }
+  }
   const fetchFn = options?.fetchImpl ?? (typeof fetch !== 'undefined' ? fetch : undefined)
   if (!fetchFn) {
     return {

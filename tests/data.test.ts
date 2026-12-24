@@ -95,7 +95,11 @@ describe('Data Integrity Tests', () => {
     // Gene - Dec, 24, 2026: match restored Est. 2016 founding year
     expect(siteConfig.foundedYear).toBe(2016)
     expect(siteConfig.phoneNumbers.length).toBeGreaterThanOrEqual(2)
-    expect(siteConfig.email).toContain('@')
+    // Gene - Dec, 24, 2026: never fall back to the old agency Gmail address
+    expect(siteConfig.email).not.toContain('cebuboholadventure')
+    if (siteConfig.email) {
+      expect(siteConfig.email).toContain('@')
+    }
     expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)
     expect(siteConfig.permits.length).toBe(7)
     expect(teamMembers.length).toBe(4)
@@ -135,12 +139,17 @@ describe('Data Integrity Tests', () => {
     expect(fleetVehicles.every(v => v.yearModel === '2019 - 2022')).toBe(true)
   })
 
-  // Gene - Dec, 24, 2026: test env-driven To/CC resolver with synthetic placeholders
-  it('resolves inquiry To/CC email config with fallback and deduping', () => {
+  // Gene - Dec, 24, 2026: test env-driven To/CC resolver with empty fallback and deduping
+  it('resolves inquiry To/CC email config with empty fallback and deduping', () => {
     const fallback = resolveInquiryEmailConfig({})
-    expect(fallback.to).toBe('cebuboholadventure@gmail.com')
-    expect(fallback.cc).toBe('')
-    expect(fallback.all).toEqual(['cebuboholadventure@gmail.com'])
+    expect(fallback).toEqual({ to: '', cc: '', ccList: [], all: [], display: '' })
+
+    const ccOnly = resolveInquiryEmailConfig({
+      VITE_INQUIRY_EMAIL_CC: 'backup1@example.com, backup2@example.com'
+    })
+    expect(ccOnly.to).toBe('backup1@example.com')
+    expect(ccOnly.cc).toBe('backup2@example.com')
+    expect(ccOnly.all).toEqual(['backup1@example.com', 'backup2@example.com'])
 
     const custom = resolveInquiryEmailConfig({
       VITE_INQUIRY_EMAIL_TO: 'agent1@example.com',

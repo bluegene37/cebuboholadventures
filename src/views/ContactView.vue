@@ -126,7 +126,9 @@
           </div>
 
           <!-- Email Card -->
+          <!-- Gene - Dec, 24, 2026: hide email card if env email is unset -->
           <a
+            v-if="siteConfig.email"
             :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex items-start gap-4 group"
           >

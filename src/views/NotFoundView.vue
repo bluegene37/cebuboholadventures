@@ -84,7 +84,9 @@
           <Phone class="w-3.5 h-3.5" />
           <span>{{ siteConfig.secondaryPhone }}</span>
         </a>
+        <!-- Gene - Dec, 24, 2026: hide email link if env email is unset -->
         <a
+          v-if="siteConfig.email"
           :href="siteConfig.buildMailtoUrl('Tour Assistance Request')"
           class="inline-flex items-center gap-1.5 font-bold text-ocean-600 hover:text-ocean-700 hover:underline"
         >

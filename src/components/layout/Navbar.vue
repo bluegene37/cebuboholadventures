@@ -67,8 +67,9 @@
           </a>
         </div>
 
-        <!-- Gene - Dec, 24, 2026: use buildMailtoUrl so email links include Pastor Gene referral -->
+        <!-- Gene - Dec, 24, 2026: hide direct email link if env email is unset -->
         <a
+          v-if="siteConfig.email"
           :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
           :title="`Email ${siteConfig.inquiryEmailDisplay}`"
           class="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
@@ -539,6 +540,7 @@
           </a>
 
           <a
+            v-if="siteConfig.email"
             :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
             class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
             @click="closeMobileMenu"

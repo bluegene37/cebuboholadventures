@@ -29,7 +29,11 @@ describe('Layout Components', () => {
     // Gene - Dec, 24, 2026: check direct digit strings used by tel links
     expect(siteConfig.primaryDigits).toMatch(/^\d+$/)
     expect(siteConfig.secondaryDigits).toMatch(/^\d+$/)
-    expect(siteConfig.email).toContain('@')
+    // Gene - Dec, 24, 2026: never fall back to the old agency email; handle unset env in CI
+    expect(siteConfig.email).not.toContain('cebuboholadventure')
+    if (siteConfig.email) {
+      expect(siteConfig.email).toContain('@')
+    }
     expect(siteConfig.operatingHours).toBeTruthy()
     expect(siteConfig.foundedYear).toBeGreaterThan(2000)
 
@@ -39,11 +43,15 @@ describe('Layout Components', () => {
     expect(url).not.toContain(encodeURIComponent("Gene's website recommendation"))
 
     const mailto = siteConfig.buildMailtoUrl('Test Inquiry', 'Hi team')
-    expect(mailto).toContain(`mailto:${siteConfig.inquiryEmailTo}`)
-    if (siteConfig.inquiryEmailCc) {
-      expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
+    if (siteConfig.inquiryEmailTo) {
+      expect(mailto).toContain(`mailto:${siteConfig.inquiryEmailTo}`)
+      if (siteConfig.inquiryEmailCc) {
+        expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
+      }
+      expect(mailto).not.toContain(encodeURIComponent("Gene's website recommendation"))
+    } else {
+      expect(mailto).toBe('')
     }
-    expect(mailto).not.toContain(encodeURIComponent("Gene's website recommendation"))
 
     const overrideMailto = siteConfig.buildMailtoUrl('Test Override', 'Hello', {
       to: 'agent1@example.com',

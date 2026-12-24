@@ -178,7 +178,9 @@
           <Phone class="w-4 h-4 text-ocean-300" />
           <span>Call Hotline</span>
         </a>
+        <!-- Gene - Dec, 24, 2026: hide email button if env email is unset -->
         <a
+          v-if="siteConfig.email"
           :href="siteConfig.buildMailtoUrl('Custom Tour Itinerary Inquiry')"
           class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold text-sm border border-white/20 transition-all flex items-center justify-center gap-2"
         >

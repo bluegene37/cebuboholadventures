@@ -37,6 +37,21 @@ describe('useInquiryEmail (FormSubmit AJAX)', () => {
     expect(resolveFormSubmitEndpoint('https://custom.example.com/hook', 'primary@example.com')).toBe(
       'https://custom.example.com/hook'
     )
+    // Gene - Dec, 24, 2026: empty endpoint and fallback must not construct a broken FormSubmit URL
+    expect(resolveFormSubmitEndpoint('', '')).toBe('')
+  })
+
+  it('returns error without calling fetch when no endpoint or fallback email is configured', async () => {
+    const mockFetch = vi.fn()
+    const res = await sendInquiryEmail(samplePayload, {
+      endpoint: '',
+      fallbackToEmail: '',
+      fetchImpl: mockFetch as unknown as typeof fetch
+    })
+    expect(res.ok).toBe(false)
+    expect(res.status).toBe('error')
+    expect(res.endpoint).toBe('')
+    expect(mockFetch).not.toHaveBeenCalled()
   })
 
   it('builds FormSubmit payload with CC, reply-to, GENE reference, and extra fields (no modifiable source line)', () => {

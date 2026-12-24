@@ -232,8 +232,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
             -->
 
             <!-- Email -->
-            <li>
-              <!-- Gene - Dec, 24, 2026: use buildMailtoUrl so footer email includes Pastor Gene referral -->
+            <!-- Gene - Dec, 24, 2026: hide email row when env email is unset -->
+            <li v-if="siteConfig.email">
               <a
                 :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
                 class="flex items-start gap-3 hover:text-ocean-400 transition-colors group"

@@ -8,7 +8,6 @@ export const siteConfig = {
   whatsappDisplay: '+63 917 520 7191',
   primaryPhone: '0917-520-7191',
   phoneNumbers: ['0917-520-7191', '0967-291-7074', '0943-339-1881'],
-  email: 'cebuboholadventure@gmail.com',
   address: 'So. Capillis, Brgy. Suba Bas Bas, Lapu-Lapu City, Cebu 6015',
   operatingHours: 'Daily: 6:00 AM - 10:00 PM PHT',
   mapEmbedUrl:
@@ -98,25 +97,34 @@ export interface InquiryEmailConfig {
   display: string
 }
 
-const DEFAULT_PUBLIC_EMAIL = 'cebuboholadventure@gmail.com'
+// Gene - Dec, 24, 2026: never fall back to the old agency Gmail address when env vars are unset
+const DEFAULT_PUBLIC_EMAIL = ''
 
 // Gene - Dec, 24, 2026: read inquiry To/CC recipients from env so personal emails stay out of git
 export function resolveInquiryEmailConfig(env?: {
   VITE_INQUIRY_EMAIL_TO?: string
   VITE_INQUIRY_EMAIL_CC?: string
 }): InquiryEmailConfig {
-  const to = (env?.VITE_INQUIRY_EMAIL_TO || '').trim() || DEFAULT_PUBLIC_EMAIL
-  const seen = new Set([to.toLowerCase()])
-  const ccList = (env?.VITE_INQUIRY_EMAIL_CC || '')
+  const ccRaw = (env?.VITE_INQUIRY_EMAIL_CC || '')
     .split(',')
     .map(item => item.trim())
-    .filter((item) => {
-      if (!item) return false
-      const key = item.toLowerCase()
-      if (seen.has(key)) return false
-      seen.add(key)
-      return true
-    })
+    .filter(Boolean)
+  let to = (env?.VITE_INQUIRY_EMAIL_TO || '').trim() || DEFAULT_PUBLIC_EMAIL
+  let remaining = ccRaw
+  if (!to && ccRaw.length > 0) {
+    to = ccRaw[0]
+    remaining = ccRaw.slice(1)
+  }
+  if (!to) {
+    return { to: '', cc: '', ccList: [], all: [], display: '' }
+  }
+  const seen = new Set([to.toLowerCase()])
+  const ccList = remaining.filter((item) => {
+    const key = item.toLowerCase()
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
   const cc = ccList.join(',')
   const all = [to, ...ccList]
   return {
@@ -216,7 +224,6 @@ export const siteConfig = {
   secondaryDigits: phoneConfig.secondaryDigits,
   phoneNumbers: phoneConfig.phoneNumbers,
   // Gene - Dec, 24, 2026: load inquiry email recipients from Vite env vars instead of hardcoding personal addresses
-  // email: 'cebuboholadventure@gmail.com',
   email: inquiryEmailConfig.to,
   inquiryEmailTo: inquiryEmailConfig.to,
   inquiryEmailCc: inquiryEmailConfig.cc,
@@ -380,6 +387,7 @@ export const siteConfig = {
   ): string {
     const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
     const to = (overrides?.to ?? this.inquiryEmailTo).trim()
+    if (!to) return ''
     const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()
     const finalBody = (body || defaultBody).trim()
     const params: string[] = []
@@ -396,6 +404,7 @@ export const siteConfig = {
   ): string {
     const defaultBody = 'Hello Cebu Bohol Adventure,\n\nI would like to inquire about a tour package.'
     const to = (overrides?.to ?? this.inquiryEmailTo).trim()
+    if (!to) return ''
     const cc = (overrides?.cc ?? this.inquiryEmailCc).trim()
     const finalBody = (body || defaultBody).trim()
     const params: string[] = [

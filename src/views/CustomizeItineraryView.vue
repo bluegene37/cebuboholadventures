@@ -500,7 +500,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             <a :href="`tel:+${siteConfig.secondaryDigits}`" class="block text-[11px] font-semibold text-ocean-700 hover:text-ocean-900 hover:underline pl-6">
               Also: {{ siteConfig.secondaryPhone }}
             </a>
-            <a :href="siteConfig.buildMailtoUrl('Custom Itinerary Inquiry')" class="block text-ocean-700 font-semibold hover:underline pl-6 break-all">
+            <!-- Gene - Dec, 24, 2026: hide sidebar email link if env email is unset -->
+            <a v-if="siteConfig.email" :href="siteConfig.buildMailtoUrl('Custom Itinerary Inquiry')" class="block text-ocean-700 font-semibold hover:underline pl-6 break-all">
               {{ siteConfig.inquiryEmailTo }}
             </a>
             <p
