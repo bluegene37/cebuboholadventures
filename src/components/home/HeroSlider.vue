@@ -75,8 +75,11 @@
       </div>
     </div>
 
-    <!-- Animated floating particles layer -->
+    <!-- Gene - Dec, 24, 2026: pass active slide particle theme (ocean bubbles or sunset bokeh/fireflies) -->
+    <!--
     <HeroParticles :pointer-x="pointerX" :pointer-y="pointerY" />
+    -->
+    <HeroParticles :pointer-x="pointerX" :pointer-y="pointerY" :theme="currentSlide.particleTheme" />
 
     <!-- Active Slide Content Overlay -->
     <!-- Gene - Dec, 24, 2026: widen Sydney-style hero container to 1440px -->
@@ -339,6 +342,7 @@ interface Slide {
   secondaryBtnText?: string
   secondaryBtnUrl?: string
   secondaryBtnAction?: 'modal' | 'link'
+  particleTheme: 'ocean' | 'sunset'
 }
 
 // Authentic 4 slides extracted from WordPress Sydney theme configuration in database.sql
@@ -352,7 +356,8 @@ const slides: Slide[] = [
     primaryBtnUrl: '/tours',
     secondaryBtnText: 'Customize Itinerary',
     secondaryBtnUrl: '/customize-itinerary',
-    secondaryBtnAction: 'link'
+    secondaryBtnAction: 'link',
+    particleTheme: 'ocean'
   },
   {
     id: 2,
@@ -362,7 +367,8 @@ const slides: Slide[] = [
     primaryBtnText: 'View All Rates',
     primaryBtnUrl: '/tours',
     secondaryBtnText: 'Request Custom Quote',
-    secondaryBtnAction: 'modal'
+    secondaryBtnAction: 'modal',
+    particleTheme: 'sunset'
   },
   {
     id: 3,
@@ -374,7 +380,8 @@ const slides: Slide[] = [
     primaryBtnText: 'Design Your Itinerary',
     primaryBtnUrl: '/customize-itinerary',
     secondaryBtnText: 'Book Private Charter',
-    secondaryBtnAction: 'modal'
+    secondaryBtnAction: 'modal',
+    particleTheme: 'ocean'
   },
   {
     id: 4,
@@ -385,7 +392,8 @@ const slides: Slide[] = [
     primaryBtnUrl: '/tours',
     secondaryBtnText: 'Know Us More',
     secondaryBtnUrl: '/about',
-    secondaryBtnAction: 'link'
+    secondaryBtnAction: 'link',
+    particleTheme: 'sunset'
   }
 ]
 
