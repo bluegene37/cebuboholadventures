@@ -333,42 +333,49 @@ import { totalFleetUnits } from '../../data/fleet'
 //   'Hello Cebu Bohol Adventure! I would like to inquire about a tour.'
 // )
 
-// Gene - Dec, 24, 2026: update footer badges to standardized GENE-TP codes
+// Gene - Dec, 24, 2026: update footer badges to GTP codes
 const signatureTours = [
   {
     name: 'Oslob + Tumalog + Sumilon',
     slug: 'oslob-whale-shark-tumalog-falls',
-    badge: 'GENE-TP01'
+    // badge: 'GENE-TP01'
+    badge: 'GTP01'
   },
   {
     name: 'Whale Shark + Canyoneering',
     slug: 'oslob-whale-shark-kawasan-canyoneering',
-    badge: 'GENE-TP02'
+    // badge: 'GENE-TP02'
+    badge: 'GTP02'
   },
   {
     name: 'Mactan Island Hopping',
     slug: 'mactan-island-hopping-day-tour',
-    badge: 'GENE-TP03'
+    // badge: 'GENE-TP03'
+    badge: 'GTP03'
   },
   {
     name: 'Bohol Countryside Day Tour',
     slug: 'bohol-countryside-tour',
-    badge: 'GENE-TP06'
+    // badge: 'GENE-TP06'
+    badge: 'GTP06'
   },
   {
     name: 'Canyoneering + Kawasan Falls',
     slug: 'kawasan-falls-canyoneering',
-    badge: 'GENE-TP07'
+    // badge: 'GENE-TP07'
+    badge: 'GTP07'
   },
   {
     name: 'Cebu & Mactan Twin City',
     slug: 'cebu-mactan-twin-city-tour',
-    badge: 'GENE-TP08'
+    // badge: 'GENE-TP08'
+    badge: 'GTP08'
   },
   {
     name: 'Pescador + Sardine Run',
     slug: 'moalboal-sardine-run-turtle-snorkeling',
-    badge: 'GENE-TP09'
+    // badge: 'GENE-TP09'
+    badge: 'GTP09'
   }
 ]
 

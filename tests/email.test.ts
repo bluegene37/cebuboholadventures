@@ -10,11 +10,14 @@ import {
 const samplePayload: InquiryEmailPayload = {
   formType: 'Booking Modal',
   referenceId: 'GENE-102030',
-  subject: 'Booking Inquiry: GENE-TP06 - Bohol Countryside Tour (GENE-102030)',
+  // Gene - Dec, 24, 2026: use GTP06 code in sample email subject and tour name
+  // subject: 'Booking Inquiry: GENE-TP06 - Bohol Countryside Tour (GENE-102030)',
+  subject: 'Booking Inquiry: GTP06 - Bohol Countryside Tour (GENE-102030)',
   customerName: 'Maria Santos',
   customerEmail: 'maria@example.com',
   customerPhone: '+639170001111',
-  tourOrService: 'GENE-TP06 - Bohol Countryside Tour',
+  // tourOrService: 'GENE-TP06 - Bohol Countryside Tour',
+  tourOrService: 'GTP06 - Bohol Countryside Tour',
   travelDate: '2026-12-30',
   guests: 4,
   notes: 'Pickup at hotel lobby',

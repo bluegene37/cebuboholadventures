@@ -323,8 +323,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             The more people in your group, the cheaper the per-head rate. Clear per-pax tables with zero guesswork across TP01 to TP10.
           </p>
           -->
+          <!-- Gene - Dec, 24, 2026: shorten package code range to GTP01..GTP26 -->
+          <!--
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             The more people in your group, the cheaper the per-head rate. Clear per-pax tables with zero guesswork across GENE-TP01 to GENE-TP26.
+          </p>
+          -->
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            The more people in your group, the cheaper the per-head rate. Clear per-pax tables with zero guesswork across GTP01 to GTP26.
           </p>
           <RouterLink to="/tours" class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:underline pt-1">
             <span>View Rates</span>

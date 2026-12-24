@@ -124,7 +124,9 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
         <div class="space-y-2">
           <div class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center font-bold">1</div>
           <h4 class="font-bold text-white">Confirm Tour Dates</h4>
-          <p class="text-slate-300 text-xs">Finalize your package code (GENE-TPxx), date, pickup hotel, and headcount with us.</p>
+          <!-- Gene - Dec, 24, 2026: use GTPxx package code prefix -->
+          <!-- <p class="text-slate-300 text-xs">Finalize your package code (GENE-TPxx), date, pickup hotel, and headcount with us.</p> -->
+          <p class="text-slate-300 text-xs">Finalize your package code (GTPxx), date, pickup hotel, and headcount with us.</p>
         </div>
         <div class="space-y-2">
           <div class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center font-bold">2</div>
