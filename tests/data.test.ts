@@ -1,5 +1,6 @@
 // Gene - Dec, 24, 2026: expand data checks to cover TP01-TP10, siteConfig, fleet, and 15 blog posts
 import { describe, it, expect } from 'vitest'
+import { existsSync } from 'node:fs'
 import { tourPackages } from '../src/data/tours'
 import { destinations, popularSpotVideos, regionalGuides } from '../src/data/destinations'
 import { reviews } from '../src/data/reviews'
@@ -105,9 +106,11 @@ describe('Data Integrity Tests', () => {
     expect(teamMembers.find(m => m.id === 'bry')).toMatchObject({
       name: 'Bry',
       role: 'Website Manager',
+      image: '/images/team/bry.jpg',
       link: 'https://bimwebsite.vercel.app/',
       linkType: 'website'
     })
+    expect(existsSync('public/images/team/bry.jpg')).toBe(true)
     expect(fleetCategories.length).toBe(4)
     expect(totalFleetUnits).toBe(50)
     expect(fleetVehicles.length).toBe(3)

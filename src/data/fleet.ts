@@ -106,6 +106,8 @@ export const teamMembers: TeamMember[] = [
     name: 'Bry',
     role: 'Website Manager',
     bio: 'Manages website updates, tour listings, and online inquiries so travelers always see current itineraries and get timely replies.',
+    // Gene - Dec, 24, 2026: add Bry photo from harmonyitc.dev
+    image: '/images/team/bry.jpg',
     link: 'https://bimwebsite.vercel.app/',
     linkLabel: 'Visit Website',
     linkType: 'website'
