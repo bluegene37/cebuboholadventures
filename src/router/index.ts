@@ -107,7 +107,9 @@ export const routes: RouteRecordRaw[] = [
       // title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol & Siquijor',
       // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, and Siquijor. Whale sharks, Kawasan canyoneering, Moalboal, Chocolate Hills, and custom itineraries.',
       title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol, Negros & Siquijor',
-      description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Manjuyod Sand Bar, Apo Island, and Paliton Beach.',
+      // Gene - Dec, 24, 2026: reflect Dumaguete and Sipalay coverage for Negros
+      // description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Manjuyod Sand Bar, Apo Island, and Paliton Beach.',
+      description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, Negros, and Siquijor. Whale sharks, Kawasan canyoneering, Chocolate Hills, Dumaguete, Sipalay, and Paliton Beach.',
       canonicalPath: '/'
     }
   },
@@ -166,7 +168,9 @@ export const routes: RouteRecordRaw[] = [
       title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
       // Gene - Dec, 24, 2026: include Siquijor in blog description
       // description: 'Travel stories, guides, and tips for Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
-      description: 'Travel stories, guides, and tips for Cebu, Bohol, Negros, and Siquijor including Oslob whale sharks, Sumilon Island, Manjuyod Sand Bar, Apo Island, and Simala Shrine.',
+      // Gene - Dec, 24, 2026: reflect Dumaguete and Sipalay coverage in blog meta description
+      // description: 'Travel stories, guides, and tips for Cebu, Bohol, Negros, and Siquijor including Oslob whale sharks, Sumilon Island, Manjuyod Sand Bar, Apo Island, and Simala Shrine.',
+      description: 'Travel stories, guides, and tips for Cebu, Bohol, Negros, and Siquijor including Oslob whale sharks, Sumilon Island, Dumaguete, Sipalay, and Simala Shrine.',
       canonicalPath: '/blog'
     }
   },

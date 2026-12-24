@@ -26,14 +26,18 @@ describe('Data Integrity Tests', () => {
     expect(slugs).toContain('4d3n-cebu-moalboal-oslob-bohol')
     expect(slugs).toContain('cebu-safari-adventure-park')
     expect(slugs).toContain('3-day-bohol-countryside-island-hopping')
-    expect(slugs).toContain('negros-bais-manjuyod-sandbar-dolphin-watching')
-    expect(slugs).toContain('negros-apo-island-valencia-dumaguete')
+    // Gene - Dec, 24, 2026: limit Negros packages to Dumaguete and Sipalay only
+    expect(slugs).toContain('negros-dumaguete-tour')
+    expect(slugs).toContain('negros-sipalay-tour')
     expect(slugs).toContain('siquijor-island-highlights-day-tour')
     expect(slugs).toContain('siquijor-waterfalls-coastal-escape')
 
     const negrosTours = tourPackages.filter(t => t.category === 'negros')
     const siquijorTours = tourPackages.filter(t => t.category === 'siquijor')
     expect(negrosTours.length).toBe(2)
+    expect(negrosTours.map(t => t.code)).toEqual(['GENE-TP23', 'GENE-TP24'])
+    expect(negrosTours[0].title).toContain('Dumaguete')
+    expect(negrosTours[1].title).toContain('Sipalay')
     expect(siquijorTours.length).toBe(2)
     for (const qt of [...negrosTours, ...siquijorTours]) {
       expect(qt.quoteOnly).toBe(true)

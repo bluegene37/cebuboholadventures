@@ -4920,6 +4920,8 @@ export const tourPackages: TourPackage[] = [
     },
     "featured": false
   },
+  // Gene - Dec, 24, 2026: keep only Dumaguete and Sipalay tours for Negros (Dumaguete-based van)
+  /*
   // Gene - Dec, 24, 2026: add 4 quote-based Negros and Siquijor packages without hardcoded prices
   {
     "id": "negros-bais-manjuyod-sandbar-dolphin-watching",
@@ -5069,6 +5071,156 @@ export const tourPackages: TourPackage[] = [
         "/images/blog/apo-island.jpg",
         "/images/blog/valencia-pulang-bato.jpg",
         "/images/blog/manjuyod-sandbar.jpg"
+      ]
+    },
+    "featured": false
+  },
+  */
+  {
+    "id": "negros-dumaguete-tour",
+    "slug": "negros-dumaguete-tour",
+    "code": "GENE-TP23",
+    "legacySlugs": [
+      "negros-apo-island-valencia-dumaguete"
+    ],
+    "title": "Dumaguete City, Valencia Falls & Apo Island Private Tour",
+    "category": "negros",
+    "badge": "Popular",
+    "quoteOnly": true,
+    "tagline": "Explore Dumaguete City landmarks, Pulangbato Falls in Valencia, and optional Apo Island sea turtle snorkeling with our private Dumaguete-based van.",
+    "duration": "Full Day (8-10 Hours)",
+    "pickupLocation": "Dumaguete City, Sibulan Airport (DGT), Sibulan Port, or Dauin Resorts",
+    "priceFrom": 0,
+    "pricingTiers": [],
+    "rateNote": "Custom private rate using our Dumaguete-based van. Tell us your dates, pickup point, and group size for today's quote before paying.",
+    "highlights": [
+      "Rizal Boulevard, Silliman University, and Dumaguete City highlights",
+      "Valencia highland drive to Pulangbato Falls and Tierra Alta",
+      "Optional Apo Island sea turtle snorkeling via Malatapay or Dauin",
+      "Dedicated Dumaguete-based air-conditioned van for your group",
+      "Flexible pacing timed around airport arrivals or ferry schedules"
+    ],
+    "inclusions": [
+      "Private air-conditioned Dumaguete-based van and driver",
+      "Fuel, parking, and pickup from Dumaguete City, Sibulan Port, DGT Airport, or Dauin",
+      "Flexible route timing across Dumaguete and Valencia stops",
+      "Optional boat transfer coordination for Apo Island side trips"
+    ],
+    "exclusions": [
+      "Meals, entrance tickets, and optional Apo Island boat/sanctuary fees",
+      "Snorkel gear and underwater camera rental",
+      "Round-trip ferry tickets if connecting from Cebu or Siquijor"
+    ],
+    "itinerary": [
+      {
+        "time": "07:30 AM",
+        "activity": "Hotel, Airport, or Port Pickup",
+        "notes": "Meet your Dumaguete-based van driver in Dumaguete City, Sibulan, or Dauin."
+      },
+      {
+        "time": "08:00 AM",
+        "activity": "Dumaguete City Highlights",
+        "notes": "Stop along Rizal Boulevard, Silliman University, and nearby city landmarks."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Valencia & Pulangbato Falls",
+        "notes": "Drive up the cool Valencia hills to the red-rock waterfall and Forest Camp area."
+      },
+      {
+        "time": "12:00 PM",
+        "activity": "Lunch Break",
+        "notes": "Local dining stop in Valencia or back down toward Dumaguete."
+      },
+      {
+        "time": "01:30 PM",
+        "activity": "Tierra Alta or Optional Apo Island",
+        "notes": "Visit Tierra Alta viewpoint or swap in an earlier Apo Island snorkeling boat trip."
+      },
+      {
+        "time": "04:30 PM",
+        "activity": "Return Drop-off",
+        "notes": "Drop-off at your Dumaguete hotel, resort, airport, or ferry port."
+      }
+    ],
+    "images": {
+      "hero": "/images/blog/valencia-pulang-bato.jpg",
+      "gallery": [
+        "/images/blog/valencia-pulang-bato.jpg",
+        "/images/blog/apo-island.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "negros-sipalay-tour",
+    "slug": "negros-sipalay-tour",
+    "code": "GENE-TP24",
+    "title": "Sipalay Beach, Perth Paradise & Tinagong Dagat Tour",
+    "category": "negros",
+    "badge": "Relaxing",
+    "quoteOnly": true,
+    "tagline": "Private southern Negros road trip from Dumaguete to Sipalay covering Sugar Beach, Perth Paradise viewpoints, and Tinagong Dagat coves.",
+    "duration": "Full Day or 2D1N Private Trip",
+    "pickupLocation": "Dumaguete City, Sibulan Airport (DGT), Sibulan Port, or Dauin Resorts",
+    "priceFrom": 0,
+    "pricingTiers": [],
+    "rateNote": "Custom private rate using our Dumaguete-based van. Tell us your dates, day-trip or overnight plan, and group size for today's quote before paying.",
+    "highlights": [
+      "Scenic coastal drive from Dumaguete to Sipalay in a private van",
+      "Panoramic lagoon and islet views at Perth Paradise",
+      "Golden coastline swimming and relaxation at Sugar Beach",
+      "Turquoise rocky coves at Tinagong Dagat and Punta Ballo",
+      "Flexible day-tour or 2D1N pacing with resort drop-off"
+    ],
+    "inclusions": [
+      "Private air-conditioned Dumaguete-based van and driver",
+      "Fuel and pickup from Dumaguete City, Sibulan Port, DGT Airport, or Dauin",
+      "Flexible itinerary stops across Sipalay viewpoints and beaches",
+      "Support for day-tour return or overnight 2D1N resort drop-off"
+    ],
+    "exclusions": [
+      "Meals, resort day-use fees, and overnight accommodation",
+      "Optional boat rides around Sugar Beach, Tinagong Dagat, or coves",
+      "Personal expenses and ferry/flight tickets"
+    ],
+    "itinerary": [
+      {
+        "time": "05:30 AM",
+        "activity": "Early Pickup in Dumaguete",
+        "notes": "Depart Dumaguete City, Sibulan, or Dauin with your private van."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Perth Paradise Viewpoint",
+        "notes": "Take in the panoramic green islets and turquoise lagoon views in Sipalay."
+      },
+      {
+        "time": "11:30 AM",
+        "activity": "Sugar Beach & Lunch",
+        "notes": "Relax along the wide shoreline and break for beachfront lunch."
+      },
+      {
+        "time": "01:30 PM",
+        "activity": "Tinagong Dagat & Punta Ballo",
+        "notes": "Swim and take photos around the sheltered rocky coves."
+      },
+      {
+        "time": "03:30 PM",
+        "activity": "Resort Drop-off or Return Drive",
+        "notes": "Check in for a 2D1N stay or head back along the southern coast."
+      },
+      {
+        "time": "07:30 PM",
+        "activity": "Dumaguete Drop-off (Day Trip)",
+        "notes": "Return to your hotel or port in Dumaguete City."
+      }
+    ],
+    "images": {
+      "hero": "/images/hero/cebu-hero.jpg",
+      "gallery": [
+        "/images/hero/cebu-hero.jpg",
+        "/images/blog/apo-island.jpg"
       ]
     },
     "featured": false

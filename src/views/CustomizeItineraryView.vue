@@ -518,6 +518,8 @@ const spotGroups = [
       'Panglao Island'
     ]
   },
+  // Gene - Dec, 24, 2026: limit Negros spots to Dumaguete and Sipalay (Dumaguete-based van)
+  /*
   {
     label: 'Negros',
     spots: [
@@ -534,6 +536,23 @@ const spotGroups = [
       'Bais Dolphin Watching',
       'Manjuyod Sand Bar',
       'Tierra Alta'
+    ]
+  },
+  */
+  {
+    label: 'Negros (Dumaguete & Sipalay)',
+    spots: [
+      'Dumaguete City',
+      'Silliman University',
+      'Apo Island',
+      'Pulang Bato Twin Falls',
+      'Casaroro Falls',
+      'Forest Camp',
+      'Tierra Alta',
+      'Twin Lake Balinsasayaw',
+      'Sipalay Sugar Beach',
+      'Sipalay Perth Paradise',
+      'Tinagong Dagat (Sipalay)'
     ]
   },
   {

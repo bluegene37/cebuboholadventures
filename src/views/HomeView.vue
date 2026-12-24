@@ -642,12 +642,23 @@ const fourIslands = [
     image: '/images/tours/chocolate-hills.jpg',
     link: '/tours?category=bohol'
   },
+  // Gene - Dec, 24, 2026: focus Negros island card on Dumaguete and Sipalay
+  /*
   {
     id: 'negros',
     name: 'Negros',
     badge: 'Custom Quote',
     tagline: 'Manjuyod Sand Bar, Apo Island & Valencia',
     image: '/images/blog/manjuyod-sandbar.jpg',
+    link: '/tours?category=negros'
+  },
+  */
+  {
+    id: 'negros',
+    name: 'Negros',
+    badge: 'Custom Quote',
+    tagline: 'Dumaguete, Valencia & Sipalay',
+    image: '/images/blog/valencia-pulang-bato.jpg',
     link: '/tours?category=negros'
   },
   {

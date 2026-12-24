@@ -167,12 +167,24 @@ export const destinations: Destination[] = [
     tourLink: '/tours?category=island-hopping'
   },
   // Gene - Dec, 24, 2026: link Negros and Siquijor cards to their new filtered tour categories
+  // Gene - Dec, 24, 2026: limit Negros destination card to Dumaguete and Sipalay (Dumaguete-based van)
+  /*
   {
     id: 'negros-siquijor',
     name: 'Negros & Dumaguete',
     tag: 'Neighboring Island',
     description: 'Custom trips to Manjuyod White Sand Bar, Apo Island sea turtles, Dumaguete City, and Valencia waterfalls.',
     image: '/images/destinations/negros.jpg',
+    tourCount: 2,
+    tourLink: '/tours?category=negros'
+  },
+  */
+  {
+    id: 'negros-siquijor',
+    name: 'Dumaguete & Sipalay',
+    tag: 'Southern Negros',
+    description: 'Private Dumaguete-based van tours covering Dumaguete City, Valencia waterfalls, Apo Island, and Sipalay beaches & Perth Paradise.',
+    image: '/images/blog/valencia-pulang-bato.jpg',
     tourCount: 2,
     tourLink: '/tours?category=negros'
   },
@@ -216,12 +228,27 @@ export const regionalGuides: RegionalGuide[] = [
     ]
   },
   // Gene - Dec, 24, 2026: add Negros and Siquijor regional travel guides
+  // Gene - Dec, 24, 2026: focus Negros regional guide on Dumaguete and Sipalay routes
+  /*
   {
     id: 'negros-guide',
     title: 'About Negros',
     summary:
       'Negros sits west of Cebu across Tañon Strait. On the Oriental side, travelers base in Dumaguete City for Bais Bay dolphin watching, Manjuyod White Sand Bar, sea turtle snorkeling at Apo Island, and Pulangbato Falls in Valencia. Across the island, Negros Occidental offers heritage mansions and sugar-estate towns.',
     image: '/images/blog/manjuyod-sandbar.jpg',
+    links: [
+      { label: 'Dumaguete & Negros Guide', url: 'https://wikitravel.org/en/Dumaguete' },
+      { label: 'Negros Oriental Hotels', url: 'https://www.booking.com/region/ph/negros-oriental.en.html' },
+      { label: 'Dumaguete Flights (DGT)', url: 'https://www.cheapoair.com/flights/booknow/destinations/city?city-code=dgt' }
+    ]
+  },
+  */
+  {
+    id: 'negros-guide',
+    title: 'About Negros (Dumaguete & Sipalay)',
+    summary:
+      'Our private van in Negros is based in Dumaguete, so our Negros routes focus on Dumaguete and Sipalay. From Dumaguete City, explore Rizal Boulevard, Valencia waterfalls like Pulangbato Falls, and optional Apo Island sea turtle snorkeling, or head along the southern coast to Sipalay for Sugar Beach, Perth Paradise viewpoints, and Tinagong Dagat coves.',
+    image: '/images/blog/valencia-pulang-bato.jpg',
     links: [
       { label: 'Dumaguete & Negros Guide', url: 'https://wikitravel.org/en/Dumaguete' },
       { label: 'Negros Oriental Hotels', url: 'https://www.booking.com/region/ph/negros-oriental.en.html' },

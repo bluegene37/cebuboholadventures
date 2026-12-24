@@ -361,7 +361,9 @@ const destinationsList = [
   { name: 'Badian & Kawasan', tag: 'Canyoneering & Waterfalls', link: '/tours?search=Kawasan' },
   { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
   { name: 'Bohol & Panglao', tag: 'Chocolate Hills & Tarsiers', link: '/tours?category=bohol' },
-  { name: 'Negros & Dumaguete', tag: 'Manjuyod Sand Bar & Apo Island', link: '/tours?category=negros' },
+  // Gene - Dec, 24, 2026: scope Negros footer link to Dumaguete and Sipalay
+  // { name: 'Negros & Dumaguete', tag: 'Manjuyod Sand Bar & Apo Island', link: '/tours?category=negros' },
+  { name: 'Dumaguete & Sipalay', tag: 'Private Van Tours from Dumaguete', link: '/tours?category=negros' },
   { name: 'Siquijor Island', tag: 'Paliton Beach & Cambugahay Falls', link: '/tours?category=siquijor' }
 ]
 </script>
