@@ -14,3 +14,7 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+// Gene - Dec, 24, 2026: build-time app version and release timestamp injected by Vite
+declare const __APP_VERSION__: string
+declare const __APP_RELEASED_AT__: string

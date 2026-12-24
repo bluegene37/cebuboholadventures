@@ -312,6 +312,30 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
           <RouterLink to="/contact" class="hover:text-slate-300 transition-colors">Contact</RouterLink>
         </div>
       </div>
+
+      <!-- Gene - Dec, 24, 2026: creator credit, version number, and build release day/time -->
+      <div class="mt-5 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-ocean-200/75">
+        <p>
+          Created by Gene ·
+          <a
+            href="https://genexis.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ocean-300 hover:text-white font-semibold underline decoration-ocean-400/50 underline-offset-4 transition-colors"
+          >
+            genexis.dev
+          </a>
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 tabular-nums">
+          <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-ocean-100 font-semibold">
+            v{{ appVersion }}
+          </span>
+          <span v-if="appReleasedAt" class="text-ocean-200/75">
+            Released {{ appReleasedAt }}
+          </span>
+        </div>
+      </div>
     </div>
   </footer>
 </template>
@@ -334,6 +358,10 @@ import {
 } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 import { totalFleetUnits } from '../../data/fleet'
+
+// Gene - Dec, 24, 2026: read build-time version and release day/time injected by Vite
+const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'
+const appReleasedAt = typeof __APP_RELEASED_AT__ !== 'undefined' ? __APP_RELEASED_AT__ : ''
 
 // Gene - Dec, 24, 2026: hide WhatsApp footer link for now
 // const whatsappUrl = siteConfig.buildWhatsAppUrl(

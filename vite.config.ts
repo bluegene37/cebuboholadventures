@@ -1,6 +1,23 @@
+import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+
+// Gene - Dec, 24, 2026: read package version and stamp build day/time in PHT for the footer
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
+  version?: string
+}
+const appVersion = pkg.version || '1.0.0'
+const appReleasedAt = `${new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Manila',
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true
+}).format(new Date())} PHT`
 
 // Gene - Dec, 24, 2026: split vendor and large data modules into cacheable chunks
 /*
@@ -15,6 +32,10 @@ export default defineConfig({
 */
 export default defineConfig({
   plugins: [vue()],
+  define: {
+    __APP_VERSION__: JSON.stringify(appVersion),
+    __APP_RELEASED_AT__: JSON.stringify(appReleasedAt)
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

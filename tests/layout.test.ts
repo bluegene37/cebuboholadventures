@@ -1,5 +1,6 @@
 // Gene - Oct 1, 2026: Unit tests for Layout components (Navbar, Footer, FloatingContact).
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
 import Navbar from '../src/components/layout/Navbar.vue'
 import Footer from '../src/components/layout/Footer.vue'
 import FloatingContact from '../src/components/layout/FloatingContact.vue'
@@ -65,5 +66,20 @@ describe('Layout Components', () => {
     })
     expect(overrideMailto).toContain('mailto:agent1@example.com?cc=agent2%40example.com&')
     expect(overrideMailto).not.toContain(encodeURIComponent("Gene's website recommendation"))
+  })
+
+  // Gene - Dec, 24, 2026: check footer creator credit link and Vite build version/release defines
+  it('Footer includes genexis.dev credit, app version, and release timestamp', () => {
+    const footerSource = readFileSync('src/components/layout/Footer.vue', 'utf-8')
+    expect(footerSource).toContain('https://genexis.dev/')
+    expect(footerSource).toContain('genexis.dev')
+    expect(footerSource).toContain('appVersion')
+    expect(footerSource).toContain('appReleasedAt')
+
+    const pkg = JSON.parse(readFileSync('package.json', 'utf-8')) as { version: string }
+    expect(__APP_VERSION__).toBe(pkg.version)
+    expect(__APP_RELEASED_AT__).toMatch(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),/)
+    expect(__APP_RELEASED_AT__).toMatch(/\b20\d{2}\b/)
+    expect(__APP_RELEASED_AT__).toMatch(/\b(AM|PM) PHT$/)
   })
 })
