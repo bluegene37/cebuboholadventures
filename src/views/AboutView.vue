@@ -114,6 +114,85 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
       </div>
     </section>
 
+    <!-- Gene - Dec, 25, 2026: highlight official regional partners for Cebu/Bohol/Siquijor and Negros routes -->
+    <section id="partners" class="space-y-8 scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto space-y-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ocean-700 bg-ocean-50 px-3 py-1 rounded-full border border-ocean-200/70">
+          <Handshake class="w-3.5 h-3.5 text-ocean-600" />
+          <span>Official Regional Partners</span>
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ocean-950">
+          Our Local Tour Partners Across the Visayas
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Genexis Travel coordinates every trip directly with vetted ground tour operators in each region so your vans, boats, and island pickups run smoothly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <article
+          v-for="partner in siteConfig.partners"
+          :key="partner.id"
+          class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col"
+        >
+          <div
+            class="h-1.5 bg-gradient-to-r"
+            :class="partner.id === 'cebu-bohol-adventure' ? 'from-ocean-500 to-teal-500' : 'from-jungle-500 to-emerald-500'"
+          ></div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border"
+                  :class="partner.id === 'cebu-bohol-adventure'
+                    ? 'bg-ocean-50 text-ocean-700 border-ocean-200/70'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200/70'"
+                >
+                  {{ partner.regionLabel }}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">
+                  <MapPin class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>{{ partner.baseHub }}</span>
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900">{{ partner.name }}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">{{ partner.summary }}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span
+                  v-for="island in partner.islands"
+                  :key="island"
+                  class="px-3 py-1 rounded-full text-xs font-semibold border"
+                  :class="partner.id === 'cebu-bohol-adventure'
+                    ? 'bg-ocean-50/70 text-ocean-800 border-ocean-100'
+                    : 'bg-emerald-50/70 text-emerald-800 border-emerald-100'"
+                >
+                  {{ island }}
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <a
+                :href="partner.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-ocean-700 text-white text-xs sm:text-sm font-bold transition-colors"
+              >
+                <Globe class="w-4 h-4 shrink-0" />
+                <span>Visit {{ partner.displayDomain }}</span>
+                <ExternalLink class="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- MEET OUR TEAM -->
     <section class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
@@ -454,6 +533,8 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
 // Gene - Dec, 24, 2026: wire AboutView to teamMembers, fleet data, siteConfig permits modal, and booking modal
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
+// Gene - Dec, 25, 2026: add icons for the regional partners section
+/*
 import {
   ShieldCheck,
   ArrowRight,
@@ -465,6 +546,17 @@ import {
   // Instagram,
   // Twitter,
   // Youtube
+} from 'lucide-vue-next'
+*/
+import {
+  ShieldCheck,
+  ArrowRight,
+  Car,
+  X,
+  Globe,
+  Handshake,
+  MapPin,
+  ExternalLink
 } from 'lucide-vue-next'
 import { siteConfig, type PermitDocument } from '../data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../data/fleet'

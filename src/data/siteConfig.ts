@@ -85,6 +85,18 @@ export interface PermitDocument {
   image: string
 }
 
+// Gene - Dec, 25, 2026: typed regional partner entry for About, Home, and Footer
+export interface TourPartner {
+  id: string
+  name: string
+  url: string
+  displayDomain: string
+  regionLabel: string
+  islands: string[]
+  baseHub: string
+  summary: string
+}
+
 export interface InquiryEmailConfig {
   to: string
   cc: string
@@ -296,6 +308,31 @@ export const siteConfig = {
       image: '/images/licenses/SANITARY.jpg'
     }
   ] as PermitDocument[],
+  // Gene - Dec, 25, 2026: official regional ground partners without exposing partner phones or emails
+  partners: [
+    {
+      id: 'cebu-bohol-adventure',
+      name: 'Cebu Bohol Adventure',
+      url: 'https://cebuboholadventure.com/',
+      displayDomain: 'cebuboholadventure.com',
+      regionLabel: 'Cebu, Bohol & Siquijor',
+      islands: ['Cebu', 'Bohol', 'Siquijor'],
+      baseHub: 'Lapu-Lapu City, Cebu',
+      summary:
+        'Official ground tour partner for private vans, island hopping, ferry transfers, and multi-day itineraries across Cebu, Bohol, and Siquijor.'
+    },
+    {
+      id: 'travel-star-tours',
+      name: 'Travel Star Tours',
+      url: 'https://travelstartours.com/',
+      displayDomain: 'travelstartours.com',
+      regionLabel: 'Dumaguete, Apo Island & Sipalay',
+      islands: ['Dumaguete', 'Apo Island', 'Sipalay'],
+      baseHub: 'Dumaguete City, Negros Oriental',
+      summary:
+        'Official Negros ground tour partner for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
+    }
+  ] as TourPartner[],
   mission:
     'Aims to let all races around the globe experience the beauty and wonders of the Philippines, both sceneries and people.',
   vision:

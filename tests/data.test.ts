@@ -395,4 +395,21 @@ describe('Data Integrity Tests', () => {
       }
     }
   })
+
+  // Gene - Dec, 25, 2026: check regional partner URLs and island coverage in siteConfig
+  it('lists both official regional tour partners in siteConfig', () => {
+    expect(siteConfig.partners.length).toBe(2)
+
+    const cba = siteConfig.partners.find(p => p.id === 'cebu-bohol-adventure')
+    expect(cba).toMatchObject({
+      url: 'https://cebuboholadventure.com/',
+      islands: ['Cebu', 'Bohol', 'Siquijor']
+    })
+
+    const travelStar = siteConfig.partners.find(p => p.id === 'travel-star-tours')
+    expect(travelStar).toMatchObject({
+      url: 'https://travelstartours.com/',
+      islands: ['Dumaguete', 'Apo Island', 'Sipalay']
+    })
+  })
 })

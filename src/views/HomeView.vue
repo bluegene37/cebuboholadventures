@@ -403,6 +403,53 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           </RouterLink>
         </div>
       </div>
+
+      <!-- Gene - Dec, 25, 2026: compact partner trust strip linked to About #partners -->
+      <div class="mt-8 bg-gradient-to-r from-ocean-50/90 via-white to-jungle-50/90 rounded-3xl border border-ocean-200/70 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-ocean-100">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0">
+              <Handshake class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-ocean-950">Official Local Tour Partners</h3>
+              <p class="text-xs text-slate-600">
+                Vetted ground operators handling Cebu, Bohol, Siquijor, Dumaguete, Apo Island, and Sipalay.
+              </p>
+            </div>
+          </div>
+
+          <RouterLink
+            to="/about#partners"
+            class="inline-flex items-center gap-1 text-xs font-bold text-ocean-700 hover:text-ocean-900 hover:underline shrink-0 pl-[52px] sm:pl-0"
+          >
+            <span>Partner Details</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </RouterLink>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+          <a
+            v-for="partner in siteConfig.partners"
+            :key="partner.id"
+            :href="partner.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-4 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-ocean-300 p-4 transition-all"
+          >
+            <div class="min-w-0 space-y-0.5">
+              <p class="text-sm font-extrabold text-slate-900 group-hover:text-ocean-700 transition-colors truncate">
+                {{ partner.name }}
+              </p>
+              <p class="text-xs font-semibold text-ocean-700 truncate">{{ partner.regionLabel }}</p>
+              <p class="text-[11px] text-slate-500 truncate">{{ partner.displayDomain }}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-ocean-50 text-slate-500 group-hover:text-ocean-700 flex items-center justify-center shrink-0 transition-colors">
+              <ExternalLink class="w-4 h-4" />
+            </div>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- AUTHENTIC REVIEWS SECTION -->
@@ -696,11 +743,21 @@ import {
   Phone,
   ChevronRight,
   // Gene - Dec, 24, 2026: icons for interactive map button and Trip Vibe quick-picks
+  // Gene - Dec, 25, 2026: add Handshake and ExternalLink for the partner strip
+  /*
   Map as MapIcon,
   Droplets,
   Palmtree,
   Camera,
   SunMedium
+  */
+  Map as MapIcon,
+  Droplets,
+  Palmtree,
+  Camera,
+  SunMedium,
+  Handshake,
+  ExternalLink
 } from 'lucide-vue-next'
 import TourCard from '../components/tours/TourCard.vue'
 import HeroSlider from '../components/home/HeroSlider.vue'

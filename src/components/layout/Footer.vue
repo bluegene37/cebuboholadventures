@@ -71,6 +71,27 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
               </div>
             </div>
 
+            <!-- Gene - Dec, 25, 2026: sitewide links to regional ground partners -->
+            <div class="p-3 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm space-y-2">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-ocean-200/80">
+                Official Local Partners
+              </span>
+              <div class="space-y-2">
+                <div v-for="partner in siteConfig.partners" :key="partner.id" class="text-xs">
+                  <span class="block text-[11px] text-slate-400">{{ partner.regionLabel }}</span>
+                  <a
+                    :href="partner.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-semibold text-white hover:text-ocean-300 transition-colors"
+                  >
+                    <span>{{ partner.name }}</span>
+                    <ExternalLink class="w-3 h-3 shrink-0" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <!-- Gene - Dec, 24, 2026: remove partner social links from footer -->
             <!--
             <div class="flex items-center gap-2 pt-1">
@@ -342,6 +363,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire footer links and contacts through siteConfig and fleet totals
 import { RouterLink } from 'vue-router'
+// Gene - Dec, 25, 2026: add ExternalLink icon for regional partner links
+/*
 import {
   ShieldCheck,
   Phone,
@@ -354,6 +377,15 @@ import {
   // Instagram,
   // Twitter,
   // Youtube
+} from 'lucide-vue-next'
+*/
+import {
+  ShieldCheck,
+  Phone,
+  Mail,
+  Clock,
+  MapPin,
+  ExternalLink
 } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 import { totalFleetUnits } from '../../data/fleet'
