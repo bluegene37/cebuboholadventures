@@ -10,6 +10,7 @@ import VideoCard from '../src/components/common/VideoCard.vue'
 import { tourPackages } from '../src/data/tours'
 import { useBookingModal } from '../src/composables/useBookingModal'
 import { useTours } from '../src/composables/useTours'
+import { siteConfig } from '../src/data/siteConfig'
 
 describe('Tour Presentation & Booking Components', () => {
   describe('Component Exports & Definitions', () => {
@@ -120,12 +121,12 @@ describe('Tour Presentation & Booking Components', () => {
         email: 'carlos@example.com',
         guests: 4,
         date: '2026-11-15',
-        phone: '+639175207191',
+        phone: '+639170001111',
         notes: 'Pickup at Shangri-La Mactan'
       })
 
-      // Gene - Dec, 24, 2026: assert live WhatsApp number and Pastor Gene referral
-      expect(link).toContain('https://wa.me/639171621642')
+      // Gene - Dec, 24, 2026: assert configured WhatsApp number and Pastor Gene referral
+      expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
       expect(link).toContain(encodeURIComponent(sampleTour.title))
       expect(link).toContain('Carlos%20Mendoza')
       expect(link).toContain('Guests%3A%204')
