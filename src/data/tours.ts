@@ -1585,13 +1585,17 @@ export const tourPackages: TourPackage[] = [
       "Temple of Leah, Sirao Flower Garden, Tops of Cebu, and Taoist Temple",
       "Heritage stops: Cebu Heritage Monument, Magellan's Cross, and Basilica del Sto. Nino",
       "CCLEX bridge scenic drive, 10K Roses, and Pasalubong Center",
-      "UNLI LECHON lunch, daily bottled water, and travel kit included"
+      // Gene - Dec, 25, 2026: hide unconfirmed travel kit perk
+      // "UNLI LECHON lunch, daily bottled water, and travel kit included"
+      "UNLI LECHON lunch and daily bottled water included"
     ],
     "inclusions": [
       "Private air-conditioned transportation with hotel, airport, or seaport pickup",
       "Guiding fee and listed venue entrance fees",
       "Lunch (UNLI LECHON)",
-      "Daily bottled water and travel kit"
+      // Gene - Dec, 25, 2026: hide unconfirmed travel kit perk
+      // "Daily bottled water and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
       "Optional stops (La Vie Parisienne, Ancestral House, Buwakan ni Alejandra)",
@@ -1835,7 +1839,9 @@ export const tourPackages: TourPackage[] = [
         ]
       }
     ],
-    "rateNote": "Oct 2026 Oslob + Sumilon option includes GoPro and Nins Larangan lunch (monthly add-on +PHP 180/pax); whale shark fee paid on site.",
+    // Gene - Dec, 25, 2026: hide unconfirmed GoPro promo note
+    // "rateNote": "Oct 2026 Oslob + Sumilon option includes GoPro and Nins Larangan lunch (monthly add-on +PHP 180/pax); whale shark fee paid on site.",
+    "rateNote": "Oct 2026 Oslob + Sumilon option includes Nins Larangan lunch (monthly add-on +PHP 180/pax); whale shark fee paid on site.",
     "kidsPricing": [
       "Child below 2 years old: Free",
       "Child 3 to 5 years old: Less PHP 1,000 (classic Sumilon option)",
@@ -1863,19 +1869,23 @@ export const tourPackages: TourPackage[] = [
       "Close-up whale shark watching and snorkeling in Tan-awan, Oslob",
       "Optional Sumilon Island shifting white sandbar and marine sanctuary",
       "Misty curtain waterfalls and shallow basin at Tumalog Falls",
-      "Optional GoPro and Nins Larangan lunch on the Oct 2026 Sumilon option"
+      // Gene - Dec, 25, 2026: hide GoPro and travel kit promo lines and keep camera rental in exclusions
+      // "Optional GoPro and Nins Larangan lunch on the Oct 2026 Sumilon option"
+      "Nins Larangan lunch included on the Oct 2026 Sumilon option"
     ],
     "inclusions": [
       "Private air-conditioned transport with hotel or airport pickup",
       "Driver-guide, parking, and listed entrance fees",
       "Whale shark boat ride, snorkel, and life jacket (on whale shark option)",
       "Motorbike transfer and entrance fee at Tumalog Falls",
-      "Daily bottled water and travel kit (Oct 2026 option)"
+      // "Daily bottled water and travel kit (Oct 2026 option)"
+      "Daily bottled water (Oct 2026 option)"
     ],
     "exclusions": [
       "Airfare and personal snacks",
       "Whale shark local/foreign fee when selecting the Oct 2026 Sumilon-only option",
-      "Underwater camera rental when not on the GoPro-included option"
+      // "Underwater camera rental when not on the GoPro-included option"
+      "Underwater camera / GoPro rental"
     ],
     "itinerary": [
       {
@@ -2022,7 +2032,9 @@ export const tourPackages: TourPackage[] = [
     "highlights": [
       "Guided Badian canyoneering route with river swims and optional jumps",
       "Three-tiered turquoise cascades at Kawasan Falls",
-      "Recovery meal, bottled water, and energy bar included",
+      // Gene - Dec, 25, 2026: hide unconfirmed energy bar and dry bag perks
+      // "Recovery meal, bottled water, and energy bar included",
+      "Recovery meal and bottled water included",
       "Carcar famous lechon and pasalubong stop for Cebu City / Mactan guests"
     ],
     "inclusions": [
@@ -2030,8 +2042,10 @@ export const tourPackages: TourPackage[] = [
       "Hotel pickup and drop-off within Cebu City, Mactan, and Moalboal",
       "Entrance, parking, and permit fees",
       "Professional local canyoneering guide",
-      "Vest, aqua shoes, dry bag, and safety gear",
-      "Recovery meal after canyoneering, bottled water, and energy bar"
+      // "Vest, aqua shoes, dry bag, and safety gear",
+      "Life vest, aqua shoes, and safety gear",
+      // "Recovery meal after canyoneering, bottled water, and energy bar"
+      "Recovery meal after canyoneering and bottled water"
     ],
     "exclusions": [
       "Optional meals and drinks beyond recovery meal",
@@ -2098,7 +2112,9 @@ export const tourPackages: TourPackage[] = [
     "title": "Moalboal Sardine Run, Sea Turtles & Pescador Island",
     "category": "island-hopping",
     "badge": "Popular",
-    "tagline": "Snorkel with millions of sardines and wild sea turtles in Moalboal, with options for Pescador Island, Mantayupan Falls, and GoPro use.",
+    // Gene - Dec, 25, 2026: hide unconfirmed GoPro promo mention
+    // "tagline": "Snorkel with millions of sardines and wild sea turtles in Moalboal, with options for Pescador Island, Mantayupan Falls, and GoPro use.",
+    "tagline": "Snorkel with millions of sardines and wild sea turtles in Moalboal, with options for Pescador Island and Mantayupan Falls.",
     "duration": "12 Hours",
     "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
     // Gene - Dec, 24, 2026: default to latest Oct 2026 Moalboal + GoPro + Lechon Lunch rates
@@ -2157,7 +2173,9 @@ export const tourPackages: TourPackage[] = [
     "pricingVariants": [
       {
         "id": "moalboal-oct-2026",
-        "label": "1 Day Moalboal + GoPro + Lechon Lunch (Oct 2026)",
+        // Gene - Dec, 25, 2026: remove GoPro from variant label
+        // "label": "1 Day Moalboal + GoPro + Lechon Lunch (Oct 2026)",
+        "label": "1 Day Moalboal + Lechon Lunch (Oct 2026)",
         "tiers": [
           {
             "pax": "1 person",
@@ -2318,7 +2336,9 @@ export const tourPackages: TourPackage[] = [
         ]
       }
     ],
-    "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes GoPro use and lechon lunch.",
+    // Gene - Dec, 25, 2026: hide GoPro and travel kit promo lines, list camera rental under exclusions
+    // "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes GoPro use and lechon lunch.",
+    "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes lechon lunch.",
     "addOnFees": [
       "Optional (guest expense): Canyoneering (PHP 2,000/pax with food), Zipline (PHP 700/pax)"
     ],
@@ -2326,16 +2346,19 @@ export const tourPackages: TourPackage[] = [
       "World-famous Moalboal sardine run and coastal sea turtle sanctuary",
       "Optional Pescador Island reef boat hopping",
       "Mantayupan Falls or Kawasan Falls viewpoint depending on option",
-      "Included lunch, bottled water, and GoPro use on Oct 2026 option"
+      // "Included lunch, bottled water, and GoPro use on Oct 2026 option"
+      "Included lechon lunch and bottled water on Oct 2026 option"
     ],
     "inclusions": [
       "Private air-conditioned van for the full day",
       "Guiding fee and entrance fees",
       "Lunch (lechon on Oct 2026 option)",
-      "Daily bottled water and travel kit (Oct 2026 option)"
+      // "Daily bottled water and travel kit (Oct 2026 option)"
+      "Daily bottled water (Oct 2026 option)"
     ],
     "exclusions": [
       "Breakfast and optional canyoneering / zipline add-ons",
+      "Underwater camera / GoPro rental",
       "Airfare and personal expenses"
     ],
     "itinerary": [
@@ -3204,7 +3227,9 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 5077
       }
     ],
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Includes 1 hotel night, GoPro, towel, and city lechon lunch.",
+    // Gene - Dec, 25, 2026: hide GoPro, towel, and travel kit promo lines
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Includes 1 hotel night, GoPro, towel, and city lechon lunch.",
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Includes 1 hotel night and city lechon lunch.",
     "addOnFees": [
       "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 380/pax)"
     ],
@@ -3212,16 +3237,19 @@ export const tourPackages: TourPackage[] = [
       "Cebu City landmarks: Temple of Leah, Sirao, and heritage stops",
       "1 night hotel accommodation included",
       "Moalboal coast and Kawasan Falls area",
-      "Use of GoPro, complimentary towel, bottled water, and travel kit"
+      // "Use of GoPro, complimentary towel, bottled water, and travel kit"
+      "Daily bottled water and private van pickup throughout"
     ],
     "inclusions": [
       "Private transportation, guiding fee, and entrance fees",
       "Hotel accommodation (1 night)",
       "Lunch (lechon during city tour)",
-      "Use of GoPro, complimentary towel, daily bottled water, and travel kit"
+      // "Use of GoPro, complimentary towel, daily bottled water, and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
-      "Breakfast in Cebu, optional activities, and airfare"
+      // "Breakfast in Cebu, optional activities, and airfare"
+      "Breakfast in Cebu, underwater camera / GoPro rental, optional activities, and airfare"
     ],
     "itinerary": [
       {
@@ -3258,7 +3286,9 @@ export const tourPackages: TourPackage[] = [
     ],
     "title": "2D1N Cebu City & Oslob Private Tour",
     "category": "combo",
-    "tagline": "Cebu City tour plus Oslob and Sumilon Island, with 1 hotel night, lunches both days, GoPro, and towel included.",
+    // Gene - Dec, 25, 2026: hide GoPro and towel promo mention
+    // "tagline": "Cebu City tour plus Oslob and Sumilon Island, with 1 hotel night, lunches both days, GoPro, and towel included.",
+    "tagline": "Cebu City tour plus Oslob and Sumilon Island, with 1 hotel night and lunches on both days included.",
     "duration": "2 Days / 1 Night",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
     "priceFrom": 4888,
@@ -3319,17 +3349,23 @@ export const tourPackages: TourPackage[] = [
     "highlights": [
       "Cebu City landmarks and lechon lunch",
       "Oslob coastline, Sumilon area, and optional whale sharks",
-      "1 hotel night and free lunch on Days 1 and 2",
-      "GoPro use, complimentary towel, bottled water, and travel kit"
+      // Gene - Dec, 25, 2026: hide GoPro, towel, and travel kit perks and trim promo wording
+      // "1 hotel night and free lunch on Days 1 and 2",
+      "1 hotel night and lunch on Days 1 and 2",
+      // "GoPro use, complimentary towel, bottled water, and travel kit"
+      "Daily bottled water and private van pickup throughout"
     ],
     "inclusions": [
       "Private transportation, guiding fee, and entrance fees",
       "Hotel accommodation (1 night)",
-      "Free lunch Day 1 & Day 2",
-      "Use of GoPro, complimentary towel, daily bottled water, and travel kit"
+      // "Free lunch Day 1 & Day 2",
+      "Lunch (Day 1 & Day 2)",
+      // "Use of GoPro, complimentary towel, daily bottled water, and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
-      "Breakfast in Cebu, optional whale shark fee, optional stops, and airfare"
+      // "Breakfast in Cebu, optional whale shark fee, optional stops, and airfare"
+      "Breakfast in Cebu, optional whale shark fee, underwater camera / GoPro rental, optional stops, and airfare"
     ],
     "itinerary": [
       {
@@ -3366,7 +3402,9 @@ export const tourPackages: TourPackage[] = [
     ],
     "title": "2D1N Cebu City & Bohol Countryside Tour",
     "category": "combo",
-    "tagline": "Combine Cebu City landmarks with the Bohol countryside and Chocolate Hills, including 1 hotel night, ferry fare, and souvenir T-shirt.",
+    // Gene - Dec, 25, 2026: hide souvenir T-shirt promo mention
+    // "tagline": "Combine Cebu City landmarks with the Bohol countryside and Chocolate Hills, including 1 hotel night, ferry fare, and souvenir T-shirt.",
+    "tagline": "Combine Cebu City landmarks with the Bohol countryside and Chocolate Hills, including 1 hotel night and round-trip ferry fare.",
     "duration": "2 Days / 1 Night",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
     "priceFrom": 6099,
@@ -3428,12 +3466,15 @@ export const tourPackages: TourPackage[] = [
       "Cebu City landmarks and mountain stops",
       "1 hotel night plus round-trip Cebu-Bohol ferry fare",
       "Chocolate Hills and Bohol countryside route",
-      "Souvenir T-shirt, daily bottled water, and travel kit"
+      // Gene - Dec, 25, 2026: hide souvenir T-shirt and travel kit perks
+      // "Souvenir T-shirt, daily bottled water, and travel kit"
+      "Daily bottled water and private transfers on both islands"
     ],
     "inclusions": [
       "Private transportation, guiding fee, and entrance fees",
       "Hotel accommodation (1 night) and round-trip ferry fare",
-      "Souvenir T-shirt, daily bottled water, and travel kit"
+      // "Souvenir T-shirt, daily bottled water, and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
       "Meals, breakfast in Cebu, optional activities, and airfare"
@@ -3534,7 +3575,9 @@ export const tourPackages: TourPackage[] = [
     "pricingVariants": [
       {
         "id": "moalboal-oslob-oct-2026",
-        "label": "2D1N Moalboal - Oslob (1 Hotel Night & GoPro, Oct 2026)",
+        // Gene - Dec, 25, 2026: remove GoPro from variant label
+        // "label": "2D1N Moalboal - Oslob (1 Hotel Night & GoPro, Oct 2026)",
+        "label": "2D1N Moalboal - Oslob (1 Hotel Night, Oct 2026)",
         "tiers": [
           {
             "pax": "1 person",
@@ -3649,15 +3692,19 @@ export const tourPackages: TourPackage[] = [
       "Moalboal sardine run, sea turtles, and Badian coast",
       "Oslob Sumilon area, optional whale sharks, Tumalog Falls, and Simala",
       "Choice of hotel-included Oct 2026 tier or 2-day lunch-included tier",
-      "GoPro, towel, and souvenir T-shirt on Oct 2026 option"
+      // Gene - Dec, 25, 2026: hide GoPro, towel, souvenir T-shirt, and travel kit perks
+      // "GoPro, towel, and souvenir T-shirt on Oct 2026 option"
+      "Daily bottled water and private van for both days"
     ],
     "inclusions": [
       "Private air-conditioned van for 2 days",
       "Guiding fee and listed entrance fees",
-      "1 hotel night, GoPro, towel, souvenir T-shirt, water, and travel kit (Oct 2026 option)"
+      // "1 hotel night, GoPro, towel, souvenir T-shirt, water, and travel kit (Oct 2026 option)"
+      "1 hotel night and daily bottled water (Oct 2026 option)"
     ],
     "exclusions": [
       "Airfare, optional canyoneering, and Oslob foreign whale shark fee (+PHP 500)",
+      "Underwater camera / GoPro rental",
       "Overnight room on the lunch-included 2-Day South Cebu option"
     ],
     "itinerary": [
@@ -3695,7 +3742,9 @@ export const tourPackages: TourPackage[] = [
     ],
     "title": "2D1N Moalboal & Bohol Countryside Tour",
     "category": "combo",
-    "tagline": "Pair South Cebu's Moalboal and Kawasan area with a ferry crossing to Bohol countryside, including 1 hotel night and souvenir T-shirt.",
+    // Gene - Dec, 25, 2026: hide souvenir T-shirt promo mention
+    // "tagline": "Pair South Cebu's Moalboal and Kawasan area with a ferry crossing to Bohol countryside, including 1 hotel night and souvenir T-shirt.",
+    "tagline": "Pair South Cebu's Moalboal and Kawasan area with a ferry crossing to Bohol countryside, including 1 hotel night and ferry fare.",
     "duration": "2 Days / 1 Night",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
     "priceFrom": 6641,
@@ -3756,15 +3805,19 @@ export const tourPackages: TourPackage[] = [
     "highlights": [
       "Moalboal coast and Kawasan area",
       "Bohol countryside with round-trip ferry included",
-      "1 hotel night, GoPro use, complimentary towel, and souvenir T-shirt"
+      // Gene - Dec, 25, 2026: hide GoPro, towel, souvenir T-shirt, and travel kit perks
+      // "1 hotel night, GoPro use, complimentary towel, and souvenir T-shirt"
+      "1 hotel night and daily bottled water included"
     ],
     "inclusions": [
       "Private transportation, guiding fee, and entrance fees",
       "Hotel accommodation (1 night) and round-trip ferry fare",
-      "GoPro use, towel, souvenir T-shirt, daily bottled water, and travel kit"
+      // "GoPro use, towel, souvenir T-shirt, daily bottled water, and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
-      "Food, breakfast in Cebu, optional activities, and airfare"
+      // "Food, breakfast in Cebu, optional activities, and airfare"
+      "Food, breakfast in Cebu, underwater camera / GoPro rental, optional activities, and airfare"
     ],
     "itinerary": [
       {
@@ -3801,7 +3854,9 @@ export const tourPackages: TourPackage[] = [
     ],
     "title": "2D1N Oslob & Bohol Countryside Tour",
     "category": "combo",
-    "tagline": "Oslob and Sumilon Island paired with Bohol countryside, including free lunch both days, 1 hotel night, and round-trip ferry.",
+    // Gene - Dec, 25, 2026: replace "free lunch" promo wording
+    // "tagline": "Oslob and Sumilon Island paired with Bohol countryside, including free lunch both days, 1 hotel night, and round-trip ferry.",
+    "tagline": "Oslob and Sumilon Island paired with Bohol countryside, including lunch on both days, 1 hotel night, and round-trip ferry.",
     "duration": "2 Days / 1 Night",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
     "priceFrom": 6988,
@@ -3855,24 +3910,31 @@ export const tourPackages: TourPackage[] = [
         "pricePerPax": 6988
       }
     ],
-    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Free lunch Day 1 & Day 2 included.",
+    // Gene - Dec, 25, 2026: hide GoPro, towel, souvenir T-shirt, and travel kit perks and trim promo wording
+    // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Free lunch Day 1 & Day 2 included.",
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Lunch on Day 1 & Day 2 included.",
     "addOnFees": [
       "Optional (guest expense): Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500)"
     ],
     "highlights": [
       "Oslob sandbar and optional whale sharks",
       "Bohol countryside with round-trip ferry fare",
-      "Free lunch on both Day 1 and Day 2",
-      "1 hotel night, GoPro, complimentary towel, and souvenir T-shirt"
+      // "Free lunch on both Day 1 and Day 2",
+      "Lunch included on both Day 1 and Day 2",
+      // "1 hotel night, GoPro, complimentary towel, and souvenir T-shirt"
+      "1 hotel night and daily bottled water included"
     ],
     "inclusions": [
       "Private transportation, guiding fee, and entrance fees",
       "Hotel accommodation (1 night) and round-trip ferry fare",
-      "Free lunch (Day 1 & Day 2)",
-      "GoPro use, towel, souvenir T-shirt, daily bottled water, and travel kit"
+      // "Free lunch (Day 1 & Day 2)",
+      "Lunch (Day 1 & Day 2)",
+      // "GoPro use, towel, souvenir T-shirt, daily bottled water, and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
-      "Breakfast in Cebu, optional whale shark / ATV fees, and airfare"
+      // "Breakfast in Cebu, optional whale shark / ATV fees, and airfare"
+      "Breakfast in Cebu, optional whale shark / ATV fees, underwater camera / GoPro rental, and airfare"
     ],
     "itinerary": [
       {
@@ -4077,7 +4139,9 @@ export const tourPackages: TourPackage[] = [
         ]
       }
     ],
-    "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights, 3 days lunch, GoPro, and souvenir T-shirt.",
+    // Gene - Dec, 25, 2026: hide GoPro and souvenir T-shirt promo note
+    // "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights, 3 days lunch, GoPro, and souvenir T-shirt.",
+    "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights and 3 days lunch.",
     "addOnFees": [
       "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
     ],
@@ -4091,10 +4155,13 @@ export const tourPackages: TourPackage[] = [
       "Private air-conditioned van for 3 days",
       "Guiding fee and listed entrance fees",
       "Lunch included (Days 2-3 on tour-only; all 3 days on Oct 2026 all-in)",
-      "2 hotel nights, GoPro, and souvenir T-shirt on Oct 2026 all-in option"
+      // Gene - Dec, 25, 2026: hide GoPro and souvenir T-shirt perks and list camera rental under exclusions
+      // "2 hotel nights, GoPro, and souvenir T-shirt on Oct 2026 all-in option"
+      "2 hotel nights on Oct 2026 all-in option"
     ],
     "exclusions": [
       "Airfare, breakfast in Cebu, and optional activities",
+      "Underwater camera / GoPro rental",
       "Oslob foreign whale shark fee (+PHP 500) where not included"
     ],
     "itinerary": [
@@ -4139,7 +4206,9 @@ export const tourPackages: TourPackage[] = [
     "title": "3D2N Moalboal, Oslob & Bohol Countryside Tour",
     "category": "combo",
     "badge": "Best Seller",
-    "tagline": "South Cebu plus Bohol over three private days with 2 hotel nights, round-trip ferry, GoPro, towel, and souvenir T-shirt.",
+    // Gene - Dec, 25, 2026: hide GoPro, towel, and souvenir T-shirt promo mention
+    // "tagline": "South Cebu plus Bohol over three private days with 2 hotel nights, round-trip ferry, GoPro, towel, and souvenir T-shirt.",
+    "tagline": "South Cebu plus Bohol over three private days with 2 hotel nights and round-trip ferry fare.",
     "duration": "3 Days / 2 Nights",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
     "priceFrom": 9488,
@@ -4200,15 +4269,19 @@ export const tourPackages: TourPackage[] = [
     "highlights": [
       "Day 1 in Moalboal and Day 2 in Oslob",
       "Day 3 ferry to Bohol countryside and Chocolate Hills",
-      "2 hotel nights, ferry fare, GoPro, towel, and souvenir T-shirt"
+      // Gene - Dec, 25, 2026: hide GoPro, towel, souvenir T-shirt, and travel kit perks
+      // "2 hotel nights, ferry fare, GoPro, towel, and souvenir T-shirt"
+      "2 hotel nights, round-trip ferry fare, and daily bottled water"
     ],
     "inclusions": [
       "Private transport, guide fee, and entrance fees",
       "Hotel accommodation (2 nights) and ferry fare",
-      "Use of GoPro, complimentary towel, souvenir T-shirt, daily bottled water, and travel kit"
+      // "Use of GoPro, complimentary towel, souvenir T-shirt, daily bottled water, and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
-      "Food, breakfast in Cebu, optional activities, and airfare"
+      // "Food, breakfast in Cebu, optional activities, and airfare"
+      "Food, breakfast in Cebu, underwater camera / GoPro rental, optional activities, and airfare"
     ],
     "itinerary": [
       {
@@ -4252,7 +4325,9 @@ export const tourPackages: TourPackage[] = [
     "title": "4D3N Cebu City, Moalboal, Oslob & Bohol Grand Tour",
     "category": "combo",
     "badge": "Best Seller",
-    "tagline": "Complete private Cebu and Bohol circuit with 3 hotel nights, free lunch for 4 days, ferry fare, GoPro, towel, and souvenir T-shirt.",
+    // Gene - Dec, 25, 2026: hide GoPro, towel, and souvenir T-shirt promo mention
+    // "tagline": "Complete private Cebu and Bohol circuit with 3 hotel nights, free lunch for 4 days, ferry fare, GoPro, towel, and souvenir T-shirt.",
+    "tagline": "Complete private Cebu and Bohol circuit with 3 hotel nights, 4 days lunch, and round-trip ferry fare.",
     "duration": "4 Days / 3 Nights",
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
     "priceFrom": 11999,
@@ -4312,18 +4387,23 @@ export const tourPackages: TourPackage[] = [
     ],
     "highlights": [
       "Full 4-day circuit: Cebu City, Moalboal, Oslob, and Bohol",
-      "3 hotel nights and free lunch for all 4 days",
+      // Gene - Dec, 25, 2026: hide GoPro, towel, souvenir T-shirt, and travel kit perks and trim promo wording
+      // "3 hotel nights and free lunch for all 4 days",
+      "3 hotel nights and lunch included for all 4 days",
       "Round-trip ferry fare included",
-      "GoPro use, complimentary towel, souvenir T-shirt, bottled water, and travel kit"
+      // "GoPro use, complimentary towel, souvenir T-shirt, bottled water, and travel kit"
+      "Daily bottled water and private transfers across Cebu and Bohol"
     ],
     "inclusions": [
       "Private transportation, guiding fee, and entrance fees",
       "Hotel accommodation (3 nights) and ferry fare",
       "Lunch (4 days)",
-      "Use of GoPro, complimentary towel, souvenir T-shirt, daily bottled water, and travel kit"
+      // "Use of GoPro, complimentary towel, souvenir T-shirt, daily bottled water, and travel kit"
+      "Daily bottled water"
     ],
     "exclusions": [
-      "Breakfast in Cebu, optional activities, and airfare"
+      // "Breakfast in Cebu, optional activities, and airfare"
+      "Breakfast in Cebu, underwater camera / GoPro rental, optional activities, and airfare"
     ],
     "itinerary": [
       {
