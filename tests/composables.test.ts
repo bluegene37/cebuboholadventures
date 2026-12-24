@@ -58,8 +58,8 @@ describe('Composables Test', () => {
     expect(related.every(t => t.id !== 'oslob-whale-shark-tumalog-falls')).toBe(true)
   })
 
-  it('useBookingModal handles open/close and generates WhatsApp link', () => {
-    const { isModalOpen, selectedTour, openBookingModal, closeBookingModal, generateWhatsAppLink } = useBookingModal()
+  it('useBookingModal handles open/close and generates WhatsApp and mailto links with referral', () => {
+    const { isModalOpen, selectedTour, openBookingModal, closeBookingModal, generateWhatsAppLink, generateMailtoLink } = useBookingModal()
     expect(isModalOpen.value).toBe(false)
 
     openBookingModal(tourPackages[0])
@@ -70,12 +70,25 @@ describe('Composables Test', () => {
       name: 'John Doe',
       guests: 4,
       date: '2026-11-20',
-      phone: '+639175207191',
+      phone: '+639171621642',
       notes: 'Need hotel pickup'
     })
-    // Gene - Dec, 24, 2026: assert real WhatsApp number from siteConfig
-    expect(link).toContain('https://wa.me/639175207191')
+    // Gene - Dec, 24, 2026: assert live WhatsApp number and Pastor Gene referral
+    expect(link).toContain('https://wa.me/639171621642')
     expect(link).toContain('John%20Doe')
+    expect(link).toContain('Referred%20by%3A%20Pastor%20Gene')
+
+    const mailto = generateMailtoLink({
+      name: 'John Doe',
+      email: 'john@example.com',
+      guests: 4,
+      date: '2026-11-20',
+      phone: '+639171621642',
+      notes: 'Need hotel pickup'
+    }, 'CB-123456')
+    expect(mailto).toContain('mailto:cebuboholadventure@gmail.com')
+    expect(mailto).toContain('CB-123456')
+    expect(mailto).toContain('Referred%20by%3A%20Pastor%20Gene')
 
     closeBookingModal()
     expect(isModalOpen.value).toBe(false)
@@ -91,8 +104,9 @@ describe('Composables Test', () => {
       date: '2026-12-01',
       phone: '+639189876543'
     })
-    expect(link).toContain('https://wa.me/639175207191')
+    expect(link).toContain('https://wa.me/639171621642')
     expect(link).toContain('General%20Inquiry')
     expect(link).toContain('Jane%20Smith')
+    expect(link).toContain('Referred%20by%3A%20Pastor%20Gene')
   })
 })

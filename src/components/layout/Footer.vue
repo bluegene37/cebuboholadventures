@@ -28,10 +28,11 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
           </p>
 
           <div class="mt-1 space-y-2.5">
+            <!-- Gene - Dec, 24, 2026: show legal operator and DOT accreditation from legitimacy corner -->
             <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-800/80 border border-slate-700/60">
               <ShieldCheck class="w-5 h-5 text-jungle-400 shrink-0 mt-0.5" />
               <div class="text-xs">
-                <span class="font-bold text-white block">15+ Years Collective Travel Experience</span>
+                <span class="font-bold text-white block">DOT-Accredited · {{ siteConfig.legalOperator }}</span>
                 <span class="text-slate-400">{{ totalFleetUnits }}-Unit Private Fleet - 100% Private Tours</span>
               </div>
             </div>
@@ -146,7 +147,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                     {{ siteConfig.primaryPhone }}
                   </span>
                   <span class="text-[11px] text-slate-400 tabular-nums block">
-                    0967-291-7074 | 0943-339-1881
+                    {{ siteConfig.secondaryPhone }}
                   </span>
                 </div>
               </a>
@@ -174,8 +175,9 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
 
             <!-- Email -->
             <li>
+              <!-- Gene - Dec, 24, 2026: use buildMailtoUrl so footer email includes Pastor Gene referral -->
               <a
-                :href="`mailto:${siteConfig.email}`"
+                :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
                 class="flex items-start gap-3 hover:text-ocean-400 transition-colors group"
               >
                 <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 group-hover:bg-ocean-600 group-hover:text-white transition-colors shrink-0">

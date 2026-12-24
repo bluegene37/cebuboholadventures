@@ -119,21 +119,27 @@
                   <span>Email Confirmation:</span>
                   <span class="font-bold text-slate-800 truncate max-w-[180px]">{{ form.email }}</span>
                 </div>
+                <!-- Gene - Dec, 24, 2026: show Pastor Gene referral in confirmation card -->
+                <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-200/80">
+                  <span>Referred By:</span>
+                  <span class="font-bold text-ocean-700">{{ siteConfig.referralName }}</span>
+                </div>
               </div>
 
               <p class="text-xs text-slate-400">
-                Our team responds to all inquiries within <strong>1 - 2 hours</strong> during operating hours (6:00 AM - 10:00 PM PHT).
+                Your email app should open a pre-filled message to <strong>{{ siteConfig.email }}</strong>. Our office confirms availability and rates before any deposit.
               </p>
 
               <!-- Actions on Confirmation -->
-              <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button
-                  type="button"
-                  class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
-                  @click="handleClose"
+              <div class="pt-3 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+                <a
+                  v-if="lastMailtoUrl"
+                  :href="lastMailtoUrl"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
-                  Done
-                </button>
+                  <Mail class="w-4 h-4" />
+                  <span>Open Email App</span>
+                </a>
                 <button
                   type="button"
                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
@@ -141,6 +147,13 @@
                 >
                   <MessageCircle class="w-4 h-4" />
                   <span>Follow Up via WhatsApp</span>
+                </button>
+                <button
+                  type="button"
+                  class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
+                  @click="handleClose"
+                >
+                  Done
                 </button>
               </div>
             </div>
@@ -299,6 +312,11 @@
                   <span>Send Email Inquiry</span>
                 </button>
               </div>
+
+              <!-- Gene - Dec, 24, 2026: display referral attribution under booking buttons -->
+              <p class="text-[11px] text-slate-500 text-center pt-1">
+                {{ siteConfig.referralLine }} · {{ siteConfig.depositNotice }}
+              </p>
             </form>
           </div>
         </div>
@@ -330,11 +348,13 @@ import { useBookingModal, type BookingFormData } from '../../composables/useBook
 // Gene - Dec, 24, 2026: pull customSubject and real phone placeholder from siteConfig
 import { siteConfig } from '../../data/siteConfig'
 
-const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateWhatsAppLink } = useBookingModal()
+// Gene - Dec, 24, 2026: pull generateMailtoLink and store lastMailtoUrl for email booking fallback
+const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateWhatsAppLink, generateMailtoLink } = useBookingModal()
 
 const modalCardRef = ref<HTMLElement | null>(null)
 const isSubmitted = ref(false)
 const inquiryRefNumber = ref('')
+const lastMailtoUrl = ref('')
 
 /*
 const minDate = computed(() => {
@@ -545,6 +565,7 @@ function handleEmailInquiry() {
   isSubmitted.value = true
 }
 */
+/*
 // Gene - Oct 1, 2026: Shifted focus to primary confirmation button when switching to confirmation screen.
 function handleEmailInquiry() {
   if (!validateForm(true)) {
@@ -556,6 +577,25 @@ function handleEmailInquiry() {
     if (modalCardRef.value) {
       const firstButton = modalCardRef.value.querySelector<HTMLElement>('button')
       firstButton?.focus()
+    }
+  })
+}
+*/
+// Gene - Dec, 24, 2026: open prefilled mailto with Referred by: Pastor Gene and keep link on confirmation screen
+function handleEmailInquiry() {
+  if (!validateForm(true)) {
+    return
+  }
+  inquiryRefNumber.value = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  lastMailtoUrl.value = generateMailtoLink(form, inquiryRefNumber.value)
+  isSubmitted.value = true
+  if (typeof window !== 'undefined') {
+    window.location.href = lastMailtoUrl.value
+  }
+  nextTick(() => {
+    if (modalCardRef.value) {
+      const firstAction = modalCardRef.value.querySelector<HTMLElement>('a[href^="mailto:"], button')
+      firstAction?.focus()
     }
   })
 }

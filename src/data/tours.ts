@@ -477,6 +477,8 @@ export const tourPackages: TourPackage[] = [
 ]
 */
 
+// Gene - Dec, 24, 2026: previous 12-tour list kept commented out before switching to the full 2026 catalog
+/*
 export interface PricingTier {
   pax: string
   pricePerPax: number
@@ -1444,5 +1446,3431 @@ export const tourPackages: TourPackage[] = [
       ]
     },
     featured: false
+  }
+]
+*/
+
+// Gene - Dec, 24, 2026: updated full 2026 tour catalog from cebuboholadventure.com (Oct 2026 packages, live Cebu/Bohol tours, and classic TP01-TP10)
+export interface PricingTier {
+  pax: string
+  pricePerPax: number
+}
+
+export interface PricingVariant {
+  id: string
+  label: string
+  tiers: PricingTier[]
+}
+
+export interface TourVideo {
+  title: string
+  url: string
+}
+
+export interface ItineraryItem {
+  time: string
+  activity: string
+  notes?: string
+}
+
+export interface TourPackage {
+  id: string
+  slug: string
+  code?: string
+  legacySlugs?: string[]
+  title: string
+  category: 'cebu' | 'bohol' | 'combo' | 'island-hopping'
+  badge?: 'Best Seller' | 'Adventure' | 'Popular' | 'Relaxing'
+  tagline: string
+  duration: string
+  pickupLocation: string
+  priceFrom: number
+  pricingTiers: PricingTier[]
+  pricingVariants?: PricingVariant[]
+  rateNote?: string
+  kidsPricing?: string[]
+  addOnFees?: string[]
+  checklist?: string[]
+  videos?: TourVideo[]
+  overtimeNote?: string
+  highlights: string[]
+  inclusions: string[]
+  exclusions: string[]
+  itinerary: ItineraryItem[]
+  images: {
+    hero: string
+    gallery: string[]
+  }
+  featured: boolean
+}
+
+export const tourPackages: TourPackage[] = [
+  {
+    "id": "1-day-cebu-city-unli-lechon",
+    "slug": "1-day-cebu-city-unli-lechon",
+    "code": "PKG-1D",
+    "legacySlugs": [
+      "tp-city"
+    ],
+    "title": "1 Day Cebu City Tour (UNLI Lechon Lunch)",
+    "category": "cebu",
+    "badge": "Best Seller",
+    "tagline": "Private Cebu City and Busay highlands tour with UNLI Lechon lunch, Sirao Garden, Temple of Leah, Tops, CCLEX, and 10K Roses.",
+    "duration": "10 Hours",
+    "pickupLocation": "Cebu City, Mandaue, Lapu-Lapu / Mactan Hotels or Airport",
+    "priceFrom": 1988,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 7398
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 4478
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 3388
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 2988
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 2788
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 2688
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 2588
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 2488
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 2388
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 2288
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 2188
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 1988
+      }
+    ],
+    "rateNote": "Rates from the 22 October 2026 list (monthly add-on +PHP 180/pax). Office confirms today's rate before any deposit.",
+    "addOnFees": [
+      "Monthly add-on: +PHP 180/pax",
+      "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 250/pax)"
+    ],
+    "highlights": [
+      "Temple of Leah, Sirao Flower Garden, Tops of Cebu, and Taoist Temple",
+      "Heritage stops: Cebu Heritage Monument, Magellan's Cross, and Basilica del Sto. Nino",
+      "CCLEX bridge scenic drive, 10K Roses, and Pasalubong Center",
+      "UNLI LECHON lunch, daily bottled water, and travel kit included"
+    ],
+    "inclusions": [
+      "Private air-conditioned transportation with hotel, airport, or seaport pickup",
+      "Guiding fee and listed venue entrance fees",
+      "Lunch (UNLI LECHON)",
+      "Daily bottled water and travel kit"
+    ],
+    "exclusions": [
+      "Optional stops (La Vie Parisienne, Ancestral House, Buwakan ni Alejandra)",
+      "Airfare and personal expenses"
+    ],
+    "itinerary": [
+      {
+        "time": "08:30 AM",
+        "activity": "Pickup & Tour Start",
+        "notes": "Hotel, airport, or seaport pickup around Cebu City or Mactan."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Temple of Leah & Sirao Garden",
+        "notes": "Flower fields, giant hand sculpture, and mountain overlooks."
+      },
+      {
+        "time": "11:30 AM",
+        "activity": "Tops of Cebu & Taoist Temple",
+        "notes": "Panoramic city views and hilltop temple stop."
+      },
+      {
+        "time": "01:00 PM",
+        "activity": "UNLI Lechon Lunch",
+        "notes": "Included lunch stop."
+      },
+      {
+        "time": "02:30 PM",
+        "activity": "Heritage Stops & Pasalubong",
+        "notes": "Cebu Heritage Monument, Magellan's Cross, Sto. Nino Church, and local treats."
+      },
+      {
+        "time": "05:00 PM",
+        "activity": "CCLEX & 10K Roses",
+        "notes": "Sunset photo stop along Cordova."
+      },
+      {
+        "time": "06:30 PM",
+        "activity": "Drop-off",
+        "notes": "Return to hotel, airport, or pier."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/cebu-sirao.webp",
+      "gallery": [
+        "/images/tours/cebu-sirao.webp",
+        "/images/tours/cebu-twin-city.jpg",
+        "/images/tours/fort-san-pedro.jpg",
+        "/images/tours/heritage-monument.jpg"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "id": "oslob-whale-shark-tumalog-falls",
+    "slug": "oslob-whale-shark-tumalog-falls",
+    "code": "TP01",
+    "legacySlugs": [
+      "cebu-tour-package-oslob-whale-sumilon-island-tumalog-falls",
+      "package-oslob-whaleshark",
+      "tp-oslob"
+    ],
+    "title": "Oslob Whale Shark Watching + Sumilon Sandbar + Tumalog Falls",
+    "category": "cebu",
+    "badge": "Best Seller",
+    "tagline": "Swim with gentle whale sharks in Tan-awan, visit Tumalog Falls, and unwind on Sumilon Island sandbar with private pickup.",
+    "duration": "12 - 15 Hours",
+    "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels & Airport",
+    "priceFrom": 1650,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 7700
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 3850
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 3000
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 2600
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 2500
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 2350
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 2200
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 2050
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 1950
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 1900
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 1800
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 1750
+      },
+      {
+        "pax": "13 persons",
+        "pricePerPax": 1700
+      },
+      {
+        "pax": "14 persons",
+        "pricePerPax": 1650
+      }
+    ],
+    "pricingVariants": [
+      {
+        "id": "oslob-tumalog-2026",
+        "label": "Oslob Whale Shark + Tumalog Falls (2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 7700
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 3850
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 3000
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 2600
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 2500
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 2350
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 2200
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 2050
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 1950
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 1900
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 1800
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 1750
+          },
+          {
+            "pax": "13 persons",
+            "pricePerPax": 1700
+          },
+          {
+            "pax": "14 persons",
+            "pricePerPax": 1650
+          }
+        ]
+      },
+      {
+        "id": "oslob-oct-2026",
+        "label": "1 Day Oslob + Sumilon Sandbar + Lunch (Oct 2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 8988
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 4888
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 3988
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 3688
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 3288
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 2998
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 2888
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 2788
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 2688
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 2588
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 2488
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 2388
+          }
+        ]
+      }
+    ],
+    "rateNote": "Oct 2026 Oslob + Sumilon option includes GoPro and Nins Larangan lunch (monthly add-on +PHP 180/pax); whale shark fee paid on site.",
+    "kidsPricing": [
+      "Child below 2 years old: Free",
+      "Child 3 to 5 years old: Less PHP 1,000 (classic Sumilon option)",
+      "Child 6 years old and above: Full rate"
+    ],
+    "addOnFees": [
+      "Whale shark fee: PHP 500/pax local, PHP 1,000/pax foreign guest (Oslob municipal ordinance)",
+      "Side trip after return to Cebu City: PHP 300/hour"
+    ],
+    "videos": [
+      {
+        "title": "Oslob Whale Shark Watching",
+        "url": "https://www.youtube.com/watch?v=ZsFw2xf7vhI"
+      },
+      {
+        "title": "Tumalog Falls",
+        "url": "https://youtu.be/58JmxsXsYv4"
+      },
+      {
+        "title": "Sumilon Island Sandbar",
+        "url": "https://youtu.be/m3hzilWxDbA"
+      }
+    ],
+    "highlights": [
+      "Close-up whale shark watching and snorkeling in Tan-awan, Oslob",
+      "Optional Sumilon Island shifting white sandbar and marine sanctuary",
+      "Misty curtain waterfalls and shallow basin at Tumalog Falls",
+      "Optional GoPro and Nins Larangan lunch on the Oct 2026 Sumilon option"
+    ],
+    "inclusions": [
+      "Private air-conditioned transport with hotel or airport pickup",
+      "Driver-guide, parking, and listed entrance fees",
+      "Whale shark boat ride, snorkel, and life jacket (on whale shark option)",
+      "Motorbike transfer and entrance fee at Tumalog Falls",
+      "Daily bottled water and travel kit (Oct 2026 option)"
+    ],
+    "exclusions": [
+      "Airfare and personal snacks",
+      "Whale shark local/foreign fee when selecting the Oct 2026 Sumilon-only option",
+      "Underwater camera rental when not on the GoPro-included option"
+    ],
+    "itinerary": [
+      {
+        "time": "04:00 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Early departure from Cebu City, Mandaue, or Lapu-Lapu / Mactan."
+      },
+      {
+        "time": "07:00 AM",
+        "activity": "Oslob Whale Shark Briefing & Snorkeling",
+        "notes": "About 30 to 45 minutes in the water with local boatmen."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Sumilon Island Sandbar (optional)",
+        "notes": "Boat ride, snorkeling, and white sandbar swim."
+      },
+      {
+        "time": "12:00 PM",
+        "activity": "Lunch Stop",
+        "notes": "Nins Larangan lunch included on Oct 2026 Oslob option."
+      },
+      {
+        "time": "01:00 PM",
+        "activity": "Tumalog Falls",
+        "notes": "Motorbike transfer and cool dip under the curtain falls."
+      },
+      {
+        "time": "07:00 PM",
+        "activity": "Return Drop-off",
+        "notes": "Estimated arrival back in Metro Cebu."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/whale-shark.jpg",
+      "gallery": [
+        "/images/tours/whale-shark.jpg",
+        "/images/tours/tumalog-falls.jpg",
+        "/images/tours/sumilon-sandbar.jpg",
+        "/images/tours/whale-shark-2.jpg"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "id": "kawasan-falls-canyoneering",
+    "slug": "kawasan-falls-canyoneering",
+    "code": "TP07",
+    "legacySlugs": [
+      "cebu-tour-package-kawasan-falls-canyoneering",
+      "package-south-cebu-island-tour"
+    ],
+    "title": "Kawasan Falls with Badian Canyoneering Day Tour",
+    "category": "cebu",
+    "badge": "Adventure",
+    "tagline": "Follow a local guide down the Kanlaob river gorge with walks, swims, optional cliff jumps, and Kawasan Falls pools.",
+    "duration": "10 - 12 Hours",
+    "pickupLocation": "Cebu City, Mactan, or Moalboal Hotels",
+    "priceFrom": 3000,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 9988
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 6488
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 5488
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 4588
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 4288
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 3988
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 3988
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 3888
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 3688
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 3488
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 3388
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 3288
+      },
+      {
+        "pax": "13 persons",
+        "pricePerPax": 3200
+      },
+      {
+        "pax": "14 persons",
+        "pricePerPax": 3100
+      },
+      {
+        "pax": "15 persons",
+        "pricePerPax": 3000
+      }
+    ],
+    "rateNote": "Current 2026 live rates for 1 to 15 guests. Final quote confirmed by our office before deposit.",
+    "kidsPricing": [
+      "Guests must be at least 12 years old and able to swim for canyoneering"
+    ],
+    "addOnFees": [
+      "Optional Sea Turtles and Sardines snorkeling on request",
+      "Skip canyoneering (falls only) option available on quote"
+    ],
+    "videos": [
+      {
+        "title": "Badian Canyoneering",
+        "url": "https://www.youtube.com/watch?v=_nvUAhodqK8"
+      },
+      {
+        "title": "Kawasan Falls",
+        "url": "https://www.youtube.com/watch?v=K2U0RdILSPw"
+      }
+    ],
+    "highlights": [
+      "Guided Badian canyoneering route with river swims and optional jumps",
+      "Three-tiered turquoise cascades at Kawasan Falls",
+      "Recovery meal, bottled water, and energy bar included",
+      "Carcar famous lechon and pasalubong stop for Cebu City / Mactan guests"
+    ],
+    "inclusions": [
+      "Exclusive private air-conditioned transportation with professional tour driver",
+      "Hotel pickup and drop-off within Cebu City, Mactan, and Moalboal",
+      "Entrance, parking, and permit fees",
+      "Professional local canyoneering guide",
+      "Vest, aqua shoes, dry bag, and safety gear",
+      "Recovery meal after canyoneering, bottled water, and energy bar"
+    ],
+    "exclusions": [
+      "Optional meals and drinks beyond recovery meal",
+      "Underwater camera rental",
+      "Tips for guides and boatmen"
+    ],
+    "itinerary": [
+      {
+        "time": "05:00 AM",
+        "activity": "Flexible Pickup (5:00 - 9:00 AM)",
+        "notes": "Guest preferred start time from Cebu City, Mactan, or Moalboal."
+      },
+      {
+        "time": "08:30 AM",
+        "activity": "Sardines & Turtles (on request)",
+        "notes": "Optional morning snorkeling add-on."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Badian Canyoneering",
+        "notes": "Guided river trek, limestone canyons, and optional cliff jumps."
+      },
+      {
+        "time": "01:00 PM",
+        "activity": "Kawasan Falls & Recovery Meal",
+        "notes": "Relax in the turquoise basin and enjoy included meal."
+      },
+      {
+        "time": "03:00 PM",
+        "activity": "Carcar Lechon & Pasalubong Stop",
+        "notes": "For guests returning to Cebu City or Mactan."
+      },
+      {
+        "time": "06:00 PM",
+        "activity": "Hotel Drop-off",
+        "notes": "Estimated arrival back at your hotel."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/canyoneering-action.jpg",
+      "gallery": [
+        "/images/tours/canyoneering-action.jpg",
+        "/images/tours/kawasan-falls.jpg",
+        "/images/tours/kawasan-falls-2.jpg",
+        "/images/tours/kawasan-falls-3.jpg"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "id": "moalboal-sardine-run-turtle-snorkeling",
+    "slug": "moalboal-sardine-run-turtle-snorkeling",
+    "code": "TP09",
+    "legacySlugs": [
+      "cebu-tour-pescador-island-hopping",
+      "package-moalboal-pescador-turtles-sardines",
+      "package-moalboal-turtles-sardines-mantayupan",
+      "tp-moalboal"
+    ],
+    "title": "Moalboal Sardine Run, Sea Turtles & Pescador Island",
+    "category": "island-hopping",
+    "badge": "Popular",
+    "tagline": "Snorkel with millions of sardines and wild sea turtles in Moalboal, with options for Pescador Island, Mantayupan Falls, and GoPro use.",
+    "duration": "12 Hours",
+    "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
+    "priceFrom": 1780,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 7800
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 3900
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 3000
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 2200
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 2200
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 2200
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 2150
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 2050
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 1950
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 1850
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 1800
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 1780
+      }
+    ],
+    "pricingVariants": [
+      {
+        "id": "moalboal-mantayupan",
+        "label": "Moalboal Turtles, Sardines & Mantayupan Falls",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 7800
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 3900
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 3000
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 2200
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 2200
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 2200
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 2150
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 2050
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 1950
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 1850
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 1800
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 1780
+          }
+        ]
+      },
+      {
+        "id": "moalboal-pescador",
+        "label": "Moalboal with Pescador Island + Mantayupan Falls",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 10000
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 5000
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 3650
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 3075
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 2610
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 2420
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 2230
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 2200
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 2100
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 1950
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 1900
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 1880
+          }
+        ]
+      },
+      {
+        "id": "moalboal-oct-2026",
+        "label": "1 Day Moalboal + GoPro + Lechon Lunch (Oct 2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 7288
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 4988
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 3988
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 3688
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 3288
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 2988
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 2888
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 2788
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 2688
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 2488
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 2388
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 2288
+          }
+        ]
+      }
+    ],
+    "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes GoPro use and lechon lunch.",
+    "addOnFees": [
+      "Optional (guest expense): Canyoneering (PHP 2,000/pax with food), Zipline (PHP 700/pax)"
+    ],
+    "highlights": [
+      "World-famous Moalboal sardine run and coastal sea turtle sanctuary",
+      "Optional Pescador Island reef boat hopping",
+      "Mantayupan Falls or Kawasan Falls viewpoint depending on option",
+      "Included lunch, bottled water, and GoPro use on Oct 2026 option"
+    ],
+    "inclusions": [
+      "Private air-conditioned van for the full day",
+      "Guiding fee and entrance fees",
+      "Lunch (lechon on Oct 2026 option)",
+      "Daily bottled water and travel kit (Oct 2026 option)"
+    ],
+    "exclusions": [
+      "Breakfast and optional canyoneering / zipline add-ons",
+      "Airfare and personal expenses"
+    ],
+    "itinerary": [
+      {
+        "time": "05:00 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Drive south from Cebu City or Mactan."
+      },
+      {
+        "time": "08:00 AM",
+        "activity": "Moalboal Sardine Run & Turtles",
+        "notes": "Snorkel along Panagsama and Talisay Point; optional Pescador boat."
+      },
+      {
+        "time": "12:00 PM",
+        "activity": "Lunch Stop",
+        "notes": "Included lunch."
+      },
+      {
+        "time": "01:30 PM",
+        "activity": "Mantayupan Falls / Kawasan Viewpoint",
+        "notes": "Stop varies by chosen option."
+      },
+      {
+        "time": "03:30 PM",
+        "activity": "Carcar Lechon Stop",
+        "notes": "Optional quick pasalubong break on the way back."
+      },
+      {
+        "time": "06:30 PM",
+        "activity": "Hotel Drop-off",
+        "notes": "Return to Metro Cebu."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/moalboal-snorkeling.jpg",
+      "gallery": [
+        "/images/tours/moalboal-snorkeling.jpg",
+        "/images/tours/pescador-reef.jpg",
+        "/images/tours/pescador-dive.jpg"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "id": "bohol-countryside-tour",
+    "slug": "bohol-countryside-tour",
+    "code": "TP06",
+    "legacySlugs": [
+      "bohol-tour-package-bohol-day-tour",
+      "package-bohol-fullday",
+      "tp-bohol"
+    ],
+    "title": "Bohol Countryside Day Tour from Cebu",
+    "category": "bohol",
+    "badge": "Best Seller",
+    "tagline": "Cross by ferry to see the Chocolate Hills, Philippine tarsiers, Bilar Man-Made Forest, heritage churches, and optional Loboc River cruise lunch.",
+    "duration": "14 Hours",
+    "pickupLocation": "Cebu City, Mandaue, Mactan Hotels & Tagbilaran Seaport",
+    "priceFrom": 3488,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 10388
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 6488
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 5288
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 4788
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 4388
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 4288
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 4188
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 4088
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 3888
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 3788
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 3588
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 3488
+      }
+    ],
+    "pricingVariants": [
+      {
+        "id": "bohol-oct-2026",
+        "label": "1 Day Bohol Countryside + Ferry (Oct 2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 10388
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 6488
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 5288
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 4788
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 4388
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 4288
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 4188
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 4088
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 3888
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 3788
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 3588
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 3488
+          }
+        ]
+      },
+      {
+        "id": "bohol-loboc-fullday",
+        "label": "Bohol Full Day with Loboc River Cruise Lunch",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 11099
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 7499
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 6499
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 5799
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 5799
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 5599
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 5399
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 5299
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 5099
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 4899
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 4799
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 4699
+          },
+          {
+            "pax": "13 persons",
+            "pricePerPax": 4500
+          }
+        ]
+      }
+    ],
+    "rateNote": "Oct 2026 option includes round-trip ferry (food/Loboc optional; +PHP 180/pax monthly add-on). Full-day option includes Loboc River buffet lunch.",
+    "addOnFees": [
+      "Port terminal fees (PHP 25/pax in Cebu; PHP 30/pax in Bohol)",
+      "Optional ATV Ride (PHP 700-1,500/pax), Loboc River Cruise (PHP 1,200/pax on Oct 2026 option), Zipline/Cable Car (PHP 400-500)"
+    ],
+    "videos": [
+      {
+        "title": "Bohol Day Tour",
+        "url": "https://www.youtube.com/watch?v=t6JtkErvREg"
+      },
+      {
+        "title": "Chocolate Hills",
+        "url": "https://www.youtube.com/watch?v=mM_aYhGllCY"
+      }
+    ],
+    "highlights": [
+      "Iconic Chocolate Hills viewing deck in Carmen, Bohol",
+      "Philippine tarsier conservation area and Bilar Man-Made Forest",
+      "Blood Compact Shrine, Baclayon Church, and Butterfly Garden",
+      "Round-trip Cebu-Bohol ferry tickets and Tagbilaran pier transfers"
+    ],
+    "inclusions": [
+      "Private air-conditioned transportation in Cebu and Bohol",
+      "Round-trip ferry fare (tourist class)",
+      "Hotel and Tagbilaran seaport pickup and drop-off",
+      "Driver-guide, entrance fees, and daily bottled water",
+      "Loboc River floating restaurant lunch (on Full Day Loboc option)"
+    ],
+    "exclusions": [
+      "Breakfast and port terminal fees",
+      "Optional ATV, zipline, cable car, and DOT licensed guide surcharge",
+      "Loboc River cruise lunch when selecting the Oct 2026 ferry-only option"
+    ],
+    "itinerary": [
+      {
+        "time": "04:00 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Mactan/Mandaue around 4:00 AM; Cebu City around 5:00-5:30 AM."
+      },
+      {
+        "time": "06:00 AM",
+        "activity": "Ferry to Tagbilaran",
+        "notes": "2-hour sea crossing; arrive around 8:00 AM."
+      },
+      {
+        "time": "08:30 AM",
+        "activity": "Chocolate Hills & Adventure Park",
+        "notes": "Viewing deck plus optional ATV, zipline, or cable car."
+      },
+      {
+        "time": "10:30 AM",
+        "activity": "Tarsier Area & Man-Made Forest",
+        "notes": "Quiet conservation visit and mahogany forest stop."
+      },
+      {
+        "time": "12:00 PM",
+        "activity": "Loboc River Cruise Lunch",
+        "notes": "Included on the Full Day Loboc option or optional on Oct 2026 option."
+      },
+      {
+        "time": "02:30 PM",
+        "activity": "Heritage Stops",
+        "notes": "Blood Compact Shrine, Baclayon Church, and Butterfly Garden."
+      },
+      {
+        "time": "05:30 PM",
+        "activity": "Return Ferry & Hotel Drop-off",
+        "notes": "Evening arrival back in Cebu."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/chocolate-hills.jpg",
+      "gallery": [
+        "/images/tours/chocolate-hills.jpg",
+        "/images/tours/tarsier.jpg",
+        "/images/tours/loboc-river.jpg",
+        "/images/tours/man-made-forest.jpg"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "id": "cebu-mactan-twin-city-tour",
+    "slug": "cebu-mactan-twin-city-tour",
+    "code": "TP08",
+    "legacySlugs": [
+      "cebu-tour-package-cebu-mactan-twin-city-tour",
+      "package-cebu-city-mountain-tour",
+      "package-cebu-city-sirao-temple-tour"
+    ],
+    "title": "Cebu & Mactan Twin City, Sirao & Mountain Tour",
+    "category": "cebu",
+    "badge": "Popular",
+    "tagline": "Explore Cebu City's heritage landmarks alongside Sirao Flower Garden, Temple of Leah, and Taoist Temple.",
+    "duration": "8 - 10 Hours",
+    "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
+    "priceFrom": 1000,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 6000
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 2600
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 1950
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 1700
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 1560
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 1400
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 1300
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 1200
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 1100
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 1050
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 1050
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 1000
+      }
+    ],
+    "pricingVariants": [
+      {
+        "id": "cebu-sirao-2026",
+        "label": "Sirao, Temple of Leah & Cebu City Heritage",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 6000
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 2600
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 1950
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 1700
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 1560
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 1400
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 1300
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 1200
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 1100
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 1050
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 1050
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 1000
+          }
+        ]
+      },
+      {
+        "id": "cebu-mountain-2026",
+        "label": "Cebu City & Mountain Tour (2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 6288
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 3788
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 2988
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 2488
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 2200
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 1988
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 1788
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 1688
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 1588
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 1587
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 1488
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 1488
+          },
+          {
+            "pax": "13 persons",
+            "pricePerPax": 1488
+          },
+          {
+            "pax": "14 persons",
+            "pricePerPax": 1488
+          }
+        ]
+      }
+    ],
+    "rateNote": "Current 2026 live rates. Extra vehicle hours beyond the tour window are charged per hour.",
+    "addOnFees": [
+      "Optional La Vie House of Wine (guest account)"
+    ],
+    "highlights": [
+      "Sirao Flower Garden and Temple of Leah in the Busay highlands",
+      "Taoist Temple, Magellan's Cross, and Basilica del Sto. Nino",
+      "Fort San Pedro, Cebu Heritage Monument, and Mactan Shrine",
+      "Flexible pickup time with private air-conditioned vehicle"
+    ],
+    "inclusions": [
+      "Private air-conditioned transportation with hotel pickup",
+      "Driver-guide, parking, and fuel",
+      "Listed city and mountain venue entrance fees"
+    ],
+    "exclusions": [
+      "Meals and personal drinks",
+      "Optional wine house and shopping expenses"
+    ],
+    "itinerary": [
+      {
+        "time": "08:30 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Flexible morning start from Cebu City or Mactan."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Sirao Flower Garden & Temple of Leah",
+        "notes": "Mountain gardens and city skyline overlooks."
+      },
+      {
+        "time": "11:50 AM",
+        "activity": "La Vie & Lunch Break",
+        "notes": "Guest account stop for wine/snacks or local lunch."
+      },
+      {
+        "time": "01:30 PM",
+        "activity": "Taoist Temple",
+        "notes": "Hilltop temple views."
+      },
+      {
+        "time": "02:30 PM",
+        "activity": "Heritage Core",
+        "notes": "Magellan's Cross, Sto. Nino Church, Fort San Pedro, Heritage Monument."
+      },
+      {
+        "time": "04:30 PM",
+        "activity": "Drop-off",
+        "notes": "Back at hotel or airport."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/cebu-twin-city.jpg",
+      "gallery": [
+        "/images/tours/cebu-twin-city.jpg",
+        "/images/tours/cebu-sirao.webp",
+        "/images/tours/fort-san-pedro.jpg",
+        "/images/tours/mactan-shrine.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "cebu-safari-adventure-park",
+    "slug": "cebu-safari-adventure-park",
+    "legacySlugs": [
+      "package-cebu-safari-adventure-park"
+    ],
+    "title": "Cebu Safari & Adventure Park Day Tour",
+    "category": "cebu",
+    "badge": "Popular",
+    "tagline": "Visit the animal exhibits, African savanna, white lions, bird show, and botanical gardens in Carmen, north Cebu.",
+    "duration": "8 Hours",
+    "pickupLocation": "Cebu City or Mactan Hotels",
+    "priceFrom": 1990,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 6900
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 3450
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 2850
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 2650
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 2550
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 2470
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 2380
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 2300
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 2150
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 2100
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 2070
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 2040
+      },
+      {
+        "pax": "13 persons",
+        "pricePerPax": 2020
+      },
+      {
+        "pax": "14 persons",
+        "pricePerPax": 1990
+      }
+    ],
+    "rateNote": "Park is closed Monday and Tuesday. Weekends and holidays add PHP 200/guest.",
+    "overtimeNote": "Private van covers about 8 hours. Time after 6:00 PM is PHP 350/hour for the vehicle.",
+    "addOnFees": [
+      "Weekends and holidays: +PHP 200 per guest",
+      "Van overtime after 6:00 PM: PHP 350/hour (per vehicle)"
+    ],
+    "highlights": [
+      "Full park admission covering animal exhibits and botanical gardens",
+      "African savanna ride, white lion area, and live bird show",
+      "Private van transfer roughly 1 hour north to Carmen",
+      "Family-friendly pace returning around 5:00 PM"
+    ],
+    "inclusions": [
+      "Private air-conditioned van (~8 hours)",
+      "Cebu Safari park entry ticket",
+      "Pickup and drop-off from Cebu City or Mactan"
+    ],
+    "exclusions": [
+      "Meals, snacks, and optional park rides",
+      "Weekend/holiday surcharge (+PHP 200/guest)"
+    ],
+    "itinerary": [
+      {
+        "time": "08:30 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Drive north to Carmen (~1 hour)."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Cebu Safari & Adventure Park",
+        "notes": "African savanna, white lion enclosure, gardens, and bird show."
+      },
+      {
+        "time": "12:30 PM",
+        "activity": "Lunch Break",
+        "notes": "Inside the park (own expense)."
+      },
+      {
+        "time": "03:30 PM",
+        "activity": "Return Drive",
+        "notes": "Head back to Cebu City or Mactan."
+      },
+      {
+        "time": "05:00 PM",
+        "activity": "Hotel Drop-off",
+        "notes": "Estimated return."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/cebu-safari.webp",
+      "gallery": [
+        "/images/tours/cebu-safari.webp",
+        "/images/hero/cebu-hero.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "3-day-bohol-countryside-island-hopping",
+    "slug": "3-day-bohol-countryside-island-hopping",
+    "legacySlugs": [
+      "package-3-day-bohol-tour-countryside-island-hopping"
+    ],
+    "title": "3-Day Bohol Countryside & Island Hopping",
+    "category": "bohol",
+    "badge": "Relaxing",
+    "tagline": "Three unhurried days in Bohol covering the Chocolate Hills, tarsiers, Loboc River, and island hopping across Panglao waters.",
+    "duration": "3 Days",
+    "pickupLocation": "Tagbilaran Seaport or Panglao Hotels",
+    "priceFrom": 3850,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 12799
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 6280
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 5400
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 4820
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 4530
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 4300
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 4170
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 4000
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 3950
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 3850
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 3850
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 3850
+      }
+    ],
+    "rateNote": "Current 2026 rates for 1 to 12 guests. Rates can change by season; office confirms before payment.",
+    "highlights": [
+      "Complete Bohol countryside route with Chocolate Hills and tarsiers",
+      "Loboc River cruise scenery and heritage churches",
+      "Island hopping boat day with dolphin watching (weather permitting)",
+      "Private air-conditioned transportation for 3 days"
+    ],
+    "inclusions": [
+      "Private air-conditioned transportation for 3 days",
+      "Driver-guide and listed countryside/island transfers"
+    ],
+    "exclusions": [
+      "Airfare, personal meals, and optional adventure rides",
+      "Reef-safe sunscreen and personal snorkel gear if preferred"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Arrival & Panglao Leisure",
+        "notes": "Transfer from Tagbilaran port/airport and settle in."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Bohol Countryside Tour",
+        "notes": "Chocolate Hills, tarsiers, Bilar Forest, Loboc River, and churches."
+      },
+      {
+        "time": "Day 3",
+        "activity": "Island Hopping & Departure",
+        "notes": "Morning snorkeling and dolphin spotting before return transfer."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/bohol-3day.jpg",
+      "gallery": [
+        "/images/tours/bohol-3day.jpg",
+        "/images/tours/chocolate-hills.jpg",
+        "/images/tours/loboc-river.jpg",
+        "/images/tours/tarsier.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "2d1n-cebu-city-moalboal",
+    "slug": "2d1n-cebu-city-moalboal",
+    "code": "2D1N",
+    "legacySlugs": [
+      "tp-city-moalboal"
+    ],
+    "title": "2D1N Cebu City & Moalboal Private Tour",
+    "category": "combo",
+    "tagline": "Day 1 in Cebu City with lechon lunch, 1 hotel night included, then Day 2 south to Moalboal and Kawasan area.",
+    "duration": "2 Days / 1 Night",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 5077,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 16777
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 9888
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 7998
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 7388
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 6877
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 6677
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 6477
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 6077
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 5977
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 5677
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 5277
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 5077
+      }
+    ],
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Includes 1 hotel night, GoPro, towel, and city lechon lunch.",
+    "addOnFees": [
+      "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 380/pax)"
+    ],
+    "highlights": [
+      "Cebu City landmarks: Temple of Leah, Sirao, and heritage stops",
+      "1 night hotel accommodation included",
+      "Moalboal coast and Kawasan Falls area",
+      "Use of GoPro, complimentary towel, bottled water, and travel kit"
+    ],
+    "inclusions": [
+      "Private transportation, guiding fee, and entrance fees",
+      "Hotel accommodation (1 night)",
+      "Lunch (lechon during city tour)",
+      "Use of GoPro, complimentary towel, daily bottled water, and travel kit"
+    ],
+    "exclusions": [
+      "Breakfast in Cebu, optional activities, and airfare"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Cebu City Tour & Lunch",
+        "notes": "Temple of Leah, Sirao, heritage core, lechon lunch, and hotel check-in."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Moalboal & Kawasan Area",
+        "notes": "South Cebu coast and waterfall scenery before return drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/cebu-sirao.webp",
+      "gallery": [
+        "/images/tours/cebu-sirao.webp",
+        "/images/tours/moalboal-snorkeling.jpg",
+        "/images/tours/kawasan-falls.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "2d1n-cebu-city-oslob",
+    "slug": "2d1n-cebu-city-oslob",
+    "code": "2D1N",
+    "legacySlugs": [
+      "tp-city-oslob"
+    ],
+    "title": "2D1N Cebu City & Oslob Private Tour",
+    "category": "combo",
+    "tagline": "Cebu City tour plus Oslob and Sumilon Island, with 1 hotel night, lunches both days, GoPro, and towel included.",
+    "duration": "2 Days / 1 Night",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 4888,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 16999
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 10388
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 8188
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 7288
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 6788
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 6288
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 5988
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 5788
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 5588
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 5388
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 5088
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 4888
+      }
+    ],
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Whale shark fees optional on site.",
+    "addOnFees": [
+      "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 380/pax), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
+    ],
+    "highlights": [
+      "Cebu City landmarks and lechon lunch",
+      "Oslob coastline, Sumilon area, and optional whale sharks",
+      "1 hotel night and free lunch on Days 1 and 2",
+      "GoPro use, complimentary towel, bottled water, and travel kit"
+    ],
+    "inclusions": [
+      "Private transportation, guiding fee, and entrance fees",
+      "Hotel accommodation (1 night)",
+      "Free lunch Day 1 & Day 2",
+      "Use of GoPro, complimentary towel, daily bottled water, and travel kit"
+    ],
+    "exclusions": [
+      "Breakfast in Cebu, optional whale shark fee, optional stops, and airfare"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Cebu City Tour & Lunch",
+        "notes": "City landmarks, lechon lunch, and overnight hotel check-in."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Oslob & Lunch",
+        "notes": "Sumilon sandbar, optional whale sharks, lunch, and drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/whale-shark-3.jpg",
+      "gallery": [
+        "/images/tours/whale-shark-3.jpg",
+        "/images/tours/sumilon-sandbar.jpg",
+        "/images/tours/cebu-twin-city.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "2d1n-cebu-city-bohol",
+    "slug": "2d1n-cebu-city-bohol",
+    "code": "2D1N",
+    "legacySlugs": [
+      "tp-city-bohol"
+    ],
+    "title": "2D1N Cebu City & Bohol Countryside Tour",
+    "category": "combo",
+    "tagline": "Combine Cebu City landmarks with the Bohol countryside and Chocolate Hills, including 1 hotel night, ferry fare, and souvenir T-shirt.",
+    "duration": "2 Days / 1 Night",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 6099,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 17999
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 10999
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 8888
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 8388
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 7599
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 7499
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 6999
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 6799
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 6499
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 6299
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 6199
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 6099
+      }
+    ],
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Ferry fare and 1 hotel night included.",
+    "addOnFees": [
+      "Optional (guest expense): La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Lechon Lunch, ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+    ],
+    "highlights": [
+      "Cebu City landmarks and mountain stops",
+      "1 hotel night plus round-trip Cebu-Bohol ferry fare",
+      "Chocolate Hills and Bohol countryside route",
+      "Souvenir T-shirt, daily bottled water, and travel kit"
+    ],
+    "inclusions": [
+      "Private transportation, guiding fee, and entrance fees",
+      "Hotel accommodation (1 night) and round-trip ferry fare",
+      "Souvenir T-shirt, daily bottled water, and travel kit"
+    ],
+    "exclusions": [
+      "Meals, breakfast in Cebu, optional activities, and airfare"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Cebu City Tour",
+        "notes": "Heritage and highland spots, then overnight hotel."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Ferry & Bohol Countryside",
+        "notes": "Chocolate Hills, countryside tour, return ferry, and drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/chocolate-hills.jpg",
+      "gallery": [
+        "/images/tours/chocolate-hills.jpg",
+        "/images/tours/cebu-twin-city.jpg",
+        "/images/tours/tarsier.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "2d1n-moalboal-oslob",
+    "slug": "2d1n-moalboal-oslob",
+    "code": "2D1N",
+    "legacySlugs": [
+      "package-south-cebu-2-day-package",
+      "tp-moalboal-oslob"
+    ],
+    "title": "2D1N Moalboal & Oslob South Cebu Tour",
+    "category": "combo",
+    "badge": "Adventure",
+    "tagline": "Twin South Cebu highlights: Moalboal sardine run and turtles, then Oslob whale sharks, Tumalog Falls, and Simala.",
+    "duration": "2 Days / 1 Night",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 4600,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 16000
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 8700
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 6950
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 5800
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 5840
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 5550
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 5350
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 5150
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 4950
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 4770
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 4670
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 4600
+      }
+    ],
+    "pricingVariants": [
+      {
+        "id": "south-cebu-2day",
+        "label": "2-Day South Cebu Tour (Lunch Both Days, Own Room)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 16000
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 8700
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 6950
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 5800
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 5840
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 5550
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 5350
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 5150
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 4950
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 4770
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 4670
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 4600
+          }
+        ]
+      },
+      {
+        "id": "moalboal-oslob-oct-2026",
+        "label": "2D1N Moalboal - Oslob (1 Hotel Night & GoPro, Oct 2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 16650
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 10250
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 8166
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 7525
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 6820
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 6716
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 6328
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 6182
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 6144
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 5680
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 5936
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 5833
+          }
+        ]
+      }
+    ],
+    "rateNote": "Oct 2026 hotel-included option adds +PHP 550/pax monthly add-on; food and optional activities separate.",
+    "addOnFees": [
+      "Optional: Canyoneering (PHP 1,800/pax with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
+    ],
+    "highlights": [
+      "Moalboal sardine run, sea turtles, and Badian coast",
+      "Oslob Sumilon area, optional whale sharks, Tumalog Falls, and Simala",
+      "Choice of hotel-included Oct 2026 tier or 2-day lunch-included tier",
+      "GoPro, towel, and souvenir T-shirt on Oct 2026 option"
+    ],
+    "inclusions": [
+      "Private air-conditioned van for 2 days",
+      "Guiding fee and listed entrance fees",
+      "1 hotel night, GoPro, towel, souvenir T-shirt, water, and travel kit (Oct 2026 option)"
+    ],
+    "exclusions": [
+      "Airfare, optional canyoneering, and Oslob foreign whale shark fee (+PHP 500)",
+      "Overnight room on the lunch-included 2-Day South Cebu option"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Moalboal & Badian",
+        "notes": "Turtles, sardines, beach swim, and optional Kawasan canyoneering."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Oslob, Tumalog & Simala",
+        "notes": "Early whale shark option, Tumalog Falls, Oslob ruins, Simala, Carcar stop."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/pescador-reef.jpg",
+      "gallery": [
+        "/images/tours/pescador-reef.jpg",
+        "/images/tours/whale-shark.jpg",
+        "/images/tours/tumalog-falls.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "2d1n-moalboal-bohol",
+    "slug": "2d1n-moalboal-bohol",
+    "code": "2D1N",
+    "legacySlugs": [
+      "tp-moalboal-bohol"
+    ],
+    "title": "2D1N Moalboal & Bohol Countryside Tour",
+    "category": "combo",
+    "tagline": "Pair South Cebu's Moalboal and Kawasan area with a ferry crossing to Bohol countryside, including 1 hotel night and souvenir T-shirt.",
+    "duration": "2 Days / 1 Night",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 6641,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 19600
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 12100
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 9766
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 8925
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 8360
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 8183
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 7742
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 7412
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 7155
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 6950
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 6781
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 6641
+      }
+    ],
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Ferry fare and 1 hotel night included.",
+    "addOnFees": [
+      "Optional (guest expense): Canyoneering (PHP 1,800/pax with food), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+    ],
+    "highlights": [
+      "Moalboal coast and Kawasan area",
+      "Bohol countryside with round-trip ferry included",
+      "1 hotel night, GoPro use, complimentary towel, and souvenir T-shirt"
+    ],
+    "inclusions": [
+      "Private transportation, guiding fee, and entrance fees",
+      "Hotel accommodation (1 night) and round-trip ferry fare",
+      "GoPro use, towel, souvenir T-shirt, daily bottled water, and travel kit"
+    ],
+    "exclusions": [
+      "Food, breakfast in Cebu, optional activities, and airfare"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Moalboal Day",
+        "notes": "Sardines, turtles, Kawasan area, and overnight hotel."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Ferry & Bohol Countryside",
+        "notes": "Chocolate Hills and countryside route before return drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/loboc-river.jpg",
+      "gallery": [
+        "/images/tours/loboc-river.jpg",
+        "/images/tours/moalboal-snorkeling.jpg",
+        "/images/tours/chocolate-hills.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "2d1n-oslob-bohol",
+    "slug": "2d1n-oslob-bohol",
+    "code": "2D1N",
+    "legacySlugs": [
+      "tp-oslob-bohol"
+    ],
+    "title": "2D1N Oslob & Bohol Countryside Tour",
+    "category": "combo",
+    "tagline": "Oslob and Sumilon Island paired with Bohol countryside, including free lunch both days, 1 hotel night, and round-trip ferry.",
+    "duration": "2 Days / 1 Night",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 6988,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 19888
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 11788
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 10188
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 8888
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 8788
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 7988
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 7788
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 7688
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 7588
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 7388
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 7188
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 6988
+      }
+    ],
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Free lunch Day 1 & Day 2 included.",
+    "addOnFees": [
+      "Optional (guest expense): Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500)"
+    ],
+    "highlights": [
+      "Oslob sandbar and optional whale sharks",
+      "Bohol countryside with round-trip ferry fare",
+      "Free lunch on both Day 1 and Day 2",
+      "1 hotel night, GoPro, complimentary towel, and souvenir T-shirt"
+    ],
+    "inclusions": [
+      "Private transportation, guiding fee, and entrance fees",
+      "Hotel accommodation (1 night) and round-trip ferry fare",
+      "Free lunch (Day 1 & Day 2)",
+      "GoPro use, towel, souvenir T-shirt, daily bottled water, and travel kit"
+    ],
+    "exclusions": [
+      "Breakfast in Cebu, optional whale shark / ATV fees, and airfare"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Oslob & Lunch",
+        "notes": "Sumilon sandbar, optional whale sharks, lunch, and hotel night."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Ferry, Bohol & Lunch",
+        "notes": "Countryside route, lunch, return ferry, and drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/sumilon-sandbar.jpg",
+      "gallery": [
+        "/images/tours/sumilon-sandbar.jpg",
+        "/images/tours/chocolate-hills.jpg",
+        "/images/tours/whale-shark.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "3d2n-cebu-city-moalboal-oslob",
+    "slug": "3d2n-cebu-city-moalboal-oslob",
+    "code": "3D2N",
+    "legacySlugs": [
+      "package-cebu-city-south-3-day-package",
+      "tp-city-moalboal-oslob"
+    ],
+    "title": "3D2N Cebu City, Moalboal & Oslob Tour",
+    "category": "combo",
+    "badge": "Popular",
+    "tagline": "Three private days across Cebu City highlands, Moalboal marine life, and Oslob whale sharks with Tumalog Falls and Simala.",
+    "duration": "3 Days / 2 Nights",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 4990,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 22090
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 10590
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 8290
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 6720
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 6630
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 6340
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 6040
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 5700
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 5450
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 5310
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 5080
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 4990
+      }
+    ],
+    "pricingVariants": [
+      {
+        "id": "city-moalboal-oslob-tour-only",
+        "label": "3D2N City, Moalboal + Oslob (Lunch Days 2-3, Own Room)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 22090
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 10590
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 8290
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 6720
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 6630
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 6340
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 6040
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 5700
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 5450
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 5310
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 5080
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 4990
+          }
+        ]
+      },
+      {
+        "id": "city-moalboal-oslob-oct-2026",
+        "label": "3D2N All-In (2 Hotel Nights & 3 Days Lunch, Oct 2026)",
+        "tiers": [
+          {
+            "pax": "1 person",
+            "pricePerPax": 25888
+          },
+          {
+            "pax": "2 persons",
+            "pricePerPax": 14988
+          },
+          {
+            "pax": "3 persons",
+            "pricePerPax": 11588
+          },
+          {
+            "pax": "4 persons",
+            "pricePerPax": 10998
+          },
+          {
+            "pax": "5 persons",
+            "pricePerPax": 9888
+          },
+          {
+            "pax": "6 persons",
+            "pricePerPax": 9588
+          },
+          {
+            "pax": "7 persons",
+            "pricePerPax": 9288
+          },
+          {
+            "pax": "8 persons",
+            "pricePerPax": 8988
+          },
+          {
+            "pax": "9 persons",
+            "pricePerPax": 8788
+          },
+          {
+            "pax": "10 persons",
+            "pricePerPax": 8588
+          },
+          {
+            "pax": "11 persons",
+            "pricePerPax": 8288
+          },
+          {
+            "pax": "12 persons",
+            "pricePerPax": 7888
+          }
+        ]
+      }
+    ],
+    "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights, 3 days lunch, GoPro, and souvenir T-shirt.",
+    "addOnFees": [
+      "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
+    ],
+    "highlights": [
+      "Day 1: Sirao, Temple of Leah, Taoist Temple, and heritage stops",
+      "Day 2: Moalboal turtles, sardines, and Mantayupan / Kawasan area",
+      "Day 3: Oslob, Tumalog Falls, ruins, and Simala Shrine",
+      "Available with or without hotel rooms included"
+    ],
+    "inclusions": [
+      "Private air-conditioned van for 3 days",
+      "Guiding fee and listed entrance fees",
+      "Lunch included (Days 2-3 on tour-only; all 3 days on Oct 2026 all-in)",
+      "2 hotel nights, GoPro, and souvenir T-shirt on Oct 2026 all-in option"
+    ],
+    "exclusions": [
+      "Airfare, breakfast in Cebu, and optional activities",
+      "Oslob foreign whale shark fee (+PHP 500) where not included"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Cebu City & Highlands",
+        "notes": "Sirao, Temple of Leah, Taoist Temple, and heritage core."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Moalboal & Falls",
+        "notes": "Sardines, turtles, and Mantayupan or Kawasan area."
+      },
+      {
+        "time": "Day 3",
+        "activity": "Oslob, Tumalog & Simala",
+        "notes": "Early Oslob run, Tumalog Falls, ruins, Simala, and drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/simala-shrine-2.jpg",
+      "gallery": [
+        "/images/tours/simala-shrine-2.jpg",
+        "/images/tours/cebu-sirao.webp",
+        "/images/tours/whale-shark.jpg",
+        "/images/tours/moalboal-snorkeling.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "3d2n-cebu-bohol-twin-island-tour",
+    "slug": "3d2n-cebu-bohol-twin-island-tour",
+    "code": "3D2N",
+    "legacySlugs": [
+      "tp-moalboal-oslob-bohol"
+    ],
+    "title": "3D2N Moalboal, Oslob & Bohol Countryside Tour",
+    "category": "combo",
+    "badge": "Best Seller",
+    "tagline": "South Cebu plus Bohol over three private days with 2 hotel nights, round-trip ferry, GoPro, towel, and souvenir T-shirt.",
+    "duration": "3 Days / 2 Nights",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 9488,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 21888
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 16998
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 15888
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 13888
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 11888
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 11488
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 10998
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 10788
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 10388
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 9888
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 9888
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 9488
+      }
+    ],
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 750/pax). Includes 2 hotel nights and ferry fare.",
+    "addOnFees": [
+      "Optional (guest expense): Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon Lunch, ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+    ],
+    "highlights": [
+      "Day 1 in Moalboal and Day 2 in Oslob",
+      "Day 3 ferry to Bohol countryside and Chocolate Hills",
+      "2 hotel nights, ferry fare, GoPro, towel, and souvenir T-shirt"
+    ],
+    "inclusions": [
+      "Private transport, guide fee, and entrance fees",
+      "Hotel accommodation (2 nights) and ferry fare",
+      "Use of GoPro, complimentary towel, souvenir T-shirt, daily bottled water, and travel kit"
+    ],
+    "exclusions": [
+      "Food, breakfast in Cebu, optional activities, and airfare"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Moalboal Tour",
+        "notes": "Sardine run, turtles, and Night 1 hotel check-in."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Oslob Tour",
+        "notes": "Sumilon sandbar, optional whale sharks, and Night 2 hotel."
+      },
+      {
+        "time": "Day 3",
+        "activity": "Ferry & Bohol Countryside",
+        "notes": "Chocolate Hills, countryside route, and drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/tarsier.jpg",
+      "gallery": [
+        "/images/tours/tarsier.jpg",
+        "/images/tours/chocolate-hills.jpg",
+        "/images/tours/whale-shark.jpg",
+        "/images/tours/moalboal-snorkeling.jpg"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "id": "4d3n-cebu-moalboal-oslob-bohol",
+    "slug": "4d3n-cebu-moalboal-oslob-bohol",
+    "code": "4D3N",
+    "legacySlugs": [
+      "tp-full"
+    ],
+    "title": "4D3N Cebu City, Moalboal, Oslob & Bohol Grand Tour",
+    "category": "combo",
+    "badge": "Best Seller",
+    "tagline": "Complete private Cebu and Bohol circuit with 3 hotel nights, free lunch for 4 days, ferry fare, GoPro, towel, and souvenir T-shirt.",
+    "duration": "4 Days / 3 Nights",
+    "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
+    "priceFrom": 11999,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 33888
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 21888
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 16999
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 15999
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 14999
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 14599
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 13999
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 13499
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 13099
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 12888
+      },
+      {
+        "pax": "11 persons",
+        "pricePerPax": 12288
+      },
+      {
+        "pax": "12 persons",
+        "pricePerPax": 11999
+      }
+    ],
+    "rateNote": "Oct 2026 rates (monthly add-on +PHP 950/pax). Includes 3 hotel nights, ferry, and lunch for all 4 days.",
+    "addOnFees": [
+      "Optional (guest expense): La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+    ],
+    "highlights": [
+      "Full 4-day circuit: Cebu City, Moalboal, Oslob, and Bohol",
+      "3 hotel nights and free lunch for all 4 days",
+      "Round-trip ferry fare included",
+      "GoPro use, complimentary towel, souvenir T-shirt, bottled water, and travel kit"
+    ],
+    "inclusions": [
+      "Private transportation, guiding fee, and entrance fees",
+      "Hotel accommodation (3 nights) and ferry fare",
+      "Lunch (4 days)",
+      "Use of GoPro, complimentary towel, souvenir T-shirt, daily bottled water, and travel kit"
+    ],
+    "exclusions": [
+      "Breakfast in Cebu, optional activities, and airfare"
+    ],
+    "itinerary": [
+      {
+        "time": "Day 1",
+        "activity": "Cebu City + Lunch",
+        "notes": "Heritage and mountain stops, then Night 1 hotel."
+      },
+      {
+        "time": "Day 2",
+        "activity": "Moalboal + Lunch",
+        "notes": "Sardines, turtles, coast, then Night 2 hotel."
+      },
+      {
+        "time": "Day 3",
+        "activity": "Oslob + Lunch",
+        "notes": "Sumilon sandbar, optional whale sharks, then Night 3 hotel."
+      },
+      {
+        "time": "Day 4",
+        "activity": "Ferry + Bohol + Lunch",
+        "notes": "Chocolate Hills, countryside stops, return ferry, and drop-off."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/man-made-forest.jpg",
+      "gallery": [
+        "/images/tours/man-made-forest.jpg",
+        "/images/tours/chocolate-hills.jpg",
+        "/images/tours/whale-shark.jpg",
+        "/images/tours/cebu-sirao.webp"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "id": "oslob-whale-shark-kawasan-canyoneering",
+    "slug": "oslob-whale-shark-kawasan-canyoneering",
+    "code": "TP02",
+    "legacySlugs": [
+      "cebu-tour-package-canyoneering-tumalog-kawasan"
+    ],
+    "title": "Kawasan Falls + Badian Canyoneering + Oslob Whale Shark + Tumalog Falls",
+    "category": "cebu",
+    "badge": "Adventure",
+    "tagline": "Cebu's biggest adventure combo: morning whale sharks in Oslob, Tumalog Falls, and full Badian canyoneering finishing at Kawasan.",
+    "duration": "12 - 14 Hours",
+    "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels & Airport",
+    "priceFrom": 2900,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 7500
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 5350
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 4700
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 4000
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 3900
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 3700
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 3500
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 3300
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 3100
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 2900
+      }
+    ],
+    "rateNote": "Sample group rate from our classic list. Ask us to confirm today's price before you pay.",
+    "kidsPricing": [
+      "Children are not allowed on the canyoneering portion"
+    ],
+    "addOnFees": [
+      "Foreign guests add PHP 500/person for whale shark snorkeling (includes snorkel gear)"
+    ],
+    "videos": [
+      {
+        "title": "Badian Canyoneering",
+        "url": "https://www.youtube.com/watch?v=_nvUAhodqK8"
+      },
+      {
+        "title": "Kawasan Falls",
+        "url": "https://www.youtube.com/watch?v=K2U0RdILSPw"
+      }
+    ],
+    "highlights": [
+      "Whale shark encounter in Oslob plus Tumalog Falls",
+      "Guided Badian canyoneering trek finishing at Kawasan Falls",
+      "Recovery meal included after canyoneering",
+      "Bamboo rafting at Kawasan for groups of 4 or more"
+    ],
+    "inclusions": [
+      "Private air-conditioned transport (Innova under 7 pax, Hi-Ace 7-12 pax)",
+      "Entrance fees, life jacket, and canyoneering guide",
+      "Recovery meal after canyoneering"
+    ],
+    "exclusions": [
+      "Foreign guest whale shark fee (+PHP 500/person)",
+      "Underwater camera rental and personal snacks"
+    ],
+    "itinerary": [
+      {
+        "time": "03:30 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Early pickup in Cebu City or Lapu-Lapu."
+      },
+      {
+        "time": "06:30 AM",
+        "activity": "Oslob Whale Shark & Tumalog Falls",
+        "notes": "Morning swim followed by Tumalog Falls."
+      },
+      {
+        "time": "10:30 AM",
+        "activity": "Badian Canyoneering",
+        "notes": "Guided river trek finishing at Kawasan Falls."
+      },
+      {
+        "time": "03:00 PM",
+        "activity": "Recovery Meal & Return",
+        "notes": "Drive back to Metro Cebu."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/kawasan-falls.jpg",
+      "gallery": [
+        "/images/tours/kawasan-falls.jpg",
+        "/images/tours/canyoneering-action.jpg",
+        "/images/tours/whale-shark.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "mactan-island-hopping-day-tour",
+    "slug": "mactan-island-hopping-day-tour",
+    "code": "TP03",
+    "legacySlugs": [
+      "cebu-tour-package-mactan-island-hopping"
+    ],
+    "title": "Mactan Island Hopping Adventure Day Tour",
+    "category": "island-hopping",
+    "badge": "Relaxing",
+    "tagline": "Private outrigger boat across Caohagan, Hilutungan, and Nalusuan marine sanctuaries right off Lapu-Lapu City.",
+    "duration": "6 - 8 Hours",
+    "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
+    "priceFrom": 1600,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 5500
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 3500
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 2800
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 2600
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 2400
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 2300
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 2100
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 2000
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 1900
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 1800
+      },
+      {
+        "pax": "11-15 persons",
+        "pricePerPax": 1600
+      }
+    ],
+    "rateNote": "Sample group rate from our classic list. Ask us to confirm today's price before you pay.",
+    "kidsPricing": [
+      "Children under 2: Free (not counted in meal headcount)",
+      "Ages 3 to 5: 20% discount",
+      "Ages 6 and above: Full rate"
+    ],
+    "videos": [
+      {
+        "title": "Mactan Island Hopping",
+        "url": "https://www.youtube.com/watch?v=SAKo9swkHLI"
+      }
+    ],
+    "highlights": [
+      "Caohagan Island beach stop and local seafood lunch",
+      "Hilutungan and Nalusuan coral reef snorkeling",
+      "Private outrigger boat charter with boatman"
+    ],
+    "inclusions": [
+      "Private Innova (under 7 pax) or Hi-Ace van (7-12 pax)",
+      "Private motorized banca boat and life jackets",
+      "Island entrance and marine sanctuary fees"
+    ],
+    "exclusions": [
+      "Optional underwater camera rental and tips"
+    ],
+    "itinerary": [
+      {
+        "time": "08:00 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Transfer to Mactan / Cordova wharf."
+      },
+      {
+        "time": "09:00 AM",
+        "activity": "Hilutungan Sanctuary",
+        "notes": "Coral reef snorkeling."
+      },
+      {
+        "time": "11:00 AM",
+        "activity": "Caohagan Island & Lunch",
+        "notes": "Beach break and lunch stop."
+      },
+      {
+        "time": "01:30 PM",
+        "activity": "Nalusuan Island",
+        "notes": "Sandbar walk and snorkeling."
+      },
+      {
+        "time": "03:30 PM",
+        "activity": "Return to Wharf & Hotel",
+        "notes": "Short drive back to hotel."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/mactan-island-hopping.jpg",
+      "gallery": [
+        "/images/tours/mactan-island-hopping.jpg",
+        "/images/tours/mactan-snorkeling-1.jpg",
+        "/images/tours/mactan-snorkeling-2.jpg",
+        "/images/tours/mactan-island-3.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "simala-shrine-oslob-whale-shark-tumalog-falls",
+    "slug": "simala-shrine-oslob-whale-shark-tumalog-falls",
+    "code": "TP04",
+    "legacySlugs": [
+      "cebu-tour-package-simala-church-oslob-whale-shark-tumlog-falls"
+    ],
+    "title": "Simala Church + Oslob Whale Shark Watching + Tumalog Falls",
+    "category": "cebu",
+    "tagline": "Visit the castle-like Simala Shrine in Sibonga alongside Oslob whale shark watching and Tumalog Falls.",
+    "duration": "About 10 Hours",
+    "pickupLocation": "Cebu City or Lapu-Lapu / Mactan Hotels",
+    "priceFrom": 1600,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 4900
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 3200
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 2700
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 2200
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 2000
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 1800
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 1700
+      },
+      {
+        "pax": "8-10 persons",
+        "pricePerPax": 1600
+      }
+    ],
+    "rateNote": "Sample group rate from our classic list. Ask us to confirm today's price before you pay.",
+    "kidsPricing": [
+      "Children under 2: Free",
+      "Ages 3 to 5: PHP 400 less",
+      "Ages 6 and above: Full rate"
+    ],
+    "addOnFees": [
+      "Foreign guests add PHP 500/person for whale shark watching",
+      "Extra hours after 10 hours: PHP 300/hour"
+    ],
+    "videos": [
+      {
+        "title": "Simala Church",
+        "url": "https://vimeo.com/183166769"
+      }
+    ],
+    "highlights": [
+      "Monastery of the Holy Eucharist (Simala Shrine) in Sibonga",
+      "Whale shark watching in Tan-awan, Oslob",
+      "Tumalog Falls misty curtain cascade"
+    ],
+    "inclusions": [
+      "Private air-conditioned Innova (under 7 pax) or Hi-Ace van (7-12 pax)",
+      "Whale shark watching boat, gear, and entrance fees",
+      "Tumalog Falls motorbike transfer and entrance fee"
+    ],
+    "exclusions": [
+      "Meals, underwater camera rental, and foreign guest Oslob fee (+PHP 500)"
+    ],
+    "itinerary": [
+      {
+        "time": "04:30 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Flexible between 4:00 AM and 5:30 AM."
+      },
+      {
+        "time": "07:30 AM",
+        "activity": "Oslob Whale Shark Watching",
+        "notes": "Snorkeling session and safety briefing."
+      },
+      {
+        "time": "09:30 AM",
+        "activity": "Tumalog Falls",
+        "notes": "Motorbike ride and falls visit."
+      },
+      {
+        "time": "01:00 PM",
+        "activity": "Simala Shrine",
+        "notes": "Church grounds, courtyard, and candles."
+      },
+      {
+        "time": "04:00 PM",
+        "activity": "Return Drop-off",
+        "notes": "Drive back to Metro Cebu."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/simala-shrine.jpg",
+      "gallery": [
+        "/images/tours/simala-shrine.jpg",
+        "/images/tours/simala-shrine-2.jpg",
+        "/images/tours/whale-shark.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "sumilon-bluewater-island-whale-shark-tumalog",
+    "slug": "sumilon-bluewater-island-whale-shark-tumalog",
+    "code": "TP05",
+    "legacySlugs": [
+      "cebu-tour-package-sumilon-bluewater-island-day-tour"
+    ],
+    "title": "Sumilon Bluewater Island Resort Day Tour + Whale Shark + Tumalog Falls",
+    "category": "island-hopping",
+    "badge": "Relaxing",
+    "tagline": "Upgrade your Oslob day with Bluewater Sumilon Island Resort facilities, shifting sandbar, whale sharks, and Tumalog Falls.",
+    "duration": "12 - 14 Hours",
+    "pickupLocation": "Cebu City or Lapu-Lapu / Mactan Hotels",
+    "priceFrom": 3700,
+    "pricingTiers": [
+      {
+        "pax": "1 person",
+        "pricePerPax": 7700
+      },
+      {
+        "pax": "2 persons",
+        "pricePerPax": 5850
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 5200
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 4800
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 4600
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 4400
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 4200
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 4000
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 3800
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 3700
+      }
+    ],
+    "rateNote": "Sample group rate from our classic list. Ask us to confirm today's price before you pay.",
+    "kidsPricing": [
+      "Children under 2: Free (not counted in meal headcount)",
+      "Ages 3 to 5: 20% less",
+      "Ages 6 and above: Full rate"
+    ],
+    "addOnFees": [
+      "Foreign guests add PHP 500/person for whale shark watching"
+    ],
+    "highlights": [
+      "Bluewater Sumilon Island Resort day pass and facilities",
+      "Shifting white sandbar and marine sanctuary",
+      "Oslob whale shark watching and Tumalog Falls"
+    ],
+    "inclusions": [
+      "Private air-conditioned Innova (under 7 pax) or Hi-Ace van (7-12 pax)",
+      "Sumilon resort day-use access and boat transfers",
+      "Whale shark watching and Tumalog Falls fees"
+    ],
+    "exclusions": [
+      "Foreign guest whale shark fee (+PHP 500) and underwater camera rental"
+    ],
+    "itinerary": [
+      {
+        "time": "04:00 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Early coastal drive south to Oslob."
+      },
+      {
+        "time": "07:00 AM",
+        "activity": "Whale Shark Watching",
+        "notes": "Snorkeling session at Tan-awan."
+      },
+      {
+        "time": "09:00 AM",
+        "activity": "Bluewater Sumilon Island Resort",
+        "notes": "Resort lagoon, pool, and sandbar access."
+      },
+      {
+        "time": "02:30 PM",
+        "activity": "Tumalog Falls",
+        "notes": "Afternoon stop before heading north."
+      },
+      {
+        "time": "07:00 PM",
+        "activity": "Hotel Drop-off",
+        "notes": "Return to Metro Cebu."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/sumilon-resort.jpg",
+      "gallery": [
+        "/images/tours/sumilon-resort.jpg",
+        "/images/tours/sumilon-sandbar.jpg",
+        "/images/tours/tumalog-falls-2.jpg"
+      ]
+    },
+    "featured": false
+  },
+  {
+    "id": "oslob-whale-shark-sumilon-kawasan-falls",
+    "slug": "oslob-whale-shark-sumilon-kawasan-falls",
+    "code": "TP10",
+    "legacySlugs": [
+      "oslob-whale-sumilon-kawasan-falls"
+    ],
+    "title": "Oslob Whale Shark Watching + Sumilon Island Sandbar + Kawasan Falls",
+    "category": "cebu",
+    "tagline": "Hit three Southern Cebu favorites in one full day: Tan-awan whale sharks, Sumilon sandbar, and the pools of Kawasan Falls.",
+    "duration": "Up to 15 Hours",
+    "pickupLocation": "Cebu City or Lapu-Lapu / Mactan Hotels",
+    "priceFrom": 1700,
+    "pricingTiers": [
+      {
+        "pax": "2 persons",
+        "pricePerPax": 4950
+      },
+      {
+        "pax": "3 persons",
+        "pricePerPax": 4250
+      },
+      {
+        "pax": "4 persons",
+        "pricePerPax": 4000
+      },
+      {
+        "pax": "5 persons",
+        "pricePerPax": 3550
+      },
+      {
+        "pax": "6 persons",
+        "pricePerPax": 3400
+      },
+      {
+        "pax": "7 persons",
+        "pricePerPax": 2700
+      },
+      {
+        "pax": "8 persons",
+        "pricePerPax": 2400
+      },
+      {
+        "pax": "9 persons",
+        "pricePerPax": 2200
+      },
+      {
+        "pax": "10 persons",
+        "pricePerPax": 2000
+      },
+      {
+        "pax": "11-14 persons",
+        "pricePerPax": 1700
+      }
+    ],
+    "rateNote": "Sample group rate from our classic list (confirm 10-guest quote before booking). Office confirms today's rate before deposit.",
+    "kidsPricing": [
+      "Children under 2: Free",
+      "Ages 3 to 5: PHP 1,000 less",
+      "Ages 6 and above: Full rate"
+    ],
+    "addOnFees": [
+      "Foreign guests add PHP 500/person for whale shark watching",
+      "Side trip after return to Cebu City: PHP 300/hour"
+    ],
+    "highlights": [
+      "Oslob whale shark watching and snorkeling",
+      "Sumilon Island shifting sandbar boat trip",
+      "Cool turquoise pools of Kawasan Falls in Badian"
+    ],
+    "inclusions": [
+      "Private air-conditioned Innova (under 7 pax) or Hi-Ace van (7-12 pax)",
+      "Boat ride and venue fees for Oslob whale sharks and Sumilon sandbar",
+      "Kawasan Falls entrance fee"
+    ],
+    "exclusions": [
+      "Meals, underwater camera rental, and foreign guest Oslob fee (+PHP 500)"
+    ],
+    "itinerary": [
+      {
+        "time": "03:30 AM",
+        "activity": "Hotel Pickup",
+        "notes": "Early drive south."
+      },
+      {
+        "time": "06:30 AM",
+        "activity": "Oslob Whale Shark Watching",
+        "notes": "Morning snorkeling session."
+      },
+      {
+        "time": "09:00 AM",
+        "activity": "Sumilon Island Sandbar",
+        "notes": "Sandbar swim and snorkeling."
+      },
+      {
+        "time": "01:00 PM",
+        "activity": "Kawasan Falls",
+        "notes": "Swimming at the falls in Badian."
+      },
+      {
+        "time": "07:00 PM",
+        "activity": "Return Drop-off",
+        "notes": "Back in Metro Cebu."
+      }
+    ],
+    "images": {
+      "hero": "/images/tours/whale-shark-2.jpg",
+      "gallery": [
+        "/images/tours/whale-shark-2.jpg",
+        "/images/tours/sumilon-sandbar.jpg",
+        "/images/tours/kawasan-falls-2.jpg"
+      ]
+    },
+    "featured": false
   }
 ]

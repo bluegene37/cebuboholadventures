@@ -6,15 +6,16 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-24">
     <!-- HERO HEADER -->
     <div class="text-center max-w-3xl mx-auto space-y-4">
+      <!-- Gene - Dec, 24, 2026: sync About hero badge and story with live about.html -->
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-50 text-ocean-700 text-xs sm:text-sm font-bold border border-ocean-200/60">
         <ShieldCheck class="w-4 h-4 text-emerald-600" />
-        <span>Est. {{ siteConfig.foundedYear }} - Cebu, Bohol, Negros &amp; Siquijor</span>
+        <span>DOT-Accredited · Est. {{ siteConfig.foundedYear }} · {{ siteConfig.legalOperator }}</span>
       </div>
       <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-        Who We Are: <span class="text-ocean-600">{{ siteConfig.brandName }}</span>
+        More Than Just Tours. We Are a <span class="text-ocean-600">Family With a Purpose</span>.
       </h1>
       <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-        Fun-loving locals who enjoy exciting adventures with safe, reliable travel. We arrange affordable private tours and car services across Cebu and neighboring islands.
+        Started in {{ siteConfig.foundedYear }} by Ely, Rose, and Pastor Gene to offer safe, hassle-free private tours across Cebu, Bohol, Negros, and Siquijor while giving honest local drivers, guides, and boatmen steady work.
       </p>
     </div>
 
@@ -52,13 +53,13 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
           Our Story
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
-          Built from the Ground Up by Local Drivers &amp; Planners
+          Built as a Bridge Between Travelers &amp; Local Families
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Cebu Bohol Adventure was officially launched in December {{ siteConfig.foundedYear }} by Ely Boy Sumaya (also behind ES-Happy Tours). Back in the early 2000s, Kuya Ely started out driving a taxi cab in Cebu. After meeting repeat visitors who trusted him with their trips, he turned that hands-on driving experience into a dedicated private tour and car rental service.
+          Cebu Bohol Adventure began in {{ siteConfig.foundedYear }} from a simple conversation between Ely, a tour operator and car rental owner ({{ siteConfig.legalOperator }}) who knew every road and waterfall in Cebu and Bohol, and Rose, a tourist police officer whose heart was to protect and guide every visitor. They wanted to bridge two needs: helping travelers avoid scams and confusing routes, and giving honest local drivers, guides, and boatmen steady work.
         </p>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          With over 15 years of collective experience in management and travel operations (from driving tours ourselves to coordinating online bookings for guests from different countries), our goal stays simple: give you a safe, convenient, and affordable ride with plenty of great selfies to bring home.
+          That bridge became complete when they met Pastor Gene, a computer programmer who offered his service for free to build Cebu Bohol Adventure online. Every tour you book directly supports our local drivers, guides, boatmen, and their families in Cebu, Bohol, and Siquijor.
         </p>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -219,6 +220,85 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
       </p>
     </section>
 
+    <!-- Gene - Dec, 24, 2026: Legitimacy Corner with all 7 official watermarked permits and lightbox preview -->
+    <section id="legitimacy" class="space-y-8 scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/70">
+          Legitimacy Corner
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+          Permits &amp; Registrations
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          Posted for {{ siteConfig.legalOperator }}. Click any document to inspect the full watermarked copy, or call {{ siteConfig.primaryPhone }} with questions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button
+          v-for="permit in siteConfig.permits"
+          :key="permit.title"
+          type="button"
+          class="group text-left bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-ocean-300 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500"
+          @click="openPermit(permit)"
+        >
+          <div class="aspect-[3/4] bg-slate-100 overflow-hidden">
+            <img
+              :src="permit.image"
+              :alt="`${permit.title} - ${siteConfig.legalOperator}`"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-4 space-y-0.5">
+            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-ocean-600 transition-colors">
+              {{ permit.title }}
+            </h3>
+            <p class="text-xs text-slate-500">{{ permit.subtitle }}</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Permit Lightbox Modal -->
+      <Teleport to="body">
+        <div
+          v-if="selectedPermit"
+          class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="selectedPermit.title"
+          @click="closePermit"
+        >
+          <div
+            class="relative max-w-4xl w-full max-h-[92vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+            @click.stop
+          >
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">{{ selectedPermit.title }}</h3>
+                <p class="text-xs text-slate-500">{{ selectedPermit.subtitle }} - {{ siteConfig.legalOperator }}</p>
+              </div>
+              <button
+                type="button"
+                class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center transition-colors"
+                aria-label="Close permit preview"
+                @click="closePermit"
+              >
+                <X class="w-5 h-5" />
+              </button>
+            </div>
+            <div class="p-4 bg-slate-900 overflow-auto flex-1 flex items-center justify-center">
+              <img
+                :src="selectedPermit.image"
+                :alt="selectedPermit.title"
+                class="max-h-[75vh] w-auto object-contain rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </Teleport>
+    </section>
+
     <!-- CONNECT ON SOCIAL -->
     <section class="bg-slate-100 rounded-3xl p-8 sm:p-10 border border-slate-200 space-y-6 text-center">
       <div class="space-y-2">
@@ -293,20 +373,46 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
 </template>
 
 <script setup lang="ts">
-// Gene - Dec, 24, 2026: wire AboutView to teamMembers, fleet data, siteConfig, and booking modal
+// Gene - Dec, 24, 2026: wire AboutView to teamMembers, fleet data, siteConfig permits modal, and booking modal
+import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   ShieldCheck,
   ArrowRight,
   Car,
+  X,
   Facebook,
   Instagram,
   Twitter,
   Youtube
 } from 'lucide-vue-next'
-import { siteConfig } from '../data/siteConfig'
+import { siteConfig, type PermitDocument } from '../data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../data/fleet'
 import { useBookingModal } from '../composables/useBookingModal'
 
 const { openBookingModal } = useBookingModal()
+
+const selectedPermit = ref<PermitDocument | null>(null)
+
+function openPermit(permit: PermitDocument) {
+  selectedPermit.value = permit
+}
+
+function closePermit() {
+  selectedPermit.value = null
+}
+
+function onPermitKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && selectedPermit.value) {
+    closePermit()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onPermitKeyDown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onPermitKeyDown)
+})
 </script>

@@ -1,0 +1,238 @@
+// Gene - Dec, 24, 2026: SEO metadata helper and JSON-LD schema builders for Cebu Bohol Adventure
+import type { TourPackage } from '../data/tours'
+import type { BlogPost } from '../data/blog'
+import { siteConfig } from '../data/siteConfig'
+
+export const SITE_URL = siteConfig.siteUrl
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/slider/slide-1-welcome.jpg`
+
+export interface BreadcrumbItem {
+  name: string
+  path: string
+}
+
+export interface SeoOptions {
+  title: string
+  description: string
+  canonicalPath?: string
+  image?: string
+  type?: 'website' | 'article'
+  robots?: string
+  schema?: Record<string, unknown>
+}
+
+export function toAbsoluteUrl(pathOrUrl: string): string {
+  if (!pathOrUrl) return DEFAULT_OG_IMAGE
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
+  const normalized = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`
+  return `${SITE_URL}${normalized}`
+}
+
+export function buildCanonicalUrl(path: string): string {
+  const cleanPath = (path || '/').split('?')[0].split('#')[0]
+  if (!cleanPath || cleanPath === '/') return `${SITE_URL}/`
+  const withSlash = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`
+  const trimmed = withSlash.length > 1 ? withSlash.replace(/\/+$/, '') : withSlash
+  return `${SITE_URL}${trimmed}`
+}
+
+export function buildBreadcrumbSchema(items: BreadcrumbItem[]): Record<string, unknown> {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: buildCanonicalUrl(item.path)
+    }))
+  }
+}
+
+export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
+  const allPrices = [
+    ...tour.pricingTiers.map(t => t.pricePerPax),
+    ...(tour.pricingVariants?.flatMap(v => v.tiers.map(t => t.pricePerPax)) || [])
+  ].filter(n => typeof n === 'number' && n > 0)
+
+  const lowPrice = allPrices.length > 0 ? Math.min(...allPrices) : tour.priceFrom
+  const highPrice = allPrices.length > 0 ? Math.max(...allPrices) : tour.priceFrom
+  const url = buildCanonicalUrl(`/tours/${tour.slug}`)
+  const imageUrl = toAbsoluteUrl(tour.images.hero)
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TouristTrip',
+        name: tour.title,
+        description: tour.tagline,
+        url,
+        image: imageUrl,
+        touristType: ['Families', 'Couples', 'Private Groups'],
+        provider: {
+          '@id': `${SITE_URL}/#business`
+        },
+        itinerary: {
+          '@type': 'ItemList',
+          itemListElement: tour.itinerary.map((stop, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: `${stop.time} - ${stop.activity}`,
+            description: stop.notes || stop.activity
+          }))
+        }
+      },
+      {
+        '@type': 'Product',
+        name: tour.title,
+        description: tour.tagline,
+        image: [imageUrl, ...tour.images.gallery.map(toAbsoluteUrl)],
+        sku: tour.code || tour.id,
+        brand: {
+          '@type': 'Brand',
+          name: siteConfig.brandName
+        },
+        offers: {
+          '@type': 'AggregateOffer',
+          url,
+          priceCurrency: 'PHP',
+          lowPrice,
+          highPrice,
+          offerCount: allPrices.length || 1,
+          availability: 'https://schema.org/InStock',
+          seller: {
+            '@id': `${SITE_URL}/#business`
+          }
+        }
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Tours', path: '/tours' },
+        { name: tour.title, path: `/tours/${tour.slug}` }
+      ])
+    ]
+  }
+}
+
+export function buildBlogPostSchema(post: BlogPost): Record<string, unknown> {
+  const url = buildCanonicalUrl(`/blog/${post.slug}`)
+  const imageUrl = toAbsoluteUrl(post.image)
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        image: imageUrl,
+        datePublished: post.date,
+        author: {
+          '@type': 'Person',
+          name: post.author
+        },
+        publisher: {
+          '@id': `${SITE_URL}/#business`
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url
+        }
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+        { name: post.title, path: `/blog/${post.slug}` }
+      ])
+    ]
+  }
+}
+
+export function buildFaqSchema(faqs: { question: string; answer: string }[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer
+          }
+        }))
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Contact & FAQ', path: '/contact' }
+      ])
+    ]
+  }
+}
+
+function setMetaTag(selector: string, attrs: Record<string, string>, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(selector)
+  if (!el) {
+    el = document.createElement('meta')
+    Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v))
+    document.head.appendChild(el)
+  }
+  el.setAttribute('content', content)
+}
+
+function setCanonical(url: string) {
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (!link) {
+    link = document.createElement('link')
+    link.setAttribute('rel', 'canonical')
+    document.head.appendChild(link)
+  }
+  link.setAttribute('href', url)
+}
+
+function setPageSchema(schema?: Record<string, unknown>) {
+  const existing = document.getElementById('seo-page-schema')
+  if (!schema) {
+    if (existing) existing.remove()
+    return
+  }
+  let script = existing as HTMLScriptElement | null
+  if (!script) {
+    script = document.createElement('script')
+    script.id = 'seo-page-schema'
+    script.type = 'application/ld+json'
+    document.head.appendChild(script)
+  }
+  script.textContent = JSON.stringify(schema)
+}
+
+export function applySeo(options: SeoOptions) {
+  if (typeof document === 'undefined') return
+
+  const canonicalUrl = buildCanonicalUrl(options.canonicalPath || window.location.pathname)
+  const imageUrl = toAbsoluteUrl(options.image || DEFAULT_OG_IMAGE)
+  const ogType = options.type || 'website'
+  const robots = options.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+
+  document.title = options.title
+  setMetaTag('meta[name="description"]', { name: 'description' }, options.description)
+  setMetaTag('meta[name="robots"]', { name: 'robots' }, robots)
+  setCanonical(canonicalUrl)
+
+  setMetaTag('meta[property="og:type"]', { property: 'og:type' }, ogType)
+  setMetaTag('meta[property="og:site_name"]', { property: 'og:site_name' }, siteConfig.brandName)
+  setMetaTag('meta[property="og:locale"]', { property: 'og:locale' }, 'en_PH')
+  setMetaTag('meta[property="og:title"]', { property: 'og:title' }, options.title)
+  setMetaTag('meta[property="og:description"]', { property: 'og:description' }, options.description)
+  setMetaTag('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl)
+  setMetaTag('meta[property="og:image"]', { property: 'og:image' }, imageUrl)
+
+  setMetaTag('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image')
+  setMetaTag('meta[name="twitter:site"]', { name: 'twitter:site' }, siteConfig.social.twitterHandle)
+  setMetaTag('meta[name="twitter:title"]', { name: 'twitter:title' }, options.title)
+  setMetaTag('meta[name="twitter:description"]', { name: 'twitter:description' }, options.description)
+  setMetaTag('meta[name="twitter:image"]', { name: 'twitter:image' }, imageUrl)
+
+  setPageSchema(options.schema)
+}

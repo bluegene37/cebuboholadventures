@@ -13,6 +13,8 @@ import CustomizeItineraryView from '../views/CustomizeItineraryView.vue'
 import PaymentView from '../views/PaymentView.vue'
 import BlogView from '../views/BlogView.vue'
 import DestinationsView from '../views/DestinationsView.vue'
+// Gene - Dec, 24, 2026: wire SEO metadata helper and breadcrumb schema into route navigation
+import { applySeo, buildBreadcrumbSchema, SITE_URL } from '../composables/useSeo'
 
 export const legacyTourRedirects: RouteRecordRaw[] = [
   {
@@ -54,7 +56,41 @@ export const legacyTourRedirects: RouteRecordRaw[] = [
   {
     path: '/oslob-whale-sumilon-kawasan-falls',
     redirect: '/tours/oslob-whale-shark-sumilon-kawasan-falls'
-  }
+  },
+  // Gene - Dec, 24, 2026: redirect live .html page URLs so existing search traffic lands cleanly
+  { path: '/packages.html', redirect: '/tours' },
+  { path: '/cebu.html', redirect: '/tours?category=cebu' },
+  { path: '/bohol.html', redirect: '/tours?category=bohol' },
+  { path: '/siquijor.html', redirect: '/destinations' },
+  { path: '/about.html', redirect: '/about' },
+  { path: '/legitimacy.html', redirect: '/about#legitimacy' },
+  { path: '/contact.html', redirect: '/contact' },
+  { path: '/faq.html', redirect: '/contact' },
+  { path: '/booking.html', redirect: '/customize-itinerary' },
+  { path: '/customize-itinerary.html', redirect: '/customize-itinerary' },
+  { path: '/blog-archive.html', redirect: '/blog' },
+  { path: '/gallery.html', redirect: '/destinations' },
+  { path: '/package-tp01.html', redirect: '/tours/oslob-whale-shark-tumalog-falls' },
+  { path: '/package-tp02.html', redirect: '/tours/oslob-whale-shark-kawasan-canyoneering' },
+  { path: '/package-tp03.html', redirect: '/tours/mactan-island-hopping-day-tour' },
+  { path: '/package-tp04.html', redirect: '/tours/simala-shrine-oslob-whale-shark-tumalog-falls' },
+  { path: '/package-tp05.html', redirect: '/tours/sumilon-bluewater-island-whale-shark-tumalog' },
+  { path: '/package-tp06.html', redirect: '/tours/bohol-countryside-tour' },
+  { path: '/package-tp07.html', redirect: '/tours/kawasan-falls-canyoneering' },
+  { path: '/package-tp08.html', redirect: '/tours/cebu-mactan-twin-city-tour' },
+  { path: '/package-tp09.html', redirect: '/tours/moalboal-sardine-run-turtle-snorkeling' },
+  { path: '/package-tp10.html', redirect: '/tours/oslob-whale-shark-sumilon-kawasan-falls' },
+  { path: '/package-oslob-whaleshark.html', redirect: '/tours/oslob-whale-shark-tumalog-falls' },
+  { path: '/package-bohol-fullday.html', redirect: '/tours/bohol-countryside-tour' },
+  { path: '/package-3-day-bohol-tour-countryside-island-hopping.html', redirect: '/tours/3-day-bohol-countryside-island-hopping' },
+  { path: '/package-cebu-city-mountain-tour.html', redirect: '/tours/cebu-mactan-twin-city-tour' },
+  { path: '/package-cebu-city-sirao-temple-tour.html', redirect: '/tours/cebu-mactan-twin-city-tour' },
+  { path: '/package-cebu-city-south-3-day-package.html', redirect: '/tours/3d2n-cebu-city-moalboal-oslob' },
+  { path: '/package-cebu-safari-adventure-park.html', redirect: '/tours/cebu-safari-adventure-park' },
+  { path: '/package-moalboal-pescador-turtles-sardines.html', redirect: '/tours/moalboal-sardine-run-turtle-snorkeling' },
+  { path: '/package-moalboal-turtles-sardines-mantayupan.html', redirect: '/tours/moalboal-sardine-run-turtle-snorkeling' },
+  { path: '/package-south-cebu-2-day-package.html', redirect: '/tours/2d1n-moalboal-oslob' },
+  { path: '/package-south-cebu-island-tour.html', redirect: '/tours/kawasan-falls-canyoneering' }
 ]
 
 export const routes: RouteRecordRaw[] = [
@@ -63,76 +99,118 @@ export const routes: RouteRecordRaw[] = [
     alias: ['/cebu-bohol-adventure'],
     name: 'home',
     component: HomeView,
-    meta: { title: 'Cebu Bohol Adventure | Affordable Cebu & Bohol Tour Packages' }
+    meta: {
+      title: 'Cebu Bohol Adventure | Private Tours in Cebu, Bohol & Siquijor',
+      description: 'DOT-accredited private day tours and multi-day packages in Cebu, Bohol, and Siquijor. Whale sharks, Kawasan canyoneering, Moalboal, Chocolate Hills, and custom itineraries.',
+      canonicalPath: '/'
+    }
   },
   {
     path: '/tours',
     alias: ['/cebu-tour-rates-packages', '/rates-packages'],
     name: 'tours',
     component: ToursView,
-    meta: { title: 'Rates & Packages | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
+      description: 'Browse 22 private Cebu and Bohol tour packages from 1 day to 4D3N with updated 2026 per-person group rates, hotel pickup, and optional add-ons.',
+      canonicalPath: '/tours'
+    }
   },
   {
     path: '/tours/:slug',
     name: 'tour-detail',
     component: TourDetailView,
     props: true,
-    meta: { title: 'Tour Itinerary & Details | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Tour Itinerary & Details | Cebu Bohol Adventure',
+      description: 'Private tour itinerary, inclusions, group rates, and booking details from Cebu Bohol Adventure.'
+    }
   },
   {
     path: '/customize-itinerary',
     name: 'customize-itinerary',
     component: CustomizeItineraryView,
-    meta: { title: 'Customize Itinerary | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Customize Itinerary | Cebu Bohol Adventure',
+      description: 'Build a custom private tour across Cebu, Bohol, Negros, and Siquijor. Send your dates, group size, and desired stops for a tailored quote.',
+      canonicalPath: '/customize-itinerary'
+    }
   },
   {
     path: '/payment',
     alias: ['/pay-here', '/payment-options'],
     name: 'payment',
     component: PaymentView,
-    meta: { title: 'Pay Here & Deposit | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Pay Here & Deposit Options | Cebu Bohol Adventure',
+      description: 'Secure your confirmed tour date with a 20% deposit via BPI, GCash, PayPal, Xoom, or Palawan Express.',
+      canonicalPath: '/payment'
+    }
   },
   {
     path: '/blog',
     alias: ['/blog-guest-corner', '/blog-news-guests-corner'],
     name: 'blog',
     component: BlogView,
-    meta: { title: 'Blog, News & Guests Corner | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
+      description: 'Travel stories, guides, and tips for Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
+      canonicalPath: '/blog'
+    }
   },
   {
     path: '/blog/:slug',
     name: 'blog-detail',
     component: BlogView,
     props: true,
-    meta: { title: 'Travel Story | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Travel Story | Cebu Bohol Adventure',
+      description: 'Travel story and guide from Cebu Bohol Adventure.'
+    }
   },
   {
     path: '/destinations',
     alias: ['/popular-destinations', '/travel-helps'],
     name: 'destinations',
     component: DestinationsView,
-    meta: { title: 'Travel Helps & Popular Destinations | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Travel Helps & Popular Destinations | Cebu Bohol Adventure',
+      description: 'Explore top destinations across Cebu, Bohol, Negros, and Siquijor including Paliton Beach, Cambugahay Falls, Oslob, Kawasan, and Chocolate Hills.',
+      canonicalPath: '/destinations'
+    }
   },
   {
     path: '/about',
     alias: ['/about-cebu-tour'],
     name: 'about',
     component: AboutView,
-    meta: { title: 'About Us | Cebu Bohol Adventure' }
+    meta: {
+      title: 'About Us & Permits | Cebu Bohol Adventure',
+      description: 'Started in 2017 by Ely, Rose, and Pastor Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
+      canonicalPath: '/about'
+    }
   },
   {
     path: '/contact',
     alias: ['/contact-us-cebu-tour-package', '/reservation'],
     name: 'contact',
     component: ContactView,
-    meta: { title: 'Contact & Bookings | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
+      description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+      canonicalPath: '/contact'
+    }
   },
   ...legacyTourRedirects,
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: NotFoundView,
-    meta: { title: 'Page Not Found | Cebu Bohol Adventure' }
+    meta: {
+      title: 'Page Not Found | Cebu Bohol Adventure',
+      description: 'The requested page could not be found. Browse our private Cebu, Bohol, and Siquijor tour packages.',
+      robots: 'noindex, follow'
+    }
   }
 ]
 
@@ -147,11 +225,41 @@ export const router = createRouter({
   }
 })
 
+/*
 router.afterEach((to) => {
   if (typeof document !== 'undefined') {
     const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
     document.title = title
   }
+})
+*/
+router.afterEach((to) => {
+  if (typeof document === 'undefined') return
+  const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
+  const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, and Siquijor.'
+  const canonicalPath = (to.meta.canonicalPath as string) || to.path
+  const robots = to.meta.robots as string | undefined
+  const breadcrumb =
+    to.path === '/' || to.name === 'not-found'
+      ? undefined
+      : {
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildBreadcrumbSchema([
+              { name: 'Home', path: '/' },
+              { name: title.split('|')[0].trim(), path: canonicalPath }
+            ])
+          ]
+        }
+
+  applySeo({
+    title,
+    description,
+    canonicalPath,
+    image: `${SITE_URL}/images/slider/slide-1-welcome.jpg`,
+    robots,
+    schema: breadcrumb
+  })
 })
 
 export default router

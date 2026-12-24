@@ -33,9 +33,10 @@
           <span>DOT Accredited</span>
         </span>
         -->
+        <!-- Gene - Dec, 24, 2026: show verified DOT Accredited badge from legitimacy corner -->
         <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center gap-1.5">
           <ShieldCheck class="w-3.5 h-3.5" />
-          <span>100% Private Charter</span>
+          <span>DOT Accredited · Private Charter</span>
         </span>
       </div>
 
@@ -342,6 +343,7 @@
         <PricingTable
           :tiers="tour.pricingTiers"
           :variants="tour.pricingVariants"
+          :rate-note="tour.rateNote"
           :tour-title="tour.title"
           :tour="tour"
         />
@@ -470,7 +472,7 @@
 
 <script setup lang="ts">
 // Gene - Oct 1, 2026: TourDetailView controller dynamic slug resolution, breadcrumbs, and WhatsApp link generation.
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import {
   ChevronRight,
@@ -500,8 +502,9 @@ import ImageGallery from '../components/common/ImageGallery.vue'
 import VideoCard from '../components/common/VideoCard.vue'
 import PricingTable from '../components/tours/PricingTable.vue'
 import TourCard from '../components/tours/TourCard.vue'
-// Gene - Dec, 24, 2026: import siteConfig for real WhatsApp and phone links
+// Gene - Dec, 24, 2026: import siteConfig and SEO schema builder for tour detail pages
 import { siteConfig } from '../data/siteConfig'
+import { applySeo, buildTourSchema } from '../composables/useSeo'
 
 const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
@@ -514,6 +517,21 @@ const slug = computed(() => {
 const tour = computed(() => {
   return getTourBySlug(slug.value)
 })
+
+watch(
+  tour,
+  (activeTour) => {
+    if (!activeTour) return
+    applySeo({
+      title: `${activeTour.title} | ${siteConfig.brandName}`,
+      description: `${activeTour.tagline} Starting from PHP ${activeTour.priceFrom.toLocaleString()}/pax.`,
+      canonicalPath: `/tours/${activeTour.slug}`,
+      image: activeTour.images.hero,
+      schema: buildTourSchema(activeTour)
+    })
+  },
+  { immediate: true }
+)
 
 const relatedTours = computed(() => {
   if (!tour.value) return []

@@ -1,0 +1,73 @@
+// Gene - Dec, 24, 2026: unit tests for SEO helpers, JSON-LD schemas, robots.txt, and sitemap.xml
+import { describe, it, expect } from 'vitest'
+import { readFileSync, existsSync } from 'node:fs'
+import {
+  SITE_URL,
+  toAbsoluteUrl,
+  buildCanonicalUrl,
+  buildBreadcrumbSchema,
+  buildTourSchema,
+  buildBlogPostSchema,
+  buildFaqSchema
+} from '../src/composables/useSeo'
+import { tourPackages } from '../src/data/tours'
+import { blogPosts } from '../src/data/blog'
+
+describe('SEO Helpers & Static Files', () => {
+  it('builds absolute image URLs and canonical paths cleanly', () => {
+    expect(toAbsoluteUrl('/images/logo.png')).toBe(`${SITE_URL}/images/logo.png`)
+    expect(toAbsoluteUrl('https://cdn.example.com/a.jpg')).toBe('https://cdn.example.com/a.jpg')
+    expect(buildCanonicalUrl('/')).toBe(`${SITE_URL}/`)
+    expect(buildCanonicalUrl('/tours/')).toBe(`${SITE_URL}/tours`)
+    expect(buildCanonicalUrl('/tours?search=oslob#top')).toBe(`${SITE_URL}/tours`)
+  })
+
+  it('builds BreadcrumbList schema with sequential positions', () => {
+    const bc = buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Tours', path: '/tours' }
+    ]) as { '@type': string; itemListElement: { position: number; item: string }[] }
+    expect(bc['@type']).toBe('BreadcrumbList')
+    expect(bc.itemListElement.length).toBe(2)
+    expect(bc.itemListElement[0].position).toBe(1)
+    expect(bc.itemListElement[1].item).toBe(`${SITE_URL}/tours`)
+  })
+
+  it('builds TouristTrip and Product AggregateOffer schema in PHP', () => {
+    const tour = tourPackages[0]
+    const schema = buildTourSchema(tour) as { '@graph': Record<string, any>[] }
+    const trip = schema['@graph'].find(node => node['@type'] === 'TouristTrip')
+    const product = schema['@graph'].find(node => node['@type'] === 'Product')
+    expect(trip).toBeDefined()
+    expect(trip?.name).toBe(tour.title)
+    expect(product?.offers['@type']).toBe('AggregateOffer')
+    expect(product?.offers.priceCurrency).toBe('PHP')
+    expect(product?.offers.lowPrice).toBeLessThanOrEqual(product?.offers.highPrice)
+  })
+
+  it('builds BlogPosting and FAQPage schemas', () => {
+    const postSchema = buildBlogPostSchema(blogPosts[0]) as { '@graph': Record<string, any>[] }
+    const blogNode = postSchema['@graph'].find(node => node['@type'] === 'BlogPosting')
+    expect(blogNode?.headline).toBe(blogPosts[0].title)
+
+    const faqSchema = buildFaqSchema([{ question: 'Q?', answer: 'A.' }]) as { '@graph': Record<string, any>[] }
+    const faqNode = faqSchema['@graph'].find(node => node['@type'] === 'FAQPage')
+    expect(faqNode?.mainEntity.length).toBe(1)
+  })
+
+  it('includes valid robots.txt and sitemap.xml containing every tour and blog slug', () => {
+    expect(existsSync('public/robots.txt')).toBe(true)
+    expect(existsSync('public/sitemap.xml')).toBe(true)
+
+    const robots = readFileSync('public/robots.txt', 'utf-8')
+    expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
+
+    const sitemap = readFileSync('public/sitemap.xml', 'utf-8')
+    for (const tour of tourPackages) {
+      expect(sitemap).toContain(`/tours/${tour.slug}`)
+    }
+    for (const post of blogPosts) {
+      expect(sitemap).toContain(`/blog/${post.slug}`)
+    }
+  })
+})

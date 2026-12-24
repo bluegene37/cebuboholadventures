@@ -29,10 +29,17 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
           <div class="space-y-2">
             <h2 class="text-2xl font-black text-slate-900">Custom Request Ready!</h2>
             <p class="text-sm text-slate-600 max-w-md mx-auto">
-              Reference <span class="font-mono font-bold text-slate-900">{{ refId }}</span> prepared for <strong>{{ leadName || 'your group' }}</strong> ({{ paxCount }} pax, {{ selectedSpots.length }} spots). Send it now via WhatsApp or Messenger for the fastest quote.
+              Reference <span class="font-mono font-bold text-slate-900">{{ refId }}</span> prepared for <strong>{{ leadName || 'your group' }}</strong> ({{ paxCount }} pax, {{ selectedSpots.length }} spots). {{ siteConfig.referralLine }}. Send it now via email, WhatsApp, or Messenger.
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              :href="emailCustomUrl"
+              class="px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm inline-flex items-center gap-2"
+            >
+              <Mail class="w-4 h-4" />
+              <span>Open in Email App</span>
+            </a>
             <a
               :href="whatsappCustomUrl"
               target="_blank"
@@ -261,9 +268,17 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <span>Send via WhatsApp</span>
             </a>
 
+            <a
+              :href="emailCustomUrl"
+              class="flex-1 bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <Mail class="w-5 h-5" />
+              <span>Email Custom Request</span>
+            </a>
+
             <button
               type="button"
-              class="flex-1 bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              class="flex-1 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
               @click="handleWebSubmit"
             >
               <CheckCircle class="w-5 h-5" />
@@ -288,6 +303,10 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               Reset
             </button>
           </div>
+          <!-- Gene - Dec, 24, 2026: display Pastor Gene attribution under custom request buttons -->
+          <p class="text-xs text-slate-500 text-center">
+            {{ siteConfig.referralLine }} · {{ siteConfig.depositNotice }}
+          </p>
         </template>
       </div>
 
@@ -349,8 +368,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <Phone class="w-4 h-4" />
               <span>{{ siteConfig.primaryPhone }}</span>
             </a>
-            <p class="text-[11px] text-slate-500 pl-6">Also: 0967-291-7074 | 0943-339-1881</p>
-            <a :href="`mailto:${siteConfig.email}`" class="block text-ocean-700 font-semibold hover:underline pl-6 break-all">
+            <p class="text-[11px] text-slate-500 pl-6">Also: {{ siteConfig.secondaryPhone }}</p>
+            <a :href="siteConfig.buildMailtoUrl('Custom Itinerary Inquiry')" class="block text-ocean-700 font-semibold hover:underline pl-6 break-all">
               {{ siteConfig.email }}
             </a>
           </div>
@@ -371,6 +390,7 @@ import {
   ShieldCheck,
   CheckCircle,
   Phone,
+  Mail,
   Send
 } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
@@ -491,9 +511,9 @@ function handleWebSubmit() {
   isSubmitted.value = true
 }
 
-const whatsappCustomUrl = computed(() => {
+const customRequestText = computed(() => {
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
-  const message = `Hello Cebu Bohol Adventure! I would like to request a Custom Itinerary quote:
+  return `Hello Cebu Bohol Adventure! I would like to request a Custom Itinerary quote:
 - Lead Guest: ${leadName.value || 'Inquirer'}
 - Phone/WhatsApp: ${contactPhone.value || 'N/A'}
 - Email: ${contactEmail.value || 'N/A'}
@@ -503,7 +523,14 @@ const whatsappCustomUrl = computed(() => {
 - Vehicle: ${vehicleType.value}
 - Desired Destinations: ${spotsText}
 - Notes/Budget: ${specialNotes.value || 'None'}`
-
-  return siteConfig.buildWhatsAppUrl(message)
 })
+
+const whatsappCustomUrl = computed(() => siteConfig.buildWhatsAppUrl(customRequestText.value))
+
+const emailCustomUrl = computed(() =>
+  siteConfig.buildMailtoUrl(
+    `Custom Itinerary Request${leadName.value ? ` from ${leadName.value}` : ''}`,
+    customRequestText.value
+  )
+)
 </script>

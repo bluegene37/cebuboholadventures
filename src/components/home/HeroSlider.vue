@@ -49,9 +49,18 @@
         <span class="text-ocean-200">100% Private Charters</span>
       </div>
       -->
+      <!-- Gene - Dec, 24, 2026: show verified DOT accreditation under E.S. Happy Tours, Est. 2017, and Siquijor coverage -->
+      <!--
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
         <span>Est. 2016 - Cebu, Bohol &amp; Negros</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+        <span class="text-ocean-200">100% Private Tours</span>
+      </div>
+      -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
+        <ShieldCheck class="w-4 h-4 text-emerald-400" />
+        <span>DOT-Accredited · Est. 2017 · Cebu, Bohol &amp; Siquijor</span>
         <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
         <span class="text-ocean-200">100% Private Tours</span>
       </div>

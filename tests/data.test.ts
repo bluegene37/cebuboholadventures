@@ -8,8 +8,9 @@ import { siteConfig } from '../src/data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
 
 describe('Data Integrity Tests', () => {
-  it('should have 12 unique tour packages including TP01-TP10 with valid pricing and slugs', () => {
-    expect(tourPackages.length).toBe(12)
+  // Gene - Dec, 24, 2026: updated assertions for full 2026 22-tour catalog, live phone, permits, and Pastor Gene referral
+  it('should have 22 unique tour packages including TP01-TP10 and Oct 2026 packages', () => {
+    expect(tourPackages.length).toBe(22)
     const slugs = new Set(tourPackages.map(t => t.slug))
     expect(slugs.size).toBe(tourPackages.length)
 
@@ -18,6 +19,11 @@ describe('Data Integrity Tests', () => {
       const code = `TP${String(i).padStart(2, '0')}`
       expect(codes).toContain(code)
     }
+
+    expect(slugs).toContain('1-day-cebu-city-unli-lechon')
+    expect(slugs).toContain('4d3n-cebu-moalboal-oslob-bohol')
+    expect(slugs).toContain('cebu-safari-adventure-park')
+    expect(slugs).toContain('3-day-bohol-countryside-island-hopping')
 
     tourPackages.forEach(tour => {
       expect(tour.priceFrom).toBeGreaterThan(0)
@@ -56,9 +62,11 @@ describe('Data Integrity Tests', () => {
     expect(coolStuffVideos.length).toBe(2)
   })
 
-  it('should have valid siteConfig, team, and 50-unit fleet data', () => {
-    expect(siteConfig.whatsappNumber).toBe('639175207191')
+  it('should have valid siteConfig, permits, referral, team, and 50-unit fleet data', () => {
+    expect(siteConfig.whatsappNumber).toBe('639171621642')
     expect(siteConfig.email).toBe('cebuboholadventure@gmail.com')
+    expect(siteConfig.referralLine).toBe('Referred by: Pastor Gene')
+    expect(siteConfig.permits.length).toBe(7)
     expect(teamMembers.length).toBe(3)
     expect(fleetCategories.length).toBe(4)
     expect(totalFleetUnits).toBe(50)

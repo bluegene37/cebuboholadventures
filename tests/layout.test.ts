@@ -3,6 +3,8 @@ import { describe, it, expect } from 'vitest'
 import Navbar from '../src/components/layout/Navbar.vue'
 import Footer from '../src/components/layout/Footer.vue'
 import FloatingContact from '../src/components/layout/FloatingContact.vue'
+// Gene - Dec, 24, 2026: check top bar contact and social fields from siteConfig
+import { siteConfig } from '../src/data/siteConfig'
 
 describe('Layout Components', () => {
   it('Navbar component exports a valid Vue component object', () => {
@@ -18,5 +20,28 @@ describe('Layout Components', () => {
   it('FloatingContact component exports a valid Vue component object', () => {
     expect(FloatingContact).toBeDefined()
     expect(typeof FloatingContact).toBe('object')
+  })
+
+  // Gene - Dec, 24, 2026: cover fields used by the Navbar top utility bar and mobile drawer
+  it('siteConfig provides contact, hours, WhatsApp builder, and social links for Navbar', () => {
+    expect(siteConfig.whatsappNumber).toBeTruthy()
+    expect(siteConfig.whatsappDisplay).toBeTruthy()
+    expect(siteConfig.email).toContain('@')
+    expect(siteConfig.operatingHours).toBeTruthy()
+    expect(siteConfig.foundedYear).toBeGreaterThan(2000)
+
+    const url = siteConfig.buildWhatsAppUrl('Hello!')
+    expect(url).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
+    expect(url).toContain('text=Hello!')
+    expect(url).toContain('Referred%20by%3A%20Pastor%20Gene')
+
+    const mailto = siteConfig.buildMailtoUrl('Test Inquiry', 'Hi team')
+    expect(mailto).toContain(`mailto:${siteConfig.email}`)
+    expect(mailto).toContain('Referred%20by%3A%20Pastor%20Gene')
+
+    expect(siteConfig.social.facebook).toMatch(/^https:\/\//)
+    expect(siteConfig.social.instagram).toMatch(/^https:\/\//)
+    expect(siteConfig.social.twitter).toMatch(/^https:\/\//)
+    expect(siteConfig.social.youtube).toMatch(/^https:\/\//)
   })
 })

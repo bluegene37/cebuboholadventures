@@ -1,18 +1,117 @@
 <template>
+  <!-- Gene - Dec, 24, 2026: add slim top contact bar and keep sticky header as a sibling so top-0 sticking stays intact -->
+  <div
+    class="hidden md:block bg-ocean-950 text-slate-200 border-b border-ocean-900/80"
+    aria-label="Contact and social information"
+  >
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-10 flex items-center justify-between gap-4 text-xs">
+      <!-- Left Contact & Hours Cluster -->
+      <div class="flex items-center gap-4 lg:gap-5 min-w-0">
+        <a
+          :href="`tel:+${siteConfig.whatsappNumber}`"
+          class="inline-flex items-center gap-1.5 text-slate-100 hover:text-ocean-300 font-semibold transition-colors whitespace-nowrap shrink-0"
+          title="Call Booking Hotline"
+        >
+          <Phone class="w-3.5 h-3.5 text-ocean-400 shrink-0" />
+          <span class="tabular-nums">{{ siteConfig.whatsappDisplay }}</span>
+        </a>
+
+        <a
+          :href="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors whitespace-nowrap shrink-0"
+        >
+          <MessageSquare class="w-3.5 h-3.5 shrink-0" />
+          <span>WhatsApp Chat</span>
+        </a>
+
+        <!-- Gene - Dec, 24, 2026: use buildMailtoUrl so email links include Pastor Gene referral -->
+        <a
+          :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+          class="hidden lg:inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          <Mail class="w-3.5 h-3.5 text-ocean-400 shrink-0" />
+          <span>{{ siteConfig.email }}</span>
+        </a>
+
+        <div class="hidden xl:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap shrink-0">
+          <Clock class="w-3.5 h-3.5 text-ocean-400 shrink-0" />
+          <span>{{ siteConfig.operatingHours }}</span>
+        </div>
+      </div>
+
+      <!-- Right Regions & Social Cluster -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden 2xl:inline-flex items-center gap-1.5 text-ocean-200/90 font-medium whitespace-nowrap">
+          <MapPin class="w-3.5 h-3.5 text-ocean-400 shrink-0" />
+          <span>Cebu, Bohol, Negros &amp; Siquijor</span>
+        </div>
+
+        <span class="hidden 2xl:block h-3.5 w-px bg-ocean-800" aria-hidden="true"></span>
+
+        <div class="flex items-center gap-1.5">
+          <a
+            :href="siteConfig.social.facebook"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-7 h-7 rounded-md text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+            aria-label="Facebook Page"
+          >
+            <Facebook class="w-3.5 h-3.5" />
+          </a>
+          <a
+            :href="siteConfig.social.instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-7 h-7 rounded-md text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+            aria-label="Instagram"
+          >
+            <Instagram class="w-3.5 h-3.5" />
+          </a>
+          <a
+            :href="siteConfig.social.twitter"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-7 h-7 rounded-md text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+            aria-label="Twitter"
+          >
+            <Twitter class="w-3.5 h-3.5" />
+          </a>
+          <a
+            :href="siteConfig.social.youtube"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-7 h-7 rounded-md text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+            aria-label="YouTube Channel"
+          >
+            <Youtube class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Gene - Oct 1, 2026: Glassmorphic sticky top navigation bar with brand logo, desktop links, mobile drawer, and booking modal trigger. -->
+  <!-- Gene - Dec, 24, 2026: widen header container to 1600px so all 8 nav links fit on one row from 1200px up -->
+  <!--
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
+  -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-200">
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div class="flex items-center justify-between gap-4 xl:gap-6 h-20">
         <!-- Brand Logo & Name -->
         <RouterLink
           to="/"
-          class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500 rounded-xl py-1"
+          class="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500 rounded-xl py-1"
           aria-label="Cebu Bohol Adventure Home"
           @click="closeMobileMenu"
         >
-          <div class="relative flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <div class="relative flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
             <!-- Gene - Oct 1, 2026: Replaced generic placeholder SVG with original Cebu Bohol Adventure palm tree logo from WordPress backup -->
-            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 object-contain drop-shadow-sm" />
+            <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" />
             <!--
             // Gene - Oct 1, 2026: Previous generic placeholder SVG preserved below
             <svg class="w-10 h-10 drop-shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,8 +122,15 @@
             </svg>
             -->
           </div>
+          <!-- Gene - Dec, 24, 2026: keep brand text from wrapping and pull Est. year from siteConfig -->
+          <!--
           <div class="flex flex-col">
 
+            <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none group-hover:text-ocean-600 transition-colors">
+              Cebu Bohol <span class="text-ocean-600">Adventure</span>
+            </span>
+          -->
+          <div class="flex flex-col whitespace-nowrap">
             <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none group-hover:text-ocean-600 transition-colors">
               Cebu Bohol <span class="text-ocean-600">Adventure</span>
             </span>
@@ -37,7 +143,7 @@
             </span>
             -->
             <span class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1 flex items-center gap-1.5">
-              <span>Est. 2016</span>
+              <span>Est. {{ siteConfig.foundedYear }}</span>
               <span class="w-1 h-1 rounded-full bg-ocean-400"></span>
               <span class="text-ocean-700">Private Tours</span>
             </span>
@@ -60,6 +166,8 @@
         -->
 
         <!-- Gene - Oct 1, 2026: Restored all 8 authentic WordPress navigation items with responsive desktop view, dropdown for medium screens, and full mobile drawer. -->
+        <!-- Gene - Dec, 24, 2026: show all 8 links inline from 1200px up, and keep More only on md/lg widths -->
+        <!--
         <nav class="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main Navigation">
           <RouterLink
             v-for="link in primaryNavLinks"
@@ -70,8 +178,20 @@
           >
             {{ link.name }}
           </RouterLink>
+        -->
+        <nav class="hidden md:flex items-center justify-center flex-1 min-w-0 gap-0.5 xl:gap-1 2xl:gap-2" aria-label="Main Navigation">
+          <RouterLink
+            v-for="link in primaryNavLinks"
+            :key="link.to"
+            :to="link.to"
+            class="px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all duration-150 whitespace-nowrap"
+            active-class="text-ocean-600 font-bold bg-ocean-50"
+          >
+            {{ link.name }}
+          </RouterLink>
 
           <!-- Displayed directly on XL screens -->
+          <!--
           <template v-for="link in secondaryNavLinks" :key="link.to">
             <RouterLink
               :to="link.to"
@@ -81,8 +201,29 @@
               {{ link.name }}
             </RouterLink>
           </template>
+          -->
+          <RouterLink
+            v-for="link in midNavLinks"
+            :key="link.to"
+            :to="link.to"
+            class="hidden lg:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all duration-150 whitespace-nowrap"
+            active-class="text-ocean-600 font-bold bg-ocean-50"
+          >
+            {{ link.name }}
+          </RouterLink>
 
-          <!-- 'More' Dropdown for MD/LG screens -->
+          <RouterLink
+            v-for="link in extraNavLinks"
+            :key="link.to"
+            :to="link.to"
+            class="hidden min-[1200px]:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all duration-150 whitespace-nowrap"
+            active-class="text-ocean-600 font-bold bg-ocean-50"
+          >
+            {{ link.name }}
+          </RouterLink>
+
+          <!-- 'More' Dropdown for 768px to 1199px screens -->
+          <!--
           <div class="relative xl:hidden" @mouseenter="isMoreOpen = true" @mouseleave="isMoreOpen = false">
             <button
               type="button"
@@ -112,10 +253,57 @@
               </RouterLink>
             </div>
           </div>
+          -->
+          <div
+            class="relative min-[1200px]:hidden"
+            @mouseenter="isMoreOpen = true"
+            @mouseleave="isMoreOpen = false"
+            @keydown.escape="isMoreOpen = false"
+          >
+            <button
+              type="button"
+              class="px-2.5 py-2 rounded-lg text-[13px] font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all flex items-center gap-1 whitespace-nowrap"
+              :class="{ 'text-ocean-600 bg-ocean-50': isMoreOpen }"
+              :aria-expanded="isMoreOpen"
+              @click="isMoreOpen = !isMoreOpen"
+            >
+              <span>More</span>
+              <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="{ 'rotate-180': isMoreOpen }" />
+            </button>
+
+            <div
+              v-if="isMoreOpen"
+              class="absolute right-0 top-full mt-1 w-48 bg-white rounded-2xl border border-slate-200 shadow-xl py-2 z-50"
+            >
+              <RouterLink
+                v-for="link in midNavLinks"
+                :key="link.to"
+                :to="link.to"
+                class="flex lg:hidden items-center gap-2.5 px-4 py-2 text-xs font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50 transition-colors"
+                active-class="text-ocean-600 bg-ocean-50/70 font-bold"
+                @click="isMoreOpen = false"
+              >
+                <component :is="link.icon" class="w-3.5 h-3.5 text-slate-400" />
+                <span>{{ link.name }}</span>
+              </RouterLink>
+              <RouterLink
+                v-for="link in extraNavLinks"
+                :key="link.to"
+                :to="link.to"
+                class="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50 transition-colors"
+                active-class="text-ocean-600 bg-ocean-50/70 font-bold"
+                @click="isMoreOpen = false"
+              >
+                <component :is="link.icon" class="w-3.5 h-3.5 text-slate-400" />
+                <span>{{ link.name }}</span>
+              </RouterLink>
+            </div>
+          </div>
         </nav>
 
         <!-- Right Action Items (Desktop) -->
-        <div class="hidden md:flex items-center gap-4">
+        <!-- Gene - Dec, 24, 2026: hotline moved to the top bar to give the main nav links room -->
+        <div class="hidden md:flex items-center gap-3 shrink-0">
           <!-- Hotline Phone Link -->
           <!-- Gene - Dec, 24, 2026: use real phone number from siteConfig -->
           <!--
@@ -130,6 +318,7 @@
             <span class="tabular-nums">+63 917 123 4567</span>
           </a>
           -->
+          <!--
           <a
             :href="`tel:+${siteConfig.whatsappNumber}`"
             class="hidden lg:flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-ocean-600 transition-colors px-2 py-1"
@@ -140,14 +329,15 @@
             </div>
             <span class="tabular-nums">{{ siteConfig.whatsappDisplay }}</span>
           </a>
+          -->
 
           <!-- Book Now Primary Action Button -->
           <button
             type="button"
-            class="inline-flex items-center gap-2 bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2"
+            class="inline-flex items-center gap-2 bg-coral-500 hover:bg-coral-600 active:bg-coral-700 text-white px-4 xl:px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 whitespace-nowrap shrink-0"
             @click="openBookingModal()"
           >
-            <Calendar class="w-4 h-4" />
+            <Calendar class="w-4 h-4 shrink-0" />
             <span>Book Now</span>
           </button>
         </div>
@@ -228,6 +418,8 @@
           </button>
 
           <!-- Direct Hotline Call Button -->
+          <!-- Gene - Dec, 24, 2026: read hotline from siteConfig and show hours plus social icons on mobile -->
+          <!--
           <a
             href="tel:+639175207191"
             class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
@@ -236,6 +428,60 @@
             <Phone class="w-4 h-4 text-ocean-600" />
             <span>Call Hotline: +63 917 520 7191</span>
           </a>
+          -->
+          <a
+            :href="`tel:+${siteConfig.whatsappNumber}`"
+            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
+            @click="closeMobileMenu"
+          >
+            <Phone class="w-4 h-4 text-ocean-600" />
+            <span>Call Hotline: {{ siteConfig.whatsappDisplay }}</span>
+          </a>
+
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <Clock class="w-3.5 h-3.5 text-ocean-600 shrink-0" />
+              <span class="truncate">{{ siteConfig.operatingHours }}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a
+                :href="siteConfig.social.facebook"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-7 h-7 rounded-md text-slate-500 hover:text-ocean-600 hover:bg-ocean-50 flex items-center justify-center transition-colors"
+                aria-label="Facebook Page"
+              >
+                <Facebook class="w-3.5 h-3.5" />
+              </a>
+              <a
+                :href="siteConfig.social.instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-7 h-7 rounded-md text-slate-500 hover:text-ocean-600 hover:bg-ocean-50 flex items-center justify-center transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram class="w-3.5 h-3.5" />
+              </a>
+              <a
+                :href="siteConfig.social.twitter"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-7 h-7 rounded-md text-slate-500 hover:text-ocean-600 hover:bg-ocean-50 flex items-center justify-center transition-colors"
+                aria-label="Twitter"
+              >
+                <Twitter class="w-3.5 h-3.5" />
+              </a>
+              <a
+                :href="siteConfig.social.youtube"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-7 h-7 rounded-md text-slate-500 hover:text-ocean-600 hover:bg-ocean-50 flex items-center justify-center transition-colors"
+                aria-label="YouTube Channel"
+              >
+                <Youtube class="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </Transition>
@@ -258,13 +504,26 @@ import {
   CreditCard,
   BookOpen,
   MapPin,
-  Users
+  Users,
+  // Gene - Dec, 24, 2026: icons for top contact and social bar
+  Mail,
+  Clock,
+  MessageSquare,
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube
 } from 'lucide-vue-next'
 import { useBookingModal } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: import shared siteConfig for hotline display
 import { siteConfig } from '../../data/siteConfig'
 
 const { openBookingModal } = useBookingModal()
+
+// Gene - Dec, 24, 2026: prefilled WhatsApp link for the top bar chat shortcut
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
+)
 
 const isMobileMenuOpen = ref(false)
 const isMoreOpen = ref(false)
@@ -292,6 +551,8 @@ const primaryNavLinks: NavItem[] = [
   { name: 'Customize Itinerary', to: '/customize-itinerary', icon: Sliders }
 ]
 
+/*
+// Gene - Dec, 24, 2026: split old secondaryNavLinks so lg shows 5 links and 1200px+ shows all 8
 const secondaryNavLinks: NavItem[] = [
   { name: 'Pay Here', to: '/payment', icon: CreditCard },
   { name: 'Blog', to: '/blog', icon: BookOpen },
@@ -303,6 +564,24 @@ const secondaryNavLinks: NavItem[] = [
 const allNavLinks: NavItem[] = [
   ...primaryNavLinks,
   ...secondaryNavLinks
+]
+*/
+
+const midNavLinks: NavItem[] = [
+  { name: 'Pay Here', to: '/payment', icon: CreditCard },
+  { name: 'Blog', to: '/blog', icon: BookOpen }
+]
+
+const extraNavLinks: NavItem[] = [
+  { name: 'Travel Helps', to: '/destinations', icon: MapPin },
+  { name: 'About', to: '/about', icon: Users },
+  { name: 'Contact', to: '/contact', icon: Phone }
+]
+
+const allNavLinks: NavItem[] = [
+  ...primaryNavLinks,
+  ...midNavLinks,
+  ...extraNavLinks
 ]
 
 function toggleMobileMenu() {

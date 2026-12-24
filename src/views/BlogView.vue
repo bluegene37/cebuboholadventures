@@ -314,6 +314,8 @@ import {
 import VideoCard from '../components/common/VideoCard.vue'
 import { blogPosts, coolStuffVideos, type BlogPost } from '../data/blog'
 import { siteConfig } from '../data/siteConfig'
+// Gene - Dec, 24, 2026: update article meta tags and BlogPosting schema when viewing a post
+import { applySeo, buildBlogPostSchema } from '../composables/useSeo'
 
 const route = useRoute()
 const router = useRouter()
@@ -348,6 +350,29 @@ function syncPostFromRoute() {
 }
 
 watch(() => route.params.slug, syncPostFromRoute, { immediate: true })
+
+watch(
+  activePost,
+  (post) => {
+    if (post) {
+      applySeo({
+        title: `${post.title} | ${siteConfig.brandName}`,
+        description: post.excerpt,
+        canonicalPath: `/blog/${post.slug}`,
+        image: post.image,
+        type: 'article',
+        schema: buildBlogPostSchema(post)
+      })
+    } else if (route.name === 'blog') {
+      applySeo({
+        title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
+        description: 'Travel guides, stories, and tips covering Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
+        canonicalPath: '/blog'
+      })
+    }
+  },
+  { immediate: true }
+)
 
 function openArticle(post: BlogPost) {
   activePost.value = post

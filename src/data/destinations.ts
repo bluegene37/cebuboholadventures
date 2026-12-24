@@ -168,10 +168,20 @@ export const destinations: Destination[] = [
   },
   {
     id: 'negros-siquijor',
-    name: 'Negros & Siquijor',
-    tag: 'Neighboring Islands',
-    description: 'Custom trips to Manjuyod White Sand Bar, Apo Island sea turtles, Dumaguete, Valencia waterfalls, and Siquijor Island.',
+    name: 'Negros & Dumaguete',
+    tag: 'Neighboring Island',
+    description: 'Custom trips to Manjuyod White Sand Bar, Apo Island sea turtles, Dumaguete City, and Valencia waterfalls.',
     image: '/images/destinations/negros.jpg',
+    tourCount: 1,
+    tourLink: '/customize-itinerary'
+  },
+  // Gene - Dec, 24, 2026: add dedicated Siquijor Island card with stops from live siquijor.html
+  {
+    id: 'siquijor',
+    name: 'Siquijor Island',
+    tag: 'Beaches & Waterfalls',
+    description: 'Custom day routes to Paliton Beach, Cambugahay Falls, Cangbangag Falls, and the historic Lazi Convent. Ask us for a quote.',
+    image: '/images/destinations/siquijor-paliton.jpg',
     tourCount: 1,
     tourLink: '/customize-itinerary'
   }
@@ -285,5 +295,8 @@ export const spotGalleryPhotos: GalleryPhoto[] = [
   { src: '/images/tours/man-made-forest.jpg', title: 'Bilar Man-Made Forest', location: 'Bilar, Bohol' },
   { src: '/images/tours/simala-shrine.jpg', title: 'Simala Shrine Courtyard', location: 'Sibonga, Cebu' },
   { src: '/images/tours/fort-san-pedro.jpg', title: 'Fort San Pedro', location: 'Cebu City' },
-  { src: '/images/tours/mactan-shrine.jpg', title: 'Lapu-Lapu / Mactan Shrine', location: 'Lapu-Lapu City' }
+  { src: '/images/tours/mactan-shrine.jpg', title: 'Lapu-Lapu / Mactan Shrine', location: 'Lapu-Lapu City' },
+  // Gene - Dec, 24, 2026: add Siquijor photos from live site
+  { src: '/images/destinations/siquijor-paliton.jpg', title: 'Paliton Beach', location: 'Siquijor Island' },
+  { src: '/images/destinations/siquijor-cambugahay.jpg', title: 'Cambugahay Falls', location: 'Siquijor Island' }
 ]

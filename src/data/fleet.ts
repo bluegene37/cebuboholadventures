@@ -27,6 +27,8 @@ export interface FleetVehicle {
   image: string
 }
 
+/*
+// Gene - Dec, 24, 2026: previous teamMembers kept here before syncing with live about.html
 export const teamMembers: TeamMember[] = [
   {
     id: 'ely',
@@ -49,6 +51,34 @@ export const teamMembers: TeamMember[] = [
     name: 'Gene',
     role: 'Manages our Website',
     bio: 'Keeps the site, booking forms, and online guides running smoothly so travelers can check rates and reach us quickly.',
+    image: '/images/team/gene.jpg'
+  }
+]
+*/
+
+// Gene - Dec, 24, 2026: update founders bios to match live about.html
+export const teamMembers: TeamMember[] = [
+  {
+    id: 'ely',
+    name: 'Ely',
+    role: 'Tour Operator & Car Rental Owner',
+    bio: 'A local who knew every road, hidden waterfall, and best lechon spot in Cebu and Bohol. Founder of E.S. Happy Tours and Transport Services.',
+    image: '/images/team/ely.jpg',
+    link: 'https://www.facebook.com/elyboy.sumaya.3'
+  },
+  {
+    id: 'rose',
+    name: 'Rose',
+    role: 'Tourist Police Officer & Tour Specialist',
+    bio: 'Her heart was to protect, guide, and make every traveler feel safe, even far from home, while coordinating smooth itineraries across Cebu and Bohol.',
+    image: '/images/team/rosa.jpg',
+    link: 'https://www.facebook.com/rosalie.b.flores'
+  },
+  {
+    id: 'pastor-gene',
+    name: 'Pastor Gene',
+    role: 'Computer Programmer & Website Founder',
+    bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
     image: '/images/team/gene.jpg'
   }
 ]

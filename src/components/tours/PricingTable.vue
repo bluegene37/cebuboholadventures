@@ -150,6 +150,9 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
           </tbody>
         </table>
       </div>
+      <p v-if="rateNote" class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 mt-2.5 leading-relaxed">
+        {{ rateNote }}
+      </p>
       <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">
         * For groups larger than the highest tier above, message us for a custom discounted quotation. Rates are subject to change without prior notice.
       </p>
@@ -167,6 +170,7 @@ import { useBookingModal } from '../../composables/useBookingModal'
 interface Props {
   tiers: PricingTier[]
   variants?: PricingVariant[]
+  rateNote?: string
   tourTitle: string
   tour?: TourPackage
 }

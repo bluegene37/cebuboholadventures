@@ -25,9 +25,9 @@ describe('Vue Router Configuration', () => {
     expect(router).toBeDefined()
     expect(routes).toBeDefined()
     expect(Array.isArray(routes)).toBe(true)
-    // Gene - Dec, 24, 2026: 11 primary routes plus 10 legacy WordPress TP redirects
-    // expect(routes.length).toBe(10)
-    expect(routes.length).toBe(21)
+    // Gene - Dec, 24, 2026: 11 primary routes + 10 legacy WP redirects + 33 live .html redirects
+    // expect(routes.length).toBe(21)
+    expect(routes.length).toBe(54)
   })
 
   it('contains expected route paths and route names', () => {
@@ -43,6 +43,9 @@ describe('Vue Router Configuration', () => {
     expect(paths).toContain('/about')
     expect(paths).toContain('/contact')
     expect(paths).toContain('/cebu-tour-package-mactan-island-hopping')
+    expect(paths).toContain('/packages.html')
+    expect(paths).toContain('/legitimacy.html')
+    expect(paths).toContain('/package-tp01.html')
     expect(paths).toContain('/:pathMatch(.*)*')
 
     const names = routes.map(r => r.name)

@@ -85,14 +85,14 @@
                 {{ siteConfig.primaryPhone }}
               </p>
               <p class="text-xs text-slate-500 tabular-nums">
-                0967-291-7074 | 0943-339-1881
+                {{ siteConfig.secondaryPhone }}
               </p>
             </div>
           </a>
 
           <!-- Email Card -->
           <a
-            :href="`mailto:${siteConfig.email}`"
+            :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex items-start gap-4 group"
           >
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white transition-colors">
@@ -170,16 +170,22 @@
               <span>Travel Date:</span>
               <span class="font-bold text-slate-800">{{ form.date }}</span>
             </div>
+            <!-- Gene - Dec, 24, 2026: show Pastor Gene referral in contact confirmation -->
+            <div class="flex justify-between text-slate-500 pt-1 border-t border-slate-200">
+              <span>Referred By:</span>
+              <span class="font-bold text-ocean-700">{{ siteConfig.referralName }}</span>
+            </div>
           </div>
 
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              type="button"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs"
-              @click="resetForm"
+          <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+            <a
+              v-if="lastMailtoUrl"
+              :href="lastMailtoUrl"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs flex items-center justify-center gap-2"
             >
-              Send Another Inquiry
-            </button>
+              <Mail class="w-4 h-4" />
+              <span>Open Email App</span>
+            </a>
             <a
               :href="whatsappFollowupUrl"
               target="_blank"
@@ -189,6 +195,13 @@
               <MessageSquare class="w-4 h-4" />
               <span>Follow Up via WhatsApp</span>
             </a>
+            <button
+              type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs"
+              @click="resetForm"
+            >
+              Send Another Inquiry
+            </button>
           </div>
         </div>
 
@@ -341,6 +354,10 @@
               <span>Send via WhatsApp</span>
             </button>
           </div>
+          <!-- Gene - Dec, 24, 2026: display referral attribution under contact buttons -->
+          <p class="text-[11px] text-slate-500 text-center pt-1">
+            {{ siteConfig.referralLine }} · {{ siteConfig.depositNotice }}
+          </p>
         </form>
       </div>
     </div>
@@ -440,7 +457,7 @@
 
 <script setup lang="ts">
 // Gene - Oct 1, 2026: ContactView controller managing inquiry validation, submission feedback, and FAQ accordion toggles.
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import {
   MessageSquare,
   Phone,
@@ -453,8 +470,9 @@ import {
   Send
 } from 'lucide-vue-next'
 import { tourPackages } from '../data/tours'
-// Gene - Dec, 24, 2026: wire ContactView WhatsApp and office details through siteConfig
+// Gene - Dec, 24, 2026: wire ContactView WhatsApp, mailto referral, and FAQPage SEO schema
 import { siteConfig } from '../data/siteConfig'
+import { applySeo, buildFaqSchema } from '../composables/useSeo'
 
 const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
   'Hello Cebu Bohol Adventure! I have an inquiry.'
@@ -485,6 +503,7 @@ const errors = reactive({
 
 const isSubmitted = ref(false)
 const refId = ref('')
+const lastMailtoUrl = ref('')
 
 const openFaqIndex = ref<number | null>(0)
 
@@ -495,29 +514,38 @@ function toggleFaq(idx: number) {
 const faqs = [
   {
     question: 'How do booking confirmations and payments work?',
-    answer: 'We do not charge any upfront fee for initial inquiries or quotes. Once your dates and itinerary are confirmed, you can lock in your private reservation with a nominal reservation deposit or arrange payment via GCash, Philippine Bank Transfer, Wise, or cash directly upon vehicle pickup.'
+    answer: 'A booking request on this website does not charge a card. Once our office confirms your travel date and current rate, you can secure the booking with at least a 20% deposit through the payment options we send you.'
   },
   {
     question: 'What is your cancellation and weather refund policy?',
-    answer: 'We offer free cancellation up to 48 hours prior to your scheduled tour departure. If the Philippine Coast Guard suspends boat operations in Oslob, Moalboal, or Bohol due to bad weather or rough seas, you are entitled to a 100% full refund or the option to reschedule.'
+    answer: 'Changes and cancellations are handled directly with our office by phone or email so any refund is confirmed with your booking. Tours may be rescheduled due to weather or coast guard advisories for safety.'
   },
   {
     question: 'Where can our group be picked up and dropped off?',
-    answer: 'Every tour includes complimentary door-to-door pickup and drop-off anywhere in Cebu City, Lapu-Lapu / Mactan Island resorts, Mandaue City, or Mactan-Cebu International Airport (CEB). For Bohol tours, pickup is included across Panglao Island and Tagbilaran Sea Port.'
+    answer: 'Tell us your hotel, pier, or address in Lapu-Lapu / Mactan, Mandaue, Cebu City, or Mactan-Cebu International Airport (CEB). For Bohol tours, pickup covers Panglao Island and Tagbilaran Seaport.'
   },
   {
-    question: 'Are all entrance permits, boat fees, and gear included?',
-    answer: 'Yes! Our pricing is completely transparent. All government environmental permits, whale shark swimming fees, local boatmen, canyoneering gear (helmets, life jackets, shoes), and private van charter fuel and parking tolls are included in your quote.'
+    question: 'How do I verify your permits and accreditation?',
+    answer: 'Visit the Legitimacy Corner on our About page to view posted watermarked copies for E.S. Happy Tours and Transport Services, including DOT accreditation for tourist land transport, City Business Permit, DTI, BIR Form 2303, Business Tax Plate, Fire Safety, and Sanitary Permit.'
   },
   {
     question: 'Can we store our suitcases and luggage inside the van?',
-    answer: 'Yes! Because all tours are 100% private chartered vehicles, your luggage remains safely inside the air-conditioned van watched by our professional driver while you enjoy your excursions. Perfect for airport arrival or departure days.'
+    answer: 'Yes. Because tours run with a private air-conditioned vehicle, luggage stays safely inside the van watched by your driver during stops.'
   },
   {
-    question: 'Can children, infants, and seniors join these tours?',
-    answer: 'Yes! Whale shark watching from boats, Tumalog Falls, Moalboal turtles, and the Bohol Countryside tour are suitable for all ages. For Kawasan Falls Canyoneering, local safety regulations require participants to be at least 7 years old.'
+    question: 'Who can join Kawasan Falls canyoneering?',
+    answer: 'The Kawasan-only canyoneering day tour is for guests 12 years old and above who can swim. Children are not allowed on the canyoneering portion of the longer South Cebu combo day.'
   }
 ]
+
+onMounted(() => {
+  applySeo({
+    title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
+    description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
+    canonicalPath: '/contact',
+    schema: buildFaqSchema(faqs)
+  })
+})
 
 function validate(): boolean {
   let valid = true
@@ -552,7 +580,24 @@ function validate(): boolean {
 function handleSubmit() {
   if (!validate()) return
   refId.value = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  const body = [
+    `Reference ID: ${refId.value}`,
+    `Name: ${form.name}`,
+    `Email: ${form.email}`,
+    `Phone / WhatsApp: ${form.phone}`,
+    `Tour: ${form.tour || 'Custom Multi-Day / General Inquiry'}`,
+    `Travel Date: ${form.date}`,
+    `Guests: ${form.guests}`,
+    ...(form.notes.trim() ? [`Notes: ${form.notes.trim()}`] : [])
+  ].join('\n')
+  lastMailtoUrl.value = siteConfig.buildMailtoUrl(
+    `Tour Inquiry (${refId.value}) from ${form.name}`,
+    body
+  )
   isSubmitted.value = true
+  if (typeof window !== 'undefined') {
+    window.location.href = lastMailtoUrl.value
+  }
 }
 
 function resetForm() {

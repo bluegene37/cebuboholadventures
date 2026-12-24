@@ -152,6 +152,8 @@ export function useBookingModal() {
     isModalOpen.value = false
   }
 
+  /*
+  // Gene - Dec, 24, 2026: previous WhatsApp link builder kept before adding Pastor Gene referral and mailto helper
   function generateWhatsAppLink(
     form: BookingFormData,
     whatsappNumber = siteConfig.whatsappNumber
@@ -187,6 +189,62 @@ export function useBookingModal() {
     openBookingModal,
     closeBookingModal,
     generateWhatsAppLink
+  }
+  */
+
+  // Gene - Dec, 24, 2026: include Referred by: Pastor Gene in both WhatsApp and email booking links
+  function buildBookingMessage(form: BookingFormData, refNumber?: string): string {
+    const tourTitle = selectedTour.value
+      ? selectedTour.value.title
+      : (customSubject.value || 'General Inquiry')
+
+    const messageLines = [
+      'Hello Cebu Bohol Adventure!',
+      ...(refNumber ? [`Reference ID: ${refNumber}`] : []),
+      `Tour / Service: ${tourTitle}`,
+      `Name: ${form.name}`,
+      ...(form.email && form.email.trim() ? [`Email: ${form.email.trim()}`] : []),
+      `Guests: ${form.guests}`,
+      `Date: ${form.date}`,
+      `Phone: ${form.phone}`
+    ]
+
+    if (form.notes && form.notes.trim()) {
+      messageLines.push(`Notes: ${form.notes.trim()}`)
+    }
+
+    return siteConfig.appendReferral(messageLines.join('\n'))
+  }
+
+  function generateWhatsAppLink(
+    form: BookingFormData,
+    whatsappNumber = siteConfig.whatsappNumber
+  ): string {
+    const text = buildBookingMessage(form)
+    if (whatsappNumber === siteConfig.whatsappNumber) {
+      return siteConfig.buildWhatsAppUrl(text)
+    }
+    const cleanPhone = whatsappNumber.replace(/[^0-9]/g, '')
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+  }
+
+  function generateMailtoLink(form: BookingFormData, refNumber?: string): string {
+    const tourTitle = selectedTour.value
+      ? selectedTour.value.title
+      : (customSubject.value || 'General Inquiry')
+    const subject = `Booking Inquiry: ${tourTitle}${refNumber ? ` (${refNumber})` : ''}`
+    return siteConfig.buildMailtoUrl(subject, buildBookingMessage(form, refNumber))
+  }
+
+  return {
+    isModalOpen,
+    selectedTour,
+    prefilledGuests,
+    customSubject,
+    openBookingModal,
+    closeBookingModal,
+    generateWhatsAppLink,
+    generateMailtoLink
   }
 }
 

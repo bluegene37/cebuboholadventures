@@ -15,10 +15,10 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             Who We Are & What We Do
           </span>
           <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Affordable Private Tours Across Cebu, Bohol &amp; Neighboring Islands
+            Affordable Private Tours Across Cebu, Bohol &amp; Siquijor
           </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            We offer affordable tour packages and customizable itineraries within Cebu and neighboring islands like Bohol, Negros, and Siquijor. With our team running tours since {{ siteConfig.foundedYear }} and over 15 years of collective experience in travel management and operations, you can count on a safe, comfortable, and memorable trip (with plenty of great selfies to show off).
+            Operated by {{ siteConfig.legalOperator }} since {{ siteConfig.foundedYear }}, we arrange private tour packages, car and van rentals, and custom itineraries across Cebu, Bohol, Siquijor, and Negros. Pickups cover Cebu City, Mactan / Lapu-Lapu, and Tagbilaran so you can enjoy a safe, flexible trip with plenty of great selfies to bring home.
           </p>
           <div class="pt-2 flex flex-wrap items-center gap-3">
             <RouterLink
