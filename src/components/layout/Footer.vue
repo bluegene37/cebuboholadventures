@@ -348,6 +348,8 @@ const signatureTours = [
     // badge: 'GENE-TP01'
     badge: 'GTP01'
   },
+  // Gene - Dec, 24, 2026: swap hidden classic GTP02/GTP03 for active 2026 best-sellers GTP11/GTP21
+  /*
   {
     name: 'Whale Shark + Canyoneering',
     slug: 'oslob-whale-shark-kawasan-canyoneering',
@@ -359,6 +361,17 @@ const signatureTours = [
     slug: 'mactan-island-hopping-day-tour',
     // badge: 'GENE-TP03'
     badge: 'GTP03'
+  },
+  */
+  {
+    name: '1 Day Cebu City (UNLI Lechon)',
+    slug: '1-day-cebu-city-unli-lechon',
+    badge: 'GTP11'
+  },
+  {
+    name: '3D2N Moalboal, Oslob & Bohol',
+    slug: '3d2n-cebu-bohol-twin-island-tour',
+    badge: 'GTP21'
   },
   {
     name: 'Bohol Countryside Day Tour',

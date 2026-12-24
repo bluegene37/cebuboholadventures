@@ -242,7 +242,7 @@ onMounted(() => {
   applySeo({
     title: 'Rates & Tour Packages (2026) | Cebu Bohol Adventure',
     description:
-      'Browse 26 private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.',
+      `Browse ${tourPackages.length} private Cebu, Bohol, Negros, and Siquijor tour packages from 1 day to 4D3N with updated 2026 per-person group rates and custom island quotes.`,
     canonicalPath: '/tours',
     schema: buildTourListSchema(tourPackages)
   })
