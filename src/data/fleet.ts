@@ -8,6 +8,9 @@ export interface TeamMember {
   // image: string
   image?: string
   link?: string
+  // Gene - Dec, 24, 2026: support website links alongside Facebook links
+  linkLabel?: string
+  linkType?: 'facebook' | 'website'
 }
 
 export interface FleetCategory {
@@ -85,19 +88,25 @@ export const teamMembers: TeamMember[] = [
     image: '/images/team/gene.jpg'
   }
   */
-  // Gene - Dec, 24, 2026: drop Pastor title and add Bry as website manager
+  // Gene - Dec, 24, 2026: drop Pastor title, add Bry as website manager, and link personal websites
   {
     id: 'gene',
     name: 'Gene',
     role: 'Computer Programmer & Website Founder',
     bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
-    image: '/images/team/gene.jpg'
+    image: '/images/team/gene.jpg',
+    link: 'http://genexis.dev/',
+    linkLabel: 'Visit genexis.dev',
+    linkType: 'website'
   },
   {
     id: 'bry',
     name: 'Bry',
     role: 'Website Manager',
-    bio: 'Manages website updates, tour listings, and online inquiries so travelers always see current itineraries and get timely replies.'
+    bio: 'Manages website updates, tour listings, and online inquiries so travelers always see current itineraries and get timely replies.',
+    link: 'https://bimwebsite.vercel.app/',
+    linkLabel: 'Visit Website',
+    linkType: 'website'
   }
 ]
 

@@ -159,6 +159,8 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               <p class="text-xs font-bold uppercase tracking-wider text-ocean-600">{{ member.role }}</p>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">{{ member.bio }}</p>
             </div>
+            <!-- Gene - Dec, 24, 2026: show Globe icon and label for website links while keeping Facebook links -->
+            <!--
             <a
               v-if="member.link"
               :href="member.link"
@@ -168,6 +170,19 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
             >
               <Facebook class="w-3.5 h-3.5" />
               <span>Connect on Facebook</span>
+            </a>
+            -->
+            <a
+              v-if="member.link"
+              :href="member.link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-bold hover:underline pt-2 border-t border-slate-100"
+              :class="member.linkType === 'website' ? 'text-ocean-600' : 'text-[#1877F2]'"
+            >
+              <Globe v-if="member.linkType === 'website'" class="w-3.5 h-3.5" />
+              <Facebook v-else class="w-3.5 h-3.5" />
+              <span>{{ member.linkLabel || (member.linkType === 'website' ? 'Visit Website' : 'Connect on Facebook') }}</span>
             </a>
           </div>
         </div>
@@ -428,6 +443,7 @@ import {
   Car,
   X,
   Facebook,
+  Globe,
   Instagram,
   Twitter,
   Youtube

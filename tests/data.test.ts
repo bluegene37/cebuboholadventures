@@ -91,10 +91,16 @@ describe('Data Integrity Tests', () => {
     // expect(teamMembers.length).toBe(3)
     expect(teamMembers.length).toBe(4)
     expect(teamMembers.some(m => /pastor/i.test(m.name))).toBe(false)
-    expect(teamMembers.find(m => m.id === 'gene')?.name).toBe('Gene')
+    expect(teamMembers.find(m => m.id === 'gene')).toMatchObject({
+      name: 'Gene',
+      link: 'http://genexis.dev/',
+      linkType: 'website'
+    })
     expect(teamMembers.find(m => m.id === 'bry')).toMatchObject({
       name: 'Bry',
-      role: 'Website Manager'
+      role: 'Website Manager',
+      link: 'https://bimwebsite.vercel.app/',
+      linkType: 'website'
     })
     expect(fleetCategories.length).toBe(4)
     expect(totalFleetUnits).toBe(50)
