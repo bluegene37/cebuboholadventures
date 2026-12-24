@@ -220,8 +220,13 @@ export const siteConfig = {
   inquiryEmailDisplay: inquiryEmailConfig.display,
   address: 'So. Capillis, Brgy. Suba Bas Bas, Lapu-Lapu City, Cebu 6015',
   operatingHours: 'Daily: 6:00 AM - 10:00 PM PHT',
+  // Gene - Dec, 24, 2026: clarify in every inquiry that it came from Gene's website recommendation
+  /*
   referralName: 'Pastor Gene',
   referralLine: 'Referred by: Pastor Gene',
+  */
+  referralName: "Gene's Website Recommendation (Pastor Gene)",
+  referralLine: "Source: Gene's website recommendation (Pastor Gene)",
   depositNotice: 'Our office confirms your date and current rate before you pay a 20% deposit.',
   mapEmbedUrl:
     'https://www.google.com/maps?q=So.%20Capillis,%20Brgy.%20Suba%20Bas%20Bas,%20Lapu-Lapu%20City,%20Cebu%206015&output=embed',

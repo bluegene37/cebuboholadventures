@@ -125,13 +125,13 @@ describe('Tour Presentation & Booking Components', () => {
         notes: 'Pickup at Shangri-La Mactan'
       })
 
-      // Gene - Dec, 24, 2026: assert configured WhatsApp number and Pastor Gene referral
+      // Gene - Dec, 24, 2026: assert configured WhatsApp number and Gene's website recommendation source
       expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
       expect(link).toContain(encodeURIComponent(sampleTour.title))
       expect(link).toContain('Carlos%20Mendoza')
       expect(link).toContain('Guests%3A%204')
       expect(link).toContain('Shangri-La%20Mactan')
-      expect(link).toContain('Referred%20by%3A%20Pastor%20Gene')
+      expect(link).toContain(encodeURIComponent(siteConfig.referralLine))
     })
   })
 

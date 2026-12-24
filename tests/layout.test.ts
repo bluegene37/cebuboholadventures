@@ -33,21 +33,21 @@ describe('Layout Components', () => {
     const url = siteConfig.buildWhatsAppUrl('Hello!')
     expect(url).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(url).toContain('text=Hello!')
-    expect(url).toContain('Referred%20by%3A%20Pastor%20Gene')
+    expect(url).toContain(encodeURIComponent(siteConfig.referralLine))
 
     const mailto = siteConfig.buildMailtoUrl('Test Inquiry', 'Hi team')
     expect(mailto).toContain(`mailto:${siteConfig.inquiryEmailTo}`)
     if (siteConfig.inquiryEmailCc) {
       expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
     }
-    expect(mailto).toContain('Referred%20by%3A%20Pastor%20Gene')
+    expect(mailto).toContain(encodeURIComponent(siteConfig.referralLine))
 
     const overrideMailto = siteConfig.buildMailtoUrl('Test Override', 'Hello', {
       to: 'agent1@example.com',
       cc: 'agent2@example.com'
     })
     expect(overrideMailto).toContain('mailto:agent1@example.com?cc=agent2%40example.com&')
-    expect(overrideMailto).toContain('Referred%20by%3A%20Pastor%20Gene')
+    expect(overrideMailto).toContain(encodeURIComponent(siteConfig.referralLine))
 
     expect(siteConfig.social.facebook).toMatch(/^https:\/\//)
     expect(siteConfig.social.instagram).toMatch(/^https:\/\//)

@@ -67,7 +67,7 @@ describe('Data Integrity Tests', () => {
     expect(siteConfig.phoneNumbers.length).toBeGreaterThanOrEqual(2)
     expect(siteConfig.email).toContain('@')
     expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)
-    expect(siteConfig.referralLine).toBe('Referred by: Pastor Gene')
+    expect(siteConfig.referralLine).toBe("Source: Gene's website recommendation (Pastor Gene)")
     expect(siteConfig.permits.length).toBe(7)
     expect(teamMembers.length).toBe(3)
     expect(fleetCategories.length).toBe(4)

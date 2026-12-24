@@ -74,10 +74,10 @@ describe('Composables Test', () => {
       phone: '+639170001111',
       notes: 'Need hotel pickup'
     })
-    // Gene - Dec, 24, 2026: assert configured WhatsApp number and Pastor Gene referral
+    // Gene - Dec, 24, 2026: assert configured WhatsApp number and Gene's website recommendation source
     expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(link).toContain('John%20Doe')
-    expect(link).toContain('Referred%20by%3A%20Pastor%20Gene')
+    expect(link).toContain(encodeURIComponent(siteConfig.referralLine))
 
     const mailto = generateMailtoLink({
       name: 'John Doe',
@@ -92,7 +92,7 @@ describe('Composables Test', () => {
       expect(mailto).toContain(`cc=${encodeURIComponent(siteConfig.inquiryEmailCc)}`)
     }
     expect(mailto).toContain('CB-123456')
-    expect(mailto).toContain('Referred%20by%3A%20Pastor%20Gene')
+    expect(mailto).toContain(encodeURIComponent(siteConfig.referralLine))
 
     closeBookingModal()
     expect(isModalOpen.value).toBe(false)
@@ -111,6 +111,6 @@ describe('Composables Test', () => {
     expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
     expect(link).toContain('General%20Inquiry')
     expect(link).toContain('Jane%20Smith')
-    expect(link).toContain('Referred%20by%3A%20Pastor%20Gene')
+    expect(link).toContain(encodeURIComponent(siteConfig.referralLine))
   })
 })
