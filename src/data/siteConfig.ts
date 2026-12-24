@@ -211,6 +211,9 @@ export const siteConfig = {
   whatsappDisplay: phoneConfig.whatsappDisplay,
   primaryPhone: phoneConfig.primaryPhone,
   secondaryPhone: phoneConfig.secondaryPhone,
+  // Gene - Dec, 24, 2026: expose both formatted digit strings for direct tel links
+  primaryDigits: phoneConfig.primaryDigits,
+  secondaryDigits: phoneConfig.secondaryDigits,
   phoneNumbers: phoneConfig.phoneNumbers,
   // Gene - Dec, 24, 2026: load inquiry email recipients from Vite env vars instead of hardcoding personal addresses
   // email: 'cebuboholadventure@gmail.com',

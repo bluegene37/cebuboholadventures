@@ -26,6 +26,9 @@ describe('Layout Components', () => {
   it('siteConfig provides contact, hours, WhatsApp, and mailto builders for Navbar', () => {
     expect(siteConfig.whatsappNumber).toBeTruthy()
     expect(siteConfig.whatsappDisplay).toBeTruthy()
+    // Gene - Dec, 24, 2026: check direct digit strings used by tel links
+    expect(siteConfig.primaryDigits).toMatch(/^\d+$/)
+    expect(siteConfig.secondaryDigits).toMatch(/^\d+$/)
     expect(siteConfig.email).toContain('@')
     expect(siteConfig.operatingHours).toBeTruthy()
     expect(siteConfig.foundedYear).toBeGreaterThan(2000)

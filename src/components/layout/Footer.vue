@@ -166,7 +166,9 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
           </h3>
           <ul class="space-y-3.5 text-sm text-slate-400" role="list">
             <!-- Phone Lines -->
+            <!-- Gene - Dec, 24, 2026: make both phone numbers clickable and hide WhatsApp row -->
             <li>
+              <!--
               <a
                 :href="`tel:+${siteConfig.whatsappNumber}`"
                 class="flex items-start gap-3 hover:text-ocean-400 transition-colors group"
@@ -184,9 +186,31 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                   </span>
                 </div>
               </a>
+              -->
+              <div class="flex items-start gap-3 group">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 shrink-0">
+                  <Phone class="w-4 h-4" />
+                </div>
+                <div>
+                  <span class="block text-xs text-slate-500">Call Us</span>
+                  <a
+                    :href="`tel:+${siteConfig.primaryDigits}`"
+                    class="font-semibold text-slate-200 hover:text-ocean-400 tabular-nums block text-xs transition-colors"
+                  >
+                    {{ siteConfig.primaryPhone }}
+                  </a>
+                  <a
+                    :href="`tel:+${siteConfig.secondaryDigits}`"
+                    class="text-[11px] text-slate-400 hover:text-ocean-400 tabular-nums block transition-colors"
+                  >
+                    {{ siteConfig.secondaryPhone }}
+                  </a>
+                </div>
+              </div>
             </li>
 
-            <!-- WhatsApp -->
+            <!-- WhatsApp (hidden for now) -->
+            <!--
             <li>
               <a
                 :href="whatsappUrl"
@@ -205,6 +229,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                 </div>
               </a>
             </li>
+            -->
 
             <!-- Email -->
             <li>
@@ -290,7 +315,7 @@ import { RouterLink } from 'vue-router'
 import {
   ShieldCheck,
   Phone,
-  MessageSquare,
+  // MessageSquare,
   Mail,
   Clock,
   MapPin
@@ -303,9 +328,10 @@ import {
 import { siteConfig } from '../../data/siteConfig'
 import { totalFleetUnits } from '../../data/fleet'
 
-const whatsappUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I would like to inquire about a tour.'
-)
+// Gene - Dec, 24, 2026: hide WhatsApp footer link for now
+// const whatsappUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I would like to inquire about a tour.'
+// )
 
 // Gene - Dec, 24, 2026: update footer badges to standardized GENE-TP codes
 const signatureTours = [

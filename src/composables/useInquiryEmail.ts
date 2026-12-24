@@ -60,7 +60,9 @@ export function buildFormSubmitBody(
     'Tour / Service': payload.tourOrService,
     'Customer Name': payload.customerName,
     'Customer Email': payload.customerEmail?.trim() || 'Not provided',
-    'Phone / WhatsApp': payload.customerPhone,
+    // Gene - Dec, 24, 2026: use plain phone label while WhatsApp is hidden
+    // 'Phone / WhatsApp': payload.customerPhone,
+    'Phone Number': payload.customerPhone,
     'Preferred Date': payload.travelDate?.trim() || 'Flexible',
     Guests: String(payload.guests)
   }
@@ -92,7 +94,8 @@ export async function sendInquiryEmail(
     return {
       ok: false,
       status: 'error',
-      message: 'Could not send email automatically right now. Please use Gmail Web, your email app, or WhatsApp below.',
+      // message: 'Could not send email automatically right now. Please use Gmail Web, your email app, or WhatsApp below.',
+      message: 'Could not send email automatically right now. Please use Gmail Web, your email app, or calling our phone hotlines.',
       endpoint
     }
   }
@@ -138,7 +141,8 @@ export async function sendInquiryEmail(
         ok: false,
         status: 'needs_activation',
         message:
-          'One-time FormSubmit activation is pending. Check the primary Gmail inbox for the activation email and click Activate, or send now via Gmail Web or WhatsApp below.',
+          // 'One-time FormSubmit activation is pending. Check the primary Gmail inbox for the activation email and click Activate, or send now via Gmail Web or WhatsApp below.',
+        'One-time FormSubmit activation is pending. Check the primary Gmail inbox for the activation email and click Activate, or reach us via Gmail Web, your email app, or calling our phone hotlines.',
         endpoint
       }
     }
@@ -148,7 +152,8 @@ export async function sendInquiryEmail(
       status: 'error',
       message:
         msg ||
-        'Could not send email automatically right now. Please use Gmail Web, your email app, or WhatsApp below.',
+        // 'Could not send email automatically right now. Please use Gmail Web, your email app, or WhatsApp below.',
+        'Could not send email automatically right now. Please use Gmail Web, your email app, or calling our phone hotlines.',
       endpoint
     }
   } catch {
@@ -156,7 +161,8 @@ export async function sendInquiryEmail(
       ok: false,
       status: 'error',
       message:
-        'Could not reach the email service right now. Please use Gmail Web, your email app, or WhatsApp below.',
+        // 'Could not reach the email service right now. Please use Gmail Web, your email app, or WhatsApp below.',
+        'Could not reach the email service right now. Please use Gmail Web, your email app, or calling our phone hotlines.',
       endpoint
     }
   } finally {

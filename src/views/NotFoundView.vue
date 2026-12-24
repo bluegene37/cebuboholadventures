@@ -43,10 +43,10 @@
       </RouterLink>
     </div>
 
-    <!-- WhatsApp Support Helper -->
+    <!-- Direct Phone & Email Support Helper -->
     <div class="pt-8 border-t border-slate-200 text-xs text-slate-500 space-y-2">
       <p>Need urgent assistance with an existing booking or customized itinerary?</p>
-      <!-- Gene - Dec, 24, 2026: use real WhatsApp number from siteConfig -->
+      <!-- Gene - Dec, 24, 2026: replace WhatsApp support link with direct phone and email -->
       <!--
       <a
         href="https://wa.me/639171234567?text=Hello%20Cebu%20Bohol%20Adventures!%20I%20hit%20a%20missing%20page%20and%20need%20assistance."
@@ -58,6 +58,7 @@
         <span>Chat with Our WhatsApp Support (+63 917 123 4567)</span>
       </a>
       -->
+      <!--
       <a
         :href="whatsappUrl"
         target="_blank"
@@ -67,6 +68,30 @@
         <MessageSquare class="w-3.5 h-3.5" />
         <span>Chat with Our WhatsApp Support ({{ siteConfig.whatsappDisplay }})</span>
       </a>
+      -->
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a
+          :href="`tel:+${siteConfig.primaryDigits}`"
+          class="inline-flex items-center gap-1.5 font-bold text-ocean-600 hover:text-ocean-700 hover:underline"
+        >
+          <Phone class="w-3.5 h-3.5" />
+          <span>Call {{ siteConfig.primaryPhone }}</span>
+        </a>
+        <a
+          :href="`tel:+${siteConfig.secondaryDigits}`"
+          class="inline-flex items-center gap-1.5 font-bold text-ocean-600 hover:text-ocean-700 hover:underline"
+        >
+          <Phone class="w-3.5 h-3.5" />
+          <span>{{ siteConfig.secondaryPhone }}</span>
+        </a>
+        <a
+          :href="siteConfig.buildMailtoUrl('Tour Assistance Request')"
+          class="inline-flex items-center gap-1.5 font-bold text-ocean-600 hover:text-ocean-700 hover:underline"
+        >
+          <Mail class="w-3.5 h-3.5" />
+          <span>{{ siteConfig.email }}</span>
+        </a>
+      </div>
     </div>
   </div>
 </template>
@@ -74,10 +99,12 @@
 <script setup lang="ts">
 // Gene - Oct 1, 2026: NotFoundView component logic for 404 page navigation.
 import { RouterLink } from 'vue-router'
-import { Compass, Home, MessageSquare } from 'lucide-vue-next'
+// import { Compass, Home, MessageSquare } from 'lucide-vue-next'
+import { Compass, Home, Phone, Mail } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
 
-const whatsappUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I hit a missing page and need assistance.'
-)
+// Gene - Dec, 24, 2026: hide WhatsApp support link for now
+// const whatsappUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I hit a missing page and need assistance.'
+// )
 </script>

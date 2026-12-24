@@ -159,6 +159,8 @@
           <span>WhatsApp Concierge</span>
         </a>
         -->
+        <!-- Gene - Dec, 24, 2026: replace WhatsApp CTA with direct phone and email buttons -->
+        <!--
         <a
           :href="whatsappUrl"
           target="_blank"
@@ -167,6 +169,21 @@
         >
           <MessageSquare class="w-4 h-4 text-emerald-400" />
           <span>WhatsApp Us</span>
+        </a>
+        -->
+        <a
+          :href="`tel:+${siteConfig.primaryDigits}`"
+          class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold text-sm border border-white/20 transition-all flex items-center justify-center gap-2"
+        >
+          <Phone class="w-4 h-4 text-ocean-300" />
+          <span>Call Hotline</span>
+        </a>
+        <a
+          :href="siteConfig.buildMailtoUrl('Custom Tour Itinerary Inquiry')"
+          class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold text-sm border border-white/20 transition-all flex items-center justify-center gap-2"
+        >
+          <Mail class="w-4 h-4 text-ocean-300" />
+          <span>Email Us</span>
         </a>
       </div>
     </div>
@@ -177,7 +194,8 @@
 // Gene - Oct 1, 2026: ToursView controller synchronizing route query parameters with useTours and booking modal.
 import { onMounted, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
-import { Compass, RotateCcw, Sparkles, Calendar, MessageSquare } from 'lucide-vue-next'
+// import { Compass, RotateCcw, Sparkles, Calendar, MessageSquare } from 'lucide-vue-next'
+import { Compass, RotateCcw, Sparkles, Calendar, Phone, Mail } from 'lucide-vue-next'
 import TourFilters from '../components/tours/TourFilters.vue'
 import TourCard from '../components/tours/TourCard.vue'
 import { useTours } from '../composables/useTours'
@@ -190,9 +208,10 @@ const route = useRoute()
 const { filteredTours, searchQuery, selectedCategory, sortBy } = useTours()
 const { openBookingModal } = useBookingModal()
 
-const whatsappUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I would like to inquire about a custom tour itinerary.'
-)
+// Gene - Dec, 24, 2026: hide WhatsApp CTA link for now
+// const whatsappUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I would like to inquire about a custom tour itinerary.'
+// )
 
 // Sync route queries on mount and on route changes
 function syncRouteQueries() {

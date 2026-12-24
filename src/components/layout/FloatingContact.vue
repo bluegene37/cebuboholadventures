@@ -4,10 +4,16 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 -->
 <template>
   <div>
-    <!-- Desktop Floating Chat Stack (Bottom-Right) -->
+    <!-- Desktop Floating Contact Stack (Bottom-Right) -->
+    <!--
     <aside
       class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3"
       aria-label="Quick chat options"
+    >
+    -->
+    <aside
+      class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3"
+      aria-label="Quick contact options"
     >
       <!-- Gene - Dec, 24, 2026: replace partner FB Messenger with direct Call Hotline button -->
       <!--
@@ -30,6 +36,8 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         </a>
       </div>
       -->
+      <!-- Gene - Dec, 24, 2026: show both phone numbers in tooltip and swap WhatsApp for Email -->
+      <!--
       <div class="relative flex items-center group">
         <div
           class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
@@ -46,8 +54,26 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
           <Phone class="w-5 h-5" />
         </a>
       </div>
+      -->
+      <div class="relative flex items-center group">
+        <div
+          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
+          role="tooltip"
+        >
+          Call Us ({{ siteConfig.primaryPhone }} / {{ siteConfig.secondaryPhone }})
+        </div>
 
-      <!-- WhatsApp Button -->
+        <a
+          :href="`tel:+${siteConfig.primaryDigits}`"
+          class="flex items-center justify-center w-12 h-12 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-ocean-400/40"
+          aria-label="Call booking hotline"
+        >
+          <Phone class="w-5 h-5" />
+        </a>
+      </div>
+
+      <!-- Gene - Dec, 24, 2026: hide floating WhatsApp button for now -->
+      <!--
       <div class="relative flex items-center group">
         <div
           class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50 flex items-center gap-2"
@@ -69,6 +95,23 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
             <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-jungle-500 border-2 border-white"></span>
           </span>
           <MessageSquare class="w-7 h-7" />
+        </a>
+      </div>
+      -->
+      <div class="relative flex items-center group">
+        <div
+          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
+          role="tooltip"
+        >
+          Email Us ({{ siteConfig.email }})
+        </div>
+
+        <a
+          :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+          class="flex items-center justify-center w-14 h-14 rounded-full bg-coral-500 hover:bg-coral-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-coral-400/40"
+          aria-label="Email Cebu Bohol Adventure"
+        >
+          <Mail class="w-6 h-6" />
         </a>
       </div>
     </aside>
@@ -99,13 +142,15 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       </a>
       -->
       <a
-        :href="`tel:+${siteConfig.whatsappNumber}`"
+        :href="`tel:+${siteConfig.primaryDigits}`"
         class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
       >
         <Phone class="w-4 h-4" />
         <span>Call</span>
       </a>
 
+      <!-- Gene - Dec, 24, 2026: replace mobile WhatsApp shortcut with Email button -->
+      <!--
       <a
         :href="whatsappUrl"
         target="_blank"
@@ -115,18 +160,26 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         <MessageSquare class="w-4 h-4" />
         <span>WhatsApp</span>
       </a>
+      -->
+      <a
+        :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-xs shadow-sm transition-colors"
+      >
+        <Mail class="w-4 h-4" />
+        <span>Email</span>
+      </a>
     </nav>
   </div>
 </template>
 
 <script setup lang="ts">
-// Gene - Dec, 24, 2026: wire WhatsApp and Messenger buttons to siteConfig
-// Gene - Dec, 24, 2026: route floating buttons to direct phone and WhatsApp
+// Gene - Dec, 24, 2026: route floating buttons to direct phone and email (WhatsApp hidden for now)
 import { RouterLink } from 'vue-router'
-import { Compass, MessageSquare, Phone } from 'lucide-vue-next'
+import { Compass, Mail, Phone } from 'lucide-vue-next'
+// import { MessageSquare } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 
-const whatsappUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
-)
+// const whatsappUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
+// )
 </script>

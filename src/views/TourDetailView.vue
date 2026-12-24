@@ -359,9 +359,11 @@
           :quote-only="tour.quoteOnly"
         />
 
-        <!-- Quick Help & WhatsApp Card -->
+        <!-- Quick Help Card (Phone & Email) -->
+        <!-- Gene - Dec, 24, 2026: hide WhatsApp card button and use Email plus both phone hotlines -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-4">
           <div class="flex items-center gap-3">
+            <!--
             <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
               <MessageSquare class="w-5 h-5" />
             </div>
@@ -369,12 +371,21 @@
               <h3 class="text-sm font-bold text-slate-900">Have Questions About This Tour?</h3>
               <p class="text-xs text-slate-500">Fast answers directly on WhatsApp</p>
             </div>
+            -->
+            <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center shrink-0">
+              <Phone class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Have Questions About This Tour?</h3>
+              <p class="text-xs text-slate-500">Fast answers by phone or email</p>
+            </div>
           </div>
 
           <p class="text-xs text-slate-600 leading-relaxed">
             Need custom pickup timing, hotel luggage transfers, or extra stops? We reply daily from 6:00 AM to 10:00 PM PHT.
           </p>
 
+          <!--
           <a
             :href="whatsappInquiryUrl"
             target="_blank"
@@ -383,6 +394,14 @@
           >
             <MessageSquare class="w-4 h-4" />
             <span>Chat About This Tour</span>
+          </a>
+          -->
+          <a
+            :href="emailInquiryUrl"
+            class="w-full py-3 px-4 rounded-xl bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
+          >
+            <Mail class="w-4 h-4" />
+            <span>Email About This Tour</span>
           </a>
 
           <!--
@@ -395,11 +414,18 @@
           </a>
           -->
           <a
-            :href="`tel:+${siteConfig.whatsappNumber}`"
+            :href="`tel:+${siteConfig.primaryDigits}`"
             class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
           >
             <Phone class="w-3.5 h-3.5 text-ocean-600" />
-            <span>Call Hotline: {{ siteConfig.whatsappDisplay }}</span>
+            <span>Call Hotline: {{ siteConfig.primaryPhone }}</span>
+          </a>
+          <a
+            :href="`tel:+${siteConfig.secondaryDigits}`"
+            class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <Phone class="w-3.5 h-3.5 text-ocean-600" />
+            <span>Call Hotline: {{ siteConfig.secondaryPhone }}</span>
           </a>
         </div>
 
@@ -510,7 +536,8 @@ import {
   ShieldAlert,
   Briefcase,
   Coins,
-  MessageSquare,
+  // MessageSquare,
+  Mail,
   Phone,
   AlertTriangle
 } from 'lucide-vue-next'
@@ -650,10 +677,21 @@ const whatsappInquiryUrl = computed(() => {
   return `https://wa.me/639171234567?text=${encodeURIComponent(message)}`
 })
 */
+// Gene - Dec, 24, 2026: replace WhatsApp tour link with prefilled mailto inquiry link
+/*
 const whatsappInquiryUrl = computed(() => {
   const title = tour.value ? tour.value.title : 'Tour Package'
   const code = tour.value?.code ? `${tour.value.code} - ` : ''
   return siteConfig.buildWhatsAppUrl(
+    `Hello Cebu Bohol Adventure! I would like to inquire about the "${code}${title}" package.`
+  )
+})
+*/
+const emailInquiryUrl = computed(() => {
+  const title = tour.value ? tour.value.title : 'Tour Package'
+  const code = tour.value?.code ? `${tour.value.code} - ` : ''
+  return siteConfig.buildMailtoUrl(
+    `Tour Inquiry: ${code}${title}`,
     `Hello Cebu Bohol Adventure! I would like to inquire about the "${code}${title}" package.`
   )
 })

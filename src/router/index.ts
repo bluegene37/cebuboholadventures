@@ -155,7 +155,8 @@ export const routes: RouteRecordRaw[] = [
       title: 'Pay Here & Deposit Options | Cebu Bohol Adventure',
       // Gene - Dec, 24, 2026: update payment description for contact-first flow
       // description: 'Secure your confirmed tour date with a 20% deposit via BPI, GCash, PayPal, Xoom, or Palawan Express.',
-      description: 'Confirm your tour date and group rate via phone, WhatsApp, or email to receive official 20% deposit payment instructions.',
+      // description: 'Confirm your tour date and group rate via phone, WhatsApp, or email to receive official 20% deposit payment instructions.',
+      description: 'Confirm your tour date and group rate by phone or email to receive official 20% deposit payment instructions.',
       canonicalPath: '/payment'
     }
   },
@@ -217,7 +218,8 @@ export const routes: RouteRecordRaw[] = [
     component: ContactView,
     meta: {
       title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
-      description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+      // description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
+      description: 'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size.',
       canonicalPath: '/contact'
     }
   },

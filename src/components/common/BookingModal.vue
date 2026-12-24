@@ -150,6 +150,8 @@
 
               <!-- Actions on Confirmation -->
               <div class="pt-3 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+                <!-- Gene - Dec, 24, 2026: replace WhatsApp follow-up with direct Call button -->
+                <!--
                 <button
                   type="button"
                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
@@ -158,6 +160,14 @@
                   <MessageCircle class="w-4 h-4" />
                   <span>Follow Up via WhatsApp</span>
                 </button>
+                -->
+                <a
+                  :href="`tel:+${siteConfig.primaryDigits}`"
+                  class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Phone class="w-4 h-4" />
+                  <span>Call Us</span>
+                </a>
                 <a
                   v-if="lastGmailUrl"
                   :href="lastGmailUrl"
@@ -225,12 +235,18 @@
                 </div>
               </div>
 
-              <!-- Grid: WhatsApp/Phone & Travel Date -->
+              <!-- Grid: Mobile/Phone & Travel Date -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- WhatsApp / Mobile Phone -->
+                <!-- Mobile / Phone Number -->
                 <div>
+                  <!-- Gene - Dec, 24, 2026: hide WhatsApp label on phone input -->
+                  <!--
                   <label for="booking-phone" class="block text-xs font-bold text-slate-700 mb-1">
                     WhatsApp / Mobile <span class="text-rose-500">*</span>
+                  </label>
+                  -->
+                  <label for="booking-phone" class="block text-xs font-bold text-slate-700 mb-1">
+                    Mobile / Phone Number <span class="text-rose-500">*</span>
                   </label>
                   <div class="relative">
                     <input
@@ -238,7 +254,7 @@
                       v-model="form.phone"
                       type="tel"
                       required
-                      :placeholder="siteConfig.whatsappDisplay"
+                      :placeholder="siteConfig.primaryPhone"
                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all"
                       :class="{ 'border-rose-400 ring-1 ring-rose-400': errors.phone }"
                     />
@@ -351,7 +367,8 @@
 
               <!-- Actions -->
               <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
-                <!-- Primary WhatsApp Button -->
+                <!-- Gene - Dec, 24, 2026: hide WhatsApp button and promote Email plus direct Call -->
+                <!--
                 <button
                   type="button"
                   class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
@@ -360,26 +377,24 @@
                   <MessageCircle class="w-4 h-4" />
                   <span>Inquire via WhatsApp</span>
                 </button>
-
-                <!-- Secondary Email Button -->
-                <!--
-                <button
-                  type="submit"
-                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-                >
-                  <Mail class="w-4 h-4 text-slate-600" />
-                  <span>Send Email Inquiry</span>
-                </button>
                 -->
                 <button
                   type="submit"
                   :disabled="isSending"
-                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-60 disabled:cursor-wait active:scale-95 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-coral-500 hover:bg-coral-600 disabled:opacity-60 disabled:cursor-wait active:scale-95 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
                 >
-                  <Loader2 v-if="isSending" class="w-4 h-4 text-slate-600 animate-spin" />
-                  <Mail v-else class="w-4 h-4 text-slate-600" />
+                  <Loader2 v-if="isSending" class="w-4 h-4 text-white animate-spin" />
+                  <Mail v-else class="w-4 h-4 text-white" />
                   <span>{{ isSending ? 'Sending...' : 'Send Email Inquiry' }}</span>
                 </button>
+
+                <a
+                  :href="`tel:+${siteConfig.primaryDigits}`"
+                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                >
+                  <Phone class="w-4 h-4 text-ocean-600" />
+                  <span>Call {{ siteConfig.primaryPhone }}</span>
+                </a>
               </div>
 
               <!-- Gene - Dec, 24, 2026: keep deposit note only; drop modifiable referral line -->
@@ -413,7 +428,8 @@ import {
   Minus,
   Plus,
   ShieldCheck,
-  MessageCircle,
+  // MessageCircle,
+  Phone,
   Mail,
   CheckCircle2,
   Loader2,
@@ -426,8 +442,9 @@ import { sendInquiryEmail } from '../../composables/useInquiryEmail'
 // Gene - Dec, 24, 2026: pull customSubject and real phone placeholder from siteConfig
 import { siteConfig } from '../../data/siteConfig'
 
-// Gene - Dec, 24, 2026: pull generateMailtoLink and store lastMailtoUrl for email booking fallback
-const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateWhatsAppLink, generateMailtoLink } = useBookingModal()
+// Gene - Dec, 24, 2026: keep WhatsApp hidden for now; use email and direct phone
+// const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateWhatsAppLink, generateMailtoLink } = useBookingModal()
+const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateMailtoLink } = useBookingModal()
 
 const modalCardRef = ref<HTMLElement | null>(null)
 const isSubmitted = ref(false)
@@ -631,6 +648,8 @@ function validateForm(requireEmail = false): boolean {
   return valid
 }
 
+// Gene - Dec, 24, 2026: disable WhatsApp inquiry trigger while WhatsApp is hidden
+/*
 function handleWhatsAppInquiry() {
   if (!validateForm(false)) {
     return
@@ -638,6 +657,7 @@ function handleWhatsAppInquiry() {
   const link = generateWhatsAppLink(form)
   window.open(link, '_blank')
 }
+*/
 
 /*
 function handleEmailInquiry() {

@@ -46,6 +46,8 @@ describe('useInquiryEmail (FormSubmit AJAX)', () => {
     expect(body._template).toBe('table')
     expect(body._captcha).toBe('false')
     expect(body['Reference ID']).toBe('GENE-102030')
+    // Gene - Dec, 24, 2026: check plain Phone Number label after hiding WhatsApp wording
+    expect(body['Phone Number']).toBe(samplePayload.customerPhone)
     expect(body.Source).toBeUndefined()
     expect(body['Preferred Vehicle']).toBe('Van')
     expect(body.Notes).toBe('Pickup at hotel lobby')

@@ -142,8 +142,14 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           News &amp; Cool Stuff
         </span>
+        <!-- Gene - Dec, 24, 2026: remove social reference from video section heading -->
+        <!--
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
           Travel Videos &amp; Social Updates
+        </h2>
+        -->
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          Travel Videos &amp; Highlights
         </h2>
       </div>
 
@@ -252,8 +258,14 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
           <img :src="activePost.image" :alt="activePost.title" class="w-full h-full object-cover" />
         </div>
 
+        <!-- Gene - Dec, 24, 2026: strip legacy Facebook links and old partner phone number from rendered posts -->
+        <!--
         <div class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
           {{ activePost.content }}
+        </div>
+        -->
+        <div class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+          {{ formatPostContent(activePost.content) }}
         </div>
 
         <div v-if="activePost.videos?.length" class="space-y-3 pt-4 border-t border-slate-100">
@@ -377,6 +389,19 @@ watch(
   },
   { immediate: true }
 )
+
+// Gene - Dec, 24, 2026: hide legacy Facebook CTAs and old partner phone lines when rendering blog posts
+function formatPostContent(content: string): string {
+  return content
+    .split('\n')
+    .filter((line) => {
+      const trimmed = line.trim()
+      return !/^(?:facebook page:|company mobile number|like us on fb|please help reach our milestone by liking us on facebook)/i.test(trimmed)
+    })
+    .join('\n')
+    .replace(/both google and facebook/gi, 'Google')
+    .replace(/Their likes on Facebook are almost a thousand and have over 400 followers on Instagram\.\s*/gi, '')
+}
 
 function openArticle(post: BlogPost) {
   activePost.value = post

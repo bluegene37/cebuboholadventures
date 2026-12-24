@@ -46,6 +46,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <!-- Gene - Dec, 24, 2026: replace WhatsApp follow-up with direct Call button -->
+            <!--
             <a
               :href="whatsappCustomUrl"
               target="_blank"
@@ -54,6 +56,14 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             >
               <MessageCircle class="w-4 h-4" />
               <span>Follow Up on WhatsApp</span>
+            </a>
+            -->
+            <a
+              :href="`tel:+${siteConfig.primaryDigits}`"
+              class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center gap-2"
+            >
+              <Phone class="w-4 h-4" />
+              <span>Call Hotline</span>
             </a>
             <a
               :href="gmailCustomUrl"
@@ -230,12 +240,16 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
                   />
                 </div>
                 <div>
+                  <!-- Gene - Dec, 24, 2026: hide WhatsApp mention from phone field label -->
+                  <!--
                   <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
+                  -->
+                  <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">Phone / Mobile Number *</label>
                   <input
                     id="contact-phone"
                     v-model="contactPhone"
                     type="tel"
-                    :placeholder="siteConfig.whatsappDisplay"
+                    :placeholder="siteConfig.primaryPhone"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
                   />
                 </div>
@@ -253,6 +267,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
                   />
                 </div>
                 <div>
+                  <!-- Gene - Dec, 24, 2026: replace FB/Messenger/chat labels with neutral alternate contact label -->
+                  <!--
                   <label for="other-contact" class="block text-xs font-bold text-slate-700 mb-1">
                     Other Contact (FB, WeChat, Viber, Skype, etc.)
                   </label>
@@ -261,6 +277,17 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
                     v-model="otherContact"
                     type="text"
                     placeholder="e.g. FB Messenger / WeChat ID"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
+                  />
+                  -->
+                  <label for="other-contact" class="block text-xs font-bold text-slate-700 mb-1">
+                    Secondary Phone or Alternate Contact (Optional)
+                  </label>
+                  <input
+                    id="other-contact"
+                    v-model="otherContact"
+                    type="text"
+                    placeholder="e.g. Second phone number or hotel contact"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
                   />
                 </div>
@@ -306,6 +333,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               >
                 Open Email App
               </a>
+              <!-- Gene - Dec, 24, 2026: replace WhatsApp fallback with direct Call Hotline -->
+              <!--
               <a
                 :href="whatsappCustomUrl"
                 target="_blank"
@@ -314,11 +343,20 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               >
                 Send via WhatsApp
               </a>
+              -->
+              <a
+                :href="`tel:+${siteConfig.primaryDigits}`"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+              >
+                Call Hotline
+              </a>
             </div>
           </div>
 
           <!-- Action Buttons -->
           <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+            <!-- Gene - Dec, 24, 2026: hide WhatsApp button and show Call Hotline next to Email -->
+            <!--
             <a
               :href="whatsappCustomUrl"
               target="_blank"
@@ -327,6 +365,14 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             >
               <MessageCircle class="w-5 h-5" />
               <span>Send via WhatsApp</span>
+            </a>
+            -->
+            <a
+              :href="`tel:+${siteConfig.primaryDigits}`"
+              class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <Phone class="w-5 h-5" />
+              <span>Call Hotline</span>
             </a>
 
             <!-- Gene - Dec, 24, 2026: send custom itinerary directly via FormSubmit instead of mailto/stub buttons -->
@@ -446,11 +492,14 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             Our tour specialist is ready to suggest a realistic schedule based on ferry times, driving distances, and your budget.
           </p>
           <div class="space-y-2 text-xs">
-            <a :href="`tel:+${siteConfig.whatsappNumber}`" class="flex items-center gap-2 font-bold text-ocean-700 hover:text-ocean-900">
+            <!-- Gene - Dec, 24, 2026: make both sidebar phone numbers clickable -->
+            <a :href="`tel:+${siteConfig.primaryDigits}`" class="flex items-center gap-2 font-bold text-ocean-700 hover:text-ocean-900">
               <Phone class="w-4 h-4" />
               <span>{{ siteConfig.primaryPhone }}</span>
             </a>
-            <p class="text-[11px] text-slate-500 pl-6">Also: {{ siteConfig.secondaryPhone }}</p>
+            <a :href="`tel:+${siteConfig.secondaryDigits}`" class="block text-[11px] font-semibold text-ocean-700 hover:text-ocean-900 hover:underline pl-6">
+              Also: {{ siteConfig.secondaryPhone }}
+            </a>
             <a :href="siteConfig.buildMailtoUrl('Custom Itinerary Inquiry')" class="block text-ocean-700 font-semibold hover:underline pl-6 break-all">
               {{ siteConfig.inquiryEmailTo }}
             </a>
@@ -474,7 +523,7 @@ import { ref, computed } from 'vue'
 import {
   Check,
   Plus,
-  MessageCircle,
+  // MessageCircle,
   Sparkles,
   ShieldCheck,
   CheckCircle,
@@ -641,7 +690,8 @@ async function handleEmailSubmit() {
     return
   }
   if (!contactPhone.value.trim() || contactPhone.value.trim().length < 7) {
-    validationError.value = 'Please enter a valid WhatsApp or phone number.'
+    // validationError.value = 'Please enter a valid WhatsApp or phone number.'
+    validationError.value = 'Please enter a valid phone number.'
     return
   }
   if (!contactEmail.value.trim() || !contactEmail.value.includes('@') || !contactEmail.value.includes('.')) {
@@ -688,7 +738,7 @@ const customRequestText = computed(() => {
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
   return `Hello Cebu Bohol Adventure! I would like to request a Custom Itinerary quote:
 - Lead Guest: ${leadName.value || 'Inquirer'}
-- Phone/WhatsApp: ${contactPhone.value || 'N/A'}
+- Phone: ${contactPhone.value || 'N/A'}
 - Email: ${contactEmail.value || 'N/A'}
 - Other Contact: ${otherContact.value || 'N/A'}
 - Dates: ${travelDate.value || 'Flexible'} (${durationDays.value} day(s))
@@ -698,7 +748,8 @@ const customRequestText = computed(() => {
 - Notes/Budget: ${specialNotes.value || 'None'}`
 })
 
-const whatsappCustomUrl = computed(() => siteConfig.buildWhatsAppUrl(customRequestText.value))
+// Gene - Dec, 24, 2026: hide WhatsApp custom request link for now
+// const whatsappCustomUrl = computed(() => siteConfig.buildWhatsAppUrl(customRequestText.value))
 
 const emailCustomUrl = computed(() =>
   siteConfig.buildMailtoUrl(

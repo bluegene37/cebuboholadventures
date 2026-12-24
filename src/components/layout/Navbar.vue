@@ -8,6 +8,8 @@
     aria-label="Contact and social information"
   >
   -->
+  <!-- Gene - Dec, 24, 2026: hide WhatsApp chat and show both phone numbers plus email in top bar -->
+  <!--
   <div
     class="hidden md:block transition-all duration-300"
     :class="isTransparent
@@ -15,9 +17,18 @@
       : 'bg-ocean-950 text-slate-200 border-b border-ocean-900/80'"
     aria-label="Contact and social information"
   >
+  -->
+  <div
+    class="hidden md:block transition-all duration-300"
+    :class="isTransparent
+      ? 'bg-slate-950/20 text-white border-b border-white/15 backdrop-blur-[2px] [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]'
+      : 'bg-ocean-950 text-slate-200 border-b border-ocean-900/80'"
+    aria-label="Contact information"
+  >
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-10 flex items-center justify-between gap-4 text-xs">
       <!-- Left Contact & Hours Cluster -->
-      <div class="flex items-center gap-4 lg:gap-5 min-w-0">
+      <div class="flex items-center gap-3 lg:gap-5 min-w-0">
+        <!--
         <a
           :href="`tel:+${siteConfig.whatsappNumber}`"
           class="inline-flex items-center gap-1.5 text-slate-100 hover:text-ocean-300 font-semibold transition-colors whitespace-nowrap shrink-0"
@@ -36,6 +47,25 @@
           <MessageSquare class="w-3.5 h-3.5 shrink-0" />
           <span>WhatsApp Chat</span>
         </a>
+        -->
+        <div class="inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+          <a
+            :href="`tel:+${siteConfig.primaryDigits}`"
+            class="inline-flex items-center gap-1.5 text-slate-100 hover:text-ocean-300 font-semibold transition-colors whitespace-nowrap shrink-0"
+            title="Call Primary Hotline"
+          >
+            <Phone class="w-3.5 h-3.5 text-ocean-400 shrink-0" />
+            <span class="tabular-nums">{{ siteConfig.primaryPhone }}</span>
+          </a>
+          <span class="text-slate-400/70" aria-hidden="true">/</span>
+          <a
+            :href="`tel:+${siteConfig.secondaryDigits}`"
+            class="inline-flex items-center text-slate-100 hover:text-ocean-300 font-semibold transition-colors whitespace-nowrap shrink-0"
+            title="Call Secondary Hotline"
+          >
+            <span class="tabular-nums">{{ siteConfig.secondaryPhone }}</span>
+          </a>
+        </div>
 
         <!-- Gene - Dec, 24, 2026: use buildMailtoUrl so email links include Pastor Gene referral -->
         <a
@@ -479,6 +509,8 @@
             <span>Call Hotline: +63 917 520 7191</span>
           </a>
           -->
+          <!-- Gene - Dec, 24, 2026: show both direct phone numbers and email link in mobile drawer -->
+          <!--
           <a
             :href="`tel:+${siteConfig.whatsappNumber}`"
             class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
@@ -486,6 +518,33 @@
           >
             <Phone class="w-4 h-4 text-ocean-600" />
             <span>Call Hotline: {{ siteConfig.whatsappDisplay }}</span>
+          </a>
+          -->
+          <a
+            :href="`tel:+${siteConfig.primaryDigits}`"
+            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
+            @click="closeMobileMenu"
+          >
+            <Phone class="w-4 h-4 text-ocean-600" />
+            <span>Call Hotline: {{ siteConfig.primaryPhone }}</span>
+          </a>
+
+          <a
+            :href="`tel:+${siteConfig.secondaryDigits}`"
+            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
+            @click="closeMobileMenu"
+          >
+            <Phone class="w-4 h-4 text-ocean-600" />
+            <span>Call Hotline: {{ siteConfig.secondaryPhone }}</span>
+          </a>
+
+          <a
+            :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors"
+            @click="closeMobileMenu"
+          >
+            <Mail class="w-4 h-4 text-ocean-600" />
+            <span>Email Us</span>
           </a>
 
           <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
@@ -560,10 +619,10 @@ import {
   BookOpen,
   MapPin,
   Users,
-  // Gene - Dec, 24, 2026: icons for top contact and social bar
+  // Gene - Dec, 24, 2026: icons for top contact bar (WhatsApp hidden for now)
   Mail,
-  Clock,
-  MessageSquare
+  Clock
+  // MessageSquare
   // Gene - Dec, 24, 2026: unused after removing partner social links
   // Facebook,
   // Instagram,
@@ -576,10 +635,10 @@ import { siteConfig } from '../../data/siteConfig'
 
 const { openBookingModal } = useBookingModal()
 
-// Gene - Dec, 24, 2026: prefilled WhatsApp link for the top bar chat shortcut
-const whatsappUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
-)
+// Gene - Dec, 24, 2026: hide WhatsApp shortcut in top bar for now
+// const whatsappUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
+// )
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)

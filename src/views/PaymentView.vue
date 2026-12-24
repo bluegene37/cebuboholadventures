@@ -22,7 +22,11 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
       <ShieldCheck class="w-6 h-6 text-emerald-600 shrink-0" />
       <div>
         <span class="font-bold">Confirm First Before Paying:</span>
+        <!-- Gene - Dec, 24, 2026: remove WhatsApp mention from payment instructions -->
+        <!--
         <span class="text-emerald-800 ml-1">We do not collect direct payments on this website. Message or call our team via WhatsApp, phone, or email to confirm your date and rate, then we will send official 20% deposit instructions.</span>
+        -->
+        <span class="text-emerald-800 ml-1">We do not collect direct payments on this website. Call our phone hotlines or email our team to confirm your date and rate, then we will send official 20% deposit instructions.</span>
       </div>
     </div>
 
@@ -98,8 +102,13 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
             5% Fee
           </span>
         </div>
+        <!--
         <p class="text-xs text-slate-600 leading-relaxed pt-1">
           Request an official online payment link from our team via email or WhatsApp once your itinerary is finalized.
+        </p>
+        -->
+        <p class="text-xs text-slate-600 leading-relaxed pt-1">
+          Request an official online payment link from our team by email or phone once your itinerary is finalized.
         </p>
       </div>
     </div>
@@ -120,12 +129,14 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
         <div class="space-y-2">
           <div class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center font-bold">2</div>
           <h4 class="font-bold text-white">Get Payment Details</h4>
-          <p class="text-slate-300 text-xs">We send official 20% deposit instructions straight to your email or WhatsApp.</p>
+          <!-- <p class="text-slate-300 text-xs">We send official 20% deposit instructions straight to your email or WhatsApp.</p> -->
+          <p class="text-slate-300 text-xs">We send official 20% deposit instructions straight to your email or by phone.</p>
         </div>
         <div class="space-y-2">
           <div class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center font-bold">3</div>
           <h4 class="font-bold text-white">Share Receipt</h4>
-          <p class="text-slate-300 text-xs">Send a photo or screenshot of the slip/reference via WhatsApp or email.</p>
+          <!-- <p class="text-slate-300 text-xs">Send a photo or screenshot of the slip/reference via WhatsApp or email.</p> -->
+          <p class="text-slate-300 text-xs">Send a photo or screenshot of the slip/reference by email or confirm by phone.</p>
         </div>
         <div class="space-y-2">
           <div class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center font-bold">4</div>
@@ -138,10 +149,17 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
         <div class="text-xs text-slate-400">
           Ready to confirm or request payment details? Reach us at
           <a
-            :href="`tel:+${siteConfig.whatsappNumber}`"
+            :href="`tel:+${siteConfig.primaryDigits}`"
             class="font-bold text-slate-200 hover:text-ocean-300 underline"
           >
             {{ siteConfig.primaryPhone }}
+          </a>
+          /
+          <a
+            :href="`tel:+${siteConfig.secondaryDigits}`"
+            class="font-bold text-slate-200 hover:text-ocean-300 underline"
+          >
+            {{ siteConfig.secondaryPhone }}
           </a>
           or
           <a
@@ -152,6 +170,8 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
           </a>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <!-- Gene - Dec, 24, 2026: hide WhatsApp button on payment page -->
+          <!--
           <a
             :href="proofWhatsAppUrl"
             target="_blank"
@@ -161,8 +181,9 @@ Previous PaymentView.vue replaced to bring back Xoom/Palawan remittance option f
             <MessageCircle class="w-4 h-4" />
             <span>WhatsApp</span>
           </a>
+          -->
           <a
-            :href="`tel:+${siteConfig.whatsappNumber}`"
+            :href="`tel:+${siteConfig.primaryDigits}`"
             class="inline-flex items-center gap-2 bg-ocean-600 hover:bg-ocean-500 text-white px-4 py-2.5 rounded-xl font-bold text-xs transition-colors"
           >
             <Phone class="w-4 h-4" />
@@ -195,7 +216,7 @@ import {
   ShieldCheck,
   CreditCard,
   CheckCircle,
-  MessageCircle,
+  // MessageCircle,
   Banknote,
   Phone,
   Mail,
@@ -206,9 +227,10 @@ import { useBookingModal } from '../composables/useBookingModal'
 
 const { openBookingModal } = useBookingModal()
 
-const proofWhatsAppUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I would like to confirm my tour booking and request official payment instructions.'
-)
+// Gene - Dec, 24, 2026: hide WhatsApp payment link for now
+// const proofWhatsAppUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I would like to confirm my tour booking and request official payment instructions.'
+// )
 
 /*
 Previous PaymentView.vue kept before switching to contact-first deposit flow:

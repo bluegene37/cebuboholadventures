@@ -21,8 +21,14 @@
         <h2 class="text-xl sm:text-2xl font-black text-slate-900">
           Get in Touch Directly
         </h2>
+        <!-- Gene - Dec, 24, 2026: hide WhatsApp mention in contact intro -->
+        <!--
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
           For the fastest response, message us on WhatsApp or call our reservation hotline. We respond within minutes during operating hours.
+        </p>
+        -->
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          For the fastest response, call our mobile hotlines or send us an email inquiry. We respond quickly during operating hours.
         </p>
 
         <!-- Cards List -->
@@ -50,7 +56,8 @@
           </a>
           -->
 
-          <!-- WhatsApp Card -->
+          <!-- Gene - Dec, 24, 2026: hide WhatsApp card and make both phone numbers individually clickable -->
+          <!--
           <a
             :href="generalWhatsAppUrl"
             target="_blank"
@@ -69,8 +76,10 @@
               <p class="text-[11px] text-slate-400 mt-1">Daily replies during operating hours</p>
             </div>
           </a>
+          -->
 
           <!-- Phone Numbers Card -->
+          <!--
           <a
             :href="`tel:+${siteConfig.whatsappNumber}`"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-ocean-300 transition-all flex items-start gap-4 group"
@@ -91,6 +100,30 @@
               </p>
             </div>
           </a>
+          -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-ocean-300 transition-all flex items-start gap-4 group">
+            <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center shrink-0">
+              <Phone class="w-6 h-6" />
+            </div>
+            <div class="space-y-0.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Call Us</span>
+              <h3 class="text-base font-bold text-slate-900">
+                Mobile Hotlines
+              </h3>
+              <a
+                :href="`tel:+${siteConfig.primaryDigits}`"
+                class="block text-xs text-slate-700 hover:text-ocean-700 hover:underline mt-0.5 tabular-nums font-semibold"
+              >
+                {{ siteConfig.primaryPhone }}
+              </a>
+              <a
+                :href="`tel:+${siteConfig.secondaryDigits}`"
+                class="block text-xs text-slate-600 hover:text-ocean-700 hover:underline tabular-nums font-semibold"
+              >
+                {{ siteConfig.secondaryPhone }}
+              </a>
+            </div>
+          </div>
 
           <!-- Email Card -->
           <a
@@ -199,6 +232,8 @@
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+            <!-- Gene - Dec, 24, 2026: replace WhatsApp follow-up with direct Call button -->
+            <!--
             <a
               :href="whatsappFollowupUrl"
               target="_blank"
@@ -207,6 +242,14 @@
             >
               <MessageSquare class="w-4 h-4" />
               <span>Follow Up via WhatsApp</span>
+            </a>
+            -->
+            <a
+              :href="`tel:+${siteConfig.primaryDigits}`"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2"
+            >
+              <Phone class="w-4 h-4" />
+              <span>Call Us</span>
             </a>
             <a
               v-if="lastGmailUrl"
@@ -276,15 +319,21 @@
           <!-- Phone & Tour Selection -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
+              <!-- Gene - Dec, 24, 2026: hide WhatsApp mention from phone field label -->
+              <!--
               <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">
                 WhatsApp / Phone Number <span class="text-rose-500">*</span>
+              </label>
+              -->
+              <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">
+                Phone / Mobile Number <span class="text-rose-500">*</span>
               </label>
               <input
                 id="contact-phone"
                 v-model="form.phone"
                 type="tel"
                 required
-                :placeholder="siteConfig.whatsappDisplay"
+                :placeholder="siteConfig.primaryPhone"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all"
                 :class="{ 'border-rose-400 ring-1 ring-rose-400': errors.phone }"
               />
@@ -427,6 +476,8 @@
               <span>{{ isSending ? 'Sending...' : 'Submit Inquiry' }}</span>
             </button>
 
+            <!-- Gene - Dec, 24, 2026: replace WhatsApp form button with Call Hotline -->
+            <!--
             <button
               type="button"
               class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
@@ -435,6 +486,14 @@
               <MessageSquare class="w-4 h-4" />
               <span>Send via WhatsApp</span>
             </button>
+            -->
+            <a
+              :href="`tel:+${siteConfig.primaryDigits}`"
+              class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <Phone class="w-4 h-4" />
+              <span>Call Hotline</span>
+            </a>
           </div>
           <!-- Gene - Dec, 24, 2026: keep deposit note only; drop modifiable referral line -->
           <!--
@@ -546,7 +605,7 @@
 // Gene - Oct 1, 2026: ContactView controller managing inquiry validation, submission feedback, and FAQ accordion toggles.
 import { ref, reactive, computed, onMounted } from 'vue'
 import {
-  MessageSquare,
+  // MessageSquare,
   Phone,
   Mail,
   MapPin,
@@ -565,9 +624,10 @@ import { applySeo, buildFaqSchema } from '../composables/useSeo'
 // Gene - Dec, 24, 2026: send contact form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
 
-const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I have an inquiry.'
-)
+// Gene - Dec, 24, 2026: hide WhatsApp inquiry link for now
+// const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I have an inquiry.'
+// )
 
 const minDate = computed(() => {
   const tomorrow = new Date()
@@ -635,7 +695,8 @@ const faqs = [
 onMounted(() => {
   applySeo({
     title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
-    description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
+    // description: 'Call, WhatsApp, or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
+    description: 'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
     canonicalPath: '/contact',
     schema: buildFaqSchema(faqs)
   })
@@ -659,7 +720,8 @@ function validate(): boolean {
   }
 
   if (!form.phone.trim() || form.phone.trim().length < 7) {
-    errors.phone = 'Please provide a valid phone or WhatsApp number.'
+    // errors.phone = 'Please provide a valid phone or WhatsApp number.'
+    errors.phone = 'Please provide a valid phone number.'
     valid = false
   }
 
@@ -710,7 +772,8 @@ async function handleSubmit() {
     `Reference ID: ${generatedRef}`,
     `Name: ${form.name}`,
     `Email: ${form.email}`,
-    `Phone / WhatsApp: ${form.phone}`,
+    // `Phone / WhatsApp: ${form.phone}`,
+    `Phone: ${form.phone}`,
     `Tour: ${tourTitle}`,
     `Travel Date: ${form.date}`,
     `Guests: ${form.guests}`,
@@ -775,6 +838,8 @@ function handleDirectWhatsApp() {
   window.open(url, '_blank')
 }
 */
+// Gene - Dec, 24, 2026: disable WhatsApp helpers while WhatsApp is hidden
+/*
 const whatsappFollowupUrl = computed(() => {
   const msg = `Hello Cebu Bohol Adventure! I submitted inquiry ${refId.value} for ${form.name} on ${form.date}.`
   return siteConfig.buildWhatsAppUrl(msg)
@@ -793,4 +858,5 @@ function handleDirectWhatsApp() {
 
   window.open(siteConfig.buildWhatsAppUrl(msgLines.join('\n')), '_blank')
 }
+*/
 </script>

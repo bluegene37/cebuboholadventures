@@ -388,6 +388,8 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
                 <div class="flex items-center gap-1 text-amber-400">
                   <Star v-for="s in review.rating" :key="s" class="w-4 h-4 fill-amber-400" />
                 </div>
+                <!-- Gene - Dec, 24, 2026: hide Facebook source label in review badge -->
+                <!--
                 <span
                   class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
                   :class="review.source === 'Google'
@@ -397,6 +399,15 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
                       : 'bg-amber-500/15 text-amber-300 border-amber-500/30'"
                 >
                   {{ review.source }}
+                </span>
+                -->
+                <span
+                  class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
+                  :class="review.source === 'Google'
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30'"
+                >
+                  {{ displayReviewSource(review.source) }}
                 </span>
               </div>
 
@@ -421,7 +432,8 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-bold text-white truncate">{{ review.name }}</p>
-                  <p class="text-xs text-slate-400 truncate">{{ review.role || review.location }}</p>
+                  <!-- <p class="text-xs text-slate-400 truncate">{{ review.role || review.location }}</p> -->
+                  <p class="text-xs text-slate-400 truncate">{{ displayReviewSubtitle(review.role || review.location) }}</p>
                 </div>
               </div>
 
@@ -540,12 +552,19 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               Message us on WhatsApp or Facebook Messenger for routes, vehicle quotes, and customized itineraries.
             </p>
             -->
+            <!-- Gene - Dec, 24, 2026: hide WhatsApp CTA and focus on phone hotlines and email -->
+            <!--
             <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
               Message us on WhatsApp, call our hotline, or send a web inquiry for routes, vehicle quotes, and customized itineraries.
+            </p>
+            -->
+            <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
+              Call our phone hotlines, email our team, or send a web inquiry for routes, vehicle quotes, and customized itineraries.
             </p>
           </div>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <!--
             <a
               :href="whatsappUrl"
               target="_blank"
@@ -555,6 +574,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               <MessageSquare class="w-5 h-5" />
               <span>WhatsApp</span>
             </a>
+            -->
 
             <!--
             <a
@@ -568,11 +588,19 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             </a>
             -->
             <a
-              :href="`tel:+${siteConfig.whatsappNumber}`"
+              :href="`tel:+${siteConfig.primaryDigits}`"
               class="px-6 py-4 rounded-2xl bg-ocean-500 hover:bg-ocean-400 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
             >
               <Phone class="w-5 h-5" />
               <span>Call Hotline</span>
+            </a>
+
+            <a
+              :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+              class="px-6 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
+            >
+              <Mail class="w-5 h-5" />
+              <span>Email Us</span>
             </a>
 
             <button
@@ -601,7 +629,8 @@ import {
   Star,
   Car,
   Users,
-  MessageSquare,
+  // MessageSquare,
+  Mail,
   Phone,
   ChevronRight
 } from 'lucide-vue-next'
@@ -678,9 +707,19 @@ const featuredDestinations = computed(() =>
     .filter((d): d is (typeof destinations)[number] => Boolean(d))
 )
 
-const whatsappUrl = siteConfig.buildWhatsAppUrl(
-  'Hello Cebu Bohol Adventure! I would like to plan a private tour.'
-)
+// Gene - Dec, 24, 2026: mask Facebook source labels in visible review cards while keeping source data intact
+function displayReviewSource(source: string): string {
+  return source === 'Facebook' ? 'Verified Guest' : source
+}
+
+function displayReviewSubtitle(text: string): string {
+  return text.replace(/Facebook Review/gi, 'Verified Guest Review')
+}
+
+// Gene - Dec, 24, 2026: hide WhatsApp CTA link for now
+// const whatsappUrl = siteConfig.buildWhatsAppUrl(
+//   'Hello Cebu Bohol Adventure! I would like to plan a private tour.'
+// )
 
 const FALLBACK_IMAGE = '/images/hero/cebu-hero.jpg'
 
