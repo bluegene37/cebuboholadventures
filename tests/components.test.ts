@@ -5,6 +5,8 @@ import TourFilters from '../src/components/tours/TourFilters.vue'
 import PricingTable from '../src/components/tours/PricingTable.vue'
 import BookingModal from '../src/components/common/BookingModal.vue'
 import ImageGallery from '../src/components/common/ImageGallery.vue'
+// Gene - Dec, 24, 2026: import VideoCard for export check
+import VideoCard from '../src/components/common/VideoCard.vue'
 import { tourPackages } from '../src/data/tours'
 import { useBookingModal } from '../src/composables/useBookingModal'
 import { useTours } from '../src/composables/useTours'
@@ -39,6 +41,12 @@ describe('Tour Presentation & Booking Components', () => {
       expect(ImageGallery).toBeDefined()
       expect(typeof ImageGallery).toBe('object')
       expect(ImageGallery.__name || ImageGallery.name).toBe('ImageGallery')
+    })
+
+    it('VideoCard component exports a valid Vue component object', () => {
+      expect(VideoCard).toBeDefined()
+      expect(typeof VideoCard).toBe('object')
+      expect(VideoCard.__name || VideoCard.name).toBe('VideoCard')
     })
   })
 
@@ -112,11 +120,12 @@ describe('Tour Presentation & Booking Components', () => {
         email: 'carlos@example.com',
         guests: 4,
         date: '2026-11-15',
-        phone: '+639171234567',
+        phone: '+639175207191',
         notes: 'Pickup at Shangri-La Mactan'
       })
 
-      expect(link).toContain('https://wa.me/639171234567')
+      // Gene - Dec, 24, 2026: assert real WhatsApp number from siteConfig
+      expect(link).toContain('https://wa.me/639175207191')
       expect(link).toContain(encodeURIComponent(sampleTour.title))
       expect(link).toContain('Carlos%20Mendoza')
       expect(link).toContain('Guests%3A%204')

@@ -1,4 +1,7 @@
-// Gene - Oct 1, 2026: Vue Router configuration with smooth scroll-to-top and universal history creation.
+// Gene - Dec, 24, 2026: add /blog/:slug, /reservation alias, and redirects for all 10 old WordPress TP URLs
+/*
+Previous router/index.ts replaced to add blog detail routing and legacy WordPress package redirects.
+*/
 import { createRouter, createWebHistory, createMemoryHistory, type RouteRecordRaw } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import ToursView from '../views/ToursView.vue'
@@ -6,63 +9,61 @@ import TourDetailView from '../views/TourDetailView.vue'
 import AboutView from '../views/AboutView.vue'
 import ContactView from '../views/ContactView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
-
-// Gene - Oct 1, 2026: Imported new views corresponding to all 8 authentic WordPress menu items
 import CustomizeItineraryView from '../views/CustomizeItineraryView.vue'
 import PaymentView from '../views/PaymentView.vue'
 import BlogView from '../views/BlogView.vue'
 import DestinationsView from '../views/DestinationsView.vue'
 
-// Gene - Oct 1, 2026: Restored all authentic 8 WordPress menu routes (Customize Itinerary, Pay Here, Blog, Destinations) with legacy aliases.
-/*
-// Previous routes preserved below:
-export const routes: RouteRecordRaw[] = [
+export const legacyTourRedirects: RouteRecordRaw[] = [
   {
-    path: '/',
-    name: 'home',
-    component: HomeView,
-    meta: { title: 'Cebu Bohol Adventure | Premier Tours & Island Holidays' }
+    path: '/cebu-tour-package-oslob-whale-sumilon-island-tumalog-falls',
+    redirect: '/tours/oslob-whale-shark-tumalog-falls'
   },
   {
-    path: '/tours',
-    name: 'tours',
-    component: ToursView,
-    meta: { title: 'Tour Packages | Cebu Bohol Adventure' }
+    path: '/cebu-tour-package-canyoneering-tumalog-kawasan',
+    redirect: '/tours/oslob-whale-shark-kawasan-canyoneering'
   },
   {
-    path: '/tours/:slug',
-    name: 'tour-detail',
-    component: TourDetailView,
-    props: true,
-    meta: { title: 'Tour Itinerary & Details | Cebu Bohol Adventure' }
+    path: '/cebu-tour-package-mactan-island-hopping',
+    redirect: '/tours/mactan-island-hopping-day-tour'
   },
   {
-    path: '/about',
-    name: 'about',
-    component: AboutView,
-    meta: { title: 'About Us | Cebu Bohol Adventure' }
+    path: '/cebu-tour-package-simala-church-oslob-whale-shark-tumlog-falls',
+    redirect: '/tours/simala-shrine-oslob-whale-shark-tumalog-falls'
   },
   {
-    path: '/contact',
-    name: 'contact',
-    component: ContactView,
-    meta: { title: 'Contact & Inquiries | Cebu Bohol Adventure' }
+    path: '/cebu-tour-package-sumilon-bluewater-island-day-tour',
+    redirect: '/tours/sumilon-bluewater-island-whale-shark-tumalog'
   },
   {
-    path: '/:pathMatch(.*)*',
-    name: 'not-found',
-    component: NotFoundView,
-    meta: { title: 'Page Not Found | Cebu Bohol Adventure' }
+    path: '/bohol-tour-package-bohol-day-tour',
+    redirect: '/tours/bohol-countryside-tour'
+  },
+  {
+    path: '/cebu-tour-package-kawasan-falls-canyoneering',
+    redirect: '/tours/kawasan-falls-canyoneering'
+  },
+  {
+    path: '/cebu-tour-package-cebu-mactan-twin-city-tour',
+    redirect: '/tours/cebu-mactan-twin-city-tour'
+  },
+  {
+    path: '/cebu-tour-pescador-island-hopping',
+    redirect: '/tours/moalboal-sardine-run-turtle-snorkeling'
+  },
+  {
+    path: '/oslob-whale-sumilon-kawasan-falls',
+    redirect: '/tours/oslob-whale-shark-sumilon-kawasan-falls'
   }
 ]
-*/
 
 export const routes: RouteRecordRaw[] = [
   {
     path: '/',
+    alias: ['/cebu-bohol-adventure'],
     name: 'home',
     component: HomeView,
-    meta: { title: 'Cebu Bohol Adventure | Premier Tours & Island Holidays' }
+    meta: { title: 'Cebu Bohol Adventure | Affordable Cebu & Bohol Tour Packages' }
   },
   {
     path: '/tours',
@@ -99,6 +100,13 @@ export const routes: RouteRecordRaw[] = [
     meta: { title: 'Blog, News & Guests Corner | Cebu Bohol Adventure' }
   },
   {
+    path: '/blog/:slug',
+    name: 'blog-detail',
+    component: BlogView,
+    props: true,
+    meta: { title: 'Travel Story | Cebu Bohol Adventure' }
+  },
+  {
     path: '/destinations',
     alias: ['/popular-destinations', '/travel-helps'],
     name: 'destinations',
@@ -114,11 +122,12 @@ export const routes: RouteRecordRaw[] = [
   },
   {
     path: '/contact',
-    alias: ['/contact-us-cebu-tour-package'],
+    alias: ['/contact-us-cebu-tour-package', '/reservation'],
     name: 'contact',
     component: ContactView,
-    meta: { title: 'Contact & Inquiries | Cebu Bohol Adventure' }
+    meta: { title: 'Contact & Bookings | Cebu Bohol Adventure' }
   },
+  ...legacyTourRedirects,
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
@@ -138,7 +147,6 @@ export const router = createRouter({
   }
 })
 
-// Gene - Oct 1, 2026: Automatically update document.title on route change
 router.afterEach((to) => {
   if (typeof document !== 'undefined') {
     const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
@@ -147,4 +155,3 @@ router.afterEach((to) => {
 })
 
 export default router
-

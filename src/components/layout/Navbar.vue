@@ -28,10 +28,18 @@
             <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none group-hover:text-ocean-600 transition-colors">
               Cebu Bohol <span class="text-ocean-600">Adventure</span>
             </span>
+            <!-- Gene - Dec, 24, 2026: replace unverified DOT text with Est. 2016 -->
+            <!--
             <span class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1 flex items-center gap-1.5">
               <span>Premier Tours</span>
               <span class="w-1 h-1 rounded-full bg-ocean-400"></span>
               <span class="text-ocean-700">DOT Accredited</span>
+            </span>
+            -->
+            <span class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1 flex items-center gap-1.5">
+              <span>Est. 2016</span>
+              <span class="w-1 h-1 rounded-full bg-ocean-400"></span>
+              <span class="text-ocean-700">Private Tours</span>
             </span>
           </div>
         </RouterLink>
@@ -109,6 +117,8 @@
         <!-- Right Action Items (Desktop) -->
         <div class="hidden md:flex items-center gap-4">
           <!-- Hotline Phone Link -->
+          <!-- Gene - Dec, 24, 2026: use real phone number from siteConfig -->
+          <!--
           <a
             href="tel:+639171234567"
             class="hidden lg:flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-ocean-600 transition-colors px-2 py-1"
@@ -118,6 +128,17 @@
               <Phone class="w-3.5 h-3.5" />
             </div>
             <span class="tabular-nums">+63 917 123 4567</span>
+          </a>
+          -->
+          <a
+            :href="`tel:+${siteConfig.whatsappNumber}`"
+            class="hidden lg:flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-ocean-600 transition-colors px-2 py-1"
+            title="Call Booking Hotline"
+          >
+            <div class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+              <Phone class="w-3.5 h-3.5" />
+            </div>
+            <span class="tabular-nums">{{ siteConfig.whatsappDisplay }}</span>
           </a>
 
           <!-- Book Now Primary Action Button -->
@@ -240,6 +261,8 @@ import {
   Users
 } from 'lucide-vue-next'
 import { useBookingModal } from '../../composables/useBookingModal'
+// Gene - Dec, 24, 2026: import shared siteConfig for hotline display
+import { siteConfig } from '../../data/siteConfig'
 
 const { openBookingModal } = useBookingModal()
 

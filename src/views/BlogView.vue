@@ -1,54 +1,71 @@
+<!-- Gene - Dec, 24, 2026: load all 15 WP blog posts, sync /blog/:slug route, add search, embedded post videos, News & Cool Stuff, and social cards -->
+<!--
+Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corner (page 309).
+-->
 <template>
-  <!-- Gene - Oct 1, 2026: BlogView component reproducing authentic 'Blog, News & Guests Corner' (post 309) with original articles, categories, and guest stories from WordPress backup. -->
-  <div class="py-12 sm:py-16 space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="py-12 sm:py-16 space-y-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Header -->
-    <div class="text-center max-w-3xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
-        Stories, Tips & Guides
+        Stories, Tips &amp; Guides
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 mt-4 tracking-tight">
-        Blog, News & Guests Corner
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+        Blog, News &amp; Guests Corner
       </h1>
-      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Discover firsthand travel guides, hidden Visayas gems, local culture, and tips from hundreds of satisfied adventurers who explored Cebu and Bohol with us.
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Travel stories, destination guides, and honest notes from exploring Cebu, Bohol, Negros, and nearby islands.
       </p>
+      <blockquote class="text-sm italic text-slate-500 pt-1">
+        "One's destination is never a place, but always a new way of seeing things." - Henry Miller
+      </blockquote>
     </div>
 
-    <!-- Category Filter Pills -->
-    <div class="flex flex-wrap items-center justify-center gap-2">
-      <button
-        type="button"
-        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150"
-        :class="selectedCategory === 'all'
-          ? 'bg-slate-900 text-white shadow-sm'
-          : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
-        @click="selectedCategory = 'all'"
-      >
-        All Articles ({{ blogPosts.length }})
-      </button>
+    <!-- Search & Category Filter -->
+    <div class="space-y-4">
+      <div class="max-w-md mx-auto relative">
+        <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Search blog stories (e.g. Simala, Apo Island, Sumilon)..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-ocean-500"
+        />
+      </div>
 
-      <button
-        v-for="cat in categories"
-        :key="cat"
-        type="button"
-        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150"
-        :class="selectedCategory === cat
-          ? 'bg-ocean-600 text-white shadow-sm'
-          : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
-        @click="selectedCategory = cat"
-      >
-        {{ cat }}
-      </button>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150"
+          :class="selectedCategory === 'all'
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          @click="selectedCategory = 'all'"
+        >
+          All ({{ blogPosts.length }})
+        </button>
+
+        <button
+          v-for="cat in categories"
+          :key="cat"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150"
+          :class="selectedCategory === cat
+            ? 'bg-ocean-600 text-white shadow-sm'
+            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'"
+          @click="selectedCategory = cat"
+        >
+          {{ cat }}
+        </button>
+      </div>
     </div>
 
     <!-- Articles Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div v-if="filteredPosts.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       <article
         v-for="post in filteredPosts"
         :key="post.id"
         class="bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-ocean-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
       >
-        <!-- Card Image -->
         <div class="relative h-52 overflow-hidden bg-slate-100">
           <img
             :src="post.image"
@@ -59,9 +76,14 @@
           <span class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full">
             {{ post.category }}
           </span>
+          <span
+            v-if="post.videos?.length"
+            class="absolute bottom-3 right-3 bg-black/70 text-white text-[10px] font-bold px-2.5 py-1 rounded-full"
+          >
+            {{ post.videos.length }} {{ post.videos.length === 1 ? 'Video' : 'Videos' }}
+          </span>
         </div>
 
-        <!-- Card Content -->
         <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center gap-3 text-xs text-slate-400 font-medium">
@@ -69,7 +91,7 @@
                 <Calendar class="w-3.5 h-3.5" />
                 {{ post.date }}
               </span>
-              <span>•</span>
+              <span>-</span>
               <span class="flex items-center gap-1">
                 <Clock class="w-3.5 h-3.5" />
                 {{ post.readTime }}
@@ -77,7 +99,9 @@
             </div>
 
             <h2 class="text-lg font-bold text-slate-900 group-hover:text-ocean-600 transition-colors leading-snug">
-              {{ post.title }}
+              <button type="button" class="text-left" @click="openArticle(post)">
+                {{ post.title }}
+              </button>
             </h2>
 
             <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
@@ -90,7 +114,7 @@
             <button
               type="button"
               class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700 transition-colors"
-              @click="openArticleModal(post)"
+              @click="openArticle(post)"
             >
               <span>Read Full Article</span>
               <ArrowRight class="w-3.5 h-3.5" />
@@ -100,34 +124,123 @@
       </article>
     </div>
 
+    <div v-else class="bg-white rounded-3xl border border-slate-200 p-10 text-center max-w-md mx-auto space-y-3">
+      <p class="text-base font-bold text-slate-900">No matching articles</p>
+      <p class="text-xs text-slate-500">Try clearing your search or picking another category.</p>
+      <button
+        type="button"
+        class="px-4 py-2 rounded-xl bg-ocean-600 text-white text-xs font-bold"
+        @click="searchQuery = ''; selectedCategory = 'all'"
+      >
+        Show All Posts
+      </button>
+    </div>
+
+    <!-- News & Cool Stuff Section (WP page 309) -->
+    <section class="pt-8 border-t border-slate-200 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          News &amp; Cool Stuff
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          Travel Videos &amp; Social Updates
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <VideoCard
+          v-for="vid in coolStuffVideos"
+          :key="vid.url"
+          :title="vid.title"
+          :url="vid.url"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <a
+          :href="siteConfig.social.facebook"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-blue-400 flex items-center gap-3 transition-colors"
+        >
+          <Facebook class="w-5 h-5 text-[#1877F2]" />
+          <div class="text-xs">
+            <p class="font-bold text-slate-900">Facebook Page</p>
+            <p class="text-slate-500">Guest photos &amp; reviews</p>
+          </div>
+        </a>
+        <a
+          :href="siteConfig.social.instagram"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-pink-400 flex items-center gap-3 transition-colors"
+        >
+          <Instagram class="w-5 h-5 text-pink-600" />
+          <div class="text-xs">
+            <p class="font-bold text-slate-900">Instagram</p>
+            <p class="text-slate-500">@cebuboholadventure</p>
+          </div>
+        </a>
+        <a
+          :href="siteConfig.social.twitter"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-sky-400 flex items-center gap-3 transition-colors"
+        >
+          <Twitter class="w-5 h-5 text-sky-500" />
+          <div class="text-xs">
+            <p class="font-bold text-slate-900">Twitter / X</p>
+            <p class="text-slate-500">{{ siteConfig.social.twitterHandle }}</p>
+          </div>
+        </a>
+        <a
+          :href="siteConfig.social.youtube"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-red-400 flex items-center gap-3 transition-colors"
+        >
+          <Youtube class="w-5 h-5 text-red-600" />
+          <div class="text-xs">
+            <p class="font-bold text-slate-900">YouTube Channel</p>
+            <p class="text-slate-500">Tour clips &amp; guides</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <!-- Article Detail Modal -->
     <div
       v-if="activePost"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
+      @click="closeArticle"
     >
-      <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl relative">
+      <div
+        class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl relative"
+        @click.stop
+      >
         <button
           type="button"
-          class="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-          @click="activePost = null"
+          class="sticky top-0 float-right p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors z-10"
+          aria-label="Close article"
+          @click="closeArticle"
         >
           <X class="w-5 h-5" />
         </button>
 
-        <div class="space-y-2">
+        <div class="space-y-2 pr-10">
           <span class="inline-block bg-ocean-50 text-ocean-700 text-xs font-bold px-3 py-1 rounded-full">
             {{ activePost.category }}
           </span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
             {{ activePost.title }}
           </h2>
-          <div class="flex items-center gap-3 text-xs text-slate-400">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <span>By {{ activePost.author }}</span>
-            <span>•</span>
+            <span>-</span>
             <span>{{ activePost.date }}</span>
-            <span>•</span>
+            <span>-</span>
             <span>{{ activePost.readTime }}</span>
           </div>
         </div>
@@ -136,23 +249,44 @@
           <img :src="activePost.image" :alt="activePost.title" class="w-full h-full object-cover" />
         </div>
 
-        <div class="prose prose-slate max-w-none text-slate-700 text-sm leading-relaxed whitespace-pre-line">
+        <div class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
           {{ activePost.content }}
         </div>
 
-        <div class="pt-6 border-t border-slate-100 flex items-center justify-between">
-          <RouterLink
-            to="/tours"
-            class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
-            @click="activePost = null"
-          >
-            Explore Related Tours
-          </RouterLink>
+        <div v-if="activePost.videos?.length" class="space-y-3 pt-4 border-t border-slate-100">
+          <h3 class="text-base font-bold text-slate-900">Videos Featured in This Post</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <VideoCard
+              v-for="vid in activePost.videos"
+              :key="vid.url"
+              :title="vid.title"
+              :url="vid.url"
+            />
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <RouterLink
+              to="/tours"
+              class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
+              @click="closeArticle"
+            >
+              Explore Tour Packages
+            </RouterLink>
+            <RouterLink
+              to="/customize-itinerary"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors"
+              @click="closeArticle"
+            >
+              Customize Itinerary
+            </RouterLink>
+          </div>
 
           <button
             type="button"
             class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition-colors"
-            @click="activePost = null"
+            @click="closeArticle"
           >
             Close
           </button>
@@ -163,25 +297,69 @@
 </template>
 
 <script setup lang="ts">
-// Gene - Oct 1, 2026: Script setup for BlogView managing category filters and full article reading modal.
-import { ref, computed } from 'vue'
-import { RouterLink } from 'vue-router'
-import { Calendar, Clock, ArrowRight, X } from 'lucide-vue-next'
-import { blogPosts, type BlogPost } from '../data/blog'
+// Gene - Dec, 24, 2026: sync active post modal with /blog/:slug route and add search filtering
+import { ref, computed, watch } from 'vue'
+import { useRoute, useRouter, RouterLink } from 'vue-router'
+import {
+  Calendar,
+  Clock,
+  ArrowRight,
+  X,
+  Search,
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube
+} from 'lucide-vue-next'
+import VideoCard from '../components/common/VideoCard.vue'
+import { blogPosts, coolStuffVideos, type BlogPost } from '../data/blog'
+import { siteConfig } from '../data/siteConfig'
+
+const route = useRoute()
+const router = useRouter()
 
 const selectedCategory = ref('all')
+const searchQuery = ref('')
 const activePost = ref<BlogPost | null>(null)
 
 const categories = Array.from(new Set(blogPosts.map(p => p.category)))
 
 const filteredPosts = computed(() => {
-  if (selectedCategory.value === 'all') {
-    return blogPosts
-  }
-  return blogPosts.filter(p => p.category === selectedCategory.value)
+  const q = searchQuery.value.trim().toLowerCase()
+  return blogPosts.filter((p) => {
+    const matchesCat = selectedCategory.value === 'all' || p.category === selectedCategory.value
+    const matchesQuery =
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.excerpt.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    return matchesCat && matchesQuery
+  })
 })
 
-function openArticleModal(post: BlogPost) {
+function syncPostFromRoute() {
+  const slugParam = route.params.slug
+  const slug = Array.isArray(slugParam) ? slugParam[0] : slugParam
+  if (slug) {
+    activePost.value = blogPosts.find(p => p.slug === slug) || null
+  } else {
+    activePost.value = null
+  }
+}
+
+watch(() => route.params.slug, syncPostFromRoute, { immediate: true })
+
+function openArticle(post: BlogPost) {
   activePost.value = post
+  if (route.params.slug !== post.slug) {
+    router.push(`/blog/${post.slug}`)
+  }
+}
+
+function closeArticle() {
+  activePost.value = null
+  if (route.params.slug) {
+    router.push('/blog')
+  }
 }
 </script>

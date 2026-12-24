@@ -60,6 +60,10 @@ export function useBookingModal() {
 }
 */
 
+// Gene - Dec, 24, 2026: use real WhatsApp number from siteConfig and support custom subjects for car rentals
+import { siteConfig } from '../data/siteConfig'
+
+/*
 // Gene - Oct 1, 2026: Added optional email field to BookingFormData and prefilledGuests state in useBookingModal.
 export interface BookingFormData {
   name: string
@@ -115,6 +119,71 @@ export function useBookingModal() {
     isModalOpen,
     selectedTour,
     prefilledGuests,
+    openBookingModal,
+    closeBookingModal,
+    generateWhatsAppLink
+  }
+}
+*/
+
+export interface BookingFormData {
+  name: string
+  email?: string
+  guests: number
+  date: string
+  phone: string
+  notes?: string
+}
+
+const isModalOpen = ref(false)
+const selectedTour = ref<TourPackage | null>(null)
+const prefilledGuests = ref<number | null>(null)
+const customSubject = ref<string | null>(null)
+
+export function useBookingModal() {
+  function openBookingModal(tour?: TourPackage, guests?: number, subject?: string) {
+    selectedTour.value = tour || null
+    prefilledGuests.value = guests ?? null
+    customSubject.value = subject ?? null
+    isModalOpen.value = true
+  }
+
+  function closeBookingModal() {
+    isModalOpen.value = false
+  }
+
+  function generateWhatsAppLink(
+    form: BookingFormData,
+    whatsappNumber = siteConfig.whatsappNumber
+  ): string {
+    const tourTitle = selectedTour.value
+      ? selectedTour.value.title
+      : (customSubject.value || 'General Inquiry')
+
+    const messageLines = [
+      'Hello Cebu Bohol Adventure!',
+      `Tour / Service: ${tourTitle}`,
+      `Name: ${form.name}`,
+      `Guests: ${form.guests}`,
+      `Date: ${form.date}`,
+      `Phone: ${form.phone}`
+    ]
+
+    if (form.notes && form.notes.trim()) {
+      messageLines.push(`Notes: ${form.notes.trim()}`)
+    }
+
+    const cleanPhone = whatsappNumber.replace(/[^0-9]/g, '')
+    const encodedText = encodeURIComponent(messageLines.join('\n'))
+
+    return `https://wa.me/${cleanPhone}?text=${encodedText}`
+  }
+
+  return {
+    isModalOpen,
+    selectedTour,
+    prefilledGuests,
+    customSubject,
     openBookingModal,
     closeBookingModal,
     generateWhatsAppLink

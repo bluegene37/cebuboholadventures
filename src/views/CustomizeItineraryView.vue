@@ -1,5 +1,8 @@
+<!-- Gene - Dec, 24, 2026: restore all WP page 1333 spots (Cebu, Bohol, Negros, Siquijor) plus Ninja Form 16 fields and web submit confirmation -->
+<!--
+Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol spot lists, foreign guest count, other contact info, and web confirmation state.
+-->
 <template>
-  <!-- Gene - Oct 1, 2026: CustomizeItineraryView component reproducing authentic 'Design your own Tour Itinerary' page (post 1333) with interactive destination selectors, duration, pax calculator, and WhatsApp submission. -->
   <div class="py-12 sm:py-16 space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Header -->
     <div class="text-center max-w-3xl mx-auto">
@@ -10,7 +13,7 @@
         Design Your Own Tour Itinerary
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Tell us your dream destinations, travel budget, and group preferences. We'll craft a personalized, private day-by-day itinerary with licensed drivers and private vehicles for your most memorable holiday.
+        List the places you want to visit, your budget, how many guests are joining, and any travel concerns. We'll build a private itinerary fit for your group.
       </p>
     </div>
 
@@ -18,116 +21,113 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- Left: Interactive Form -->
       <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
-        <!-- Step 1: Select Desired Destinations -->
-        <div>
-          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
-            <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">1</span>
-            Select Destinations You Want to Visit
-          </h2>
-          <p class="text-xs text-slate-500 mb-4">Choose all spots you'd like included in your custom schedule.</p>
-
-          <div class="space-y-4">
-            <!-- Cebu Spots -->
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Cebu Island Highlights</p>
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="spot in cebuSpots"
-                  :key="spot"
-                  type="button"
-                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 flex items-center gap-1.5"
-                  :class="selectedSpots.includes(spot)
-                    ? 'bg-ocean-600 text-white border-ocean-600 shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
-                  @click="toggleSpot(spot)"
-                >
-                  <Check v-if="selectedSpots.includes(spot)" class="w-3.5 h-3.5 text-white" />
-                  <Plus v-else class="w-3.5 h-3.5 text-slate-400" />
-                  <span>{{ spot }}</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Bohol Spots -->
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Bohol Island Highlights</p>
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="spot in boholSpots"
-                  :key="spot"
-                  type="button"
-                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 flex items-center gap-1.5"
-                  :class="selectedSpots.includes(spot)
-                    ? 'bg-ocean-600 text-white border-ocean-600 shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
-                  @click="toggleSpot(spot)"
-                >
-                  <Check v-if="selectedSpots.includes(spot)" class="w-3.5 h-3.5 text-white" />
-                  <Plus v-else class="w-3.5 h-3.5 text-slate-400" />
-                  <span>{{ spot }}</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Neighboring Islands -->
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Negros & Neighboring Islands</p>
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="spot in neighboringSpots"
-                  :key="spot"
-                  type="button"
-                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 flex items-center gap-1.5"
-                  :class="selectedSpots.includes(spot)
-                    ? 'bg-ocean-600 text-white border-ocean-600 shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
-                  @click="toggleSpot(spot)"
-                >
-                  <Check v-if="selectedSpots.includes(spot)" class="w-3.5 h-3.5 text-white" />
-                  <Plus v-else class="w-3.5 h-3.5 text-slate-400" />
-                  <span>{{ spot }}</span>
-                </button>
-              </div>
-            </div>
+        <!-- Submitted Confirmation View -->
+        <div v-if="isSubmitted" class="py-10 text-center space-y-5">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+            <CheckCircle class="w-10 h-10" />
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-2xl font-black text-slate-900">Custom Request Ready!</h2>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">
+              Reference <span class="font-mono font-bold text-slate-900">{{ refId }}</span> prepared for <strong>{{ leadName || 'your group' }}</strong> ({{ paxCount }} pax, {{ selectedSpots.length }} spots). Send it now via WhatsApp or Messenger for the fastest quote.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              :href="whatsappCustomUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center gap-2"
+            >
+              <MessageCircle class="w-4 h-4" />
+              <span>Send via WhatsApp</span>
+            </a>
+            <a
+              :href="siteConfig.social.messenger"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm inline-flex items-center gap-2"
+            >
+              <Send class="w-4 h-4" />
+              <span>Open FB Messenger</span>
+            </a>
+            <button
+              type="button"
+              class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50"
+              @click="isSubmitted = false"
+            >
+              Edit Request
+            </button>
           </div>
         </div>
 
-        <!-- Step 2: Dates, Duration & Group Size -->
-        <div class="pt-6 border-t border-slate-100">
-          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
-            <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">2</span>
-            Trip Duration & Group Details
-          </h2>
+        <template v-else>
+          <!-- Step 1: Select Desired Destinations -->
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">1</span>
+              Select Popular Spots You Want to Visit
+            </h2>
+            <p class="text-xs text-slate-500 mb-4">Pick as many destinations as you want across Cebu, Bohol, Negros, and Siquijor.</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label for="travel-date" class="block text-xs font-bold text-slate-700 mb-1">Target Start Date</label>
-              <input
-                id="travel-date"
-                v-model="travelDate"
-                type="date"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-white"
-              />
+            <div class="space-y-5">
+              <div v-for="group in spotGroups" :key="group.label">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{{ group.label }}</p>
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    v-for="spot in group.spots"
+                    :key="spot"
+                    type="button"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-150 flex items-center gap-1.5"
+                    :class="selectedSpots.includes(spot)
+                      ? 'bg-ocean-600 text-white border-ocean-600 shadow-sm'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
+                    @click="toggleSpot(spot)"
+                  >
+                    <Check v-if="selectedSpots.includes(spot)" class="w-3.5 h-3.5 text-white" />
+                    <Plus v-else class="w-3.5 h-3.5 text-slate-400" />
+                    <span>{{ spot }}</span>
+                  </button>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <div>
-              <label for="trip-duration" class="block text-xs font-bold text-slate-700 mb-1">Duration (Days)</label>
-              <select
-                id="trip-duration"
-                v-model="durationDays"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-white"
-              >
-                <option value="1">1 Day Day-Tour</option>
-                <option value="2">2 Days / 1 Night</option>
-                <option value="3">3 Days / 2 Nights</option>
-                <option value="4">4 Days / 3 Nights</option>
-                <option value="5">5+ Days Multi-Island</option>
-              </select>
-            </div>
+          <!-- Step 2: Dates, Duration, Group Size & Foreign Guests -->
+          <div class="pt-6 border-t border-slate-100">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">2</span>
+              Trip Duration &amp; Group Details
+            </h2>
 
-            <div>
-              <label for="pax-count" class="block text-xs font-bold text-slate-700 mb-1">Number of Travelers (Pax)</label>
-              <div class="flex items-center">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="travel-date" class="block text-xs font-bold text-slate-700 mb-1">Target Start Date</label>
+                <input
+                  id="travel-date"
+                  v-model="travelDate"
+                  type="date"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="trip-duration" class="block text-xs font-bold text-slate-700 mb-1">No. of Days to Tour</label>
+                <select
+                  id="trip-duration"
+                  v-model="durationDays"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-white"
+                >
+                  <option value="1">1 Day Day-Tour</option>
+                  <option value="2">2 Days / 1 Night</option>
+                  <option value="3">3 Days / 2 Nights</option>
+                  <option value="4">4 Days / 3 Nights</option>
+                  <option value="5">5+ Days Multi-Island</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="pax-count" class="block text-xs font-bold text-slate-700 mb-1">No. of Persons (Pax)</label>
                 <input
                   id="pax-count"
                   v-model.number="paxCount"
@@ -137,135 +137,162 @@
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-white"
                 />
               </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Step 3: Vehicle Preference & Vehicle Type Info -->
-        <div class="pt-6 border-t border-slate-100">
-          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
-            <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">3</span>
-            Vehicle Preference
-          </h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <label
-              class="p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between"
-              :class="vehicleType === 'Sedan' ? 'border-ocean-600 bg-ocean-50/50 ring-1 ring-ocean-600' : 'border-slate-200 bg-white hover:bg-slate-50'"
-            >
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-slate-900">Sedan Car</span>
-                <input v-model="vehicleType" type="radio" value="Sedan" class="text-ocean-600 focus:ring-ocean-500" />
-              </div>
-              <p class="text-[11px] text-slate-500">1 – 3 Passengers. Ideal for couples or solo travelers.</p>
-            </label>
-
-            <label
-              class="p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between"
-              :class="vehicleType === 'Van' ? 'border-ocean-600 bg-ocean-50/50 ring-1 ring-ocean-600' : 'border-slate-200 bg-white hover:bg-slate-50'"
-            >
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-slate-900">Toyota HiAce Van</span>
-                <input v-model="vehicleType" type="radio" value="Van" class="text-ocean-600 focus:ring-ocean-500" />
-              </div>
-              <p class="text-[11px] text-slate-500">4 – 12 Passengers. Spacious luggage room & rear aircon.</p>
-            </label>
-
-            <label
-              class="p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between"
-              :class="vehicleType === 'Coaster' ? 'border-ocean-600 bg-ocean-50/50 ring-1 ring-ocean-600' : 'border-slate-200 bg-white hover:bg-slate-50'"
-            >
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-slate-900">Mini Bus / Coaster</span>
-                <input v-model="vehicleType" type="radio" value="Coaster" class="text-ocean-600 focus:ring-ocean-500" />
-              </div>
-              <p class="text-[11px] text-slate-500">13 – 25 Passengers. Perfect for corporate or large families.</p>
-            </label>
-          </div>
-        </div>
-
-        <!-- Step 4: Special Notes & Contact -->
-        <div class="pt-6 border-t border-slate-100">
-          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
-            <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">4</span>
-            Special Concerns, Budget & Your Details
-          </h2>
-
-          <div class="space-y-4">
-            <div>
-              <label for="lead-name" class="block text-xs font-bold text-slate-700 mb-1">Lead Traveler Name *</label>
-              <input
-                id="lead-name"
-                v-model="leadName"
-                type="text"
-                placeholder="Juan Dela Cruz"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
+                <label for="foreign-guests" class="block text-xs font-bold text-slate-700 mb-1">Foreign Guests (if any)</label>
                 <input
-                  id="contact-phone"
-                  v-model="contactPhone"
-                  type="tel"
-                  placeholder="+63 917 XXX XXXX"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
-                />
-              </div>
-              <div>
-                <label for="contact-email" class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
-                <input
-                  id="contact-email"
-                  v-model="contactEmail"
-                  type="email"
-                  placeholder="name@example.com"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
+                  id="foreign-guests"
+                  v-model.number="foreignGuests"
+                  type="number"
+                  min="0"
+                  max="50"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 bg-white"
                 />
               </div>
             </div>
+            <p class="text-[11px] text-slate-500 mt-2">
+              Letting us know foreign guest count helps compute municipal add-on fees accurately (like the PHP 500 Oslob whale shark fee).
+            </p>
+          </div>
 
-            <div>
-              <label for="special-notes" class="block text-xs font-bold text-slate-700 mb-1">
-                Travel Concerns, Estimated Budget, or Special Requests
+          <!-- Step 3: Vehicle Preference -->
+          <div class="pt-6 border-t border-slate-100">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">3</span>
+              Vehicle Preference
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <label
+                v-for="v in vehicleOptions"
+                :key="v.value"
+                class="p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between"
+                :class="vehicleType === v.value ? 'border-ocean-600 bg-ocean-50/50 ring-1 ring-ocean-600' : 'border-slate-200 bg-white hover:bg-slate-50'"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-slate-900">{{ v.label }}</span>
+                  <input v-model="vehicleType" type="radio" :value="v.value" class="text-ocean-600 focus:ring-ocean-500" />
+                </div>
+                <p class="text-[11px] text-slate-500">{{ v.desc }}</p>
               </label>
-              <textarea
-                id="special-notes"
-                v-model="specialNotes"
-                rows="3"
-                placeholder="e.g., We have 2 seniors needing slow pace, prefer airport pickup in Mactan at 8:00 AM, target budget around ₱2,500/head..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
-              ></textarea>
             </div>
           </div>
-        </div>
 
-        <!-- Action Submission -->
-        <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-4">
-          <a
-            :href="whatsappCustomUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white py-3.5 px-6 rounded-2xl font-bold text-sm shadow-md hover:shadow-emerald-600/25 transition-all flex items-center justify-center gap-2"
-          >
-            <MessageCircle class="w-5 h-5" />
-            <span>Send Custom Request via WhatsApp</span>
-          </a>
+          <!-- Step 4: Details & Other Contact Info -->
+          <div class="pt-6 border-t border-slate-100">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+              <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">4</span>
+              Special Concerns, Budget &amp; Contact Details
+            </h2>
 
-          <button
-            type="button"
-            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl border border-slate-300 hover:bg-slate-50 font-bold text-sm text-slate-700 transition-colors"
-            @click="resetForm"
-          >
-            Reset Form
-          </button>
-        </div>
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="lead-name" class="block text-xs font-bold text-slate-700 mb-1">Lead Traveler Name *</label>
+                  <input
+                    id="lead-name"
+                    v-model="leadName"
+                    type="text"
+                    placeholder="Juan Dela Cruz"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
+                  />
+                </div>
+                <div>
+                  <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
+                  <input
+                    id="contact-phone"
+                    v-model="contactPhone"
+                    type="tel"
+                    :placeholder="siteConfig.whatsappDisplay"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-email" class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                  <input
+                    id="contact-email"
+                    v-model="contactEmail"
+                    type="email"
+                    placeholder="name@example.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
+                  />
+                </div>
+                <div>
+                  <label for="other-contact" class="block text-xs font-bold text-slate-700 mb-1">
+                    Other Contact (FB, WeChat, Viber, Skype, etc.)
+                  </label>
+                  <input
+                    id="other-contact"
+                    v-model="otherContact"
+                    type="text"
+                    placeholder="e.g. FB Messenger / WeChat ID"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="special-notes" class="block text-xs font-bold text-slate-700 mb-1">
+                  Notes, Estimated Budget &amp; Travel Concerns
+                </label>
+                <textarea
+                  id="special-notes"
+                  v-model="specialNotes"
+                  rows="3"
+                  placeholder="Share pickup location, flight times, senior or kid pacing needs, or target budget per head..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+            <a
+              :href="whatsappCustomUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <MessageCircle class="w-5 h-5" />
+              <span>Send via WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              class="flex-1 bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              @click="handleWebSubmit"
+            >
+              <CheckCircle class="w-5 h-5" />
+              <span>Prepare Web Request</span>
+            </button>
+
+            <a
+              :href="siteConfig.social.messenger"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3.5 rounded-2xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <Send class="w-4 h-4" />
+              <span>Messenger</span>
+            </a>
+
+            <button
+              type="button"
+              class="px-5 py-3.5 rounded-2xl border border-slate-300 hover:bg-slate-50 font-bold text-sm text-slate-700 transition-colors"
+              @click="resetForm"
+            >
+              Reset
+            </button>
+          </div>
+        </template>
       </div>
 
-      <!-- Right: Summary & Authentic Guarantee Sidebar -->
-      <div class="lg:col-span-4 space-y-6">
-        <!-- Live Itinerary Summary Card -->
+      <!-- Right: Summary Sidebar -->
+      <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
         <div class="bg-gradient-to-br from-slate-900 to-ocean-950 text-white rounded-3xl p-6 shadow-lg border border-slate-800 space-y-4">
           <div class="flex items-center gap-2 text-ocean-300 text-xs font-bold uppercase tracking-wider">
             <Sparkles class="w-4 h-4 text-amber-400" />
@@ -273,7 +300,7 @@
           </div>
 
           <h3 class="text-xl font-extrabold text-white">
-            {{ paxCount }} Pax · {{ durationDays }} Day(s) Private Charter
+            {{ paxCount }} Pax - {{ durationDays }} Day(s) Private Trip
           </h3>
 
           <div class="text-xs text-slate-300 space-y-2 pt-2 border-t border-slate-800">
@@ -282,18 +309,22 @@
               <span class="font-bold text-white">{{ vehicleType }}</span>
             </div>
             <div class="flex justify-between">
+              <span class="text-slate-400">Foreign Guests:</span>
+              <span class="font-bold text-white">{{ foreignGuests }}</span>
+            </div>
+            <div class="flex justify-between">
               <span class="text-slate-400">Start Date:</span>
               <span class="font-bold text-white">{{ travelDate || 'Flexible' }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-slate-400">Selected Destinations:</span>
-              <span class="font-bold text-ocean-300">{{ selectedSpots.length }} spots</span>
+              <span class="text-slate-400">Selected Spots:</span>
+              <span class="font-bold text-ocean-300">{{ selectedSpots.length }}</span>
             </div>
           </div>
 
           <div v-if="selectedSpots.length > 0" class="pt-3 border-t border-slate-800">
-            <p class="text-[11px] font-bold text-slate-400 mb-1.5">Destinations included:</p>
-            <div class="flex flex-wrap gap-1.5">
+            <p class="text-[11px] font-bold text-slate-400 mb-1.5">Spots included:</p>
+            <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
               <span
                 v-for="spot in selectedSpots"
                 :key="spot"
@@ -305,39 +336,22 @@
           </div>
         </div>
 
-        <!-- Trust Points & Assistance Card -->
         <div class="bg-ocean-50 rounded-3xl p-6 border border-ocean-100 space-y-4">
           <h4 class="text-sm font-bold text-ocean-900 flex items-center gap-2">
             <ShieldCheck class="w-5 h-5 text-ocean-600" />
-            Why Book Your Custom Tour With Us?
+            <span>Need Help Deciding?</span>
           </h4>
-          <ul class="space-y-3 text-xs text-slate-600">
-            <li class="flex items-start gap-2">
-              <CheckCircle class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>100% Private Fleet:</strong> No joining with strangers. Your group sets the pace.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <CheckCircle class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Experienced Local Drivers:</strong> Friendly, courteous, and knowledgeable with regional routes and scenic stopovers.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <CheckCircle class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Flexible Pickup & Drop-off:</strong> Anywhere in Mactan, Cebu City, or Bohol seaports.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <CheckCircle class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Zero Obligation Quotes:</strong> We reply with full cost breakdown, timings, and suggested order.</span>
-            </li>
-          </ul>
-
-          <div class="pt-4 border-t border-ocean-200/60">
-            <p class="text-xs text-slate-500 mb-2">Prefer to talk directly?</p>
-            <a
-              href="tel:+639175207191"
-              class="flex items-center gap-2 text-xs font-bold text-ocean-700 hover:text-ocean-900"
-            >
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Our tour specialist is ready to suggest a realistic schedule based on ferry times, driving distances, and your budget.
+          </p>
+          <div class="space-y-2 text-xs">
+            <a :href="`tel:+${siteConfig.whatsappNumber}`" class="flex items-center gap-2 font-bold text-ocean-700 hover:text-ocean-900">
               <Phone class="w-4 h-4" />
-              <span>Hotline: +63 917 520 7191</span>
+              <span>{{ siteConfig.primaryPhone }}</span>
+            </a>
+            <p class="text-[11px] text-slate-500 pl-6">Also: 0967-291-7074 | 0943-339-1881</p>
+            <a :href="`mailto:${siteConfig.email}`" class="block text-ocean-700 font-semibold hover:underline pl-6 break-all">
+              {{ siteConfig.email }}
             </a>
           </div>
         </div>
@@ -347,7 +361,7 @@
 </template>
 
 <script setup lang="ts">
-// Gene - Oct 1, 2026: Script setup for CustomizeItineraryView with authentic popular spots and pre-filled WhatsApp link generator.
+// Gene - Dec, 24, 2026: wire full WP spot catalog, foreign guest field, and siteConfig links
 import { ref, computed } from 'vue'
 import {
   Check,
@@ -356,51 +370,97 @@ import {
   Sparkles,
   ShieldCheck,
   CheckCircle,
-  Phone
+  Phone,
+  Send
 } from 'lucide-vue-next'
+import { siteConfig } from '../data/siteConfig'
 
-const cebuSpots = [
-  'Oslob Whale Shark Watching',
-  'Kawasan Falls Canyoneering',
-  'Tumalog Falls',
-  'Sumilon Island Sandbar',
-  'Moalboal Sardine Run & Sea Turtles',
-  'Simala Shrine / Castle Church',
-  'Cebu City Heritage & Temple of Leah',
-  'Sirao Flower Garden',
-  'Bantayan Island Paradise'
+const spotGroups = [
+  {
+    label: 'Cebu',
+    spots: [
+      'Oslob Whale Watching',
+      'Kawasan Falls',
+      'Tumalog Falls',
+      'Sumilon Island',
+      'Cebu City Tour',
+      'Simala Church',
+      'Moalboal Sardine Run & Pescador Island',
+      'Mactan Island Hopping',
+      'Sirao Flower Garden',
+      'Bantayan Island'
+    ]
+  },
+  {
+    label: 'Bohol',
+    spots: [
+      'Chocolate Hills',
+      'Tarsier Sanctuary',
+      'Bilar Man-made Forest',
+      'Loboc River Cruise',
+      'Blood Compact Shrine',
+      'Baclayon Church',
+      'The Butterfly Garden',
+      'Hanging Bridge',
+      'Panglao Island'
+    ]
+  },
+  {
+    label: 'Negros',
+    spots: [
+      'Silliman University',
+      'Sipalay Perth Paradise',
+      'Lakawon',
+      'Dumaguete City',
+      'Twin Lake Balinsasayaw',
+      'Apo Island',
+      'Tejeros',
+      'Pulang Bato Twin Falls',
+      'Casaroro Falls',
+      'Forest Camp',
+      'Bais Dolphin Watching',
+      'Manjuyod Sand Bar',
+      'Tierra Alta'
+    ]
+  },
+  {
+    label: 'Siquijor',
+    spots: [
+      'Salagdoong Beach',
+      'Cambugahay Falls',
+      'Triad',
+      'Century Old Balete Tree & Fish Doctor',
+      'Lazi Convent',
+      'St. Isidore De Labrador Church',
+      'Capilay Spring Park'
+    ]
+  }
 ]
 
-const boholSpots = [
-  'Chocolate Hills Carmen',
-  'Philippine Tarsier Sanctuary',
-  'Loboc River Buffet Cruise',
-  'Bilar Man-Made Forest',
-  'Panglao Alona White Beach',
-  'Hinagdanan Cave & Lagoon',
-  'Blood Compact Shrine'
-]
-
-const neighboringSpots = [
-  'Dumaguete City Heritage',
-  'Apo Island Sea Turtles',
-  'Manjuyod White Sandbar',
-  'Siquijor Enchanted Island'
+const vehicleOptions = [
+  { value: 'Sedan', label: 'Sedan Car', desc: '1 - 3 pax (Vios / Accent)' },
+  { value: 'SUV/AUV', label: 'SUV / AUV', desc: '4 - 6 pax (Innova / Fortuner)' },
+  { value: 'Van', label: 'Toyota Hi-Ace', desc: '7 - 12 pax (Commuter / Grandia)' },
+  { value: 'Coaster', label: 'Mini-Bus / Coaster', desc: '13 - 25 pax (large groups)' }
 ]
 
 const selectedSpots = ref<string[]>([
-  'Oslob Whale Shark Watching',
-  'Kawasan Falls Canyoneering'
+  'Oslob Whale Watching',
+  'Kawasan Falls'
 ])
 
 const travelDate = ref('')
 const durationDays = ref('1')
 const paxCount = ref(4)
+const foreignGuests = ref(0)
 const vehicleType = ref('Van')
 const leadName = ref('')
 const contactPhone = ref('')
 const contactEmail = ref('')
+const otherContact = ref('')
 const specialNotes = ref('')
+const isSubmitted = ref(false)
+const refId = ref('')
 
 function toggleSpot(spot: string) {
   const index = selectedSpots.value.indexOf(spot)
@@ -412,29 +472,38 @@ function toggleSpot(spot: string) {
 }
 
 function resetForm() {
-  selectedSpots.value = ['Oslob Whale Shark Watching', 'Kawasan Falls Canyoneering']
+  selectedSpots.value = ['Oslob Whale Watching', 'Kawasan Falls']
   travelDate.value = ''
   durationDays.value = '1'
   paxCount.value = 4
+  foreignGuests.value = 0
   vehicleType.value = 'Van'
   leadName.value = ''
   contactPhone.value = ''
   contactEmail.value = ''
+  otherContact.value = ''
   specialNotes.value = ''
+  isSubmitted.value = false
+}
+
+function handleWebSubmit() {
+  refId.value = `CBA-${Math.floor(100000 + Math.random() * 900000)}`
+  isSubmitted.value = true
 }
 
 const whatsappCustomUrl = computed(() => {
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
   const message = `Hello Cebu Bohol Adventure! I would like to request a Custom Itinerary quote:
-• Lead Guest: ${leadName.value || 'Inquirer'}
-• Phone/WhatsApp: ${contactPhone.value || 'N/A'}
-• Email: ${contactEmail.value || 'N/A'}
-• Dates: ${travelDate.value || 'Flexible'} (${durationDays.value} day(s))
-• Group Size: ${paxCount.value} Pax
-• Vehicle: ${vehicleType.value}
-• Desired Destinations: ${spotsText}
-• Special Notes: ${specialNotes.value || 'None'}`
+- Lead Guest: ${leadName.value || 'Inquirer'}
+- Phone/WhatsApp: ${contactPhone.value || 'N/A'}
+- Email: ${contactEmail.value || 'N/A'}
+- Other Contact: ${otherContact.value || 'N/A'}
+- Dates: ${travelDate.value || 'Flexible'} (${durationDays.value} day(s))
+- Group Size: ${paxCount.value} Pax (Foreign guests: ${foreignGuests.value})
+- Vehicle: ${vehicleType.value}
+- Desired Destinations: ${spotsText}
+- Notes/Budget: ${specialNotes.value || 'None'}`
 
-  return `https://wa.me/639175207191?text=${encodeURIComponent(message)}`
+  return siteConfig.buildWhatsAppUrl(message)
 })
 </script>

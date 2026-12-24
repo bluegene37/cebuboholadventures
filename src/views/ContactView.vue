@@ -27,9 +27,30 @@
 
         <!-- Cards List -->
         <div class="space-y-4">
-          <!-- WhatsApp / Viber Card -->
+          <!-- Gene - Dec, 24, 2026: replace placeholder contacts with real numbers, email, Messenger, and Lapu-Lapu address -->
+          <!-- Facebook Messenger Card -->
           <a
-            href="https://wa.me/639171234567?text=Hello%20Cebu%20Bohol%20Adventures!%20I%20have%20an%20inquiry."
+            :href="siteConfig.social.messenger"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex items-start gap-4 group"
+          >
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#0084FF] flex items-center justify-center shrink-0 group-hover:bg-[#0084FF] group-hover:text-white transition-colors">
+              <Send class="w-6 h-6" />
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0084FF]">Live Chat</span>
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-[#0084FF] transition-colors">
+                Facebook Messenger
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5 font-semibold">@cebuboholadventures</p>
+              <p class="text-[11px] text-slate-400 mt-1">Message us directly on FB Messenger</p>
+            </div>
+          </a>
+
+          <!-- WhatsApp Card -->
+          <a
+            :href="generalWhatsAppUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex items-start gap-4 group"
@@ -40,59 +61,63 @@
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Fastest Reply</span>
               <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                WhatsApp / Viber
+                WhatsApp
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5 tabular-nums font-semibold">+63 917 123 4567</p>
-              <p class="text-[11px] text-slate-400 mt-1">Average response time: 5 - 10 minutes</p>
+              <p class="text-xs text-slate-500 mt-0.5 tabular-nums font-semibold">{{ siteConfig.whatsappDisplay }}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Daily replies during operating hours</p>
             </div>
           </a>
 
-          <!-- Hotline Card -->
+          <!-- Phone Numbers Card -->
           <a
-            href="tel:+639171234567"
+            :href="`tel:+${siteConfig.whatsappNumber}`"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-ocean-300 transition-all flex items-start gap-4 group"
           >
             <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center shrink-0 group-hover:bg-ocean-600 group-hover:text-white transition-colors">
               <Phone class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Daily 6 AM - 10 PM</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Call Us</span>
               <h3 class="text-base font-bold text-slate-900 group-hover:text-ocean-700 transition-colors">
-                Booking Hotline
+                Mobile Hotlines
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5 tabular-nums font-semibold">+63 917 123 4567</p>
-              <p class="text-[11px] text-slate-400 mt-1">Call for urgent next-day bookings</p>
+              <p class="text-xs text-slate-600 mt-0.5 tabular-nums font-semibold">
+                {{ siteConfig.primaryPhone }}
+              </p>
+              <p class="text-xs text-slate-500 tabular-nums">
+                0967-291-7074 | 0943-339-1881
+              </p>
             </div>
           </a>
 
           <!-- Email Card -->
           <a
-            href="mailto:info@cebuboholadventure.com"
+            :href="`mailto:${siteConfig.email}`"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex items-start gap-4 group"
           >
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white transition-colors">
               <Mail class="w-6 h-6" />
             </div>
-            <div>
+            <div class="min-w-0">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Formal Inquiries</span>
               <h3 class="text-base font-bold text-slate-900 group-hover:text-slate-700 transition-colors">
                 Email Desk
               </h3>
-              <p class="text-xs text-slate-600 mt-0.5 font-medium">info@cebuboholadventure.com</p>
-              <p class="text-[11px] text-slate-400 mt-1">Corporate & custom quotes within 2 hours</p>
+              <p class="text-xs text-slate-600 mt-0.5 font-medium break-all">{{ siteConfig.email }}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Most messages answered within 1 business day</p>
             </div>
           </a>
 
-          <!-- Operational Hubs Card -->
+          <!-- Address & Hours Card -->
           <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
             <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
               <MapPin class="w-4 h-4 text-coral-500" />
-              <span>Operations Hubs & Pickup Areas</span>
+              <span>Office Address &amp; Coverage</span>
             </div>
             <div class="space-y-1.5 text-xs text-slate-600">
-              <p>• <strong>Cebu Hub:</strong> Cebu City, Mactan Island, Mandaue & CEB Airport</p>
-              <p>• <strong>Bohol Hub:</strong> Tagbilaran Sea Port, Panglao Island & Airport</p>
-              <p>• <strong>Daily Hours:</strong> 6:00 AM – 10:00 PM Philippine Standard Time</p>
+              <p><strong>Address:</strong> {{ siteConfig.address }}</p>
+              <p><strong>Pickup Areas:</strong> Cebu City, Mactan Island, Mandaue, Tagbilaran &amp; Panglao</p>
+              <p><strong>Hours:</strong> {{ siteConfig.operatingHours }}</p>
             </div>
           </div>
         </div>
@@ -215,7 +240,7 @@
                 v-model="form.phone"
                 type="tel"
                 required
-                placeholder="+63 917 123 4567"
+                :placeholder="siteConfig.whatsappDisplay"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all"
                 :class="{ 'border-rose-400 ring-1 ring-rose-400': errors.phone }"
               />
@@ -320,6 +345,44 @@
       </div>
     </div>
 
+    <!-- Gene - Dec, 24, 2026: add Cebu Tour on the Map embed and Mission/Vision block from WP Contact page -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-8 bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm min-h-[340px] flex flex-col">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-black text-slate-900">Cebu Tour on the Map</h2>
+            <p class="text-xs text-slate-500">{{ siteConfig.address }}</p>
+          </div>
+          <a
+            :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-bold text-ocean-600 hover:underline shrink-0"
+          >
+            Open in Maps
+          </a>
+        </div>
+        <iframe
+          :src="siteConfig.mapEmbedUrl"
+          title="Cebu Bohol Adventure Location Map"
+          class="w-full flex-1 min-h-[280px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex-1 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Mission</span>
+          <p class="text-sm text-slate-700 leading-relaxed">{{ siteConfig.mission }}</p>
+        </div>
+        <div class="bg-ocean-900 text-white rounded-3xl p-6 shadow-sm flex-1 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-300">Vision</span>
+          <p class="text-sm text-ocean-50 leading-relaxed">{{ siteConfig.vision }}</p>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQS ACCORDION SECTION -->
     <section class="max-w-4xl mx-auto space-y-8 pt-8">
       <div class="text-center space-y-2">
@@ -386,9 +449,16 @@ import {
   Sparkles,
   ShieldCheck,
   CheckCircle2,
-  ChevronDown
+  ChevronDown,
+  Send
 } from 'lucide-vue-next'
 import { tourPackages } from '../data/tours'
+// Gene - Dec, 24, 2026: wire ContactView WhatsApp and office details through siteConfig
+import { siteConfig } from '../data/siteConfig'
+
+const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Cebu Bohol Adventure! I have an inquiry.'
+)
 
 const minDate = computed(() => {
   const tomorrow = new Date()
@@ -496,6 +566,7 @@ function resetForm() {
   isSubmitted.value = false
 }
 
+/*
 const whatsappFollowupUrl = computed(() => {
   const msg = `Hello Cebu Bohol Adventures! I submitted inquiry ${refId.value} for ${form.name} on ${form.date}.`
   return `https://wa.me/639171234567?text=${encodeURIComponent(msg)}`
@@ -514,5 +585,24 @@ function handleDirectWhatsApp() {
 
   const url = `https://wa.me/639171234567?text=${encodeURIComponent(msgLines.join('\n'))}`
   window.open(url, '_blank')
+}
+*/
+const whatsappFollowupUrl = computed(() => {
+  const msg = `Hello Cebu Bohol Adventure! I submitted inquiry ${refId.value} for ${form.name} on ${form.date}.`
+  return siteConfig.buildWhatsAppUrl(msg)
+})
+
+function handleDirectWhatsApp() {
+  const msgLines = [
+    'Hello Cebu Bohol Adventure!',
+    `Name: ${form.name || 'Traveler'}`,
+    `Tour: ${form.tour || 'Custom / General Inquiry'}`,
+    `Guests: ${form.guests}`,
+    `Date: ${form.date || 'TBD'}`
+  ]
+  if (form.phone) msgLines.push(`Phone: ${form.phone}`)
+  if (form.notes) msgLines.push(`Notes: ${form.notes}`)
+
+  window.open(siteConfig.buildWhatsAppUrl(msgLines.join('\n')), '_blank')
 }
 </script>

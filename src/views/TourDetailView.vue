@@ -14,15 +14,28 @@
     <div class="space-y-3 pb-6 border-b border-slate-200">
       <!-- Category & Highlight Badges -->
       <div class="flex items-center gap-2 flex-wrap">
+        <!-- Gene - Dec, 24, 2026: show TP code pill and remove unverified DOT badge -->
+        <span
+          v-if="tour.code"
+          class="px-3 py-1 text-xs font-black uppercase tracking-wider rounded-lg bg-slate-900 text-white"
+        >
+          {{ tour.code }}
+        </span>
         <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-lg" :class="categoryBadgeClasses">
           {{ formattedCategory }}
         </span>
         <span v-if="tour.badge" class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-lg bg-coral-500 text-white shadow-sm">
           {{ tour.badge }}
         </span>
+        <!--
         <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center gap-1.5">
           <ShieldCheck class="w-3.5 h-3.5" />
           <span>DOT Accredited</span>
+        </span>
+        -->
+        <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center gap-1.5">
+          <ShieldCheck class="w-3.5 h-3.5" />
+          <span>100% Private Charter</span>
         </span>
       </div>
 
@@ -181,6 +194,73 @@
           </div>
         </section>
 
+        <!-- Gene - Dec, 24, 2026: render authentic kids pricing, add-on fees, overtime note, checklist, and tour videos -->
+        <section
+          v-if="tour.kidsPricing?.length || tour.addOnFees?.length || tour.overtimeNote || tour.checklist?.length"
+          class="space-y-4"
+        >
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+            Pricing Notes, Add-Ons &amp; Checklist
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+              v-if="tour.kidsPricing?.length"
+              class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-sm"
+            >
+              <h3 class="text-base font-bold text-slate-900">Children / Kids Pricing</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc list-inside">
+                <li v-for="(item, idx) in tour.kidsPricing" :key="idx">{{ item }}</li>
+              </ul>
+            </div>
+
+            <div
+              v-if="tour.addOnFees?.length || tour.overtimeNote"
+              class="bg-amber-50/60 rounded-3xl border border-amber-200/80 p-6 space-y-3 shadow-sm"
+            >
+              <h3 class="text-base font-bold text-amber-900">Add-On Fees &amp; Reminders</h3>
+              <ul v-if="tour.addOnFees?.length" class="space-y-2 text-xs sm:text-sm text-amber-950/90 list-disc list-inside">
+                <li v-for="(item, idx) in tour.addOnFees" :key="idx">{{ item }}</li>
+              </ul>
+              <p v-if="tour.overtimeNote" class="text-xs text-amber-900 pt-2 border-t border-amber-200/80 leading-relaxed">
+                {{ tour.overtimeNote }}
+              </p>
+            </div>
+          </div>
+
+          <div
+            v-if="tour.checklist?.length"
+            class="bg-ocean-50/60 rounded-3xl border border-ocean-200/80 p-6 space-y-3 shadow-sm"
+          >
+            <h3 class="text-base font-bold text-ocean-900">Activity Checklist</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div
+                v-for="(item, idx) in tour.checklist"
+                :key="idx"
+                class="flex items-start gap-2 text-xs sm:text-sm text-slate-800"
+              >
+                <CheckCircle2 class="w-4 h-4 text-ocean-600 shrink-0 mt-0.5" />
+                <span>{{ item }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tour Video Previews -->
+        <section v-if="tour.videos?.length" class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+            Destination Video Previews
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <VideoCard
+              v-for="vid in tour.videos"
+              :key="vid.url"
+              :title="vid.title"
+              :url="vid.url"
+            />
+          </div>
+        </section>
+
         <!-- 5. What to Bring & Pro Travel Tips -->
         <section class="space-y-4">
           <div class="flex items-center gap-2">
@@ -261,6 +341,7 @@
         <!-- Interactive Pricing Table -->
         <PricingTable
           :tiers="tour.pricingTiers"
+          :variants="tour.pricingVariants"
           :tour-title="tour.title"
           :tour="tour"
         />
@@ -278,7 +359,7 @@
           </div>
 
           <p class="text-xs text-slate-600 leading-relaxed">
-            Need custom pickup timing, hotel luggage transfers, or infant car seat arrangements? We're available 6:00 AM - 10:00 PM PHT.
+            Need custom pickup timing, hotel luggage transfers, or extra stops? We reply daily from 6:00 AM to 10:00 PM PHT.
           </p>
 
           <a
@@ -291,12 +372,21 @@
             <span>Chat About This Tour</span>
           </a>
 
+          <!--
           <a
             href="tel:+639171234567"
             class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
           >
             <Phone class="w-3.5 h-3.5 text-ocean-600" />
             <span>Call Hotline: +63 917 123 4567</span>
+          </a>
+          -->
+          <a
+            :href="`tel:+${siteConfig.whatsappNumber}`"
+            class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <Phone class="w-3.5 h-3.5 text-ocean-600" />
+            <span>Call Hotline: {{ siteConfig.whatsappDisplay }}</span>
           </a>
         </div>
 
@@ -407,8 +497,11 @@ import {
 } from 'lucide-vue-next'
 import { useTours } from '../composables/useTours'
 import ImageGallery from '../components/common/ImageGallery.vue'
+import VideoCard from '../components/common/VideoCard.vue'
 import PricingTable from '../components/tours/PricingTable.vue'
 import TourCard from '../components/tours/TourCard.vue'
+// Gene - Dec, 24, 2026: import siteConfig for real WhatsApp and phone links
+import { siteConfig } from '../data/siteConfig'
 
 const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
@@ -459,9 +552,18 @@ const categoryBadgeClasses = computed(() => {
   }
 })
 
+/*
 const whatsappInquiryUrl = computed(() => {
   const title = tour.value ? tour.value.title : 'Tour Package'
   const message = `Hello Cebu Bohol Adventures! I would like to inquire about the "${title}" package.`
   return `https://wa.me/639171234567?text=${encodeURIComponent(message)}`
+})
+*/
+const whatsappInquiryUrl = computed(() => {
+  const title = tour.value ? tour.value.title : 'Tour Package'
+  const code = tour.value?.code ? `${tour.value.code} - ` : ''
+  return siteConfig.buildWhatsAppUrl(
+    `Hello Cebu Bohol Adventure! I would like to inquire about the "${code}${title}" package.`
+  )
 })
 </script>

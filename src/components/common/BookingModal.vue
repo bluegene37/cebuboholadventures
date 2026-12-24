@@ -38,12 +38,13 @@
             <!-- Modal Subheading -->
             <div class="flex items-center gap-2 text-xs font-semibold text-ocean-200 mb-1">
               <Sparkles class="w-4 h-4 text-amber-300" />
-              <span>{{ selectedTour ? 'Book Tour Package' : 'Custom Itinerary Inquiry' }}</span>
+              <!-- Gene - Dec, 24, 2026: show custom subject label when opening for car/van rentals -->
+              <span>{{ selectedTour ? 'Book Tour Package' : (customSubject ? 'Private Charter Inquiry' : 'Custom Itinerary Inquiry') }}</span>
             </div>
 
             <!-- Modal Title -->
             <h2 id="booking-modal-title" class="text-xl sm:text-2xl font-black text-white tracking-tight pr-8">
-              {{ selectedTour ? selectedTour.title : 'Design Your Cebu & Bohol Trip' }}
+              {{ selectedTour ? selectedTour.title : (customSubject || 'Design Your Cebu & Bohol Trip') }}
             </h2>
 
             <!-- Selected Tour Mini Card -->
@@ -196,7 +197,7 @@
                       v-model="form.phone"
                       type="tel"
                       required
-                      placeholder="+63 917 123 4567"
+                      :placeholder="siteConfig.whatsappDisplay"
                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all"
                       :class="{ 'border-rose-400 ring-1 ring-rose-400': errors.phone }"
                     />
@@ -326,7 +327,10 @@ import {
 } from 'lucide-vue-next'
 import { useBookingModal, type BookingFormData } from '../../composables/useBookingModal'
 
-const { isModalOpen, selectedTour, prefilledGuests, closeBookingModal, generateWhatsAppLink } = useBookingModal()
+// Gene - Dec, 24, 2026: pull customSubject and real phone placeholder from siteConfig
+import { siteConfig } from '../../data/siteConfig'
+
+const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateWhatsAppLink } = useBookingModal()
 
 const modalCardRef = ref<HTMLElement | null>(null)
 const isSubmitted = ref(false)

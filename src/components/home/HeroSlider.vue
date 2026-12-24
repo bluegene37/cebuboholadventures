@@ -40,11 +40,20 @@
     <!-- Active Slide Content Overlay -->
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center flex flex-col items-center justify-center w-full h-full">
       <!-- Trust Pill -->
+      <!-- Gene - Dec, 24, 2026: replace unverified DOT badge with authentic founding year and regions -->
+      <!--
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
         <span>DOT-Accredited Tour Operator</span>
         <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
         <span class="text-ocean-200">100% Private Charters</span>
+      </div>
+      -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
+        <ShieldCheck class="w-4 h-4 text-emerald-400" />
+        <span>Est. 2016 - Cebu, Bohol &amp; Negros</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+        <span class="text-ocean-200">100% Private Tours</span>
       </div>
 
       <!-- Slide Title & Subtitle Transition -->

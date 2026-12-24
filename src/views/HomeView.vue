@@ -1,118 +1,67 @@
+<!-- Gene - Dec, 24, 2026: restore missing WordPress homepage sections (Who We Are, 4 Easy Steps, Popular Spot videos, real reviews, blog preview) -->
+<!--
+Previous HomeView.vue replaced to bring back authentic WordPress homepage sections and swap placeholder contacts/DOT license.
+-->
 <template>
-  <!-- Gene - Oct 1, 2026: HomeView component featuring responsive hero banner, signature tours showcase, top destination explorer, trust guarantees, verified reviews, and WhatsApp CTA. -->
   <div class="space-y-16 sm:space-y-24 pb-16">
-    <!-- Gene - Oct 1, 2026: Replaced static hero with Sydney-style full-width hero slider using authentic images and copy from WordPress backup. Previous static hero section preserved commented out below. -->
+    <!-- Hero Slider -->
     <HeroSlider />
 
-    <!--
-    // Gene - Oct 1, 2026: Previous static hero section preserved below:
-    <section class="relative min-h-[580px] lg:min-h-[680px] flex items-center justify-center overflow-hidden bg-slate-950">
-      <div class="absolute inset-0 z-0">
-        <img
-          src="/images/hero/cebu-hero.jpg"
-          alt="Cebu turquoise waters and tropical coastline"
-          class="w-full h-full object-cover object-center filter brightness-90 transform scale-105 transition-transform duration-1000"
-          loading="eager"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-black/40"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-transparent to-slate-950/40"></div>
-      </div>
-
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center flex flex-col items-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm">
-          <ShieldCheck class="w-4 h-4 text-emerald-400" />
-          <span>DOT-Accredited Operator</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
-          <span class="text-ocean-200">100% Private Charters</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight max-w-4xl leading-[1.15]">
-          Unforgettable Private Adventures in
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-300 via-sky-200 to-amber-200">
-            Cebu & Bohol
+    <!-- WHO WE ARE & MISSION / VISION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+            Who We Are & What We Do
           </span>
-        </h1>
-
-        <p class="mt-5 text-base sm:text-lg lg:text-xl text-slate-200 max-w-2xl font-normal leading-relaxed">
-          Swim with gentle whale sharks in Oslob, plunge into turquoise canyons in Kawasan, and marvel at Bohol's Chocolate Hills—all in modern private air-conditioned comfort.
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
-          <RouterLink
-            to="/tours"
-            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-extrabold text-base shadow-lg hover:shadow-coral-500/25 transition-all duration-200 flex items-center justify-center gap-2"
-          >
-            <span>Explore All Tours</span>
-            <ArrowRight class="w-5 h-5" />
-          </RouterLink>
-
-          <button
-            type="button"
-            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/20 shadow-md transition-all duration-200 flex items-center justify-center gap-2"
-            @click="openBookingModal()"
-          >
-            <Calendar class="w-5 h-5 text-ocean-300" />
-            <span>Request Custom Itinerary</span>
-          </button>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Affordable Private Tours Across Cebu, Bohol &amp; Neighboring Islands
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            We offer affordable tour packages and customizable itineraries within Cebu and neighboring islands like Bohol, Negros, and Siquijor. With our team running tours since {{ siteConfig.foundedYear }} and over 15 years of collective experience in travel management and operations, you can count on a safe, comfortable, and memorable trip (with plenty of great selfies to show off).
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <RouterLink
+              to="/about"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm shadow-sm transition-colors"
+            >
+              <span>Know Us More</span>
+              <ArrowRight class="w-4 h-4" />
+            </RouterLink>
+            <RouterLink
+              to="/customize-itinerary"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm transition-colors"
+            >
+              <span>Customize Your Trip</span>
+            </RouterLink>
+          </div>
         </div>
 
-        <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl text-left w-full">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-ocean-300 shrink-0">
-              <CheckCircle class="w-5 h-5" />
-            </div>
-            <div>
-              <p class="text-white text-xs sm:text-sm font-bold">100% Private</p>
-              <p class="text-slate-300 text-[11px]">No sharing with strangers</p>
-            </div>
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Mission</span>
+            <p class="text-sm text-slate-700 leading-relaxed">{{ siteConfig.mission }}</p>
           </div>
-
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-amber-300 shrink-0">
-              <Sparkles class="w-5 h-5" />
-            </div>
-            <div>
-              <p class="text-white text-xs sm:text-sm font-bold">Zero Hidden Fees</p>
-              <p class="text-slate-300 text-[11px]">All permits & gear included</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-emerald-300 shrink-0">
-              <Star class="w-5 h-5 fill-emerald-300" />
-            </div>
-            <div>
-              <p class="text-white text-xs sm:text-sm font-bold">5.0 ★ Rated</p>
-              <p class="text-slate-300 text-[11px]">5,000+ happy travelers</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-sky-300 shrink-0">
-              <Clock class="w-5 h-5" />
-            </div>
-            <div>
-              <p class="text-white text-xs sm:text-sm font-bold">Free Cancellation</p>
-              <p class="text-slate-300 text-[11px]">Up to 48 hours prior</p>
-            </div>
+          <div class="bg-ocean-900 text-white rounded-3xl p-6 shadow-sm space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-ocean-300">Vision</span>
+            <p class="text-sm text-ocean-50 leading-relaxed">{{ siteConfig.vision }}</p>
           </div>
         </div>
       </div>
     </section>
-    -->
 
     <!-- SIGNATURE FEATURED TOURS SECTION -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-            Most Popular Packages
+            Best Seller Packages
           </span>
           <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
             Signature Adventures
           </h2>
           <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-xl">
-            Our most requested, highest-rated private day tours and multi-day packages.
+            Our most booked private day tours across Cebu and Bohol.
           </p>
         </div>
 
@@ -120,12 +69,11 @@
           to="/tours"
           class="inline-flex items-center gap-1.5 text-sm font-bold text-ocean-600 hover:text-ocean-700 hover:underline shrink-0"
         >
-          <span>View All 7 Packages</span>
+          <span>View All {{ tourPackages.length }} Packages</span>
           <ArrowRight class="w-4 h-4" />
         </RouterLink>
       </div>
 
-      <!-- Tours Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         <TourCard
           v-for="tour in featuredTours"
@@ -134,15 +82,86 @@
         />
       </div>
 
-      <!-- Mobile View All Button -->
       <div class="mt-8 text-center md:hidden">
         <RouterLink
           to="/tours"
           class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl bg-slate-900 text-white font-bold text-sm shadow"
         >
-          <span>Browse All Tour Packages</span>
+          <span>Browse All {{ tourPackages.length }} Packages</span>
           <ArrowRight class="w-4 h-4" />
         </RouterLink>
+      </div>
+    </section>
+
+    <!-- 4 EASY STEPS -->
+    <section class="bg-white py-16 border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-coral-600 bg-coral-500/10 px-3 py-1 rounded-full">
+            Simple Booking Flow
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+            4 Easy Steps to Book Your Tour
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            v-for="item in siteConfig.easySteps"
+            :key="item.step"
+            class="bg-slate-50 rounded-3xl p-6 border border-slate-200/80 flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow"
+          >
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-ocean-600 text-white font-black text-lg flex items-center justify-center shadow-sm">
+                {{ item.step }}
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">{{ item.title }}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ item.description }}</p>
+            </div>
+            <RouterLink
+              :to="item.link"
+              class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700"
+            >
+              <span>{{ item.linkLabel }}</span>
+              <ChevronRight class="w-3.5 h-3.5" />
+            </RouterLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR SPOTS VIDEO HIGHLIGHTS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+            Popular Spots Videos
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+            See the Destinations in Motion
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-xl">
+            Watch quick previews of Canyoneering, Sumilon Island, Oslob Whale Shark Watching, and Kawasan Falls.
+          </p>
+        </div>
+
+        <RouterLink
+          to="/destinations"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-ocean-600 hover:text-ocean-700 hover:underline shrink-0"
+        >
+          <span>See All {{ popularSpotVideos.length }} Videos</span>
+          <ArrowRight class="w-4 h-4" />
+        </RouterLink>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <VideoCard
+          v-for="vid in popularSpotVideos.slice(0, 4)"
+          :key="vid.id"
+          :title="vid.title"
+          :subtitle="vid.subtitle"
+          :url="vid.url"
+        />
       </div>
     </section>
 
@@ -154,38 +173,34 @@
             Explore Visayas
           </span>
           <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
-            Top Destinations in Cebu & Bohol
+            Top Destinations in Cebu, Bohol &amp; Beyond
           </h2>
           <p class="text-sm sm:text-base text-slate-600 mt-2">
-            From majestic coastal sanctuaries and emerald rivers to thousand-year-old geological wonders and pristine white sand islands.
+            Coastal sanctuaries, waterfalls, heritage landmarks, and white sandbars across Central Visayas.
           </p>
         </div>
 
-        <!-- Destinations Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           <RouterLink
-            v-for="dest in destinations"
+            v-for="dest in destinations.slice(0, 6)"
             :key="dest.id"
-            :to="getDestinationLink(dest.id)"
+            :to="dest.tourLink"
             class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col"
           >
-            <!-- Image Container with Zoom -->
             <div class="relative aspect-[16/11] overflow-hidden bg-slate-900">
               <img
                 :src="dest.image"
                 :alt="dest.name"
                 loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 @error="handleImageError"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
 
-              <!-- Top Tour Count Badge -->
               <div v-if="dest.tourCount" class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white text-xs font-bold px-2.5 py-1 rounded-lg">
                 {{ dest.tourCount }} {{ dest.tourCount === 1 ? 'Tour' : 'Tours' }}
               </div>
 
-              <!-- Bottom Content Overlay -->
               <div class="absolute bottom-3 left-4 right-4 text-white">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-300 block">
                   {{ dest.tag }}
@@ -196,180 +211,273 @@
               </div>
             </div>
 
-            <!-- Description -->
             <div class="p-5 flex-1 flex flex-col justify-between">
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {{ dest.description }}
               </p>
               <div class="mt-4 pt-3 border-t border-slate-100 flex items-center text-xs font-bold text-ocean-600 group-hover:text-ocean-700">
-                <span>View {{ dest.name }} Itineraries</span>
+                <span>View {{ dest.name }} Tours</span>
                 <ChevronRight class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </RouterLink>
         </div>
+
+        <div class="mt-10 text-center">
+          <RouterLink
+            to="/destinations"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
+          >
+            <span>Explore All {{ destinations.length }} Destinations &amp; Travel Helps</span>
+            <ArrowRight class="w-4 h-4" />
+          </RouterLink>
+        </div>
       </div>
     </section>
 
-    <!-- WHY CHOOSE US (TRUST POINTS) -->
+    <!-- WHY CHOOSE US -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+      <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-          The Premier Advantage
+          Why Choose Us
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
-          Why Travel With Us?
+          Built Around Comfortable, Flexible Travel
         </h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-2">
-          We believe island holidays should be seamless, safe, and tailored around you—never packed into crowded tour buses on rigid schedules.
-        </p>
       </div>
 
-      <!-- Trust Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        <!-- 1. 100% Private Charters -->
-        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center mb-5">
-            <Car class="w-6 h-6" />
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">100% Private Charters</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Every booking is exclusively for your party in a late-model Toyota HiAce van with dual cold air-conditioning. You set the pace and photo stops.
-          </p>
-        </div>
-
-        <!-- 2. DOT Accredited -->
-        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
-            <ShieldCheck class="w-6 h-6" />
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">DOT-Accredited Operator</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Officially certified by the Philippine Department of Tourism (License: DOT-R07-TOA-00982-2026), ensuring compliant passenger insurance and safety protocols.
-          </p>
-        </div>
-
-        <!-- 3. Zero Hidden Fees -->
-        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center">
             <Sparkles class="w-6 h-6" />
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Transparent All-In Rates</h3>
+          <h3 class="text-lg font-bold text-slate-900">Best Rates Ever</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            No surprise fuel surcharges or hidden environmental permit fees on the day. What you see is exactly what you get, clearly itemized.
+            The more people in your group, the cheaper the per-head rate. Clear per-pax tables with zero guesswork across TP01 to TP10.
           </p>
+          <RouterLink to="/tours" class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:underline pt-1">
+            <span>View Rates</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </RouterLink>
         </div>
 
-        <!-- 4. Expert Local Guides -->
-        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-5">
+        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <Car class="w-6 h-6" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Customizable Tours &amp; Fleet</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Pick your own stops, request a Sedan, Innova, Hi-Ace Van, or Coaster from our {{ totalFleetUnits }}-unit fleet, and tell us your target budget.
+          </p>
+          <RouterLink to="/customize-itinerary" class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:underline pt-1">
+            <span>Customize Itinerary</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </RouterLink>
+        </div>
+
+        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <Users class="w-6 h-6" />
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Certified Local Guides</h3>
+          <h3 class="text-lg font-bold text-slate-900">Credibility &amp; Experience</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Our guides are native to Southern Cebu and Bohol, trained in water rescue and first aid. They know every secret vantage point and GoPro angle.
+            Over 15 years of collective experience in travel management and operations, with friendly local drivers who help make every stop easy.
           </p>
-        </div>
-
-        <!-- 5. Free 48-Hour Cancellation -->
-        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-5">
-            <CalendarCheck class="w-6 h-6" />
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Free 48h Cancellation</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Travel plans change. We offer hassle-free cancellation up to 48 hours prior to your tour, plus 100% weather guarantees if coast guard grounds boats.
-          </p>
-        </div>
-
-        <!-- 6. 24/7 WhatsApp Support -->
-        <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5">
-            <MessageSquare class="w-6 h-6" />
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">24/7 Real-Time Support</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Direct communication on WhatsApp with our local reservation team before, during, and after your trip. Quick answers to every travel question.
-          </p>
+          <RouterLink to="/about" class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:underline pt-1">
+            <span>Meet Our Team</span>
+            <ChevronRight class="w-3.5 h-3.5" />
+          </RouterLink>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIALS SECTION -->
+    <!-- AUTHENTIC REVIEWS SECTION -->
     <section class="bg-slate-900 text-white py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-12">
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-400 bg-ocean-950/80 border border-ocean-800 px-3 py-1 rounded-full">
-            Real Experiences
+            FB Ratings, Google Reviews &amp; Guest Comments
           </span>
           <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
-            What Our Travelers Say
+            What Our Clients Say
           </h2>
           <p class="text-sm sm:text-base text-slate-300 mt-2">
-            Read verified feedback from adventurers who explored Cebu and Bohol with our private team.
+            Real feedback from travelers who booked private Cebu and Bohol tours with Sir Ely, Ma'am Rose, and our drivers.
           </p>
         </div>
 
-        <!-- Reviews Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           <div
-            v-for="review in reviews.slice(0, 3)"
+            v-for="review in visibleReviews"
             :key="review.id"
             class="bg-slate-800/80 rounded-3xl p-6 sm:p-7 border border-slate-700 flex flex-col justify-between"
           >
             <div>
-              <!-- Star Rating -->
-              <div class="flex items-center gap-1 text-amber-400 mb-4">
-                <Star v-for="s in review.rating" :key="s" class="w-4 h-4 fill-amber-400" />
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-1 text-amber-400">
+                  <Star v-for="s in review.rating" :key="s" class="w-4 h-4 fill-amber-400" />
+                </div>
+                <span
+                  class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
+                  :class="review.source === 'Google'
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : review.source === 'Facebook'
+                      ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+                      : 'bg-amber-500/15 text-amber-300 border-amber-500/30'"
+                >
+                  {{ review.source }}
+                </span>
               </div>
 
-              <!-- Quote -->
               <p class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
                 "{{ review.comment }}"
               </p>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-between">
-              <div>
-                <p class="text-sm font-bold text-white">{{ review.name }}</p>
-                <p class="text-xs text-slate-400">{{ review.location }}</p>
+            <div class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  v-if="review.avatar"
+                  :src="review.avatar"
+                  :alt="review.name"
+                  class="w-10 h-10 rounded-full object-cover border border-slate-600 shrink-0"
+                />
+                <div
+                  v-else
+                  class="w-10 h-10 rounded-full bg-ocean-800 text-ocean-200 font-bold text-sm flex items-center justify-center shrink-0"
+                >
+                  {{ review.name.charAt(0) }}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-white truncate">{{ review.name }}</p>
+                  <p class="text-xs text-slate-400 truncate">{{ review.role || review.location }}</p>
+                </div>
               </div>
 
-              <span v-if="review.date" class="text-[11px] text-slate-500 font-medium">
+              <span v-if="review.date" class="text-[11px] text-slate-500 font-medium shrink-0">
                 {{ review.date }}
               </span>
             </div>
           </div>
         </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <button
+            v-if="reviews.length > 6"
+            type="button"
+            class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-colors"
+            @click="showAllReviews = !showAllReviews"
+          >
+            {{ showAllReviews ? 'Show Fewer Reviews' : `Show All ${reviews.length} Reviews` }}
+          </button>
+
+          <a
+            :href="siteConfig.social.facebook"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm transition-colors"
+          >
+            Read More on Facebook
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- WHATSAPP CTA BANNER -->
+    <!-- LATEST BLOG & NEWS PREVIEW -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+            Blog, News &amp; Guests Corner
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+            Latest Stories &amp; Travel Guides
+          </h2>
+        </div>
+
+        <RouterLink
+          to="/blog"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-ocean-600 hover:text-ocean-700 hover:underline shrink-0"
+        >
+          <span>Read All {{ blogPosts.length }} Articles</span>
+          <ArrowRight class="w-4 h-4" />
+        </RouterLink>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <RouterLink
+          v-for="post in blogPosts.slice(0, 3)"
+          :key="post.id"
+          :to="`/blog/${post.slug}`"
+          class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
+            <img
+              :src="post.image"
+              :alt="post.title"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              @error="handleImageError"
+            />
+            <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+              {{ post.category }}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <p class="text-[11px] text-slate-400 font-medium">{{ post.date }} - {{ post.readTime }}</p>
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-ocean-600 transition-colors line-clamp-2">
+                {{ post.title }}
+              </h3>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                {{ post.excerpt }}
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 pt-2 border-t border-slate-100">
+              <span>Read Article</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </RouterLink>
+      </div>
+    </section>
+
+    <!-- WHATSAPP & MESSENGER CTA BANNER -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ocean-700 via-ocean-600 to-slate-900 text-white p-8 sm:p-12 shadow-xl">
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-2xl space-y-3">
             <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/20 px-3 py-1 rounded-full border border-amber-300/30">
               <Sparkles class="w-3.5 h-3.5" />
-              <span>Personalized Concierge</span>
+              <span>Plan With Our Team</span>
             </span>
             <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-              Ready to Plan Your Dream Visayas Vacation?
+              Ready for Your Next Cebu or Bohol Trip?
             </h2>
             <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
-              Chat directly with our Cebu & Bohol trip designers on WhatsApp. We reply within minutes with customized routes, group pricing, and friendly advice.
+              Message us on WhatsApp or Facebook Messenger for routes, vehicle quotes, and customized itineraries.
             </p>
           </div>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/639171234567?text=Hello%20Cebu%20Bohol%20Adventures!%20I%20would%20like%20to%20plan%20a%20private%20tour."
+              :href="whatsappUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-7 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition-all"
+              class="px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
             >
               <MessageSquare class="w-5 h-5" />
-              <span>Chat on WhatsApp</span>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              :href="siteConfig.social.messenger"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-4 rounded-2xl bg-[#0084FF] hover:bg-[#0073e6] active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
+            >
+              <Send class="w-5 h-5" />
+              <span>Messenger</span>
             </a>
 
             <button
@@ -378,7 +486,7 @@
               @click="openBookingModal()"
             >
               <Calendar class="w-5 h-5 text-ocean-200" />
-              <span>Send Web Inquiry</span>
+              <span>Web Inquiry</span>
             </button>
           </div>
         </div>
@@ -388,34 +496,42 @@
 </template>
 
 <script setup lang="ts">
-// Gene - Oct 1, 2026: HomeView component logic importing featured tours, destinations, and booking modal handlers.
+// Gene - Dec, 24, 2026: wire HomeView to real tours, videos, reviews, blog posts, fleet total, and siteConfig
+import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
-  ShieldCheck,
   ArrowRight,
   Calendar,
-  CheckCircle,
   Sparkles,
   Star,
-  Clock,
   Car,
   Users,
-  CalendarCheck,
   MessageSquare,
+  Send,
   ChevronRight
 } from 'lucide-vue-next'
 import TourCard from '../components/tours/TourCard.vue'
-// Gene - Oct 1, 2026: Imported HeroSlider reproducing authentic WordPress Sydney theme slider
 import HeroSlider from '../components/home/HeroSlider.vue'
+import VideoCard from '../components/common/VideoCard.vue'
 import { useTours } from '../composables/useTours'
 import { useBookingModal } from '../composables/useBookingModal'
-import { destinations } from '../data/destinations'
+import { tourPackages } from '../data/tours'
+import { destinations, popularSpotVideos } from '../data/destinations'
 import { reviews } from '../data/reviews'
+import { blogPosts } from '../data/blog'
+import { totalFleetUnits } from '../data/fleet'
+import { siteConfig } from '../data/siteConfig'
 
 const { getFeaturedTours } = useTours()
 const { openBookingModal } = useBookingModal()
 
 const featuredTours = getFeaturedTours()
+const showAllReviews = ref(false)
+const visibleReviews = computed(() => (showAllReviews.value ? reviews : reviews.slice(0, 6)))
+
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Cebu Bohol Adventure! I would like to plan a private tour.'
+)
 
 const FALLBACK_IMAGE = '/images/hero/cebu-hero.jpg'
 
@@ -423,21 +539,6 @@ function handleImageError(event: Event) {
   const target = event.target as HTMLImageElement
   if (target && target.src !== FALLBACK_IMAGE) {
     target.src = FALLBACK_IMAGE
-  }
-}
-
-function getDestinationLink(destId: string): string {
-  switch (destId) {
-    case 'oslob':
-    case 'badian':
-    case 'moalboal':
-      return '/tours?category=cebu'
-    case 'bohol':
-      return '/tours?category=bohol'
-    case 'bantayan':
-      return '/tours?category=island-hopping'
-    default:
-      return '/tours'
   }
 }
 </script>

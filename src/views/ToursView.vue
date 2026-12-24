@@ -69,6 +69,49 @@
       </button>
     </div>
 
+    <!-- Gene - Dec, 24, 2026: add Private Car & Van Rental section from old WordPress slider/fleet -->
+    <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-10 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+            Car &amp; Van Rental ({{ totalFleetUnits }} Units)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+            Private Vehicle Charter &amp; Transfers
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Need a car, SUV, van, or coaster with a driver for airport pickups, business trips, or a custom Cebu, Bohol, or Negros route? Request a quote below.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="px-5 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm transition-colors shrink-0"
+          @click="openBookingModal(undefined, 4, 'Private Car / Van Rental Inquiry')"
+        >
+          Request Vehicle Quote
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+          v-for="cat in fleetCategories"
+          :key="cat.label"
+          class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1"
+        >
+          <p class="text-2xl font-black text-ocean-600">{{ cat.units }} units</p>
+          <h3 class="text-sm font-bold text-slate-900">{{ cat.label }}</h3>
+          <p class="text-xs text-slate-600">{{ cat.models }}</p>
+          <p class="text-[11px] font-semibold text-slate-500 pt-1">{{ cat.capacity }}</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <span>Toyota Hi-Ace Grandia / Commuter full-day rental reference starts at PHP 3,700 (message us for current route rates).</span>
+        <RouterLink to="/about" class="font-bold text-ocean-600 hover:underline">See Fleet Photos &amp; Specs</RouterLink>
+      </div>
+    </section>
+
     <!-- Custom Tour Callout Banner -->
     <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl text-white p-6 sm:p-10 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="max-w-xl space-y-2">
@@ -80,20 +123,20 @@
           Need a Custom Route or Different Group Size?
         </h3>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Have special destinations in mind, early flight arrivals, or large corporate groups? We build fully custom private charters at transparent rates.
+          Have special destinations in mind, early flight arrivals, or large corporate groups? We build custom private itineraries around your budget and schedule.
         </p>
       </div>
 
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-        <button
-          type="button"
+        <RouterLink
+          to="/customize-itinerary"
           class="px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow transition-all flex items-center justify-center gap-2"
-          @click="openBookingModal()"
         >
           <Calendar class="w-4 h-4" />
-          <span>Request Custom Tour</span>
-        </button>
+          <span>Customize Itinerary</span>
+        </RouterLink>
 
+        <!--
         <a
           href="https://wa.me/639171234567?text=Hello%20Cebu%20Bohol%20Adventures!%20I%20would%20like%20to%20inquire%20about%20a%20custom%20tour%20itinerary."
           target="_blank"
@@ -103,6 +146,16 @@
           <MessageSquare class="w-4 h-4 text-emerald-400" />
           <span>WhatsApp Concierge</span>
         </a>
+        -->
+        <a
+          :href="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold text-sm border border-white/20 transition-all flex items-center justify-center gap-2"
+        >
+          <MessageSquare class="w-4 h-4 text-emerald-400" />
+          <span>WhatsApp Us</span>
+        </a>
       </div>
     </div>
   </div>
@@ -111,16 +164,23 @@
 <script setup lang="ts">
 // Gene - Oct 1, 2026: ToursView controller synchronizing route query parameters with useTours and booking modal.
 import { onMounted, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, RouterLink } from 'vue-router'
 import { Compass, RotateCcw, Sparkles, Calendar, MessageSquare } from 'lucide-vue-next'
 import TourFilters from '../components/tours/TourFilters.vue'
 import TourCard from '../components/tours/TourCard.vue'
 import { useTours } from '../composables/useTours'
 import { useBookingModal } from '../composables/useBookingModal'
+// Gene - Dec, 24, 2026: import fleetCategories and siteConfig for rentals and real WhatsApp link
+import { fleetCategories, totalFleetUnits } from '../data/fleet'
+import { siteConfig } from '../data/siteConfig'
 
 const route = useRoute()
 const { filteredTours, searchQuery, selectedCategory, sortBy } = useTours()
 const { openBookingModal } = useBookingModal()
+
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Cebu Bohol Adventure! I would like to inquire about a custom tour itinerary.'
+)
 
 // Sync route queries on mount and on route changes
 function syncRouteQueries() {

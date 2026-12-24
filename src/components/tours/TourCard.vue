@@ -18,13 +18,21 @@
 
       <!-- Top Badges Overlay -->
       <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
-        <!-- Tour Category Badge -->
-        <span
-          class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-lg backdrop-blur-md shadow-sm border"
-          :class="categoryBadgeClasses"
-        >
-          {{ formattedCategory }}
-        </span>
+        <!-- Gene - Dec, 24, 2026: show TP code pill next to category when present -->
+        <div class="flex items-center gap-1.5">
+          <span
+            v-if="tour.code"
+            class="px-2 py-1 text-[11px] font-black uppercase tracking-wider rounded-lg bg-slate-900/85 text-white backdrop-blur-md shadow-sm"
+          >
+            {{ tour.code }}
+          </span>
+          <span
+            class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-lg backdrop-blur-md shadow-sm border"
+            :class="categoryBadgeClasses"
+          >
+            {{ formattedCategory }}
+          </span>
+        </div>
 
         <!-- Special Highlight Badge (Best Seller, Adventure, etc.) -->
         <span

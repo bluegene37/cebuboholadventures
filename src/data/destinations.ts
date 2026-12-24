@@ -1,3 +1,4 @@
+/*
 export interface Destination {
   id: string;
   name: string;
@@ -48,4 +49,241 @@ export const destinations: Destination[] = [
     image: '/images/destinations/bantayan.jpg',
     tourCount: 1
   }
+]
+*/
+
+// Gene - Dec, 24, 2026: expanded destinations plus regional guides, 10 spot videos, and photo gallery from WP page 922
+export interface Destination {
+  id: string
+  name: string
+  tag: string
+  description: string
+  image: string
+  tourCount: number
+  tourLink: string
+}
+
+export interface SpotVideo {
+  id: string
+  title: string
+  subtitle: string
+  url: string
+}
+
+export interface RegionalGuide {
+  id: string
+  title: string
+  summary: string
+  image: string
+  links: { label: string; url: string }[]
+}
+
+export interface GalleryPhoto {
+  src: string
+  title: string
+  location: string
+}
+
+export const destinations: Destination[] = [
+  {
+    id: 'oslob',
+    name: 'Oslob',
+    tag: 'Whale Shark Haven',
+    description: 'Home to Tan-awan whale shark watching (butanding) and the misty curtain cascades of Tumalog Falls in Southern Cebu.',
+    image: '/images/destinations/oslob.jpg',
+    tourCount: 5,
+    tourLink: '/tours?search=Oslob'
+  },
+  {
+    id: 'badian',
+    name: 'Badian & Kawasan',
+    tag: 'Canyoneering & Waterfalls',
+    description: 'Three-tiered turquoise waterfalls, jungle canyon treks, and cliff jumps along the Matutinao and Kanlaob river gorges.',
+    image: '/images/destinations/badian.jpg',
+    tourCount: 4,
+    tourLink: '/tours?search=Kawasan'
+  },
+  {
+    id: 'sumilon',
+    name: 'Sumilon Island',
+    tag: 'Shifting White Sandbar',
+    description: 'A 24-hectare coral island and the first Philippine marine sanctuary (1974), known for its shifting white sandbar and clear lagoons.',
+    image: '/images/destinations/sumilon.jpg',
+    tourCount: 3,
+    tourLink: '/tours?search=Sumilon'
+  },
+  {
+    id: 'mactan',
+    name: 'Mactan Islands',
+    tag: 'Island Hopping & Reefs',
+    description: 'Caohagan, Hilutungan, and Nalusuan marine sanctuaries just off Lapu-Lapu City for easy snorkeling and island picnics.',
+    image: '/images/destinations/mactan.jpg',
+    tourCount: 2,
+    tourLink: '/tours?search=Mactan'
+  },
+  {
+    id: 'moalboal',
+    name: 'Moalboal & Pescador',
+    tag: 'Marine Safari',
+    description: 'Vibrant reef walls around Pescador Island, millions of sardines near Panagsama Beach, and sea turtles at Talisay Point.',
+    image: '/images/destinations/moalboal.jpg',
+    tourCount: 1,
+    tourLink: '/tours?search=Pescador'
+  },
+  {
+    id: 'cebu-city',
+    name: 'Cebu City Heritage',
+    tag: 'Historic & Highland Spots',
+    description: "Magellan's Cross, Basilica del Sto. Nino, Fort San Pedro, Taoist Temple, Temple of Leah, Sirao Flower Farm, and 10,000 Roses.",
+    image: '/images/destinations/cebu-city.jpg',
+    tourCount: 2,
+    tourLink: '/tours?search=Twin%20City'
+  },
+  {
+    id: 'simala',
+    name: 'Simala Shrine',
+    tag: 'Pilgrimage & Architecture',
+    description: 'The castle-like Monastery of the Holy Eucharist in Marian Hills, Sibonga, visited by pilgrims and travelers from across the country.',
+    image: '/images/destinations/simala.jpg',
+    tourCount: 1,
+    tourLink: '/tours?search=Simala'
+  },
+  {
+    id: 'bohol',
+    name: 'Bohol & Panglao',
+    tag: 'Countryside & Beaches',
+    description: 'Over 1,200 Chocolate Hills in Carmen, Philippine tarsiers, Loboc River buffet cruise, Baclayon Church, and Panglao shores.',
+    image: '/images/destinations/bohol.jpg',
+    tourCount: 2,
+    tourLink: '/tours?category=bohol'
+  },
+  {
+    id: 'bantayan',
+    name: 'Bantayan Island',
+    tag: 'Tropical Beaches',
+    description: 'Powdery white sandbars at Kota Beach, Virgin Island boat trips, Ogtong Cave, and quiet northern Cebu island life.',
+    image: '/images/destinations/bantayan.jpg',
+    tourCount: 1,
+    tourLink: '/tours?category=island-hopping'
+  },
+  {
+    id: 'negros-siquijor',
+    name: 'Negros & Siquijor',
+    tag: 'Neighboring Islands',
+    description: 'Custom trips to Manjuyod White Sand Bar, Apo Island sea turtles, Dumaguete, Valencia waterfalls, and Siquijor Island.',
+    image: '/images/destinations/negros.jpg',
+    tourCount: 1,
+    tourLink: '/customize-itinerary'
+  }
+]
+
+export const regionalGuides: RegionalGuide[] = [
+  {
+    id: 'cebu-guide',
+    title: 'About Cebu',
+    summary:
+      'Cebu is a province in Central Visayas made up of Cebu Island and over 150 smaller surrounding islands and islets. Its capital, Cebu City, keeps landmarks from the 16th century including the Basilica Minore del Santo Nino and triangular Fort San Pedro, while Mt. Busay overlooks the city from above.',
+    image: '/images/destinations/cebu-city.jpg',
+    links: [
+      { label: 'Cebu Travel Guide', url: 'https://wikitravel.org/en/Cebu_Island' },
+      { label: 'Cebu Popular Spots', url: 'https://thecebuano.com/2015/11/16/35-beautiful-spots-to-visit-on-your-next-south-cebu-road-trip/' },
+      { label: 'Cebu Hotels', url: 'https://www.booking.com/region/ph/cebu-island.en.html' },
+      { label: 'Cebu Flights', url: 'https://www.cheapoair.com/flights/booknow/destinations/city?city-code=ceb' }
+    ]
+  },
+  {
+    id: 'bohol-guide',
+    title: 'About Bohol',
+    summary:
+      'Bohol sits next to Cebu in Central Visayas and includes Panglao plus many smaller islands. It is known for coral reefs and the Chocolate Hills near Carmen, around 1,200 symmetrical limestone mounds that turn cocoa-brown during the dry season against green jungle scenery.',
+    image: '/images/destinations/bohol.jpg',
+    links: [
+      { label: 'Bohol Travel Guide', url: 'https://wikitravel.org/en/Bohol' },
+      { label: 'Bohol Popular Spots', url: 'https://www.bohol-philippines.com/bohol-attractions.html' },
+      { label: 'Bohol Hotels', url: 'https://www.booking.com/region/ph/bohol.en-gb.html' },
+      { label: 'Bohol Flights', url: 'https://www.cheapoair.com/flights/booknow/destinations/city?city-code=tag' }
+    ]
+  }
+]
+
+export const popularSpotVideos: SpotVideo[] = [
+  {
+    id: 'canyoneering',
+    title: 'Canyoneering',
+    subtitle: 'Badian River Gorge Adventure',
+    url: 'https://www.youtube.com/watch?v=_nvUAhodqK8'
+  },
+  {
+    id: 'sumilon',
+    title: 'Sumilon Island',
+    subtitle: 'White Sandbar & Sanctuary',
+    url: 'https://www.youtube.com/watch?v=m3hzilWxDbA'
+  },
+  {
+    id: 'oslob',
+    title: 'Oslob Whale Shark',
+    subtitle: 'Tan-awan Gentle Giants',
+    url: 'https://www.youtube.com/watch?v=ZsFw2xf7vhI'
+  },
+  {
+    id: 'kawasan',
+    title: 'Kawasan Falls',
+    subtitle: 'Turquoise Cascades in Badian',
+    url: 'https://www.youtube.com/watch?v=K2U0RdILSPw'
+  },
+  {
+    id: 'beaches',
+    title: 'White Sand Beaches',
+    subtitle: 'Crystal Blue Visayas Waters',
+    url: 'https://www.youtube.com/watch?v=ScjZOQBpz-0'
+  },
+  {
+    id: 'tumalog',
+    title: 'Tumalog Falls',
+    subtitle: 'Misty Curtain Falls, Oslob',
+    url: 'https://www.youtube.com/watch?v=58JmxsXsYv4'
+  },
+  {
+    id: 'mactan-hopping',
+    title: 'Mactan Island Hopping',
+    subtitle: 'Caohagan, Hilutungan & Nalusuan',
+    url: 'https://www.youtube.com/watch?v=SAKo9swkHLI'
+  },
+  {
+    id: 'bohol-day-tour',
+    title: 'Bohol Day Tour',
+    subtitle: 'Countryside Highlights',
+    url: 'https://www.youtube.com/watch?v=t6JtkErvREg'
+  },
+  {
+    id: 'simala',
+    title: 'Simala Church',
+    subtitle: 'Monastery of the Holy Eucharist',
+    url: 'https://vimeo.com/183166769'
+  },
+  {
+    id: 'chocolate-hills',
+    title: 'Chocolate Hills',
+    subtitle: 'Carmen, Bohol Panorama',
+    url: 'https://www.youtube.com/watch?v=mM_aYhGllCY'
+  }
+]
+
+export const spotGalleryPhotos: GalleryPhoto[] = [
+  { src: '/images/tours/whale-shark.jpg', title: 'Oslob Whale Shark Watching', location: 'Tan-awan, Oslob' },
+  { src: '/images/tours/whale-shark-2.jpg', title: 'Gentle Giants Up Close', location: 'Oslob, Cebu' },
+  { src: '/images/tours/kawasan-falls.jpg', title: 'Kawasan Falls Main Basin', location: 'Badian, Cebu' },
+  { src: '/images/tours/canyoneering-action.jpg', title: 'Badian Canyoneering', location: 'Kanlaob River, Badian' },
+  { src: '/images/tours/tumalog-falls.jpg', title: 'Tumalog Falls Curtain', location: 'Oslob, Cebu' },
+  { src: '/images/tours/tumalog-falls-2.jpg', title: 'Mist at Tumalog Falls', location: 'Oslob, Cebu' },
+  { src: '/images/tours/sumilon-sandbar.jpg', title: 'Sumilon Island Sandbar', location: 'Oslob, Cebu' },
+  { src: '/images/tours/mactan-island-hopping.jpg', title: 'Mactan Island Hopping', location: 'Cordova / Mactan' },
+  { src: '/images/tours/mactan-snorkeling-1.jpg', title: 'Hilutungan Coral Reef', location: 'Mactan Marine Sanctuary' },
+  { src: '/images/tours/chocolate-hills.jpg', title: 'Chocolate Hills Complex', location: 'Carmen, Bohol' },
+  { src: '/images/tours/tarsier.jpg', title: 'Philippine Tarsier', location: 'Corella, Bohol' },
+  { src: '/images/tours/loboc-river.jpg', title: 'Loboc River Cruise', location: 'Loboc, Bohol' },
+  { src: '/images/tours/man-made-forest.jpg', title: 'Bilar Man-Made Forest', location: 'Bilar, Bohol' },
+  { src: '/images/tours/simala-shrine.jpg', title: 'Simala Shrine Courtyard', location: 'Sibonga, Cebu' },
+  { src: '/images/tours/fort-san-pedro.jpg', title: 'Fort San Pedro', location: 'Cebu City' },
+  { src: '/images/tours/mactan-shrine.jpg', title: 'Lapu-Lapu / Mactan Shrine', location: 'Lapu-Lapu City' }
 ]

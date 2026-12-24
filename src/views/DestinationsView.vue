@@ -1,28 +1,63 @@
+<!-- Gene - Dec, 24, 2026: restore WP page 922 regional guides, all 10 popular spot videos, 10 destinations, and photo gallery lightbox -->
+<!--
+Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Popular Destinations page.
+-->
 <template>
-  <!-- Gene - Oct 1, 2026: DestinationsView component reproducing authentic 'Popular Destinations & Travel Helps' (post 922) with destination profiles, ferry/travel tips, and related tour shortcuts. -->
   <div class="py-12 sm:py-16 space-y-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Header -->
     <div class="text-center max-w-3xl mx-auto">
       <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
-        Visitor Guides & Travel Helps
+        Visitor Guides &amp; Travel Helps
       </span>
       <h1 class="text-3xl sm:text-5xl font-black text-slate-900 mt-4 tracking-tight">
-        Popular Destinations & Travel Helps
+        Popular Destinations &amp; Travel Helps
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Essential travel notes, logistics guides, and top attractions across Cebu, Bohol, and neighboring Central Visayas islands.
+        Regional guides, video previews, photo gallery, and practical tips for planning your trip around Cebu, Bohol, and neighboring Central Visayas islands.
       </p>
     </div>
 
-    <!-- Practical Travel Helps Accordion / Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Cebu & Bohol Regional Guides (WP page 922) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div
+        v-for="guide in regionalGuides"
+        :key="guide.id"
+        class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm flex flex-col"
+      >
+        <div class="h-52 overflow-hidden bg-slate-100">
+          <img :src="guide.image" :alt="guide.title" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h2 class="text-2xl font-black text-slate-900">{{ guide.title }}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ guide.summary }}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+            <a
+              v-for="link in guide.links"
+              :key="link.label"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 text-xs font-bold inline-flex items-center gap-1 transition-colors"
+            >
+              <span>{{ link.label }}</span>
+              <ExternalLink class="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Travel Helps Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
         <div class="w-10 h-10 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center">
           <Sun class="w-5 h-5" />
         </div>
         <h3 class="text-base font-bold text-slate-900">Best Time to Visit</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          The tropical dry season runs from <strong>December to May</strong> with calm seas and sunny skies. The whale sharks in Oslob and sardines in Moalboal are visible year-round.
+          The dry season runs from <strong>December to May</strong> with calmer seas and sunny skies. Whale sharks in Oslob and sardines in Moalboal can be seen year-round.
         </p>
       </div>
 
@@ -32,7 +67,7 @@
         </div>
         <h3 class="text-base font-bold text-slate-900">Cebu to Bohol Ferries</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Fastcraft ferries (OceanJet, SuperCat) depart Cebu Pier 1 to Tagbilaran Port every 1-2 hours. Travel time is just 2 hours. Our Bohol day tours include round-trip ferry tickets!
+          Fastcraft ferries (OceanJet, SuperCat) run from Cebu Pier 1 to Tagbilaran Port in about 2 hours. Our team can coordinate ferry tickets with your Bohol day tour.
         </p>
       </div>
 
@@ -42,16 +77,35 @@
         </div>
         <h3 class="text-base font-bold text-slate-900">What to Bring</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Aqua shoes (essential for canyoneering rocks), reef-safe sunscreen, dry bag / waterproof phone pouch, extra swimwear, and cash for souvenirs in countryside towns.
+          Aqua shoes or sandals, extra shirts and shorts, bottled water, waterproof pouch or dry bag, and cash for small shops and optional rentals.
         </p>
       </div>
-    </div>
+    </section>
 
-    <!-- Destination Highlights Showcase -->
-    <div class="space-y-8">
+    <!-- Popular Spots Video Gallery (all 10 videos from WP page 922) -->
+    <section class="space-y-6">
       <div class="border-b border-slate-200 pb-4">
-        <h2 class="text-2xl font-black text-slate-900">Featured Destination Profiles</h2>
-        <p class="text-xs sm:text-sm text-slate-500">Click any destination to see its attractions and private tour options.</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Watch Before You Go</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Popular Spots Video Gallery</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Click any card to play without slowing down page load.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <VideoCard
+          v-for="vid in popularSpotVideos"
+          :key="vid.id"
+          :title="vid.title"
+          :subtitle="vid.subtitle"
+          :url="vid.url"
+        />
+      </div>
+    </section>
+
+    <!-- Destination Profiles -->
+    <section class="space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Featured Destination Profiles</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Jump straight to private tours for any destination below.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -85,10 +139,10 @@
 
             <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500">
-                {{ dest.tourCount || 1 }} Private Tour Available
+                {{ dest.tourCount }} {{ dest.tourCount === 1 ? 'Tour' : 'Tours' }} Available
               </span>
               <RouterLink
-                to="/tours"
+                :to="dest.tourLink"
                 class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700 transition-colors"
               >
                 <span>View Tours</span>
@@ -98,30 +152,102 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Tourist Spots Photo Gallery with Lightbox -->
+    <section class="space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Snapshots from the Road</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Tourist Spots Photo Gallery</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <button
+          v-for="(photo, idx) in spotGalleryPhotos"
+          :key="photo.src + idx"
+          type="button"
+          class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500"
+          @click="activePhoto = photo"
+        >
+          <img
+            :src="photo.src"
+            :alt="photo.title"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/75 to-transparent text-left text-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <p class="text-[11px] font-bold truncate">{{ photo.title }}</p>
+            <p class="text-[10px] text-slate-200 truncate">{{ photo.location }}</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div
+      v-if="activePhoto"
+      class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      @click="activePhoto = null"
+    >
+      <div class="relative max-w-4xl w-full space-y-3" @click.stop>
+        <button
+          type="button"
+          class="absolute -top-12 right-0 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"
+          aria-label="Close photo"
+          @click="activePhoto = null"
+        >
+          <X class="w-6 h-6" />
+        </button>
+        <img :src="activePhoto.src" :alt="activePhoto.title" class="w-full max-h-[80vh] object-contain rounded-2xl" />
+        <div class="text-center text-white">
+          <p class="text-sm font-bold">{{ activePhoto.title }}</p>
+          <p class="text-xs text-slate-300">{{ activePhoto.location }}</p>
+        </div>
+      </div>
     </div>
 
     <!-- Customized Request CTA -->
     <div class="bg-gradient-to-r from-ocean-600 to-sky-700 rounded-3xl p-8 sm:p-12 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
       <div class="space-y-2 text-center sm:text-left">
-        <h3 class="text-2xl sm:text-3xl font-black text-white">Want a Combined Multi-Destination Route?</h3>
+        <h3 class="text-2xl sm:text-3xl font-black text-white">Have More Questions?</h3>
         <p class="text-xs sm:text-sm text-ocean-100 max-w-xl">
-          Tell us which places you'd like to combine (e.g. Oslob + Kawasan in one day, or Cebu + Bohol 3D2N) and we'll calculate the optimal sequence for you.
+          Combine destinations across Cebu, Bohol, Negros, and Siquijor and our team will suggest the best route for your dates.
         </p>
       </div>
 
-      <RouterLink
-        to="/customize-itinerary"
-        class="shrink-0 px-8 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-sm shadow-lg hover:shadow-coral-500/25 transition-all"
-      >
-        Customize Your Route
-      </RouterLink>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <RouterLink
+          to="/customize-itinerary"
+          class="px-7 py-3.5 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-sm shadow-lg transition-all"
+        >
+          Customize Your Route
+        </RouterLink>
+        <RouterLink
+          to="/contact"
+          class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 transition-all"
+        >
+          Contact Us
+        </RouterLink>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// Gene - Oct 1, 2026: Script setup for DestinationsView with destinations data and travel logistics helpers.
+// Gene - Dec, 24, 2026: wire regionalGuides, 10 spot videos, destinations, and lightbox photo gallery
+import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { Sun, Ship, Luggage, ArrowRight } from 'lucide-vue-next'
-import { destinations } from '../data/destinations'
+import { Sun, Ship, Luggage, ArrowRight, ExternalLink, X } from 'lucide-vue-next'
+import VideoCard from '../components/common/VideoCard.vue'
+import {
+  destinations,
+  regionalGuides,
+  popularSpotVideos,
+  spotGalleryPhotos,
+  type GalleryPhoto
+} from '../data/destinations'
+
+const activePhoto = ref<GalleryPhoto | null>(null)
 </script>

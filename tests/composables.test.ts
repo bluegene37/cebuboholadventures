@@ -41,6 +41,11 @@ describe('Composables Test', () => {
     expect(oslobTour).toBeDefined()
     expect(oslobTour?.title).toContain('Oslob Whale Shark')
 
+    // Gene - Dec, 24, 2026: verify legacy WordPress slug lookup
+    const legacyTp03 = getTourBySlug('cebu-tour-package-mactan-island-hopping')
+    expect(legacyTp03).toBeDefined()
+    expect(legacyTp03?.code).toBe('TP03')
+
     const nonExistent = getTourBySlug('non-existent-tour')
     expect(nonExistent).toBeUndefined()
 
@@ -65,10 +70,11 @@ describe('Composables Test', () => {
       name: 'John Doe',
       guests: 4,
       date: '2026-11-20',
-      phone: '+639171234567',
+      phone: '+639175207191',
       notes: 'Need hotel pickup'
     })
-    expect(link).toContain('https://wa.me/')
+    // Gene - Dec, 24, 2026: assert real WhatsApp number from siteConfig
+    expect(link).toContain('https://wa.me/639175207191')
     expect(link).toContain('John%20Doe')
 
     closeBookingModal()
@@ -85,7 +91,7 @@ describe('Composables Test', () => {
       date: '2026-12-01',
       phone: '+639189876543'
     })
-    expect(link).toContain('https://wa.me/')
+    expect(link).toContain('https://wa.me/639175207191')
     expect(link).toContain('General%20Inquiry')
     expect(link).toContain('Jane%20Smith')
   })

@@ -103,6 +103,8 @@ const filteredTours = computed<TourPackage[]>(() => {
   }
 
   // Filter by search query (case-insensitive match against title, tagline, highlights)
+// Gene - Dec, 24, 2026: match tour codes in search and resolve legacy WordPress slugs in getTourBySlug
+/*
   const query = searchQuery.value.trim().toLowerCase()
   if (query) {
     result = result.filter(tour => {
@@ -110,6 +112,17 @@ const filteredTours = computed<TourPackage[]>(() => {
       const taglineMatch = tour.tagline.toLowerCase().includes(query)
       const highlightMatch = tour.highlights.some(h => h.toLowerCase().includes(query))
       return titleMatch || taglineMatch || highlightMatch
+    })
+  }
+*/
+  const query = searchQuery.value.trim().toLowerCase()
+  if (query) {
+    result = result.filter(tour => {
+      const codeMatch = tour.code ? tour.code.toLowerCase().includes(query) : false
+      const titleMatch = tour.title.toLowerCase().includes(query)
+      const taglineMatch = tour.tagline.toLowerCase().includes(query)
+      const highlightMatch = tour.highlights.some(h => h.toLowerCase().includes(query))
+      return codeMatch || titleMatch || taglineMatch || highlightMatch
     })
   }
 
@@ -128,8 +141,15 @@ const filteredTours = computed<TourPackage[]>(() => {
 })
 
 export function useTours() {
+  /*
   function getTourBySlug(slug: string): TourPackage | undefined {
     return tourPackages.find(t => t.slug === slug)
+  }
+  */
+  function getTourBySlug(slug: string): TourPackage | undefined {
+    return tourPackages.find(
+      t => t.slug === slug || Boolean(t.legacySlugs?.includes(slug))
+    )
   }
 
   function getFeaturedTours(): TourPackage[] {

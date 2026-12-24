@@ -1,54 +1,79 @@
+<!-- Gene - Dec, 24, 2026: update Footer with real contact numbers, email, address, social links, and TP01-TP09 links -->
+<!--
+Previous Footer.vue replaced to swap out placeholder phone/email/DOT license numbers for authentic WordPress details.
+-->
 <template>
-  <!-- Gene - Oct 1, 2026: Comprehensive 4-column footer with brand overview, signature adventures, destinations, DOT accreditation, and contact details. -->
   <footer class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800" aria-labelledby="footer-heading">
     <h2 id="footer-heading" class="sr-only">Footer</h2>
-    
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- 4-Column Grid on Desktop, 1-Column on Mobile -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-slate-800">
-        
-        <!-- Column 1: Brand Overview & DOT Trust Badge -->
+        <!-- Column 1: Brand Overview & Social Links -->
         <div class="flex flex-col gap-4">
           <RouterLink to="/" class="flex items-center gap-3 group w-fit">
-            <!-- Gene - Oct 1, 2026: Replaced generic placeholder SVG with original Cebu Bohol Adventure palm tree logo from WordPress backup -->
             <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-10 h-10 object-contain drop-shadow" />
-            <!--
-            // Gene - Oct 1, 2026: Previous generic placeholder SVG preserved below
-            <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="36" height="36" rx="10" fill="#0284c7" />
-              <path d="M6 24C10 18 15 18 19 22C23 26 27 22 30 19" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="23" cy="11.5" r="4.5" fill="#ea580c" />
-              <path d="M8 27C12 23 16 23 20 25.5C23 27.5 26 26.5 28 25" stroke="#e0f2fe" stroke-width="1.75" stroke-linecap="round" />
-            </svg>
-            -->
             <div class="flex flex-col">
-
               <span class="text-lg font-extrabold text-white tracking-tight">
                 Cebu Bohol <span class="text-ocean-400">Adventure</span>
               </span>
               <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">
-                Premier Island Tours
+                Est. {{ siteConfig.foundedYear }} - Private Tours
               </span>
             </div>
           </RouterLink>
 
           <p class="text-sm text-slate-400 leading-relaxed">
-            Your premier Department of Tourism (DOT) accredited private tour operator in Central Visayas. We deliver safe, personalized, and unforgettable excursions across Cebu and Bohol.
+            Affordable private tour packages, car and van rentals, and custom itineraries across Cebu, Bohol, Negros, and Siquijor.
           </p>
 
-          <!-- Accreditation & Safety Badges -->
-          <div class="mt-2 space-y-2.5">
+          <div class="mt-1 space-y-2.5">
             <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-800/80 border border-slate-700/60">
-              <ShieldCheck class="w-5 h-5 text-jungle-500 shrink-0 mt-0.5" />
+              <ShieldCheck class="w-5 h-5 text-jungle-400 shrink-0 mt-0.5" />
               <div class="text-xs">
-                <span class="font-bold text-white block">DOT-Accredited Operator</span>
-                <span class="text-slate-400">License No. DOT-R07-TOA-00982-2026</span>
+                <span class="font-bold text-white block">15+ Years Collective Travel Experience</span>
+                <span class="text-slate-400">{{ totalFleetUnits }}-Unit Private Fleet - 100% Private Tours</span>
               </div>
             </div>
 
-            <div class="flex items-center gap-2 text-xs text-slate-400 px-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-jungle-500"></span>
-              <span>100% Private Tours • Licensed Guides • Insured Vans</span>
+            <!-- Social Links -->
+            <div class="flex items-center gap-2 pt-1">
+              <a
+                :href="siteConfig.social.facebook"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-[#1877F2] text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+                aria-label="Facebook Page"
+              >
+                <Facebook class="w-4 h-4" />
+              </a>
+              <a
+                :href="siteConfig.social.instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram class="w-4 h-4" />
+              </a>
+              <a
+                :href="siteConfig.social.twitter"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-sky-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+                aria-label="Twitter @TravelWithCBA"
+              >
+                <Twitter class="w-4 h-4" />
+              </a>
+              <a
+                :href="siteConfig.social.youtube"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
+                aria-label="YouTube Channel"
+              >
+                <Youtube class="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>
@@ -56,20 +81,20 @@
         <!-- Column 2: Signature Adventures -->
         <div>
           <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">
-            Signature Adventures
+            Tour Packages
           </h3>
           <ul class="space-y-2.5 text-sm" role="list">
             <li v-for="tour in signatureTours" :key="tour.slug">
               <RouterLink
                 :to="`/tours/${tour.slug}`"
-                class="flex items-center justify-between group text-slate-400 hover:text-ocean-400 transition-colors py-0.5"
+                class="flex items-center justify-between group text-slate-400 hover:text-ocean-400 transition-colors py-0.5 gap-2"
               >
                 <span class="truncate group-hover:translate-x-1 transition-transform duration-150">
                   {{ tour.name }}
                 </span>
                 <span
                   v-if="tour.badge"
-                  class="ml-2 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-ocean-900 text-ocean-300 border border-ocean-800 shrink-0"
+                  class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-ocean-900 text-ocean-300 border border-ocean-800 shrink-0"
                 >
                   {{ tour.badge }}
                 </span>
@@ -84,7 +109,7 @@
             Destinations
           </h3>
           <ul class="space-y-2.5 text-sm" role="list">
-            <li v-for="dest in destinations" :key="dest.name">
+            <li v-for="dest in destinationsList" :key="dest.name">
               <RouterLink
                 :to="dest.link"
                 class="flex flex-col group text-slate-400 hover:text-ocean-400 transition-colors py-0.5"
@@ -106,26 +131,31 @@
             Contact & Office
           </h3>
           <ul class="space-y-3.5 text-sm text-slate-400" role="list">
-            <!-- Hotline -->
+            <!-- Phone Lines -->
             <li>
               <a
-                href="tel:+639171234567"
+                :href="`tel:+${siteConfig.whatsappNumber}`"
                 class="flex items-start gap-3 hover:text-ocean-400 transition-colors group"
               >
                 <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 group-hover:bg-ocean-600 group-hover:text-white transition-colors shrink-0">
                   <Phone class="w-4 h-4" />
                 </div>
                 <div>
-                  <span class="block text-xs text-slate-500">Direct Hotline</span>
-                  <span class="font-semibold text-slate-200 group-hover:text-white tabular-nums">+63 917 123 4567</span>
+                  <span class="block text-xs text-slate-500">Call Us</span>
+                  <span class="font-semibold text-slate-200 group-hover:text-white tabular-nums block text-xs">
+                    {{ siteConfig.primaryPhone }}
+                  </span>
+                  <span class="text-[11px] text-slate-400 tabular-nums block">
+                    0967-291-7074 | 0943-339-1881
+                  </span>
                 </div>
               </a>
             </li>
 
-            <!-- WhatsApp Support -->
+            <!-- WhatsApp -->
             <li>
               <a
-                href="https://wa.me/639171234567?text=Hello%20Cebu%20Bohol%20Adventures!%20I%20would%20like%20to%20inquire%20about%20a%20tour."
+                :href="whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex items-start gap-3 hover:text-jungle-400 transition-colors group"
@@ -134,8 +164,10 @@
                   <MessageSquare class="w-4 h-4" />
                 </div>
                 <div>
-                  <span class="block text-xs text-slate-500">WhatsApp / Viber</span>
-                  <span class="font-semibold text-slate-200 group-hover:text-white tabular-nums">+63 917 123 4567</span>
+                  <span class="block text-xs text-slate-500">WhatsApp</span>
+                  <span class="font-semibold text-slate-200 group-hover:text-white tabular-nums text-xs">
+                    {{ siteConfig.whatsappDisplay }}
+                  </span>
                 </div>
               </a>
             </li>
@@ -143,15 +175,17 @@
             <!-- Email -->
             <li>
               <a
-                href="mailto:info@cebuboholadventure.com"
+                :href="`mailto:${siteConfig.email}`"
                 class="flex items-start gap-3 hover:text-ocean-400 transition-colors group"
               >
                 <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 group-hover:bg-ocean-600 group-hover:text-white transition-colors shrink-0">
                   <Mail class="w-4 h-4" />
                 </div>
-                <div>
+                <div class="min-w-0">
                   <span class="block text-xs text-slate-500">Email Inquiries</span>
-                  <span class="font-medium text-slate-200 group-hover:text-white">info@cebuboholadventure.com</span>
+                  <span class="font-medium text-slate-200 group-hover:text-white text-xs break-all">
+                    {{ siteConfig.email }}
+                  </span>
                 </div>
               </a>
             </li>
@@ -163,71 +197,39 @@
               </div>
               <div>
                 <span class="block text-xs text-slate-500">Operating Hours</span>
-                <span class="text-xs text-slate-300">Daily: 6:00 AM – 10:00 PM PHT</span>
+                <span class="text-xs text-slate-300">{{ siteConfig.operatingHours }}</span>
               </div>
             </li>
 
-            <!-- Office Location -->
+            <!-- Office Address -->
             <li class="flex items-start gap-3">
               <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 shrink-0">
                 <MapPin class="w-4 h-4" />
               </div>
               <div>
-                <span class="block text-xs text-slate-500">Operations Hub</span>
-                <span class="text-xs text-slate-300">Cebu City & Panglao / Bohol</span>
+                <span class="block text-xs text-slate-500">Address</span>
+                <span class="text-xs text-slate-300 leading-relaxed">{{ siteConfig.address }}</span>
               </div>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Bottom Bar: Copyright & Accreditation Notice -->
+      <!-- Bottom Bar -->
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <div>
-          <span>&copy; 2026 Cebu Bohol Adventure. All rights reserved.</span>
+          <span>&copy; {{ siteConfig.foundedYear }} - 2026 {{ siteConfig.brandName }}. All rights reserved.</span>
         </div>
 
-        <!--
-        // Gene - Oct 1, 2026: Previous footer bottom links preserved below:
-        <div class="flex items-center gap-6">
-          <RouterLink to="/about" class="hover:text-slate-300 transition-colors">
-            About Us
-          </RouterLink>
-          <RouterLink to="/tours" class="hover:text-slate-300 transition-colors">
-            All Tours
-          </RouterLink>
-          <RouterLink to="/contact" class="hover:text-slate-300 transition-colors">
-            Contact & FAQs
-          </RouterLink>
-        </div>
-        -->
-
-        <!-- Gene - Oct 1, 2026: Restored authentic WordPress navigation links in footer -->
         <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <RouterLink to="/" class="hover:text-slate-300 transition-colors">
-            Home
-          </RouterLink>
-          <RouterLink to="/tours" class="hover:text-slate-300 transition-colors">
-            Rates & Packages
-          </RouterLink>
-          <RouterLink to="/customize-itinerary" class="hover:text-slate-300 transition-colors">
-            Customize Itinerary
-          </RouterLink>
-          <RouterLink to="/payment" class="hover:text-slate-300 transition-colors">
-            Pay Here
-          </RouterLink>
-          <RouterLink to="/blog" class="hover:text-slate-300 transition-colors">
-            Blog
-          </RouterLink>
-          <RouterLink to="/destinations" class="hover:text-slate-300 transition-colors">
-            Travel Helps
-          </RouterLink>
-          <RouterLink to="/about" class="hover:text-slate-300 transition-colors">
-            About Us
-          </RouterLink>
-          <RouterLink to="/contact" class="hover:text-slate-300 transition-colors">
-            Contact
-          </RouterLink>
+          <RouterLink to="/" class="hover:text-slate-300 transition-colors">Home</RouterLink>
+          <RouterLink to="/tours" class="hover:text-slate-300 transition-colors">Rates & Packages</RouterLink>
+          <RouterLink to="/customize-itinerary" class="hover:text-slate-300 transition-colors">Customize Itinerary</RouterLink>
+          <RouterLink to="/payment" class="hover:text-slate-300 transition-colors">Pay Here</RouterLink>
+          <RouterLink to="/blog" class="hover:text-slate-300 transition-colors">Blog</RouterLink>
+          <RouterLink to="/destinations" class="hover:text-slate-300 transition-colors">Travel Helps</RouterLink>
+          <RouterLink to="/about" class="hover:text-slate-300 transition-colors">About Us</RouterLink>
+          <RouterLink to="/contact" class="hover:text-slate-300 transition-colors">Contact</RouterLink>
         </div>
       </div>
     </div>
@@ -235,73 +237,70 @@
 </template>
 
 <script setup lang="ts">
-// Gene - Oct 1, 2026: Comprehensive 4-column footer with brand overview, signature adventures, destinations, DOT accreditation, and contact details.
+// Gene - Dec, 24, 2026: wire footer links and contacts through siteConfig and fleet totals
 import { RouterLink } from 'vue-router'
-import { ShieldCheck, Phone, MessageSquare, Mail, Clock, MapPin } from 'lucide-vue-next'
+import {
+  ShieldCheck,
+  Phone,
+  MessageSquare,
+  Mail,
+  Clock,
+  MapPin,
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube
+} from 'lucide-vue-next'
+import { siteConfig } from '../../data/siteConfig'
+import { totalFleetUnits } from '../../data/fleet'
+
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Cebu Bohol Adventure! I would like to inquire about a tour.'
+)
 
 const signatureTours = [
   {
-    name: 'Oslob Whale Shark + Kawasan Canyoneering',
-    slug: 'oslob-whale-shark-kawasan-canyoneering',
-    badge: 'Best Seller'
-  },
-  {
-    name: 'Bohol Countryside & Chocolate Hills Tour',
-    slug: 'bohol-countryside-tour',
-    badge: 'Popular'
-  },
-  {
-    name: 'Oslob Whale Shark Swimming & Tumalog',
+    name: 'Oslob + Tumalog + Sumilon',
     slug: 'oslob-whale-shark-tumalog-falls',
-    badge: null
+    badge: 'TP01'
   },
   {
-    name: 'Kawasan Falls Canyoneering Adventure',
+    name: 'Whale Shark + Canyoneering',
+    slug: 'oslob-whale-shark-kawasan-canyoneering',
+    badge: 'TP02'
+  },
+  {
+    name: 'Mactan Island Hopping',
+    slug: 'mactan-island-hopping-day-tour',
+    badge: 'TP03'
+  },
+  {
+    name: 'Bohol Countryside Day Tour',
+    slug: 'bohol-countryside-tour',
+    badge: 'TP06'
+  },
+  {
+    name: 'Canyoneering + Kawasan Falls',
     slug: 'kawasan-falls-canyoneering',
-    badge: 'Adventure'
+    badge: 'TP07'
   },
   {
-    name: 'Moalboal Sardine Run & Turtle Snorkeling',
+    name: 'Cebu & Mactan Twin City',
+    slug: 'cebu-mactan-twin-city-tour',
+    badge: 'TP08'
+  },
+  {
+    name: 'Pescador + Sardine Run',
     slug: 'moalboal-sardine-run-turtle-snorkeling',
-    badge: null
-  },
-  {
-    name: '3D2N Cebu & Bohol Twin Island Grand Tour',
-    slug: '3d2n-cebu-bohol-twin-island-tour',
-    badge: 'Combo'
-  },
-  {
-    name: 'Bantayan Island Tropical Escape',
-    slug: 'bantayan-island-tropical-escape',
-    badge: null
+    badge: 'TP09'
   }
 ]
 
-const destinations = [
-  {
-    name: 'Oslob',
-    tag: 'Whale Shark Haven & Tumalog',
-    link: '/tours?category=cebu'
-  },
-  {
-    name: 'Badian & Kawasan',
-    tag: 'Canyoneering & Waterfalls',
-    link: '/tours?category=cebu'
-  },
-  {
-    name: 'Moalboal',
-    tag: 'Sardine Run & Sea Turtles',
-    link: '/tours?category=cebu'
-  },
-  {
-    name: 'Panglao & Bohol',
-    tag: 'Chocolate Hills & Tarsiers',
-    link: '/tours?category=bohol'
-  },
-  {
-    name: 'Bantayan Island',
-    tag: 'Pristine White Sand Beaches',
-    link: '/tours?category=island-hopping'
-  }
+const destinationsList = [
+  { name: 'Oslob & Sumilon', tag: 'Whale Sharks & Sandbar', link: '/tours?search=Oslob' },
+  { name: 'Badian & Kawasan', tag: 'Canyoneering & Waterfalls', link: '/tours?search=Kawasan' },
+  { name: 'Mactan Islands', tag: 'Caohagan, Hilutungan & Nalusuan', link: '/tours?search=Mactan' },
+  { name: 'Bohol & Panglao', tag: 'Chocolate Hills & Tarsiers', link: '/tours?category=bohol' },
+  { name: 'Negros & Siquijor', tag: 'Custom Neighboring Island Tours', link: '/customize-itinerary' }
 ]
 </script>

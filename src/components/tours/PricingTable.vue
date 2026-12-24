@@ -1,8 +1,11 @@
+<!-- Gene - Dec, 24, 2026: upgraded PricingTable with optional variant toggle (for TP08 lunch) and full 1-15+ pax table -->
+<!--
+Previous PricingTable.vue replaced with variant support and clean clickable rate table for 1-15+ pax tiers.
+-->
 <template>
-  <!-- Gene - Oct 1, 2026: Interactive PricingTable component with pax tier selector, live group total calculator, savings indicator, and booking modal trigger. -->
-  <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-6 sm:p-8">
+  <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-6 sm:p-7 space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+    <div class="space-y-4 pb-5 border-b border-slate-100">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           Transparent Rates
@@ -11,12 +14,32 @@
           Pricing & Group Rates
         </h3>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          Private charter rates for {{ tourTitle }}. The larger your group, the lower the per-person rate.
+          Private charter rates for {{ tourTitle }}. The more guests in your group, the lower the rate per person.
         </p>
       </div>
 
+      <!-- Optional Variant Toggle (e.g. With Buffet Lunch vs Tour Only) -->
+      <div v-if="variants && variants.length > 1" class="space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Package Option</p>
+        <div class="grid grid-cols-1 gap-2">
+          <button
+            v-for="variant in variants"
+            :key="variant.id"
+            type="button"
+            class="px-3.5 py-2.5 rounded-xl border text-left text-xs font-bold transition-all flex items-center justify-between gap-2"
+            :class="selectedVariantId === variant.id
+              ? 'border-ocean-600 bg-ocean-50 text-ocean-800 ring-1 ring-ocean-600'
+              : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'"
+            @click="selectedVariantId = variant.id"
+          >
+            <span>{{ variant.label }}</span>
+            <Check v-if="selectedVariantId === variant.id" class="w-4 h-4 text-ocean-600 shrink-0" />
+          </button>
+        </div>
+      </div>
+
       <!-- Guest Counter Widget -->
-      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 flex items-center justify-between sm:justify-start gap-4">
+      <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-4">
         <div class="flex flex-col">
           <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Number of Guests</span>
           <span class="text-sm font-bold text-slate-800">{{ guestCount }} {{ guestCount === 1 ? 'Person' : 'Persons' }}</span>
@@ -31,7 +54,7 @@
           >
             <Minus class="w-4 h-4" />
           </button>
-          <span class="w-8 text-center text-sm font-extrabold text-slate-900 tabular-nums">
+          <span class="w-9 text-center text-sm font-extrabold text-slate-900 tabular-nums">
             {{ guestCount }}
           </span>
           <button
@@ -47,171 +70,136 @@
       </div>
     </div>
 
-    <!-- Tier Selection Cards Grid -->
-    <div class="mt-6">
-      <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Select Group Size Tier</p>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <button
-          v-for="(tier, idx) in tiers"
-          :key="tier.pax"
-          type="button"
-          class="relative p-4 rounded-2xl border-2 text-left transition-all duration-200 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500"
-          :class="[
-            selectedTierIndex === idx
-              ? 'border-ocean-600 bg-ocean-50/60 shadow-sm ring-1 ring-ocean-600'
-              : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/50'
-          ]"
-          @click="selectTier(idx)"
-        >
-          <!-- Active Pill Indicator -->
-          <div
-            v-if="selectedTierIndex === idx"
-            class="absolute -top-2.5 right-3 bg-ocean-600 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1"
-          >
-            <Check class="w-3 h-3 stroke-[3]" />
-            <span>Active</span>
-          </div>
-
-          <div>
-            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-500">
-              <Users class="w-3.5 h-3.5 text-slate-400" />
-              <span>{{ tier.pax }}</span>
-            </div>
-            <div class="mt-2 flex items-baseline gap-1">
-              <span class="text-xl sm:text-2xl font-black text-slate-900">₱{{ tier.pricePerPax.toLocaleString() }}</span>
-              <span class="text-[11px] font-semibold text-slate-500">/ pax</span>
-            </div>
-          </div>
-
-          <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-            <span class="text-slate-500">Tier Total:</span>
-            <span class="font-bold text-slate-700">₱{{ (tier.pricePerPax * getMinPax(tier.pax)).toLocaleString() }}</span>
-          </div>
-        </button>
-      </div>
-    </div>
-
     <!-- Active Calculation Summary Banner -->
     <div
       v-if="activeTier"
-      class="mt-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6"
+      class="bg-gradient-to-br from-slate-900 to-ocean-950 text-white rounded-2xl p-5 shadow-lg space-y-4"
     >
       <div class="space-y-1">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center flex-wrap gap-2">
           <span class="px-2.5 py-0.5 rounded-md bg-ocean-500/20 text-ocean-300 text-xs font-bold border border-ocean-400/30">
-            Estimated Quote
+            {{ activeTier.pax }} tier
           </span>
           <span v-if="savingsPerPerson > 0" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
-            Save ₱{{ savingsPerPerson.toLocaleString() }}/pax
+            Save PHP {{ savingsPerPerson.toLocaleString() }}/pax
           </span>
         </div>
 
-        <div class="pt-1 flex items-baseline gap-2">
-          <span class="text-3xl sm:text-4xl font-black tracking-tight text-white">
-            ₱{{ (activeTier.pricePerPax * guestCount).toLocaleString() }}
+        <div class="pt-1 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
+          <span class="text-3xl font-black tracking-tight text-white">
+            PHP {{ (activeTier.pricePerPax * guestCount).toLocaleString() }}
           </span>
-          <span class="text-slate-300 text-sm font-medium">total package estimate</span>
+          <span class="text-slate-300 text-xs font-medium">estimated total</span>
         </div>
 
         <p class="text-xs text-slate-300">
-          Based on <strong>₱{{ activeTier.pricePerPax.toLocaleString() }}</strong> per person for <strong>{{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}</strong>.
+          PHP {{ activeTier.pricePerPax.toLocaleString() }} per person for {{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}.
+        </p>
+        <p v-if="isBelowMinTier" class="text-[11px] text-amber-300">
+          * Smallest listed tier is {{ activeTiers[0].pax }}. Ask us for a solo traveler quote if needed.
         </p>
       </div>
 
-      <!-- Action Button -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        <button
-          type="button"
-          class="px-6 py-3.5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
-          @click="handleBookTier"
-        >
-          <span>Book for {{ guestCount }} {{ guestCount === 1 ? 'Guest' : 'Guests' }}</span>
-          <ArrowRight class="w-4 h-4" />
-        </button>
-      </div>
+      <button
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        @click="handleBookTier"
+      >
+        <span>Book for {{ guestCount }} {{ guestCount === 1 ? 'Guest' : 'Guests' }}</span>
+        <ArrowRight class="w-4 h-4" />
+      </button>
     </div>
 
-    <!-- Detailed Rates Comparison Table (collapsible / readable) -->
-    <div class="mt-8">
-      <h4 class="text-sm font-bold text-slate-800 mb-3">Complete Group Rate Breakdown</h4>
-      <div class="overflow-x-auto rounded-xl border border-slate-200">
-        <table class="w-full text-left text-xs sm:text-sm">
-          <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+    <!-- Clickable Per-Pax Rate Breakdown Table -->
+    <div>
+      <div class="flex items-center justify-between mb-2.5">
+        <h4 class="text-sm font-bold text-slate-800">Complete Per-Pax Rate Table</h4>
+        <span class="text-[11px] text-slate-400">Tap row to select</span>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-80 overflow-y-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 sticky top-0 z-10">
             <tr>
-              <th scope="col" class="py-3 px-4">Group Size</th>
-              <th scope="col" class="py-3 px-4">Rate Per Person</th>
-              <th scope="col" class="py-3 px-4">Estimated Total</th>
-              <th scope="col" class="py-3 px-4 text-right">Action</th>
+              <th scope="col" class="py-2.5 px-3">Group Size</th>
+              <th scope="col" class="py-2.5 px-3">Per Head</th>
+              <th scope="col" class="py-2.5 px-3 text-right">Est. Total</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 bg-white">
             <tr
-              v-for="(tier, idx) in tiers"
+              v-for="(tier, idx) in activeTiers"
               :key="tier.pax"
-              class="transition-colors"
-              :class="selectedTierIndex === idx ? 'bg-ocean-50/50 font-semibold' : 'hover:bg-slate-50'"
+              class="cursor-pointer transition-colors"
+              :class="selectedTierIndex === idx ? 'bg-ocean-50 font-bold text-ocean-900' : 'hover:bg-slate-50 text-slate-700'"
+              @click="selectTier(idx)"
             >
-              <td class="py-3.5 px-4 text-slate-900 flex items-center gap-2">
+              <td class="py-2.5 px-3 flex items-center gap-2">
                 <span
-                  class="w-2 h-2 rounded-full"
+                  class="w-2 h-2 rounded-full shrink-0"
                   :class="selectedTierIndex === idx ? 'bg-ocean-600' : 'bg-slate-300'"
                 ></span>
                 <span>{{ tier.pax }}</span>
               </td>
-              <td class="py-3.5 px-4 text-slate-800 font-bold">
-                ₱{{ tier.pricePerPax.toLocaleString() }}
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap">
+                PHP {{ tier.pricePerPax.toLocaleString() }}
               </td>
-              <td class="py-3.5 px-4 text-slate-600">
-                ₱{{ (tier.pricePerPax * getMinPax(tier.pax)).toLocaleString() }}
-                <span class="text-[11px] text-slate-400">({{ getMinPax(tier.pax) }} pax)</span>
-              </td>
-              <td class="py-3.5 px-4 text-right">
-                <button
-                  type="button"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all"
-                  :class="[
-                    selectedTierIndex === idx
-                      ? 'bg-ocean-600 text-white shadow-sm'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                  ]"
-                  @click="selectTier(idx)"
-                >
-                  {{ selectedTierIndex === idx ? 'Selected' : 'Select' }}
-                </button>
+              <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-slate-500">
+                PHP {{ (tier.pricePerPax * getMinPax(tier.pax)).toLocaleString() }}
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="text-[11px] text-slate-400 mt-2">
-        * Rates include private transportation, tour guide, entrance fees, and activities stated in the inclusions. Meals and optional gratuities excluded unless specified.
+      <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">
+        * For groups larger than the highest tier above, message us for a custom discounted quotation. Rates are subject to change without prior notice.
       </p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// Gene - Oct 1, 2026: PricingTable interactive pax calculator and tier selector with booking modal integration.
+// Gene - Dec, 24, 2026: support optional pricing variants and dynamic 1-15+ pax matching
 import { ref, computed, watch } from 'vue'
-import { Plus, Minus, Users, Check, ArrowRight } from 'lucide-vue-next'
-import type { PricingTier, TourPackage } from '../../data/tours'
+import { Plus, Minus, Check, ArrowRight } from 'lucide-vue-next'
+import type { PricingTier, PricingVariant, TourPackage } from '../../data/tours'
 import { useBookingModal } from '../../composables/useBookingModal'
 
 interface Props {
   tiers: PricingTier[]
+  variants?: PricingVariant[]
   tourTitle: string
   tour?: TourPackage
 }
 
 const props = withDefaults(defineProps<Props>(), {
   tiers: () => [],
+  variants: () => [],
   tourTitle: 'Tour Package'
 })
 
 const { openBookingModal } = useBookingModal()
 
+const selectedVariantId = ref<string>(props.variants?.[0]?.id || '')
 const guestCount = ref<number>(2)
 const selectedTierIndex = ref<number>(0)
+
+watch(
+  () => props.variants,
+  (list) => {
+    if (list && list.length > 0 && !list.some(v => v.id === selectedVariantId.value)) {
+      selectedVariantId.value = list[0].id
+    }
+  },
+  { immediate: true }
+)
+
+const activeTiers = computed<PricingTier[]>(() => {
+  if (props.variants && props.variants.length > 0) {
+    const match = props.variants.find(v => v.id === selectedVariantId.value)
+    return match ? match.tiers : props.variants[0].tiers
+  }
+  return props.tiers
+})
 
 function parsePaxRange(paxStr: string): { min: number; max: number } {
   const digits = paxStr.match(/\d+/g)
@@ -225,29 +213,32 @@ function getMinPax(paxStr: string): number {
   return parsePaxRange(paxStr).min
 }
 
-// Keep selected tier in sync when guestCount changes
-watch(guestCount, (count) => {
-  if (!props.tiers || props.tiers.length === 0) return
+function syncTierToGuestCount(count: number) {
+  const list = activeTiers.value
+  if (!list || list.length === 0) return
 
-  const matchIdx = props.tiers.findIndex((tier) => {
+  const matchIdx = list.findIndex((tier) => {
     const { min, max } = parsePaxRange(tier.pax)
     return count >= min && count <= max
   })
 
   if (matchIdx !== -1) {
     selectedTierIndex.value = matchIdx
-  } else if (count < getMinPax(props.tiers[0].pax)) {
+  } else if (count < getMinPax(list[0].pax)) {
     selectedTierIndex.value = 0
   } else {
-    selectedTierIndex.value = props.tiers.length - 1
+    selectedTierIndex.value = list.length - 1
   }
+}
+
+watch([guestCount, activeTiers], ([count]) => {
+  syncTierToGuestCount(count)
 }, { immediate: true })
 
 function selectTier(idx: number) {
-  if (idx < 0 || idx >= props.tiers.length) return
+  if (idx < 0 || idx >= activeTiers.value.length) return
   selectedTierIndex.value = idx
-  const targetMin = getMinPax(props.tiers[idx].pax)
-  guestCount.value = targetMin
+  guestCount.value = getMinPax(activeTiers.value[idx].pax)
 }
 
 function incrementGuests() {
@@ -263,17 +254,24 @@ function decrementGuests() {
 }
 
 const activeTier = computed<PricingTier | null>(() => {
-  if (!props.tiers || props.tiers.length === 0) return null
-  return props.tiers[selectedTierIndex.value] || props.tiers[0]
+  if (!activeTiers.value || activeTiers.value.length === 0) return null
+  return activeTiers.value[selectedTierIndex.value] || activeTiers.value[0]
+})
+
+const isBelowMinTier = computed(() => {
+  if (!activeTiers.value || activeTiers.value.length === 0) return false
+  return guestCount.value < getMinPax(activeTiers.value[0].pax)
 })
 
 const savingsPerPerson = computed<number>(() => {
-  if (!props.tiers || props.tiers.length < 2 || !activeTier.value) return 0
-  const highestRate = props.tiers[0].pricePerPax
+  if (!activeTiers.value || activeTiers.value.length < 2 || !activeTier.value) return 0
+  const highestRate = activeTiers.value[0].pricePerPax
   return Math.max(0, highestRate - activeTier.value.pricePerPax)
 })
 
 function handleBookTier() {
-  openBookingModal(props.tour, guestCount.value)
+  const variant = props.variants?.find(v => v.id === selectedVariantId.value)
+  const subject = variant ? `${props.tourTitle} (${variant.label})` : undefined
+  openBookingModal(props.tour, guestCount.value, subject)
 }
 </script>

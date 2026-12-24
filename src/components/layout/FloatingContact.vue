@@ -1,73 +1,103 @@
+<!-- Gene - Dec, 24, 2026: use real WhatsApp number and restore floating Facebook Messenger chat button -->
+<!--
+Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and bring back Messenger chat.
+-->
 <template>
-  <!-- Gene - Oct 1, 2026: Floating WhatsApp contact button for desktop and persistent quick-action bottom bar for mobile. -->
   <div>
-    <!-- Desktop Floating WhatsApp Button (Bottom-Right) -->
+    <!-- Desktop Floating Chat Stack (Bottom-Right) -->
     <aside
-      class="hidden md:flex fixed bottom-6 right-6 z-40 items-center group"
-      aria-label="Contact via WhatsApp"
+      class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3"
+      aria-label="Quick chat options"
     >
-      <!-- Tooltip Bubble -->
-      <div
-        class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50 flex items-center gap-2"
-        role="tooltip"
-      >
-        <span class="w-2 h-2 rounded-full bg-jungle-500 animate-pulse"></span>
-        <span>Chat on WhatsApp (Fast Reply)</span>
-        <div class="absolute top-1/2 -translate-y-1/2 left-full w-0 h-0 border-y-4 border-y-transparent border-l-4 border-l-slate-900/95"></div>
+      <!-- Facebook Messenger Button -->
+      <div class="relative flex items-center group">
+        <div
+          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
+          role="tooltip"
+        >
+          Message us on FB Messenger
+        </div>
+
+        <a
+          :href="siteConfig.social.messenger"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0084FF] hover:bg-[#0073e6] text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-400/40"
+          aria-label="Open Facebook Messenger chat"
+        >
+          <Send class="w-5 h-5" />
+        </a>
       </div>
 
-      <!-- Action Button -->
-      <a
-        :href="whatsappUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-emerald-400/40"
-        aria-label="Open WhatsApp conversation"
-      >
-        <!-- Online Indicator Dot -->
-        <span class="absolute top-0 right-0 flex h-3.5 w-3.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-jungle-500 border-2 border-white"></span>
-        </span>
+      <!-- WhatsApp Button -->
+      <div class="relative flex items-center group">
+        <div
+          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50 flex items-center gap-2"
+          role="tooltip"
+        >
+          <span class="w-2 h-2 rounded-full bg-jungle-500 animate-pulse"></span>
+          <span>Chat on WhatsApp ({{ siteConfig.whatsappDisplay }})</span>
+        </div>
 
-        <MessageSquare class="w-7 h-7" />
-      </a>
+        <a
+          :href="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-emerald-400/40"
+          aria-label="Open WhatsApp conversation"
+        >
+          <span class="absolute top-0 right-0 flex h-3.5 w-3.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-jungle-500 border-2 border-white"></span>
+          </span>
+          <MessageSquare class="w-7 h-7" />
+        </a>
+      </div>
     </aside>
 
     <!-- Mobile Persistent Quick-Action Bottom Bar -->
     <nav
-      class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 px-4 py-2 flex items-center gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
+      class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 px-3 py-2 flex items-center gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
       aria-label="Mobile Quick Actions"
     >
-      <!-- Browse All Tours -->
       <RouterLink
         to="/tours"
-        class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 active:bg-slate-100 text-slate-800 font-bold text-sm transition-colors"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 active:bg-slate-100 text-slate-800 font-bold text-xs transition-colors"
       >
         <Compass class="w-4 h-4 text-ocean-600" />
-        <span>Browse All Tours</span>
+        <span>Tours</span>
       </RouterLink>
 
-      <!-- Quick WhatsApp Button -->
+      <a
+        :href="siteConfig.social.messenger"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-xs shadow-sm transition-colors"
+      >
+        <Send class="w-4 h-4" />
+        <span>Messenger</span>
+      </a>
+
       <a
         :href="whatsappUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] active:bg-[#1da851] text-white font-bold text-sm shadow-sm transition-colors"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs shadow-sm transition-colors"
       >
         <MessageSquare class="w-4 h-4" />
-        <span>Quick WhatsApp</span>
+        <span>WhatsApp</span>
       </a>
     </nav>
   </div>
 </template>
 
 <script setup lang="ts">
-// Gene - Oct 1, 2026: Floating WhatsApp contact button for desktop and persistent quick-action bottom bar for mobile.
+// Gene - Dec, 24, 2026: wire WhatsApp and Messenger buttons to siteConfig
 import { RouterLink } from 'vue-router'
-import { Compass, MessageSquare } from 'lucide-vue-next'
+import { Compass, MessageSquare, Send } from 'lucide-vue-next'
+import { siteConfig } from '../../data/siteConfig'
 
-const whatsappNumber = '639171234567'
-const defaultMessage = 'Hello Cebu Bohol Adventures! I would like to inquire about your private tour packages.'
-const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(defaultMessage)}`
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
+)
 </script>
