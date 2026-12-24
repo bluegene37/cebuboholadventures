@@ -23,40 +23,28 @@
           </p>
           -->
           <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
-            Explore every highlighted island across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor, plus the 4 arrival airports in Cebu, Bohol, Dumaguete, and Bacolod. Click any pin to preview photos, check pickup tips, and jump to its tour package.
+            Explore every highlighted island across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor, plus 4 arrival airports and 12 well-known hotels and resorts. Click any pin to preview photos, check pickup tips, and jump to its tour package.
           </p>
         </div>
 
-        <!--
-        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 shrink-0">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
             <p class="text-xl sm:text-2xl font-black text-white tabular-nums">{{ islandZones.length }}</p>
             <p class="text-[11px] font-semibold text-ocean-200">Islands</p>
           </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
             <p class="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">{{ mapSpots.length }}</p>
             <p class="text-[11px] font-semibold text-ocean-200">Pinned Spots</p>
           </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-emerald-300 tabular-nums">{{ tourPackages.length }}</p>
-            <p class="text-[11px] font-semibold text-ocean-200">Private Tours</p>
-          </div>
-        </div>
-        -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 shrink-0">
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-white tabular-nums">{{ islandZones.length }}</p>
-            <p class="text-[11px] font-semibold text-ocean-200">Islands</p>
-          </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
-            <p class="text-xl sm:text-2xl font-black text-amber-300 tabular-nums">{{ mapSpots.length }}</p>
-            <p class="text-[11px] font-semibold text-ocean-200">Pinned Spots</p>
-          </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
             <p class="text-xl sm:text-2xl font-black text-sky-300 tabular-nums">{{ mapAirports.length }}</p>
             <p class="text-[11px] font-semibold text-ocean-200">Airports</p>
           </div>
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-center">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
+            <p class="text-xl sm:text-2xl font-black text-coral-300 tabular-nums">{{ mapHotels.length }}</p>
+            <p class="text-[11px] font-semibold text-ocean-200">Hotels</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-3 text-center">
             <p class="text-xl sm:text-2xl font-black text-emerald-300 tabular-nums">{{ tourPackages.length }}</p>
             <p class="text-[11px] font-semibold text-ocean-200">Private Tours</p>
           </div>
@@ -118,22 +106,22 @@
           <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5">
             <button
               type="button"
-              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
               :disabled="filteredSpots.length === 0"
               title="Previous spot"
               @click="stepSpot(-1)"
             >
               <ChevronLeft class="w-4 h-4" />
-              <span class="hidden sm:inline">Prev Spot</span>
+              <span class="hidden sm:inline">Prev<span class="hidden 2xl:inline"> Spot</span></span>
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 disabled:opacity-40 transition-colors shrink-0 whitespace-nowrap"
               :disabled="filteredSpots.length === 0"
               title="Next spot"
               @click="stepSpot(1)"
             >
-              <span class="hidden sm:inline">Next Spot</span>
+              <span class="hidden sm:inline">Next<span class="hidden 2xl:inline"> Spot</span></span>
               <ChevronRight class="w-4 h-4" />
             </button>
             <button
@@ -163,6 +151,25 @@
                 :class="showAirports ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'"
               >
                 {{ mapAirports.length }}
+              </span>
+            </button>
+            <!-- Gene - Dec, 24, 2026: toggle visibility for the 12 well-known hotel pins -->
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              :class="showHotels
+                ? 'bg-coral-500 text-white border-coral-500 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+              :aria-pressed="showHotels"
+              @click="toggleHotels"
+            >
+              <BedDouble class="w-3.5 h-3.5" />
+              <span>Hotels</span>
+              <span
+                class="px-1.5 py-0.5 rounded-md text-[10px] tabular-nums"
+                :class="showHotels ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'"
+              >
+                {{ mapHotels.length }}
               </span>
             </button>
             <button
@@ -262,6 +269,17 @@
             >
               <Plane class="w-3.5 h-3.5 text-ocean-600 shrink-0" />
               <span>Airports (CEB · TAG · DGT · BCD)</span>
+            </button>
+            <span class="h-4 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-bold transition-colors"
+              :class="showHotels ? 'bg-coral-50 text-coral-700 hover:bg-coral-100' : 'text-slate-500 hover:bg-slate-100'"
+              :aria-pressed="showHotels"
+              @click="toggleHotels"
+            >
+              <BedDouble class="w-3.5 h-3.5 text-coral-500 shrink-0" />
+              <span>Hotels ({{ mapHotels.length }})</span>
             </button>
           </div>
         </div>
@@ -432,6 +450,101 @@
               type="button"
               class="px-3 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors shrink-0"
               @click="inquireAirport(airport)"
+            >
+              Book Pickup
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gene - Dec, 24, 2026: quick-jump directory for 12 well-known hotels and resorts -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-coral-700 bg-coral-50 px-3 py-1 rounded-full">
+            <BedDouble class="w-3.5 h-3.5" />
+            <span>Stay &amp; Pickup Hubs</span>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            Well-Known Hotels &amp; Resorts
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Staying at a popular resort or city hotel? Locate it on the map or request a private lobby pickup for tours across Cebu, Bohol, Dumaguete, Sipalay, and Siquijor.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter hotels by island">
+          <button
+            type="button"
+            class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
+            :class="hotelFilterIsland === 'all'
+              ? 'bg-coral-500 text-white border-coral-500 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+            @click="hotelFilterIsland = 'all'"
+          >
+            All ({{ mapHotels.length }})
+          </button>
+          <button
+            v-for="zone in islandZones"
+            :key="'hotel-filter-' + zone.id"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
+            :class="hotelFilterIsland === zone.id
+              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
+            @click="hotelFilterIsland = zone.id"
+          >
+            <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: zone.color }"></span>
+            <span>{{ zone.name }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div
+          v-for="hotel in filteredHotelCards"
+          :key="'hotel-card-' + hotel.id"
+          class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg transition-all p-5 flex flex-col justify-between gap-4"
+        >
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 text-[11px] font-bold">
+                <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: getZoneColor(hotel.island) }"></span>
+                <span>{{ getZoneName(hotel.island) }}</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-coral-50 text-coral-700 border border-coral-100 text-[10px] font-bold text-right">
+                {{ hotel.tier }}
+              </span>
+            </div>
+
+            <div class="space-y-1">
+              <h3 class="text-sm font-black text-slate-900 leading-snug">
+                {{ hotel.name }}
+              </h3>
+              <p class="text-[11px] font-semibold text-ocean-600 flex items-center gap-1">
+                <MapPin class="w-3 h-3 shrink-0" />
+                <span>{{ hotel.area }}</span>
+              </p>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              {{ hotel.pickupNote }}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+            <button
+              type="button"
+              class="flex-1 px-3 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold transition-colors"
+              @click="focusHotel(hotel, true)"
+            >
+              Locate on Map
+            </button>
+            <button
+              type="button"
+              class="px-3 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors shrink-0"
+              @click="inquireHotel(hotel)"
             >
               Book Pickup
             </button>
@@ -676,18 +789,21 @@ import {
   CheckCircle2,
   ArrowRight,
   Calendar,
-  Plane
+  Plane,
+  BedDouble
 } from 'lucide-vue-next'
 import {
   islandZones,
   islandRoutes,
   mapSpots,
   mapAirports,
+  mapHotels,
   spotCategories,
   type IslandKey,
   type SpotCategory,
   type MapSpot,
-  type MapAirport
+  type MapAirport,
+  type MapHotel
 } from '../data/mapSpots'
 import { tourPackages } from '../data/tours'
 import { useBookingModal } from '../composables/useBookingModal'
@@ -765,8 +881,12 @@ const activeStyle = ref<BasemapId>('coastal')
 const showRoutes = ref(true)
 // Gene - Dec, 24, 2026: toggle and selection state for arrival airport pins
 const showAirports = ref(true)
+// Gene - Dec, 24, 2026: toggle, selection, and card filter state for hotel pins
+const showHotels = ref(true)
 const selectedSpotId = ref<string | null>(null)
 const selectedAirportId = ref<string | null>(null)
+const selectedHotelId = ref<string | null>(null)
+const hotelFilterIsland = ref<'all' | IslandKey>('all')
 
 const spotlightSpot = ref<MapSpot | null>(null)
 const activePhotoIndex = ref(0)
@@ -781,10 +901,14 @@ let zoneLayerGroup: import('leaflet').LayerGroup | null = null
 let routeLayerGroup: import('leaflet').LayerGroup | null = null
 let markerLayerGroup: import('leaflet').LayerGroup | null = null
 let airportLayerGroup: import('leaflet').LayerGroup | null = null
+let hotelLayerGroup: import('leaflet').LayerGroup | null = null
 const markerById = new Map<string, import('leaflet').Marker>()
 const airportMarkerById = new Map<string, import('leaflet').Marker>()
+const hotelMarkerById = new Map<string, import('leaflet').Marker>()
 // Gene - Dec, 24, 2026: offset airport pills with dashed leaders below zoom 12 so photo pins stay clickable
 let isAirportOverview = true
+// Gene - Dec, 24, 2026: show compact hotel badges behind photo pins below zoom 11 and labels when zoomed in
+let isHotelOverview = true
 
 const zoneById = new Map(islandZones.map(z => [z.id, z]))
 
@@ -809,6 +933,11 @@ const filteredSpots = computed(() => {
       (spot.tourCode?.toLowerCase().includes(q) ?? false)
     return matchesIsland && matchesCat && matchesQuery
   })
+})
+
+const filteredHotelCards = computed(() => {
+  if (hotelFilterIsland.value === 'all') return mapHotels
+  return mapHotels.filter(h => h.island === hotelFilterIsland.value)
 })
 
 function getZoneColor(island: IslandKey): string {
@@ -1148,6 +1277,9 @@ function renderAirports() {
 }
 
 function selectAirportMarker(airportId: string | null) {
+  if (airportId && selectedHotelId.value) {
+    selectHotelMarker(null)
+  }
   const prevSpotId = selectedSpotId.value
   if (airportId && prevSpotId) {
     selectedSpotId.value = null
@@ -1199,9 +1331,227 @@ function updateAirportZoomLayout() {
   }
 }
 
+// Gene - Dec, 24, 2026: compact hotel dots behind photo pins at zoom < 11 and labeled pills at zoom >= 11
+function buildHotelIcon(hotel: MapHotel, isSelected: boolean, overview: boolean) {
+  if (!L) return undefined
+  const bedSvg = `
+    <svg viewBox="0 0 24 24" class="cba-hotel-svg" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 4v16" />
+      <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+      <path d="M2 17h20" />
+      <path d="M6 8v9" />
+    </svg>
+  `
+  if (overview && !isSelected) {
+    const html = `
+      <div class="cba-hotel-badge" data-hotel-pin="${escapeHtml(hotel.id)}">
+        ${bedSvg}
+      </div>
+    `
+    return L.divIcon({
+      className: 'cba-hotel-icon is-badge',
+      html,
+      iconSize: [26, 26],
+      iconAnchor: [13, 13],
+      popupAnchor: [0, -16]
+    })
+  }
+
+  const pulse = isSelected ? '<span class="cba-hotel-pulse"></span>' : ''
+  const html = `
+    <div class="cba-hotel-pill-wrap ${isSelected ? 'is-selected' : ''}" data-hotel-pin="${escapeHtml(hotel.id)}">
+      ${pulse}
+      <div class="cba-hotel-pill ${isSelected ? 'is-selected' : ''}">
+        ${bedSvg}
+        <span class="cba-hotel-label">${escapeHtml(hotel.shortName)}</span>
+      </div>
+      <div class="cba-hotel-pointer"></div>
+    </div>
+  `
+  return L.divIcon({
+    className: 'cba-hotel-icon is-pill',
+    html,
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    popupAnchor: [0, -34]
+  })
+}
+
+function getHotelTooltipOffset(isSelected: boolean, overview: boolean): [number, number] {
+  return overview && !isSelected ? [0, -14] : [0, -34]
+}
+
+function buildHotelPopupHtml(hotel: MapHotel): string {
+  const color = getZoneColor(hotel.island)
+  const islandName = getZoneName(hotel.island)
+  const nearText = hotel.nearbySpots.join(', ')
+  const bedSvg = `
+    <svg viewBox="0 0 24 24" style="width:20px;height:20px;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 4v16" />
+      <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+      <path d="M2 17h20" />
+      <path d="M6 8v9" />
+    </svg>
+  `
+  return `
+    <div class="cba-popup-card cba-hotel-popup-card">
+      <div class="cba-hotel-popup-banner">
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:0.03em;">
+          ${bedSvg}
+          <span>HOTEL</span>
+        </div>
+        <div class="cba-airport-popup-tags">
+          <span class="cba-popup-badge" style="background:${color};">${escapeHtml(islandName)}</span>
+          <span class="cba-popup-badge cba-popup-badge-dark">${escapeHtml(hotel.tier)}</span>
+        </div>
+      </div>
+      <div class="cba-popup-body">
+        <h3 class="cba-popup-title">${escapeHtml(hotel.name)}</h3>
+        <p class="cba-popup-location">${escapeHtml(hotel.area)}</p>
+        <p class="cba-popup-tagline">${escapeHtml(hotel.summary)}</p>
+        <p class="cba-hotel-popup-note"><strong>Pickup:</strong> ${escapeHtml(hotel.pickupNote)}</p>
+        <p class="cba-hotel-popup-note cba-hotel-popup-near"><strong>Near:</strong> ${escapeHtml(nearText)}</p>
+        <div class="cba-popup-actions">
+          <button type="button" class="cba-popup-btn-secondary" data-pickup-hotel="${escapeHtml(hotel.id)}">
+            Book Hotel Pickup
+          </button>
+          <button type="button" class="cba-popup-btn-primary" data-hotel-tours="${escapeHtml(hotel.tourLink)}">
+            View ${escapeHtml(islandName)} Tours
+          </button>
+        </div>
+      </div>
+    </div>
+  `
+}
+
+function renderHotels() {
+  if (!L || !hotelLayerGroup) return
+  hotelLayerGroup.clearLayers()
+  hotelMarkerById.clear()
+  if (!showHotels.value) return
+
+  const visibleHotels = mapHotels.filter(
+    h => activeIsland.value === 'all' || h.island === activeIsland.value
+  )
+
+  for (const hotel of visibleHotels) {
+    const isSelected = selectedHotelId.value === hotel.id
+    const zIndex = isSelected ? 640 : isHotelOverview ? -20 : 260
+    const marker = L.marker(hotel.coords, {
+      icon: buildHotelIcon(hotel, isSelected, isHotelOverview),
+      zIndexOffset: zIndex,
+      alt: `${hotel.name} (${hotel.tier})`,
+      title: `${hotel.name} (${hotel.tier})`
+    })
+    marker.bindTooltip(`${hotel.name} · ${hotel.tier}`, {
+      direction: 'top',
+      offset: getHotelTooltipOffset(isSelected, isHotelOverview),
+      className: 'cba-spot-tooltip'
+    })
+    marker.bindPopup(buildHotelPopupHtml(hotel), {
+      maxWidth: 310,
+      minWidth: 274,
+      className: 'cba-map-popup',
+      autoPanPadding: [24, 96]
+    })
+    marker.on('click', () => {
+      selectHotelMarker(hotel.id)
+    })
+    marker.on('popupopen', (evt) => {
+      const popupEl = evt.popup.getElement()
+      if (!popupEl) return
+      const pickupBtn = popupEl.querySelector<HTMLButtonElement>('[data-pickup-hotel]')
+      if (pickupBtn) {
+        pickupBtn.onclick = () => inquireHotel(hotel)
+      }
+      const toursBtn = popupEl.querySelector<HTMLButtonElement>('[data-hotel-tours]')
+      if (toursBtn) {
+        const link = toursBtn.getAttribute('data-hotel-tours')
+        toursBtn.onclick = () => {
+          if (link) router.push(link)
+        }
+      }
+    })
+    marker.addTo(hotelLayerGroup)
+    hotelMarkerById.set(hotel.id, marker)
+  }
+}
+
+function selectHotelMarker(hotelId: string | null) {
+  if (hotelId && selectedSpotId.value) {
+    const prevSpotId = selectedSpotId.value
+    selectedSpotId.value = null
+    const prevSpot = mapSpots.find(s => s.id === prevSpotId)
+    const prevMarker = markerById.get(prevSpotId)
+    const prevIcon = prevSpot ? buildPinIcon(prevSpot, false) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(0)
+    }
+  }
+  if (hotelId && selectedAirportId.value) {
+    const prevAirportId = selectedAirportId.value
+    selectedAirportId.value = null
+    const prevAirport = mapAirports.find(a => a.id === prevAirportId)
+    const prevMarker = airportMarkerById.get(prevAirportId)
+    const prevIcon = prevAirport ? buildAirportIcon(prevAirport, false, isAirportOverview) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(320)
+    }
+  }
+
+  const previous = selectedHotelId.value
+  selectedHotelId.value = hotelId
+  if (previous && previous !== hotelId) {
+    const prevHotel = mapHotels.find(h => h.id === previous)
+    const prevMarker = hotelMarkerById.get(previous)
+    const prevIcon = prevHotel ? buildHotelIcon(prevHotel, false, isHotelOverview) : undefined
+    if (prevMarker && prevIcon) {
+      prevMarker.setIcon(prevIcon)
+      prevMarker.setZIndexOffset(isHotelOverview ? -20 : 260)
+      const tip = prevMarker.getTooltip()
+      if (tip) tip.options.offset = getHotelTooltipOffset(false, isHotelOverview)
+    }
+  }
+  if (hotelId) {
+    const nextHotel = mapHotels.find(h => h.id === hotelId)
+    const nextMarker = hotelMarkerById.get(hotelId)
+    const nextIcon = nextHotel ? buildHotelIcon(nextHotel, true, isHotelOverview) : undefined
+    if (nextMarker && nextIcon) {
+      nextMarker.setIcon(nextIcon)
+      nextMarker.setZIndexOffset(640)
+      const tip = nextMarker.getTooltip()
+      if (tip) tip.options.offset = getHotelTooltipOffset(true, isHotelOverview)
+    }
+  }
+}
+
+function updateHotelZoomLayout() {
+  if (!mapInstance) return
+  const nextOverview = mapInstance.getZoom() < 11
+  if (nextOverview === isHotelOverview) return
+  isHotelOverview = nextOverview
+  for (const [id, marker] of hotelMarkerById.entries()) {
+    const hotel = mapHotels.find(h => h.id === id)
+    if (!hotel) continue
+    const isSelected = selectedHotelId.value === id
+    const nextIcon = buildHotelIcon(hotel, isSelected, isHotelOverview)
+    if (nextIcon) marker.setIcon(nextIcon)
+    marker.setZIndexOffset(isSelected ? 640 : isHotelOverview ? -20 : 260)
+    const tooltip = marker.getTooltip()
+    if (tooltip) {
+      tooltip.options.offset = getHotelTooltipOffset(isSelected, isHotelOverview)
+    }
+  }
+}
+
 function selectMarker(spotId: string) {
   if (selectedAirportId.value) {
     selectAirportMarker(null)
+  }
+  if (selectedHotelId.value) {
+    selectHotelMarker(null)
   }
   const previous = selectedSpotId.value
   selectedSpotId.value = spotId
@@ -1240,6 +1590,7 @@ function selectIsland(island: 'all' | IslandKey) {
   renderZones()
   renderMarkers()
   renderAirports()
+  renderHotels()
 
   if (!mapInstance || !L) return
   if (island === 'all') {
@@ -1358,6 +1709,64 @@ function inquireAirport(airport: MapAirport) {
   )
 }
 
+function toggleHotels() {
+  showHotels.value = !showHotels.value
+  if (!showHotels.value && selectedHotelId.value) {
+    selectedHotelId.value = null
+    mapInstance?.closePopup()
+  }
+  renderHotels()
+}
+
+function focusHotel(hotel: MapHotel, scrollToMap = false) {
+  if (!showHotels.value) {
+    showHotels.value = true
+  }
+  if (activeIsland.value !== 'all' && activeIsland.value !== hotel.island) {
+    activeIsland.value = 'all'
+    renderZones()
+    renderMarkers()
+    renderAirports()
+  }
+  renderHotels()
+  selectHotelMarker(hotel.id)
+  if (scrollToMap) {
+    mapExplorerRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  if (mapInstance) {
+    // Gene - Dec, 24, 2026: zoom to 13 so the labeled hotel pill separates cleanly from nearby spots
+    const targetZoom = Math.max(mapInstance.getZoom(), 13)
+    let opened = false
+    const openTargetPopup = () => {
+      if (opened) return
+      opened = true
+      hotelMarkerById.get(hotel.id)?.openPopup()
+    }
+    mapInstance.once('moveend', openTargetPopup)
+    mapInstance.flyTo(hotel.coords, targetZoom, { duration: 0.75 })
+    setTimeout(() => {
+      if (!opened && !hotelMarkerById.get(hotel.id)?.isPopupOpen()) {
+        openTargetPopup()
+      }
+    }, 900)
+  } else {
+    const marker = hotelMarkerById.get(hotel.id)
+    if (marker) {
+      setTimeout(() => {
+        marker.openPopup()
+      }, 280)
+    }
+  }
+}
+
+function inquireHotel(hotel: MapHotel) {
+  openBookingModal(
+    undefined,
+    2,
+    `Hotel Pickup & Tour Inquiry: ${hotel.name}`
+  )
+}
+
 function applyBasemap(styleId: BasemapId) {
   if (!L || !mapInstance) return
   const preset = mapStyles.find(s => s.id === styleId)
@@ -1394,11 +1803,14 @@ function resetView() {
   searchQuery.value = ''
   selectedSpotId.value = null
   selectedAirportId.value = null
+  selectedHotelId.value = null
   showAirports.value = true
+  showHotels.value = true
   mapInstance?.closePopup()
   renderZones()
   renderMarkers()
   renderAirports()
+  renderHotels()
   fitToAllSpots()
 }
 
@@ -1447,11 +1859,11 @@ watch(searchQuery, () => {
 onMounted(async () => {
   applySeo({
     title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
-    // Gene - Dec, 24, 2026: mention arrival airports in /maps description
+    // Gene - Dec, 24, 2026: mention arrival airports and hotels in /maps description
     // description:
-    //   'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor with photos and tour links.',
+    //   'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports (Cebu, Bohol, Dumaguete & Bacolod) across Cebu, Bohol, Negros, and Siquijor.',
     description:
-      'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports (Cebu, Bohol, Dumaguete & Bacolod) across Cebu, Bohol, Negros, and Siquijor.',
+      'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports and 12 well-known hotels across Cebu, Bohol, Negros, and Siquijor.',
     canonicalPath: '/maps',
     schema: buildMapSpotsSchema(mapSpots)
   })
@@ -1477,15 +1889,21 @@ onMounted(async () => {
   routeLayerGroup = L.layerGroup().addTo(mapInstance)
   markerLayerGroup = L.layerGroup().addTo(mapInstance)
   airportLayerGroup = L.layerGroup().addTo(mapInstance)
+  hotelLayerGroup = L.layerGroup().addTo(mapInstance)
 
-  mapInstance.on('zoomend', updateAirportZoomLayout)
+  mapInstance.on('zoomend', () => {
+    updateAirportZoomLayout()
+    updateHotelZoomLayout()
+  })
 
   renderZones()
   renderRoutes()
   renderMarkers()
   fitToAllSpots()
   isAirportOverview = mapInstance.getZoom() < 12
+  isHotelOverview = mapInstance.getZoom() < 11
   renderAirports()
+  renderHotels()
   isMapLoading.value = false
 })
 
@@ -1503,8 +1921,10 @@ onUnmounted(() => {
   routeLayerGroup = null
   markerLayerGroup = null
   airportLayerGroup = null
+  hotelLayerGroup = null
   markerById.clear()
   airportMarkerById.clear()
+  hotelMarkerById.clear()
 })
 </script>
 
@@ -1945,10 +2365,149 @@ onUnmounted(() => {
   border-color: #d1fae5;
 }
 
+/* Gene - Dec, 24, 2026: sunset coral-rose hotel badges (overview) and labeled pills (zoom >= 11) */
+:deep(.cba-hotel-icon) {
+  background: transparent;
+  border: none;
+  overflow: visible !important;
+}
+
+:deep(.cba-hotel-icon.is-pill) {
+  pointer-events: none !important;
+}
+
+:deep(.cba-hotel-badge) {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f43f5e 0%, #f97316 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.38);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+:deep(.cba-hotel-badge:hover) {
+  transform: scale(1.16);
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.48);
+}
+
+:deep(.cba-hotel-pill-wrap) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  width: max-content;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+:deep(.cba-hotel-pill-wrap:hover) {
+  transform: translate(-50%, calc(-100% - 3px)) scale(1.06);
+  z-index: 660;
+}
+
+:deep(.cba-hotel-pill-wrap.is-selected) {
+  transform: translate(-50%, calc(-100% - 3px)) scale(1.08);
+}
+
+:deep(.cba-hotel-pill) {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #e11d48 0%, #ea580c 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.42), 0 0 0 1.5px rgba(251, 113, 133, 0.55);
+  white-space: nowrap;
+}
+
+:deep(.cba-hotel-pill.is-selected) {
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.5), 0 0 0 2.5px #fda4af;
+}
+
+:deep(.cba-hotel-svg) {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+:deep(.cba-hotel-label) {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+:deep(.cba-hotel-pointer) {
+  position: relative;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #ea580c;
+}
+
+:deep(.cba-hotel-pulse) {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 96px;
+  height: 36px;
+  margin-left: -48px;
+  border-radius: 9999px;
+  border: 2px solid #fb7185;
+  background: rgba(244, 63, 94, 0.16);
+  animation: cbaPinPulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+:deep(.cba-hotel-popup-banner) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 44px 11px 14px;
+  background: linear-gradient(135deg, #9f1239 0%, #e11d48 55%, #f97316 100%);
+  color: #ffffff;
+}
+
+:deep(.cba-hotel-popup-note) {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #334155;
+  background: #fff1f2;
+  border: 1px solid #ffe4e6;
+  border-radius: 9px;
+  padding: 6px 9px;
+}
+
+:deep(.cba-hotel-popup-near) {
+  margin-bottom: 11px;
+  background: #fff7ed;
+  border-color: #ffedd5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :deep(.cba-pin-pulse),
   :deep(.cba-airport-pulse),
   :deep(.cba-airport-dot-pulse),
+  :deep(.cba-hotel-pulse),
   :deep(.cba-route-line) {
     animation: none;
   }

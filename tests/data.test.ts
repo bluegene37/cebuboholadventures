@@ -9,8 +9,8 @@ import { blogPosts, coolStuffVideos } from '../src/data/blog'
 import { featuredBlogPreviews, totalBlogPostsCount } from '../src/data/blogPreviews'
 import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
 import { teamMembers, fleetCategories, fleetVehicles, totalFleetUnits } from '../src/data/fleet'
-// Gene - Dec, 24, 2026: validate interactive map dataset, airports, images, coords, and tour links
-import { mapSpots, mapAirports, islandZones, islandRoutes } from '../src/data/mapSpots'
+// Gene - Dec, 24, 2026: validate interactive map dataset, airports, hotels, images, coords, and tour links
+import { mapSpots, mapAirports, mapHotels, islandZones, islandRoutes } from '../src/data/mapSpots'
 
 describe('Data Integrity Tests', () => {
   // Gene - Dec, 24, 2026: verify 21 active tours (5 old 2021 classic tours hidden) and Oct 2026 defaults
@@ -305,6 +305,38 @@ describe('Data Integrity Tests', () => {
       expect(airport.flightNotes.length).toBeGreaterThan(0)
       expect(airport.pickupNote.length).toBeGreaterThan(0)
       expect(airport.tourLink).toMatch(/^\/tours\?category=(cebu|bohol|negros|siquijor)$/)
+    }
+  })
+
+  // Gene - Dec, 24, 2026: verify the 12 well-known hotel pins stay in bounds and match Negros scope
+  it('has 12 valid Visayas hotel and resort pins across all 4 islands', () => {
+    expect(mapHotels.length).toBe(12)
+    const ids = new Set(mapHotels.map(h => h.id))
+    expect(ids.size).toBe(12)
+
+    const islands = new Set(mapHotels.map(h => h.island))
+    expect(islands).toEqual(new Set(['cebu', 'bohol', 'negros', 'siquijor']))
+
+    for (const hotel of mapHotels) {
+      const [lat, lng] = hotel.coords
+      expect(lat).toBeGreaterThanOrEqual(8.8)
+      expect(lat).toBeLessThanOrEqual(11.5)
+      expect(lng).toBeGreaterThanOrEqual(122.0)
+      expect(lng).toBeLessThanOrEqual(125.0)
+      expect(hotel.name.length).toBeGreaterThan(0)
+      expect(hotel.shortName.length).toBeGreaterThan(0)
+      expect(hotel.area.length).toBeGreaterThan(0)
+      expect(hotel.tier.length).toBeGreaterThan(0)
+      expect(hotel.summary.length).toBeGreaterThan(0)
+      expect(hotel.pickupNote.length).toBeGreaterThan(0)
+      expect(hotel.nearbySpots.length).toBeGreaterThanOrEqual(1)
+      expect(hotel.tourLink).toMatch(/^\/tours\?category=(cebu|bohol|negros|siquijor)$/)
+    }
+
+    const negrosHotels = mapHotels.filter(h => h.island === 'negros')
+    expect(negrosHotels.length).toBe(3)
+    for (const nh of negrosHotels) {
+      expect(nh.name + ' ' + nh.area).not.toMatch(/bacolod|bais|manjuyod|lakawon/i)
     }
   })
 })

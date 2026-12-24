@@ -15,7 +15,7 @@ const bundled = await build({
     contents: `
       export { tourPackages } from './src/data/tours.ts'
       export { blogPosts } from './src/data/blog.ts'
-      export { mapSpots } from './src/data/mapSpots.ts'
+      export { mapSpots, mapHotels } from './src/data/mapSpots.ts'
       export { siteConfig } from './src/data/siteConfig.ts'
       export {
         buildCanonicalUrl,
@@ -48,6 +48,7 @@ const {
   tourPackages,
   blogPosts,
   mapSpots,
+  mapHotels,
   siteConfig,
   buildCanonicalUrl,
   toAbsoluteUrl,
@@ -196,12 +197,14 @@ const staticPages = [
   {
     path: '/maps',
     title: 'Interactive Island Map | Cebu, Bohol, Negros & Siquijor',
-    // Gene - Dec, 24, 2026: include the 4 arrival airports in static /maps snapshot copy
+    // Gene - Dec, 24, 2026: include arrival airports and well-known hotels in static /maps snapshot
     description:
-      'Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports (Cebu, Bohol, Dumaguete & Bacolod) across Cebu, Bohol, Negros, and Siquijor.',
+      `Explore 24 pinned beaches, waterfalls, marine sanctuaries, and heritage landmarks plus 4 arrival airports and ${mapHotels.length} well-known hotels across Cebu, Bohol, Negros, and Siquijor.`,
     schema: buildMapSpotsSchema(mapSpots),
-    noscriptHtml: `<main><h1>Interactive Island Map</h1><p>24 pinned spots and 4 arrival airports (CEB, TAG, DGT, BCD) across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor.</p><ul>${mapSpots
+    noscriptHtml: `<main><h1>Interactive Island Map</h1><p>24 pinned spots, 4 arrival airports (CEB, TAG, DGT, BCD), and ${mapHotels.length} well-known hotels across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor.</p><ul>${mapSpots
       .map(s => `<li>${escapeHtml(s.name)} (${escapeHtml(s.location)})</li>`)
+      .join('')}</ul><h2>Well-Known Hotels &amp; Resorts</h2><ul>${mapHotels
+      .map(h => `<li>${escapeHtml(h.name)} (${escapeHtml(h.area)})</li>`)
       .join('')}</ul></main>`
   },
   {

@@ -68,6 +68,21 @@ export interface MapAirport {
   calloutOffset?: [number, number]
 }
 
+// Gene - Dec, 24, 2026: well-known hotels and resorts kept separate from spots and airports
+export interface MapHotel {
+  id: string
+  name: string
+  shortName: string
+  island: IslandKey
+  area: string
+  tier: string
+  coords: [number, number]
+  summary: string
+  pickupNote: string
+  nearbySpots: string[]
+  tourLink: string
+}
+
 export const spotCategories: SpotCategory[] = [
   'Beaches & Islands',
   'Waterfalls',
@@ -942,5 +957,177 @@ export const mapAirports: MapAirport[] = [
     pickupNote: 'Gateway pin only for Negros Occidental arrivals. Ask us for custom road transfers south to Sipalay or Dumaguete.',
     tourLink: '/tours?category=negros',
     calloutOffset: [0, 0]
+  }
+]
+
+// Gene - Dec, 24, 2026: 12 well-known stay and pickup hubs across Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor
+export const mapHotels: MapHotel[] = [
+  {
+    id: 'shangri-la-mactan',
+    name: 'Shangri-La Mactan, Cebu',
+    shortName: 'Shangri-La Mactan',
+    island: 'cebu',
+    area: 'Punta Engano, Mactan Island, Cebu',
+    tier: '5-Star Beach Resort',
+    coords: [10.3080, 124.0195],
+    summary:
+      'Flagship beachfront resort on Mactan Peninsula with a private marine sanctuary, oceanfront pools, and family villas.',
+    pickupNote: 'Direct lobby pickup about 20 mins from CEB airport and 15 mins from our Lapu-Lapu base.',
+    nearbySpots: ['Mactan Island Hopping', 'Cebu City Heritage District'],
+    tourLink: '/tours?category=cebu'
+  },
+  {
+    id: 'plantation-bay-mactan',
+    name: 'Plantation Bay Resort and Spa',
+    shortName: 'Plantation Bay',
+    island: 'cebu',
+    area: 'Marigondon, Mactan Island, Cebu',
+    tier: 'Lagoon Resort',
+    coords: [10.2614, 123.9826],
+    summary:
+      'Sprawling saltwater lagoon resort known for colonial-style villas, calm swimming coves, and family-friendly activities.',
+    pickupNote: 'Easy private van staging at the main gate for South Cebu early departures and island-hopping trips.',
+    nearbySpots: ['Mactan Island Hopping', 'Cebu City Heritage District'],
+    tourLink: '/tours?category=cebu'
+  },
+  {
+    id: 'radisson-blu-cebu',
+    name: 'Radisson Blu Cebu',
+    shortName: 'Radisson Blu',
+    island: 'cebu',
+    area: 'SM City & Port Area, Cebu City',
+    tier: '5-Star City Hotel',
+    coords: [10.3105, 123.9197],
+    summary:
+      'Central city hotel connected to SM City Cebu and minutes from Pier 1 ferries bound for Bohol.',
+    pickupNote: 'Fast morning pickup for Bohol fast-craft transfers, city tours, and South Cebu highway routes.',
+    nearbySpots: ['Cebu City Heritage District', 'Sirao Garden & Busay Highlands'],
+    tourLink: '/tours?category=cebu'
+  },
+  {
+    id: 'nustar-fili-cebu',
+    name: 'NUSTAR Resort & Fili Hotel Cebu',
+    shortName: 'NUSTAR / Fili',
+    island: 'cebu',
+    area: 'South Road Properties (SRP), Cebu City',
+    tier: '5-Star Waterfront Resort',
+    coords: [10.2717, 123.8819],
+    summary:
+      'Modern bayfront complex along SRP offering Filipino-inspired Fili Hotel suites, dining, and quick coastal highway access.',
+    pickupNote: 'Convenient southern city exit point for Oslob, Kawasan canyoneering, and Moalboal trips.',
+    nearbySpots: ['Cebu City Heritage District', 'Simala Shrine'],
+    tourLink: '/tours?category=cebu'
+  },
+  {
+    id: 'henann-alona-bohol',
+    name: 'Henann Resort Alona Beach',
+    shortName: 'Henann Alona',
+    island: 'bohol',
+    area: 'Alona Beach, Panglao, Bohol',
+    tier: '5-Star Beach Resort',
+    coords: [9.5495, 123.7765],
+    summary:
+      'Popular beachfront resort right along Alona Beach with expansive lagoon pools and direct boat-hop access.',
+    pickupNote: 'About 10 mins from Bohol-Panglao Airport (TAG). Private vans pick up at the main lobby for countryside loops.',
+    nearbySpots: ['Panglao & Balicasag Island', 'Loboc River Floating Cruise'],
+    tourLink: '/tours?category=bohol'
+  },
+  {
+    id: 'oceanica-resort-panglao',
+    name: 'Oceanica Resort Panglao',
+    shortName: 'Oceanica Panglao',
+    island: 'bohol',
+    area: 'Bolod Beach, Panglao, Bohol',
+    tier: 'Beachfront Resort',
+    coords: [9.5525, 123.7983],
+    summary:
+      'Wide powdery white-sand beachfront property (formerly Bohol Beach Club) set along a quieter stretch of Panglao.',
+    pickupNote: 'Roughly 15 mins from TAG airport with smooth driveway access for day-tour pickups.',
+    nearbySpots: ['Panglao & Balicasag Island', 'Philippine Tarsier Sanctuary'],
+    tourLink: '/tours?category=bohol'
+  },
+  {
+    id: 'bellevue-bohol',
+    name: 'The Bellevue Resort Bohol',
+    shortName: 'Bellevue Bohol',
+    island: 'bohol',
+    area: 'Doljo Beach, Panglao, Bohol',
+    tier: '5-Star Beach Resort',
+    coords: [9.5878, 123.7309],
+    summary:
+      'Quiet upscale resort facing Doljo sunset cove with infinity pool views and spacious family rooms.',
+    pickupNote: 'Around 15 mins from TAG airport; ideal home base for relaxed 3D2N Bohol packages.',
+    nearbySpots: ['Panglao & Balicasag Island', 'Chocolate Hills'],
+    tourLink: '/tours?category=bohol'
+  },
+  {
+    id: 'hotel-essencia-dumaguete',
+    name: 'Hotel Essencia',
+    shortName: 'Hotel Essencia',
+    island: 'negros',
+    area: 'Downtown Dumaguete City, Negros Oriental',
+    tier: 'City Landmark Hotel',
+    coords: [9.3102, 123.3079],
+    summary:
+      'Well-known downtown stay steps from Silliman University, Quezon Park, and seafront dining on Rizal Boulevard.',
+    pickupNote: 'Close to our Dumaguete-based van hub for city tours, Valencia waterfalls, Apo Island, and Sipalay drives.',
+    nearbySpots: ['Dumaguete City & Rizal Boulevard', 'Valencia & Pulangbato Falls'],
+    tourLink: '/tours?category=negros'
+  },
+  {
+    id: 'atmosphere-resorts-dauin',
+    name: 'Atmosphere Resorts & Spa',
+    shortName: 'Atmosphere Dauin',
+    island: 'negros',
+    area: 'Dauin Coast, Negros Oriental',
+    tier: 'Luxury Dive & Beach Resort',
+    coords: [9.1598, 123.2443],
+    summary:
+      'Boutique beachfront dive and wellness resort along Dauin facing Apo Island with coconut-grove suites and infinity pools.',
+    pickupNote: 'Direct coastal pickup south of Dumaguete, right on the jump-off corridor to Apo Island boats.',
+    nearbySpots: ['Apo Island Turtle Sanctuary', 'Dumaguete City & Rizal Boulevard'],
+    tourLink: '/tours?category=negros'
+  },
+  {
+    id: 'perth-paradise-sipalay',
+    name: 'Perth Paradise Resort',
+    shortName: 'Perth Paradise',
+    island: 'negros',
+    area: 'Punta Ballo, Sipalay City, Southern Negros',
+    tier: 'Viewpoint & Lagoon Resort',
+    coords: [9.7042, 122.3897],
+    summary:
+      'Cliffside Sipalay favorite overlooking Tinagong Dagat limestone islets with a signature hillside infinity pool.',
+    pickupNote: 'Reached by our private Dumaguete-to-Sipalay van route for day tours or overnight southern Negros stays.',
+    nearbySpots: ['Sipalay, Perth Paradise & Tinagong Dagat'],
+    tourLink: '/tours?category=negros'
+  },
+  {
+    id: 'coco-grove-siquijor',
+    name: 'Coco Grove Beach Resort',
+    shortName: 'Coco Grove',
+    island: 'siquijor',
+    area: 'Tubod, San Juan, Siquijor',
+    tier: 'Beachfront Resort',
+    coords: [9.1421, 123.5120],
+    summary:
+      'Siquijor longest-running beachfront sanctuary set along a protected coral reef with pools and sunset dining.',
+    pickupNote: 'Short ride from Siquijor port and an easy start point for coastal, Paliton, and waterfall tours.',
+    nearbySpots: ['Paliton Beach', 'Cambugahay Falls'],
+    tourLink: '/tours?category=siquijor'
+  },
+  {
+    id: 'infinity-heights-siquijor',
+    name: 'Infinity Heights Resort',
+    shortName: 'Infinity Heights',
+    island: 'siquijor',
+    area: 'Pili, Siquijor',
+    tier: 'Hilltop View Resort',
+    coords: [9.2128, 123.5575],
+    summary:
+      'Elevated boutique stay known for wide ocean-and-sunset vistas over northern Siquijor and a peaceful hilltop pool.',
+    pickupNote: 'Private car or van pickup available right from the hilltop lobby for full-island loops.',
+    nearbySpots: ['Lazi Convent & Old Balete Tree', 'Salagdoong Beach & Cangbangag'],
+    tourLink: '/tours?category=siquijor'
   }
 ]
