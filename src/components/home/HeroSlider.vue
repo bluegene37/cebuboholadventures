@@ -16,9 +16,15 @@
     @touchend="onTouchEnd"
   >
   -->
+  <!-- Gene - Dec, 24, 2026: expand hero to true 100svh full screen behind transparent header -->
+  <!--
   <section
     ref="heroSectionRef"
     class="relative w-full min-h-[calc(100svh-5rem)] md:min-h-[calc(100svh-7.5rem)] flex items-center justify-center overflow-hidden bg-slate-950 select-none"
+  -->
+  <section
+    ref="heroSectionRef"
+    class="relative w-full min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden bg-slate-950 select-none"
     role="region"
     aria-roledescription="carousel"
     aria-label="Cebu Bohol Adventure Featured Highlights"
@@ -61,8 +67,11 @@
           :loading="index === 0 ? 'eager' : 'lazy'"
         />
 
-        <!-- Light Sydney-style scrim for readable white text over bright photos -->
+        <!-- Light Sydney-style scrim with slightly darker top band for transparent nav contrast -->
+        <!--
         <div class="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/12 to-slate-950/55"></div>
+        -->
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/12 to-slate-950/55"></div>
       </div>
     </div>
 
@@ -74,7 +83,11 @@
     <!--
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center flex flex-col items-center justify-center w-full h-full">
     -->
+    <!-- Gene - Dec, 24, 2026: extra top padding keeps headline clear of the fixed transparent header -->
+    <!--
     <div class="relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-20 text-center flex flex-col items-center justify-center">
+    -->
+    <div class="relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-28 sm:pt-32 md:pt-36 pb-20 sm:pb-24 text-center flex flex-col items-center justify-center">
       <!-- Trust Pill -->
       <!-- Gene - Dec, 24, 2026: replace unverified DOT badge with authentic founding year and regions -->
       <!--

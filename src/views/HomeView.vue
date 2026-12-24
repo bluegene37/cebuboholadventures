@@ -12,7 +12,11 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     <!--
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     -->
+    <!-- Gene - Dec, 24, 2026: increase scroll margin to clear the fixed 120px scrolled header -->
+    <!--
     <section id="home-intro" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+    -->
+    <section id="home-intro" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-36">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">

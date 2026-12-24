@@ -1,7 +1,18 @@
 <template>
+  <!-- Gene - Dec, 24, 2026: float transparent top bar and header over homepage hero, retain colored bars on scroll -->
+  <div :class="isHomeRoute ? 'fixed top-0 left-0 right-0 z-40 transition-all duration-300' : 'contents'">
   <!-- Gene - Dec, 24, 2026: add slim top contact bar and keep sticky header as a sibling so top-0 sticking stays intact -->
+  <!--
   <div
     class="hidden md:block bg-ocean-950 text-slate-200 border-b border-ocean-900/80"
+    aria-label="Contact and social information"
+  >
+  -->
+  <div
+    class="hidden md:block transition-all duration-300"
+    :class="isTransparent
+      ? 'bg-slate-950/20 text-white border-b border-white/15 backdrop-blur-[2px] [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]'
+      : 'bg-ocean-950 text-slate-200 border-b border-ocean-900/80'"
     aria-label="Contact and social information"
   >
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-10 flex items-center justify-between gap-4 text-xs">
@@ -103,7 +114,19 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
   -->
+  <!-- Gene - Dec, 24, 2026: transparent over hero at top of homepage, solid white with blur after scroll -->
+  <!--
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-200">
+  -->
+  <header
+    class="transition-all duration-300"
+    :class="[
+      !isHomeRoute ? 'sticky top-0 z-40' : '',
+      isTransparent
+        ? 'bg-gradient-to-b from-slate-950/35 to-transparent border-b border-white/10 shadow-none'
+        : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-md'
+    ]"
+  >
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
       <div class="flex items-center justify-between gap-4 xl:gap-6 h-20">
         <!-- Brand Logo & Name -->
@@ -127,13 +150,19 @@
             <img src="/images/logo.png" alt="Cebu Bohol Adventure Logo" class="w-11 h-11 shrink-0 object-contain drop-shadow-sm" />
           </div>
           <div class="flex flex-col whitespace-nowrap">
-            <span class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none group-hover:text-ocean-600 transition-colors">
-              Cebu Bohol <span class="text-ocean-600">Adventure</span>
+            <span
+              class="text-base sm:text-lg font-extrabold tracking-tight leading-none transition-colors"
+              :class="isTransparent ? 'text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]' : 'text-slate-900 group-hover:text-ocean-600'"
+            >
+              Cebu Bohol <span :class="isTransparent ? 'text-ocean-300' : 'text-ocean-600'">Adventure</span>
             </span>
-            <span class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1 flex items-center gap-1.5">
+            <span
+              class="text-[10px] font-bold tracking-widest uppercase mt-1 flex items-center gap-1.5 transition-colors"
+              :class="isTransparent ? 'text-white/85' : 'text-slate-500'"
+            >
               <span>Est. {{ siteConfig.foundedYear }}</span>
-              <span class="w-1 h-1 rounded-full bg-ocean-400"></span>
-              <span class="text-ocean-700">Private Tours</span>
+              <span class="w-1 h-1 rounded-full" :class="isTransparent ? 'bg-ocean-300' : 'bg-ocean-400'"></span>
+              <span :class="isTransparent ? 'text-ocean-200' : 'text-ocean-700'">Private Tours</span>
             </span>
           </div>
           <!-- Gene - Dec, 24, 2026: previous icon + HTML wordmark kept commented out below -->
@@ -198,8 +227,9 @@
             v-for="link in primaryNavLinks"
             :key="link.to"
             :to="link.to"
-            class="px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all duration-150 whitespace-nowrap"
-            active-class="text-ocean-600 font-bold bg-ocean-50"
+            class="px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold transition-all duration-150 whitespace-nowrap"
+            :class="desktopNavLinkClass"
+            :active-class="desktopNavActiveClass"
           >
             {{ link.name }}
           </RouterLink>
@@ -220,8 +250,9 @@
             v-for="link in midNavLinks"
             :key="link.to"
             :to="link.to"
-            class="hidden lg:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all duration-150 whitespace-nowrap"
-            active-class="text-ocean-600 font-bold bg-ocean-50"
+            class="hidden lg:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold transition-all duration-150 whitespace-nowrap"
+            :class="desktopNavLinkClass"
+            :active-class="desktopNavActiveClass"
           >
             {{ link.name }}
           </RouterLink>
@@ -230,8 +261,9 @@
             v-for="link in extraNavLinks"
             :key="link.to"
             :to="link.to"
-            class="hidden min-[1200px]:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all duration-150 whitespace-nowrap"
-            active-class="text-ocean-600 font-bold bg-ocean-50"
+            class="hidden min-[1200px]:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold transition-all duration-150 whitespace-nowrap"
+            :class="desktopNavLinkClass"
+            :active-class="desktopNavActiveClass"
           >
             {{ link.name }}
           </RouterLink>
@@ -276,8 +308,11 @@
           >
             <button
               type="button"
-              class="px-2.5 py-2 rounded-lg text-[13px] font-semibold text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80 transition-all flex items-center gap-1 whitespace-nowrap"
-              :class="{ 'text-ocean-600 bg-ocean-50': isMoreOpen }"
+              class="px-2.5 py-2 rounded-lg text-[13px] font-semibold transition-all flex items-center gap-1 whitespace-nowrap"
+              :class="[
+                desktopNavLinkClass,
+                isMoreOpen ? (isTransparent ? 'bg-white/20 text-white' : 'text-ocean-600 bg-ocean-50') : ''
+              ]"
               :aria-expanded="isMoreOpen"
               @click="isMoreOpen = !isMoreOpen"
             >
@@ -360,13 +395,14 @@
         <div class="flex items-center gap-2 md:hidden">
           <button
             type="button"
-            class="p-2.5 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-colors"
+            class="p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-colors"
+            :class="isTransparent ? 'text-white hover:bg-white/15' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'"
             :aria-expanded="isMobileMenuOpen"
             aria-label="Toggle Navigation Menu"
             @click="toggleMobileMenu"
           >
             <Menu v-if="!isMobileMenuOpen" class="w-6 h-6" />
-            <X v-else class="w-6 h-6 text-slate-900" />
+            <X v-else class="w-6 h-6" :class="isTransparent ? 'text-white' : 'text-slate-900'" />
           </button>
         </div>
       </div>
@@ -503,12 +539,14 @@
       </div>
     </Transition>
   </header>
+  </div>
 </template>
 
 <script setup lang="ts">
 // Gene - Oct 1, 2026: Responsive navigation bar component with glassmorphic styling, desktop links, mobile drawer, and booking modal trigger.
-import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+// Gene - Dec, 24, 2026: track scroll position and home route to swap transparent and solid header styles
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import {
   Compass,
   Menu,
@@ -543,8 +581,48 @@ const whatsappUrl = siteConfig.buildWhatsAppUrl(
   'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
 )
 
+const route = useRoute()
 const isMobileMenuOpen = ref(false)
 const isMoreOpen = ref(false)
+const isScrolled = ref(false)
+
+const isHomeRoute = computed(() => route.name === 'home' || route.path === '/')
+const isTransparent = computed(() => isHomeRoute.value && !isScrolled.value && !isMobileMenuOpen.value)
+
+const desktopNavLinkClass = computed(() =>
+  isTransparent.value
+    ? 'text-white/95 hover:text-white hover:bg-white/15 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]'
+    : 'text-slate-700 hover:text-ocean-600 hover:bg-ocean-50/80'
+)
+
+const desktopNavActiveClass = computed(() =>
+  isTransparent.value
+    ? 'text-white font-bold bg-white/20 backdrop-blur-sm'
+    : 'text-ocean-600 font-bold bg-ocean-50'
+)
+
+function handleScroll() {
+  if (typeof window === 'undefined') return
+  isScrolled.value = window.scrollY > 40
+}
+
+watch(
+  () => route.fullPath,
+  () => {
+    isMobileMenuOpen.value = false
+    isMoreOpen.value = false
+    handleScroll()
+  }
+)
+
+onMounted(() => {
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+})
 
 /*
 // Gene - Oct 1, 2026: Previous 4 navLinks preserved below:
