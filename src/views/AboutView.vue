@@ -156,8 +156,19 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
           <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
             <div class="space-y-1.5">
               <h3 class="text-xl font-black text-slate-900">{{ member.name }}</h3>
+              <!-- Gene - Dec, 24, 2026: show full name and specialty tags when provided -->
+              <p v-if="member.fullName" class="text-xs font-semibold text-slate-500">{{ member.fullName }}</p>
               <p class="text-xs font-bold uppercase tracking-wider text-ocean-600">{{ member.role }}</p>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">{{ member.bio }}</p>
+              <div v-if="member.highlights?.length" class="flex flex-wrap gap-1.5 pt-2">
+                <span
+                  v-for="tag in member.highlights"
+                  :key="tag"
+                  class="px-2 py-0.5 rounded-full bg-ocean-50 text-ocean-700 border border-ocean-100 text-[11px] font-semibold"
+                >
+                  {{ tag }}
+                </span>
+              </div>
             </div>
             <!-- Gene - Dec, 24, 2026: show Globe icon and label for website links while keeping Facebook links -->
             <!--

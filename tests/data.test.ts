@@ -103,13 +103,26 @@ describe('Data Integrity Tests', () => {
       link: 'http://genexis.dev/',
       linkType: 'website'
     })
-    expect(teamMembers.find(m => m.id === 'bry')).toMatchObject({
+    // Gene - Dec, 24, 2026: check Bry full name, expanded role, specialty tags, and portfolio label
+    // expect(teamMembers.find(m => m.id === 'bry')).toMatchObject({
+    //   name: 'Bry',
+    //   role: 'Website Manager',
+    //   image: '/images/team/bry.jpg',
+    //   link: 'https://bimwebsite.vercel.app/',
+    //   linkType: 'website'
+    // })
+    const bry = teamMembers.find(m => m.id === 'bry')
+    expect(bry).toMatchObject({
       name: 'Bry',
-      role: 'Website Manager',
+      fullName: 'Blaine Ivory M. Medel, RPm',
+      role: 'Website Manager · UI/UX & QA Lead',
       image: '/images/team/bry.jpg',
       link: 'https://bimwebsite.vercel.app/',
+      linkLabel: 'Visit bimwebsite.vercel.app',
       linkType: 'website'
     })
+    expect(bry?.highlights?.length).toBeGreaterThanOrEqual(4)
+    expect(teamMembers.every(m => (m.highlights?.length ?? 0) >= 4)).toBe(true)
     expect(existsSync('public/images/team/bry.jpg')).toBe(true)
     expect(fleetCategories.length).toBe(4)
     expect(totalFleetUnits).toBe(50)

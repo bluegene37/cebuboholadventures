@@ -11,6 +11,9 @@ export interface TeamMember {
   // Gene - Dec, 24, 2026: support website links alongside Facebook links
   linkLabel?: string
   linkType?: 'facebook' | 'website'
+  // Gene - Dec, 24, 2026: optional full name and specialty tags for team cards
+  fullName?: string
+  highlights?: string[]
 }
 
 export interface FleetCategory {
@@ -68,6 +71,8 @@ export const teamMembers: TeamMember[] = [
     name: 'Ely',
     role: 'Tour Operator & Car Rental Owner',
     bio: 'A local who knew every road, hidden waterfall, and best lechon spot in Cebu and Bohol. Founder of E.S. Happy Tours and Transport Services.',
+    // Gene - Dec, 24, 2026: add specialty tags to match all team cards
+    highlights: ['50-Unit Fleet', 'Cebu & Bohol', 'E.S. Happy Tours', 'Private Vans'],
     image: '/images/team/ely.jpg'
     // Gene - Dec, 24, 2026: remove direct partner Facebook link
     // link: 'https://www.facebook.com/elyboy.sumaya.3'
@@ -77,6 +82,8 @@ export const teamMembers: TeamMember[] = [
     name: 'Rose',
     role: 'Tourist Police Officer & Tour Specialist',
     bio: 'Her heart was to protect, guide, and make every traveler feel safe, even far from home, while coordinating smooth itineraries across Cebu and Bohol.',
+    // Gene - Dec, 24, 2026: add specialty tags to match all team cards
+    highlights: ['Tourist Police', 'Guest Safety', 'Tour Planning', 'Local Guide'],
     image: '/images/team/rosa.jpg'
     // Gene - Dec, 24, 2026: remove direct partner Facebook link
     // link: 'https://www.facebook.com/rosalie.b.flores'
@@ -96,6 +103,8 @@ export const teamMembers: TeamMember[] = [
     name: 'Gene',
     role: 'Computer Programmer & Website Founder',
     bio: 'When he learned about the mission to give travelers safe tours and local drivers steady work, he offered his skills to build Cebu Bohol Adventure.',
+    // Gene - Dec, 24, 2026: add specialty tags to match all team cards
+    highlights: ['Web Founder', 'Full-Stack Dev', 'Booking Flow', 'Site Systems'],
     image: '/images/team/gene.jpg',
     link: 'http://genexis.dev/',
     linkLabel: 'Visit genexis.dev',
@@ -104,12 +113,21 @@ export const teamMembers: TeamMember[] = [
   {
     id: 'bry',
     name: 'Bry',
-    role: 'Website Manager',
-    bio: 'Manages website updates, tour listings, and online inquiries so travelers always see current itineraries and get timely replies.',
+    // Gene - Dec, 24, 2026: add Bry details from bimwebsite.vercel.app and harmonyitc.dev
+    // role: 'Website Manager',
+    // bio: 'Manages website updates, tour listings, and online inquiries so travelers always see current itineraries and get timely replies.',
+    fullName: 'Blaine Ivory M. Medel, RPm',
+    role: 'Website Manager · UI/UX & QA Lead',
+    // Gene - Dec, 24, 2026: tighten bio and keep 4 tags so card height matches the rest of the team
+    // bio: 'UI/UX designer, QA & UAT lead, technical writer, and Licensed Psychometrician (RPm) with 6+ years in human-centered programs and IT operations. She handles site updates, booking flows, tour guides, and online inquiries.',
+    // highlights: ['UI/UX Design', 'QA & UAT', 'Technical Writing', 'Operations & SOPs', 'Licensed RPm'],
+    bio: 'UI/UX designer, QA & UAT lead, technical writer, and Licensed Psychometrician (RPm) with 6+ years in human-centered programs and IT operations. Keeps our site updates, booking flows, and online inquiries clear.',
+    highlights: ['UI/UX Design', 'QA & UAT', 'Technical Writing', 'Licensed RPm'],
     // Gene - Dec, 24, 2026: add Bry photo from harmonyitc.dev
     image: '/images/team/bry.jpg',
     link: 'https://bimwebsite.vercel.app/',
-    linkLabel: 'Visit Website',
+    // linkLabel: 'Visit Website',
+    linkLabel: 'Visit bimwebsite.vercel.app',
     linkType: 'website'
   }
 ]
