@@ -1,5 +1,7 @@
 <template>
   <!-- Gene - Oct 1, 2026: Authentic Sydney theme full-width hero slider component reproducing the 4 original slides, 5000ms auto-rotation, glassmorphic controls, and touch navigation from WordPress backup. -->
+  <!-- Gene - Dec, 24, 2026: expand hero to full viewport height without max-h cap and track cursor for particles -->
+  <!--
   <section
     class="relative w-full min-h-[620px] lg:min-h-[720px] h-[85vh] max-h-[860px] flex items-center justify-center overflow-hidden bg-slate-950 select-none"
     role="region"
@@ -13,6 +15,22 @@
     @touchstart="onTouchStart"
     @touchend="onTouchEnd"
   >
+  -->
+  <section
+    ref="heroSectionRef"
+    class="relative w-full min-h-[calc(100svh-5rem)] md:min-h-[calc(100svh-7.5rem)] flex items-center justify-center overflow-hidden bg-slate-950 select-none"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Cebu Bohol Adventure Featured Highlights"
+    tabindex="0"
+    @keydown.left="prevSlide"
+    @keydown.right="nextSlide"
+    @mouseenter="pauseAutoplay"
+    @mousemove="onPointerMove"
+    @mouseleave="onPointerLeave"
+    @touchstart="onTouchStart"
+    @touchend="onTouchEnd"
+  >
     <!-- Slides Track / Transition Container -->
     <div class="absolute inset-0 z-0">
       <div
@@ -22,7 +40,8 @@
         :class="currentSlideIndex === index ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'"
         :aria-hidden="currentSlideIndex !== index"
       >
-        <!-- Background Image with subtle scale animation -->
+        <!-- Gene - Dec, 24, 2026: brighten hero photo and soften scrim so slides stay crisp and vivid -->
+        <!--
         <img
           :src="slide.image"
           :alt="slide.title"
@@ -31,14 +50,31 @@
           :loading="index === 0 ? 'eager' : 'lazy'"
         />
 
-        <!-- Multi-layer Gradients for Maximum Contrast and Legibility -->
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/50 to-black/35"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-slate-950/70"></div>
+        -->
+        <img
+          :src="slide.image"
+          :alt="slide.title"
+          class="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.05] saturate-[1.08] transition-transform duration-[7000ms] ease-out"
+          :class="currentSlideIndex === index ? 'scale-[1.02]' : 'scale-100'"
+          :loading="index === 0 ? 'eager' : 'lazy'"
+        />
+
+        <!-- Light Sydney-style scrim for readable white text over bright photos -->
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/12 to-slate-950/55"></div>
       </div>
     </div>
 
+    <!-- Animated floating particles layer -->
+    <HeroParticles :pointer-x="pointerX" :pointer-y="pointerY" />
+
     <!-- Active Slide Content Overlay -->
+    <!-- Gene - Dec, 24, 2026: widen Sydney-style hero container to 1440px -->
+    <!--
     <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center flex flex-col items-center justify-center w-full h-full">
+    -->
+    <div class="relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-20 text-center flex flex-col items-center justify-center">
       <!-- Trust Pill -->
       <!-- Gene - Dec, 24, 2026: replace unverified DOT badge with authentic founding year and regions -->
       <!--
@@ -67,21 +103,43 @@
         <span class="text-ocean-200">100% Private Tours</span>
       </div>
       -->
+      <!-- Gene - Dec, 24, 2026: frosted pill backing keeps badge clear over bright photos -->
+      <!--
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
         <span>DOT-Accredited · Est. 2017 · Cebu, Bohol, Negros &amp; Siquijor</span>
         <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
         <span class="text-ocean-200">100% Private Tours</span>
       </div>
+      -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/35 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
+        <ShieldCheck class="w-4 h-4 text-emerald-400" />
+        <span>DOT-Accredited · Est. 2017 · Cebu, Bohol, Negros &amp; Siquijor</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+        <span class="text-ocean-200">100% Private Tours</span>
+      </div>
 
       <!-- Slide Title & Subtitle Transition -->
       <Transition name="slide-fade" mode="out-in">
+        <!-- Gene - Dec, 24, 2026: wider Sydney-style headline block with coral accent rule and crisp text shadow -->
+        <!--
         <div :key="currentSlideIndex" class="flex flex-col items-center text-center max-w-4xl">
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] drop-shadow-md">
             {{ currentSlide.title }}
           </h1>
 
           <p class="mt-4 sm:mt-5 text-base sm:text-xl lg:text-2xl text-ocean-100 max-w-2xl font-medium leading-relaxed drop-shadow">
+            {{ currentSlide.subtitle }}
+          </p>
+        -->
+        <div :key="currentSlideIndex" class="flex flex-col items-center text-center max-w-5xl">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white tracking-tight leading-[1.1] [text-shadow:0_2px_20px_rgba(0,0,0,0.65)]">
+            {{ currentSlide.title }}
+          </h1>
+
+          <div class="w-20 h-1 bg-coral-500 rounded-full my-5 shadow-md" aria-hidden="true"></div>
+
+          <p class="text-lg sm:text-xl lg:text-2xl text-white/95 max-w-3xl font-semibold leading-relaxed [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
             {{ currentSlide.subtitle }}
           </p>
 
@@ -118,7 +176,11 @@
       </Transition>
 
       <!-- Trust Badges Overlay Bar at Bottom -->
+      <!-- Gene - Dec, 24, 2026: give trust strip a light frosted backing so labels read cleanly over bright photos -->
+      <!--
       <div class="mt-12 sm:mt-16 pt-6 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl text-left w-full">
+      -->
+      <div class="mt-12 sm:mt-16 bg-slate-950/35 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-4 sm:px-6 sm:py-5 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-5xl text-left w-full shadow-lg">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-ocean-300 shrink-0">
             <CheckCircle class="w-4 h-4 sm:w-5 sm:h-5" />
@@ -180,19 +242,29 @@
       <ChevronRight class="w-6 h-6 sm:w-7 sm:h-7" />
     </button>
 
-    <!-- Pagination Dots -->
-    <div class="absolute bottom-4 z-30 flex items-center gap-2.5" role="tablist" aria-label="Slider Pagination">
+    <!-- Pagination Dots & Scroll Down Cue -->
+    <div class="absolute bottom-4 z-30 flex flex-col items-center gap-2">
       <button
-        v-for="(slide, index) in slides"
-        :key="'dot-' + slide.id"
         type="button"
-        role="tab"
-        :aria-selected="currentSlideIndex === index"
-        :aria-label="'Go to slide ' + (index + 1) + ': ' + slide.title"
-        class="h-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ocean-400"
-        :class="currentSlideIndex === index ? 'w-8 bg-coral-500' : 'w-2.5 bg-white/50 hover:bg-white/80'"
-        @click="goToSlide(index)"
-      ></button>
+        class="w-9 h-9 rounded-full bg-slate-950/30 hover:bg-slate-950/55 border border-white/25 text-white backdrop-blur-sm flex items-center justify-center transition-all hover:translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ocean-400"
+        aria-label="Scroll to overview"
+        @click="scrollToIntro"
+      >
+        <ChevronDown class="w-4 h-4" />
+      </button>
+      <div class="flex items-center gap-2.5" role="tablist" aria-label="Slider Pagination">
+        <button
+          v-for="(slide, index) in slides"
+          :key="'dot-' + slide.id"
+          type="button"
+          role="tab"
+          :aria-selected="currentSlideIndex === index"
+          :aria-label="'Go to slide ' + (index + 1) + ': ' + slide.title"
+          class="h-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ocean-400"
+          :class="currentSlideIndex === index ? 'w-8 bg-coral-500' : 'w-2.5 bg-white/50 hover:bg-white/80'"
+          @click="goToSlide(index)"
+        ></button>
+      </div>
     </div>
   </section>
 </template>
@@ -204,6 +276,7 @@ import { RouterLink } from 'vue-router'
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   ShieldCheck,
   CheckCircle,
   Sparkles,
@@ -213,8 +286,33 @@ import {
   Calendar
 } from 'lucide-vue-next'
 import { useBookingModal } from '../../composables/useBookingModal'
+// Gene - Dec, 24, 2026: import lightweight particle overlay
+import HeroParticles from './HeroParticles.vue'
 
 const { openBookingModal } = useBookingModal()
+const heroSectionRef = ref<HTMLElement | null>(null)
+const pointerX = ref<number | null>(null)
+const pointerY = ref<number | null>(null)
+
+function onPointerMove(e: MouseEvent) {
+  const rect = heroSectionRef.value?.getBoundingClientRect()
+  if (!rect) return
+  pointerX.value = e.clientX - rect.left
+  pointerY.value = e.clientY - rect.top
+}
+
+function onPointerLeave() {
+  pointerX.value = null
+  pointerY.value = null
+  startAutoplay()
+}
+
+function scrollToIntro() {
+  const el = document.getElementById('home-intro')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
 
 interface Slide {
   id: number

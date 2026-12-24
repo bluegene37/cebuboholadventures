@@ -13,6 +13,8 @@ import PaymentView from '../src/views/PaymentView.vue'
 import BlogView from '../src/views/BlogView.vue'
 import DestinationsView from '../src/views/DestinationsView.vue'
 import HeroSlider from '../src/components/home/HeroSlider.vue'
+// Gene - Dec, 24, 2026: import HeroParticles for component export check
+import HeroParticles from '../src/components/home/HeroParticles.vue'
 import { blogPosts } from '../src/data/blog'
 import { useTours } from '../src/composables/useTours'
 import { destinations } from '../src/data/destinations'
@@ -153,6 +155,11 @@ describe('View Components Exports', () => {
   it('HeroSlider exports a valid Vue component object', () => {
     expect(HeroSlider).toBeDefined()
     expect(typeof HeroSlider).toBe('object')
+  })
+
+  it('HeroParticles exports a valid Vue component object', () => {
+    expect(HeroParticles).toBeDefined()
+    expect(typeof HeroParticles).toBe('object')
   })
 })
 
