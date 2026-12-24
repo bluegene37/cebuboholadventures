@@ -59,9 +59,16 @@ export default {
         }
       }
       */
+      // Gene - Dec, 24, 2026: use Apple SF / Inter for UI body and Raleway for sleek display headings
+      /*
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
         display: ['Playfair Display', 'Georgia', 'serif'],
+      },
+      */
+      fontFamily: {
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Raleway', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
         ocean: {

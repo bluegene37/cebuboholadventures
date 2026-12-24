@@ -18,13 +18,21 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Gene - Dec, 24, 2026: Apple SF system stack with Inter fallback */
+  /* font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; */
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background-color: #fbfaf7;
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Playfair Display', Georgia, serif;
+    /* Gene - Dec, 24, 2026: sleek Raleway display font with level lining numerals */
+    /* font-family: 'Playfair Display', Georgia, serif; */
+    font-family: 'Raleway', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.015em;
   }
 
   .lagoon-gradient {

@@ -136,12 +136,12 @@
         </div>
 
         <!-- Row 2: Spot Type Filters + Map Layer Toggles -->
-        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by category">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Spot Type:</span>
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Filter by category">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-0.5">Spot Type:</span>
             <button
               type="button"
-              class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+              class="px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors whitespace-nowrap"
               :class="activeCategory === 'all'
                 ? 'bg-ocean-600 text-white'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
@@ -153,7 +153,7 @@
               v-for="cat in spotCategories"
               :key="cat"
               type="button"
-              class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+              class="px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors whitespace-nowrap"
               :class="activeCategory === cat
                 ? 'bg-ocean-600 text-white'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
@@ -163,11 +163,11 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 shrink-0" role="group" aria-label="Toggle map layers">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Layers:</span>
+          <div class="flex flex-wrap items-center gap-1 shrink-0" role="group" aria-label="Toggle map layers">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-0.5">Layers:</span>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
               :class="showRoutes
                 ? 'bg-ocean-50 text-ocean-700 border-ocean-200'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
@@ -179,7 +179,7 @@
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
               :class="showAirports
                 ? 'bg-ocean-600 text-white border-ocean-600 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
@@ -197,7 +197,7 @@
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
               :class="showPorts
                 ? 'bg-indigo-700 text-white border-indigo-700 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
@@ -215,7 +215,7 @@
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold border transition-colors shrink-0 whitespace-nowrap"
               :class="showHotels
                 ? 'bg-coral-500 text-white border-coral-500 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
@@ -2521,7 +2521,9 @@ onUnmounted(() => {
 }
 
 :deep(.cba-popup-card) {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Gene - Dec, 24, 2026: match Apple SF / Inter system UI font on map popups and pin labels */
+  /* font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; */
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
 }
 
 :deep(.cba-popup-media) {
@@ -2749,7 +2751,9 @@ onUnmounted(() => {
 }
 
 :deep(.cba-airport-code) {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Gene - Dec, 24, 2026: match Apple SF / Inter system UI font on map popups and pin labels */
+  /* font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; */
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -2901,7 +2905,9 @@ onUnmounted(() => {
 }
 
 :deep(.cba-hotel-label) {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Gene - Dec, 24, 2026: match Apple SF / Inter system UI font on map popups and pin labels */
+  /* font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; */
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -3039,7 +3045,9 @@ onUnmounted(() => {
 }
 
 :deep(.cba-port-label) {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Gene - Dec, 24, 2026: match Apple SF / Inter system UI font on map popups and pin labels */
+  /* font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; */
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.01em;
