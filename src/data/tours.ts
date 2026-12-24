@@ -1513,7 +1513,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "1-day-cebu-city-unli-lechon",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "PKG-1D",
-    "code": "GENE-TP11",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP11",
+    "code": "GTP11",
     "legacySlugs": [
       "tp-city"
     ],
@@ -1648,7 +1650,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "oslob-whale-shark-tumalog-falls",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP01",
-    "code": "GENE-TP01",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP01",
+    "code": "GTP01",
     "legacySlugs": [
       "cebu-tour-package-oslob-whale-sumilon-island-tumalog-falls",
       "package-oslob-whaleshark",
@@ -1927,7 +1931,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "kawasan-falls-canyoneering",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP07",
-    "code": "GENE-TP07",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP07",
+    "code": "GTP07",
     "legacySlugs": [
       "cebu-tour-package-kawasan-falls-canyoneering",
       "package-south-cebu-island-tour"
@@ -2086,7 +2092,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "moalboal-sardine-run-turtle-snorkeling",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP09",
-    "code": "GENE-TP09",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP09",
+    "code": "GTP09",
     "legacySlugs": [
       "cebu-tour-pescador-island-hopping",
       "package-moalboal-pescador-turtles-sardines",
@@ -2381,7 +2389,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "bohol-countryside-tour",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP06",
-    "code": "GENE-TP06",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP06",
+    "code": "GTP06",
     "legacySlugs": [
       "bohol-tour-package-bohol-day-tour",
       "package-bohol-fullday",
@@ -2644,7 +2654,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "cebu-mactan-twin-city-tour",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP08",
-    "code": "GENE-TP08",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP08",
+    "code": "GTP08",
     "legacySlugs": [
       "cebu-tour-package-cebu-mactan-twin-city-tour",
       "package-cebu-city-mountain-tour",
@@ -2891,7 +2903,9 @@ export const tourPackages: TourPackage[] = [
     "id": "cebu-safari-adventure-park",
     "slug": "cebu-safari-adventure-park",
     // Gene - Dec, 24, 2026: add standardized GENE-TP package code
-    "code": "GENE-TP12",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP12",
+    "code": "GTP12",
     "legacySlugs": [
       "package-cebu-safari-adventure-park"
     ],
@@ -3021,7 +3035,9 @@ export const tourPackages: TourPackage[] = [
     "id": "3-day-bohol-countryside-island-hopping",
     "slug": "3-day-bohol-countryside-island-hopping",
     // Gene - Dec, 24, 2026: add standardized GENE-TP package code
-    "code": "GENE-TP13",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP13",
+    "code": "GTP13",
     "legacySlugs": [
       "package-3-day-bohol-tour-countryside-island-hopping"
     ],
@@ -3130,7 +3146,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "2d1n-cebu-city-moalboal",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "2D1N",
-    "code": "GENE-TP14",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP14",
+    "code": "GTP14",
     "legacySlugs": [
       "tp-city-moalboal"
     ],
@@ -3236,7 +3254,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "2d1n-cebu-city-oslob",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "2D1N",
-    "code": "GENE-TP15",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP15",
+    "code": "GTP15",
     "legacySlugs": [
       "tp-city-oslob"
     ],
@@ -3342,7 +3362,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "2d1n-cebu-city-bohol",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "2D1N",
-    "code": "GENE-TP16",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP16",
+    "code": "GTP16",
     "legacySlugs": [
       "tp-city-bohol"
     ],
@@ -3447,7 +3469,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "2d1n-moalboal-oslob",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "2D1N",
-    "code": "GENE-TP17",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP17",
+    "code": "GTP17",
     "legacySlugs": [
       "package-south-cebu-2-day-package",
       "tp-moalboal-oslob"
@@ -3665,7 +3689,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "2d1n-moalboal-bohol",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "2D1N",
-    "code": "GENE-TP18",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP18",
+    "code": "GTP18",
     "legacySlugs": [
       "tp-moalboal-bohol"
     ],
@@ -3769,7 +3795,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "2d1n-oslob-bohol",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "2D1N",
-    "code": "GENE-TP19",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP19",
+    "code": "GTP19",
     "legacySlugs": [
       "tp-oslob-bohol"
     ],
@@ -3875,7 +3903,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "3d2n-cebu-city-moalboal-oslob",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "3D2N",
-    "code": "GENE-TP20",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP20",
+    "code": "GTP20",
     "legacySlugs": [
       "package-cebu-city-south-3-day-package",
       "tp-city-moalboal-oslob"
@@ -4100,7 +4130,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "3d2n-cebu-bohol-twin-island-tour",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "3D2N",
-    "code": "GENE-TP21",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP21",
+    "code": "GTP21",
     "legacySlugs": [
       "tp-moalboal-oslob-bohol"
     ],
@@ -4211,7 +4243,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "4d3n-cebu-moalboal-oslob-bohol",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "4D3N",
-    "code": "GENE-TP22",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP22",
+    "code": "GTP22",
     "legacySlugs": [
       "tp-full"
     ],
@@ -4329,7 +4363,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "oslob-whale-shark-kawasan-canyoneering",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP02",
-    "code": "GENE-TP02",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP02",
+    "code": "GTP02",
     "legacySlugs": [
       "cebu-tour-package-canyoneering-tumalog-kawasan"
     ],
@@ -4451,7 +4487,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "mactan-island-hopping-day-tour",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP03",
-    "code": "GENE-TP03",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP03",
+    "code": "GTP03",
     "legacySlugs": [
       "cebu-tour-package-mactan-island-hopping"
     ],
@@ -4576,7 +4614,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "simala-shrine-oslob-whale-shark-tumalog-falls",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP04",
-    "code": "GENE-TP04",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP04",
+    "code": "GTP04",
     "legacySlugs": [
       "cebu-tour-package-simala-church-oslob-whale-shark-tumlog-falls"
     ],
@@ -4691,7 +4731,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "sumilon-bluewater-island-whale-shark-tumalog",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP05",
-    "code": "GENE-TP05",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP05",
+    "code": "GTP05",
     "legacySlugs": [
       "cebu-tour-package-sumilon-bluewater-island-day-tour"
     ],
@@ -4808,7 +4850,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "oslob-whale-shark-sumilon-kawasan-falls",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "TP10",
-    "code": "GENE-TP10",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP10",
+    "code": "GTP10",
     "legacySlugs": [
       "oslob-whale-sumilon-kawasan-falls"
     ],
@@ -5079,7 +5123,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "negros-dumaguete-tour",
     "slug": "negros-dumaguete-tour",
-    "code": "GENE-TP23",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP23",
+    "code": "GTP23",
     "legacySlugs": [
       "negros-apo-island-valencia-dumaguete"
     ],
@@ -5155,7 +5201,9 @@ export const tourPackages: TourPackage[] = [
   {
     "id": "negros-sipalay-tour",
     "slug": "negros-sipalay-tour",
-    "code": "GENE-TP24",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP24",
+    "code": "GTP24",
     "title": "Sipalay Beach, Perth Paradise & Tinagong Dagat Tour",
     "category": "negros",
     "badge": "Relaxing",
@@ -5230,7 +5278,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "siquijor-island-highlights-day-tour",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "SIQ-01",
-    "code": "GENE-TP25",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP25",
+    "code": "GTP25",
     "title": "Siquijor Island Day Tour: Paliton Beach, Cambugahay Falls & Lazi Convent",
     "category": "siquijor",
     "badge": "Popular",
@@ -5305,7 +5355,9 @@ export const tourPackages: TourPackage[] = [
     "slug": "siquijor-waterfalls-coastal-escape",
     // Gene - Dec, 24, 2026: standardize tour code with GENE-TP prefix
     // "code": "SIQ-02",
-    "code": "GENE-TP26",
+    // Gene - Dec, 24, 2026: shorten package code prefix to GTP
+    // "code": "GENE-TP26",
+    "code": "GTP26",
     "title": "Siquijor Waterfalls, Salagdoong Beach & Coastal Heritage Tour",
     "category": "siquijor",
     "badge": "Relaxing",

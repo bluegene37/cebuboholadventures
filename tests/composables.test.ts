@@ -75,10 +75,11 @@ describe('Composables Test', () => {
     expect(oslobTour).toBeDefined()
     expect(oslobTour?.title).toContain('Oslob Whale Shark')
 
-    // Gene - Dec, 24, 2026: verify legacy WordPress slug lookup returns GENE-TP03
+    // Gene - Dec, 24, 2026: verify legacy WordPress slug lookup returns GTP03
     const legacyTp03 = getTourBySlug('cebu-tour-package-mactan-island-hopping')
     expect(legacyTp03).toBeDefined()
-    expect(legacyTp03?.code).toBe('GENE-TP03')
+    // expect(legacyTp03?.code).toBe('GENE-TP03')
+    expect(legacyTp03?.code).toBe('GTP03')
 
     const nonExistent = getTourBySlug('non-existent-tour')
     expect(nonExistent).toBeUndefined()
