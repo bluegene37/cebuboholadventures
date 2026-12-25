@@ -95,6 +95,9 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
       </div>
     </section>
 
+    <!-- Gene - Dec, 25, 2026: interactive 12-month Visayas seasons and best-months planner -->
+    <VisayasSeasonsGuide />
+
     <!-- Popular Spots Video Gallery (all 10 videos from WP page 922) -->
     <section class="space-y-6">
       <div class="border-b border-sand-200 pb-4">
@@ -153,17 +156,26 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
               {{ dest.description }}
             </p>
 
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-slate-500">
                 {{ dest.tourCount }} {{ dest.tourCount === 1 ? 'Tour' : 'Tours' }} Available
               </span>
-              <RouterLink
-                :to="dest.tourLink"
-                class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700 transition-colors"
-              >
-                <span>View Tours</span>
-                <ArrowRight class="w-3.5 h-3.5" />
-              </RouterLink>
+              <div class="flex items-center gap-3">
+                <RouterLink
+                  :to="destinationMapLink(dest.id)"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-ocean-700 transition-colors"
+                >
+                  <MapPin class="w-3.5 h-3.5 text-ocean-600" />
+                  <span>Map</span>
+                </RouterLink>
+                <RouterLink
+                  :to="dest.tourLink"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700 transition-colors"
+                >
+                  <span>View Tours</span>
+                  <ArrowRight class="w-3.5 h-3.5" />
+                </RouterLink>
+              </div>
             </div>
           </div>
         </div>
@@ -207,6 +219,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
     <Teleport to="body">
     <div
       v-if="activePhoto"
+      ref="lightboxRef"
       class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
@@ -261,10 +274,13 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire regionalGuides, 10 spot videos, destinations, and lightbox photo gallery
 // Gene - Dec, 24, 2026: close lightbox with Escape and lock background scroll while open
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+// Gene - Dec, 25, 2026: add VisayasSeasonsGuide, map deep links, and lightbox focus trap
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { Sun, Ship, Luggage, ArrowRight, ExternalLink, X } from 'lucide-vue-next'
+import { Sun, Ship, Luggage, ArrowRight, ExternalLink, X, MapPin } from 'lucide-vue-next'
 import VideoCard from '../components/common/VideoCard.vue'
+import VisayasSeasonsGuide from '../components/destinations/VisayasSeasonsGuide.vue'
+import { useFocusTrap } from '../composables/useFocusTrap'
 import {
   destinations,
   regionalGuides,
@@ -274,6 +290,24 @@ import {
 } from '../data/destinations'
 
 const activePhoto = ref<GalleryPhoto | null>(null)
+const lightboxRef = ref<HTMLElement | null>(null)
+const isLightboxOpen = computed(() => Boolean(activePhoto.value))
+useFocusTrap(lightboxRef, isLightboxOpen)
+
+function destinationMapLink(destId: string): string {
+  const spotMap: Record<string, string> = {
+    oslob: '/maps?spot=oslob-whale-shark',
+    badian: '/maps?spot=kawasan-falls',
+    moalboal: '/maps?spot=moalboal-pescador',
+    'cebu-city': '/maps?spot=cebu-city-heritage',
+    bohol: '/maps?island=bohol',
+    simala: '/maps?spot=simala-shrine',
+    sumilon: '/maps?spot=sumilon-island',
+    'negros-siquijor': '/maps?island=negros',
+    siquijor: '/maps?island=siquijor'
+  }
+  return spotMap[destId] || '/maps'
+}
 
 function onLightboxKeyDown(e: KeyboardEvent) {
   if (e.key === 'Escape' && activePhoto.value) {

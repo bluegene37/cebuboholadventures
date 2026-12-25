@@ -106,6 +106,54 @@
         <span>Reset Filters</span>
       </button>
     </div>
+
+    <!-- Gene - Dec, 25, 2026: duration filter pills and live group-size calculator strip -->
+    <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Filter by trip length">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Length:</span>
+        <button
+          v-for="dur in durationOptions"
+          :key="dur.id"
+          type="button"
+          class="px-3 py-1 rounded-full text-[11px] font-bold transition-colors"
+          :class="durationFilter === dur.id
+            ? 'bg-ocean-950 text-white shadow-sm'
+            : 'bg-sand-100 text-slate-600 hover:bg-sand-200 hover:text-slate-900'"
+          @click="durationFilter = dur.id"
+        >
+          {{ dur.label }}
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Show live rates by group size">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
+          <Users class="w-3.5 h-3.5 text-ocean-600" />
+          <span>Rates for:</span>
+        </span>
+        <button
+          type="button"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors"
+          :class="activeGroupSize === null
+            ? 'bg-ocean-600 text-white shadow-sm'
+            : 'bg-sand-100 text-slate-600 hover:bg-sand-200'"
+          @click="activeGroupSize = null"
+        >
+          Starting
+        </button>
+        <button
+          v-for="size in groupPresets"
+          :key="size"
+          type="button"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors tabular-nums"
+          :class="activeGroupSize === size
+            ? 'bg-ocean-600 text-white shadow-sm'
+            : 'bg-sand-100 text-slate-600 hover:bg-sand-200'"
+          @click="activeGroupSize = size"
+        >
+          {{ size }} pax
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -114,10 +162,22 @@
 import { computed } from 'vue'
 // Gene - Dec, 25, 2026: drop unused ChevronDown import after removing duplicate select arrow
 // import { Search, X, ChevronDown, ArrowUpDown, RotateCcw } from 'lucide-vue-next'
-import { Search, X, ArrowUpDown, RotateCcw } from 'lucide-vue-next'
-import { useTours, type TourCategoryOption } from '../../composables/useTours'
+// Gene - Dec, 25, 2026: add Users icon and duration/group-size filter bindings
+// import { Search, X, ArrowUpDown, RotateCcw } from 'lucide-vue-next'
+// import { useTours, type TourCategoryOption } from '../../composables/useTours'
+// const { selectedCategory, searchQuery, sortBy } = useTours()
+import { Search, X, ArrowUpDown, RotateCcw, Users } from 'lucide-vue-next'
+import { useTours, type TourCategoryOption, type TourDurationOption } from '../../composables/useTours'
 
-const { selectedCategory, searchQuery, sortBy } = useTours()
+const { selectedCategory, searchQuery, sortBy, durationFilter, activeGroupSize } = useTours()
+
+const durationOptions: { id: TourDurationOption; label: string }[] = [
+  { id: 'all', label: 'All Lengths' },
+  { id: 'day', label: 'Day Tours' },
+  { id: 'multi-day', label: 'Multi-Day (2D-4D)' }
+]
+
+const groupPresets = [2, 4, 6, 8, 12]
 
 interface CategoryTab {
   id: TourCategoryOption
@@ -147,6 +207,8 @@ const categories: CategoryTab[] = [
 const hasActiveFilters = computed(() => {
   return (
     selectedCategory.value !== 'all' ||
+    durationFilter.value !== 'all' ||
+    activeGroupSize.value !== null ||
     searchQuery.value.trim().length > 0 ||
     sortBy.value !== 'popularity'
   )
@@ -154,6 +216,8 @@ const hasActiveFilters = computed(() => {
 
 function resetFilters() {
   selectedCategory.value = 'all'
+  durationFilter.value = 'all'
+  activeGroupSize.value = null
   searchQuery.value = ''
   sortBy.value = 'popularity'
 }

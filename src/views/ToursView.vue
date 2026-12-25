@@ -27,13 +27,19 @@
     </div>
 
     <!-- Results Status Bar -->
-    <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 px-1" aria-live="polite">
       <div class="flex items-center gap-2">
         <span class="font-bold text-slate-900">{{ filteredTours.length }}</span>
         <span>{{ filteredTours.length === 1 ? 'Tour Package' : 'Tour Packages' }} Found</span>
+        <span v-if="activeGroupSize" class="px-2 py-0.5 rounded-full bg-jungle-50 text-jungle-800 border border-jungle-200 text-[11px] font-bold">
+          Showing {{ activeGroupSize }}-pax estimates
+        </span>
       </div>
 
-      <span v-if="searchQuery || selectedCategory !== 'all'" class="text-ocean-600 font-medium">
+      <span v-if="isForeignCurrency" class="text-[11px] text-ocean-800 bg-ocean-50 border border-ocean-100 px-2.5 py-1 rounded-lg">
+        {{ referenceNote }}
+      </span>
+      <span v-else-if="searchQuery || selectedCategory !== 'all' || durationFilter !== 'all'" class="text-ocean-600 font-medium">
         Filtered Results
       </span>
     </div>
@@ -201,6 +207,8 @@ import TourFilters from '../components/tours/TourFilters.vue'
 import TourCard from '../components/tours/TourCard.vue'
 import { useTours } from '../composables/useTours'
 import { useBookingModal } from '../composables/useBookingModal'
+// Gene - Dec, 25, 2026: display foreign currency reference disclaimer when non-PHP currency is active
+import { useCurrency } from '../composables/useCurrency'
 // Gene - Dec, 24, 2026: import tourPackages and ItemList schema helper for /tours SEO
 import { tourPackages } from '../data/tours'
 import { applySeo, buildTourListSchema } from '../composables/useSeo'
@@ -211,8 +219,9 @@ import { fleetCategories } from '../data/fleet'
 import { siteConfig } from '../data/siteConfig'
 
 const route = useRoute()
-const { filteredTours, searchQuery, selectedCategory, sortBy } = useTours()
+const { filteredTours, searchQuery, selectedCategory, sortBy, durationFilter, activeGroupSize } = useTours()
 const { openBookingModal } = useBookingModal()
+const { isForeignCurrency, referenceNote } = useCurrency()
 
 // Gene - Dec, 24, 2026: hide WhatsApp CTA link for now
 // const whatsappUrl = siteConfig.buildWhatsAppUrl(
@@ -234,6 +243,12 @@ function syncRouteQueries() {
   selectedCategory.value =
     typeof route.query.category === 'string' && route.query.category ? route.query.category : 'all'
   searchQuery.value = typeof route.query.search === 'string' ? route.query.search : ''
+  // Gene - Dec, 25, 2026: support ?duration=day|multi-day and ?guests=N deep links from homepage finder
+  const dur = route.query.duration
+  durationFilter.value = dur === 'day' || dur === 'multi-day' ? dur : 'all'
+  const guestsParam = Number(route.query.guests)
+  activeGroupSize.value =
+    Number.isFinite(guestsParam) && guestsParam >= 1 && guestsParam <= 30 ? Math.floor(guestsParam) : null
 }
 
 onMounted(() => {
@@ -256,6 +271,8 @@ watch(() => route.query, () => {
 function resetAllFilters() {
   searchQuery.value = ''
   selectedCategory.value = 'all'
+  durationFilter.value = 'all'
+  activeGroupSize.value = null
   sortBy.value = 'popularity'
 }
 </script>

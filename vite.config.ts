@@ -58,6 +58,8 @@ export default defineConfig({
           }
           if (id.includes('/src/data/tours.ts')) return 'data-tours'
           if (id.includes('/src/data/blog.ts')) return 'data-blog'
+          // Gene - Dec, 25, 2026: split map dataset into its own cacheable chunk
+          if (id.includes('/src/data/mapSpots.ts')) return 'data-map'
         }
       }
     }

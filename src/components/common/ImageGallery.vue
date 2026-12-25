@@ -102,8 +102,10 @@
         leave-from-class="opacity-100"
         leave-to-class="opacity-0"
       >
+        <!-- Gene - Dec, 25, 2026: add focus trap container on lightbox modal -->
         <div
           v-if="isLightboxOpen"
+          ref="lightboxRef"
           class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
@@ -205,6 +207,8 @@ import {
   X,
   Camera
 } from 'lucide-vue-next'
+// Gene - Dec, 25, 2026: keep keyboard focus inside fullscreen gallery lightbox
+import { useFocusTrap } from '../../composables/useFocusTrap'
 
 interface Props {
   heroImage: string
@@ -219,6 +223,8 @@ const props = withDefaults(defineProps<Props>(), {
 
 const activeIndex = ref<number>(0)
 const isLightboxOpen = ref<boolean>(false)
+const lightboxRef = ref<HTMLElement | null>(null)
+useFocusTrap(lightboxRef, isLightboxOpen)
 
 const FALLBACK_IMAGE = '/images/hero/cebu-hero.jpg'
 

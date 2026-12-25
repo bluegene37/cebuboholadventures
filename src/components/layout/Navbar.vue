@@ -284,11 +284,24 @@
             {{ link.name }}
           </RouterLink>
 
+          <!-- Gene - Dec, 25, 2026: expand extra links at 1400px+ so 1280px laptops never crowd the search and currency controls -->
+          <!--
           <RouterLink
             v-for="link in extraNavLinks"
             :key="link.to"
             :to="link.to"
             class="hidden min-[1200px]:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold transition-all duration-150 whitespace-nowrap"
+            :class="desktopNavLinkClass"
+            :active-class="desktopNavActiveClass"
+          >
+            {{ link.name }}
+          </RouterLink>
+          -->
+          <RouterLink
+            v-for="link in extraNavLinks"
+            :key="link.to"
+            :to="link.to"
+            class="hidden min-[1400px]:inline-flex px-2 xl:px-2.5 2xl:px-3.5 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold transition-all duration-150 whitespace-nowrap"
             :class="desktopNavLinkClass"
             :active-class="desktopNavActiveClass"
           >
@@ -327,8 +340,9 @@
             </div>
           </div>
           -->
+          <!-- Gene - Dec, 25, 2026: keep More dropdown visible up to 1399px so 1280px laptops stay uncluttered -->
           <div
-            class="relative min-[1200px]:hidden"
+            class="relative min-[1400px]:hidden"
             @mouseenter="isMoreOpen = true"
             @mouseleave="isMoreOpen = false"
             @keydown.escape="isMoreOpen = false"
@@ -379,7 +393,75 @@
 
         <!-- Right Action Items (Desktop) -->
         <!-- Gene - Dec, 24, 2026: hotline moved to the top bar to give the main nav links room -->
-        <div class="hidden md:flex items-center gap-3 shrink-0">
+        <!-- Gene - Dec, 25, 2026: add compact global search trigger and currency pill alongside Saved Trips -->
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <!-- Global Search (Cmd+K) Trigger -->
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 min-[1440px]:px-3 rounded-xl text-xs font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-400"
+            :class="isTransparent
+              ? 'bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-sm'
+              : 'bg-sand-100 hover:bg-ocean-50 text-ocean-900 hover:text-ocean-700 border border-sand-200'"
+            aria-label="Search tours, spots, ports, and guides"
+            title="Search (Cmd+K / Ctrl+K)"
+            @click="openSearch()"
+          >
+            <Search class="w-4 h-4 shrink-0" />
+            <kbd class="hidden min-[1440px]:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono border" :class="isTransparent ? 'bg-white/15 border-white/25 text-white/90' : 'bg-white border-sand-200 text-slate-500'">⌘K</kbd>
+          </button>
+
+          <!-- Compact Currency Switcher (click-to-toggle with outside-click close so hover never fights clicks) -->
+          <div
+            ref="currencyMenuRef"
+            class="relative"
+            @keydown.escape="isCurrencyOpen = false"
+          >
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-400"
+              :class="isTransparent
+                ? 'bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-sm'
+                : 'bg-sand-100 hover:bg-ocean-50 text-ocean-900 border border-sand-200'"
+              :aria-expanded="isCurrencyOpen"
+              aria-haspopup="listbox"
+              aria-label="Choose display currency"
+              title="Reference display currency (quotes confirmed in PHP)"
+              @click="isCurrencyOpen = !isCurrencyOpen"
+            >
+              <span>{{ currencyMeta.symbol }} {{ activeCurrency }}</span>
+              <ChevronDown class="w-3.5 h-3.5 transition-transform duration-150" :class="{ 'rotate-180': isCurrencyOpen }" />
+            </button>
+
+            <div
+              v-if="isCurrencyOpen"
+              class="absolute right-0 top-full pt-1.5 z-50"
+            >
+              <div
+                class="w-56 bg-white rounded-2xl border border-slate-200 shadow-2xl py-2 overflow-hidden"
+                role="listbox"
+                aria-label="Display currency options"
+              >
+                <button
+                  v-for="cur in currencies"
+                  :key="cur.code"
+                  type="button"
+                  role="option"
+                  :aria-selected="activeCurrency === cur.code"
+                  class="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between gap-2 transition-colors"
+                  :class="activeCurrency === cur.code
+                    ? 'bg-ocean-50 text-ocean-800 font-extrabold'
+                    : 'text-slate-700 hover:bg-sand-50 font-semibold'"
+                  @click="selectCurrency(cur.code)"
+                >
+                  <span>{{ cur.symbol }} {{ cur.code }}</span>
+                  <span class="text-[11px] text-slate-400 truncate">{{ cur.label }}</span>
+                </button>
+                <p class="px-3.5 pt-2 mt-1 border-t border-sand-100 text-[10px] text-slate-400 leading-snug">
+                  Approx. display estimate. Official quotes are confirmed in PHP.
+                </p>
+              </div>
+            </div>
+          </div>
           <!-- Hotline Phone Link -->
           <!-- Gene - Dec, 24, 2026: use real phone number from siteConfig -->
           <!--
@@ -439,8 +521,17 @@
           </button>
         </div>
 
-        <!-- Mobile Saved Trips & Hamburger Toggle -->
-        <div class="flex items-center gap-1.5 md:hidden">
+        <!-- Mobile Search, Saved Trips & Hamburger Toggle -->
+        <div class="flex items-center gap-1 md:hidden">
+          <button
+            type="button"
+            class="p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-ocean-400 transition-colors"
+            :class="isTransparent ? 'text-white hover:bg-white/15' : 'text-ocean-900 hover:bg-ocean-50'"
+            aria-label="Search site"
+            @click="openSearch()"
+          >
+            <Search class="w-5 h-5" />
+          </button>
           <button
             type="button"
             class="relative p-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-coral-400 transition-colors"
@@ -527,6 +618,21 @@
         </nav>
 
         <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
+          <!-- Gene - Dec, 25, 2026: mobile currency selector inside drawer -->
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
+            <label for="mobile-currency-select" class="text-xs font-bold text-ocean-950">Display Currency</label>
+            <select
+              id="mobile-currency-select"
+              :value="activeCurrency"
+              class="px-2.5 py-1 rounded-lg bg-white border border-sand-200 text-xs font-extrabold text-ocean-950"
+              @change="setCurrency(($event.target as HTMLSelectElement).value as CurrencyCode)"
+            >
+              <option v-for="cur in currencies" :key="cur.code" :value="cur.code">
+                {{ cur.symbol }} {{ cur.code }} - {{ cur.label }}
+              </option>
+            </select>
+          </div>
+
           <!-- Mobile Book Now CTA -->
           <button
             type="button"
@@ -646,32 +752,41 @@ import {
   // Gene - Dec, 24, 2026: icons for top contact bar and Saved Trips wishlist
   Mail,
   Clock,
-  Heart
-  // MessageSquare
-  // Gene - Dec, 24, 2026: unused after removing partner social links
-  // Facebook,
-  // Instagram,
-  // Twitter,
-  // Youtube
+  Heart,
+  // Gene - Dec, 25, 2026: search trigger icon for global Cmd+K palette
+  Search
 } from 'lucide-vue-next'
 import { useBookingModal } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: connect navbar heart button to Saved Trips drawer
 import { useFavorites } from '../../composables/useFavorites'
+// Gene - Dec, 25, 2026: wire global search and currency selector in navbar
+import { useGlobalSearch } from '../../composables/useGlobalSearch'
+import { useCurrency, type CurrencyCode } from '../../composables/useCurrency'
 // Gene - Dec, 24, 2026: import shared siteConfig for hotline display
 import { siteConfig } from '../../data/siteConfig'
 
 const { openBookingModal } = useBookingModal()
 const { favoriteCount, openFavoritesDrawer } = useFavorites()
-
-// Gene - Dec, 24, 2026: hide WhatsApp shortcut in top bar for now
-// const whatsappUrl = siteConfig.buildWhatsAppUrl(
-//   'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
-// )
+const { openSearch } = useGlobalSearch()
+const { activeCurrency, currencyMeta, currencies, setCurrency } = useCurrency()
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
 const isMoreOpen = ref(false)
+const isCurrencyOpen = ref(false)
+const currencyMenuRef = ref<HTMLElement | null>(null)
 const isScrolled = ref(false)
+
+function selectCurrency(code: CurrencyCode) {
+  setCurrency(code)
+  isCurrencyOpen.value = false
+}
+
+function handleDocumentClick(e: MouseEvent) {
+  if (isCurrencyOpen.value && currencyMenuRef.value && !currencyMenuRef.value.contains(e.target as Node)) {
+    isCurrencyOpen.value = false
+  }
+}
 
 const isHomeRoute = computed(() => route.name === 'home' || route.path === '/')
 const isTransparent = computed(() => isHomeRoute.value && !isScrolled.value && !isMobileMenuOpen.value)
@@ -695,7 +810,7 @@ function handleScroll() {
 
 // Gene - Dec, 24, 2026: close mobile drawer and More menu with Escape
 function handleKeyDown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && (isMobileMenuOpen.value || isMoreOpen.value)) {
+  if (e.key === 'Escape' && (isMobileMenuOpen.value || isMoreOpen.value || isCurrencyOpen.value)) {
     closeMobileMenu()
   }
 }
@@ -705,6 +820,7 @@ watch(
   () => {
     isMobileMenuOpen.value = false
     isMoreOpen.value = false
+    isCurrencyOpen.value = false
     handleScroll()
   }
 )
@@ -713,11 +829,13 @@ onMounted(() => {
   handleScroll()
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('keydown', handleKeyDown)
+  document.addEventListener('click', handleDocumentClick)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('keydown', handleKeyDown)
+  document.removeEventListener('click', handleDocumentClick)
 })
 
 /*
@@ -785,6 +903,7 @@ function toggleMobileMenu() {
 function closeMobileMenu() {
   isMobileMenuOpen.value = false
   isMoreOpen.value = false
+  isCurrencyOpen.value = false
 }
 
 function handleMobileBookNow() {

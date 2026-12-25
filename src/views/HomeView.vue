@@ -48,6 +48,64 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             <ChevronRight class="w-4 h-4 text-slate-400 group-hover:text-ocean-600 group-hover:translate-x-0.5 transition-all shrink-0" />
           </RouterLink>
         </div>
+
+        <!-- Gene - Dec, 25, 2026: quick inline Trip Finder jumping straight to filtered tours with live group rates -->
+        <form
+          class="pt-4 border-t border-ocean-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end"
+          @submit.prevent="submitQuickFinder"
+        >
+          <div class="lg:col-span-4">
+            <label for="home-finder-island" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Island</label>
+            <select
+              id="home-finder-island"
+              v-model="finderIsland"
+              class="w-full px-3 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-xs sm:text-sm font-semibold text-ocean-950 focus:outline-none focus:ring-2 focus:ring-ocean-500"
+            >
+              <option value="all">All 4 Visayas Islands</option>
+              <option value="cebu">Cebu</option>
+              <option value="bohol">Bohol</option>
+              <option value="negros">Negros (Dumaguete &amp; Sipalay)</option>
+              <option value="siquijor">Siquijor</option>
+              <option value="combo">Multi-Day Island Combos</option>
+            </select>
+          </div>
+          <div class="lg:col-span-3">
+            <label for="home-finder-duration" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Trip Length</label>
+            <select
+              id="home-finder-duration"
+              v-model="finderDuration"
+              class="w-full px-3 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-xs sm:text-sm font-semibold text-ocean-950 focus:outline-none focus:ring-2 focus:ring-ocean-500"
+            >
+              <option value="all">Any Length</option>
+              <option value="day">Day Tours (1 Day)</option>
+              <option value="multi-day">Multi-Day (2D to 4D)</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2">
+            <label for="home-finder-guests" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Group Size</label>
+            <select
+              id="home-finder-guests"
+              v-model.number="finderGuests"
+              class="w-full px-3 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-xs sm:text-sm font-semibold text-ocean-950 focus:outline-none focus:ring-2 focus:ring-ocean-500"
+            >
+              <option :value="2">2 Guests</option>
+              <option :value="4">4 Guests</option>
+              <option :value="6">6 Guests</option>
+              <option :value="8">8 Guests</option>
+              <option :value="10">10 Guests</option>
+              <option :value="12">12 Guests</option>
+            </select>
+          </div>
+          <div class="lg:col-span-3">
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-ocean-600 to-jungle-600 hover:from-ocean-700 hover:to-jungle-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition-all"
+            >
+              <span>See Live Group Rates</span>
+              <ArrowRight class="w-4 h-4" />
+            </button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -819,7 +877,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire HomeView to real tours, videos, reviews, blog posts, fleet total, and siteConfig
 import { ref, computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import {
   ArrowRight,
   Calendar,
@@ -863,8 +921,22 @@ import { featuredBlogPreviews, totalBlogPostsCount } from '../data/blogPreviews'
 // import { totalFleetUnits } from '../data/fleet'
 import { siteConfig } from '../data/siteConfig'
 
+const router = useRouter()
 const { getFeaturedTours } = useTours()
 const { openBookingModal } = useBookingModal()
+
+// Gene - Dec, 25, 2026: quick Trip Finder form state inside the Trip Vibe dock
+const finderIsland = ref('all')
+const finderDuration = ref('all')
+const finderGuests = ref(4)
+
+function submitQuickFinder() {
+  const query: Record<string, string> = {}
+  if (finderIsland.value !== 'all') query.category = finderIsland.value
+  if (finderDuration.value !== 'all') query.duration = finderDuration.value
+  query.guests = String(finderGuests.value)
+  router.push({ path: '/tours', query })
+}
 
 const featuredTours = getFeaturedTours()
 const showAllReviews = ref(false)

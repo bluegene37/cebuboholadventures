@@ -3,7 +3,8 @@
 Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and bring back Messenger chat.
 -->
 <template>
-  <div>
+  <!-- Gene - Dec, 25, 2026: hide floating contact dock and mobile quick bar in print-to-PDF view -->
+  <div class="no-print">
     <!-- Desktop Floating Contact Dock (Compact Collapsible Pill so it never covers cards or pricing tables) -->
     <!-- Gene - Dec, 25, 2026: replace bulky stacked desktop FABs with compact expandable Quick Contact dock -->
     <!--

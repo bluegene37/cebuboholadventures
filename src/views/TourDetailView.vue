@@ -52,7 +52,8 @@
       </p>
 
       <!-- Gene - Dec, 24, 2026: Save Trip and Share/Copy Link actions for trip planners -->
-      <div class="flex flex-wrap items-center gap-2.5 pt-1">
+      <!-- Gene - Dec, 25, 2026: add View Route on Map, Add to Trip Studio, Compare, and Print/PDF sheet buttons -->
+      <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
         <button
           type="button"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all"
@@ -69,6 +70,40 @@
         <button
           type="button"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all"
+          :class="isInTripPlan
+            ? 'bg-jungle-50 text-jungle-800 border-jungle-200'
+            : 'bg-white text-ocean-900 border-sand-200 hover:border-jungle-300 hover:text-jungle-700'"
+          @click="addCurrentTourToPlanner"
+        >
+          <Check v-if="isInTripPlan" class="w-4 h-4 text-jungle-600" />
+          <CalendarPlus v-else class="w-4 h-4" />
+          <span>{{ isInTripPlan ? 'Added to Trip Studio' : 'Add to Trip Studio' }}</span>
+        </button>
+
+        <RouterLink
+          v-if="hasMapRoute"
+          :to="`/maps?tour=${tour.slug}`"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border bg-ocean-50 text-ocean-800 border-ocean-200 hover:bg-ocean-100 transition-all"
+        >
+          <MapIcon class="w-4 h-4 text-ocean-600" />
+          <span>View Route on Map</span>
+        </RouterLink>
+
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all"
+          :class="isComparingTour
+            ? 'bg-ocean-600 text-white border-ocean-600'
+            : 'bg-white text-ocean-900 border-sand-200 hover:border-ocean-300 hover:text-ocean-700'"
+          @click="toggleCompare(tour.id)"
+        >
+          <Scale class="w-4 h-4" />
+          <span>{{ isComparingTour ? 'Comparing' : 'Compare' }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all"
           :class="shareCopied
             ? 'bg-jungle-50 text-jungle-700 border-jungle-200'
             : 'bg-white text-ocean-900 border-sand-200 hover:border-ocean-300 hover:text-ocean-700'"
@@ -77,6 +112,15 @@
           <Check v-if="shareCopied" class="w-4 h-4" />
           <Share2 v-else class="w-4 h-4" />
           <span>{{ shareCopied ? 'Link Copied!' : 'Share Tour' }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border bg-white text-ocean-900 border-sand-200 hover:border-ocean-300 hover:text-ocean-700 transition-all"
+          @click="printItinerary"
+        >
+          <Printer class="w-4 h-4" />
+          <span>Print / Save PDF</span>
         </button>
       </div>
 
@@ -106,7 +150,7 @@
             {{ isQuoteOnly ? 'Private Island Quote' : `Starting Rate (${startingRateInfo.paxLabel})` }}
           </span>
           <span class="text-lg font-black tabular-nums">
-            {{ isQuoteOnly ? 'Custom Quote' : `From ₱${tour.priceFrom.toLocaleString()} / pax` }}
+            {{ isQuoteOnly ? 'Custom Quote' : `From ${formatMoney(tour.priceFrom)} / pax` }}
           </span>
         </div>
         <div class="flex items-center gap-2">
@@ -329,78 +373,65 @@
           </div>
         </section>
 
-        <!-- 5. What to Bring & Pro Travel Tips -->
+        <!-- 5. Interactive Offline Packing Checklist & Preparation Tips -->
+        <!-- Gene - Dec, 25, 2026: make packing tips an interactive localStorage checklist travelers can tick off offline -->
         <section class="space-y-4">
-          <div class="flex items-center gap-2">
-            <Luggage class="w-5 h-5 text-ocean-600" />
-            <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
-              What to Bring & Preparation Tips
-            </h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <Luggage class="w-5 h-5 text-ocean-600" />
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
+                What to Bring &amp; Packing Checklist
+              </h2>
+            </div>
+            <div class="flex items-center gap-2.5 text-xs no-print">
+              <span class="font-bold text-ocean-700 bg-ocean-50 border border-ocean-100 px-2.5 py-1 rounded-full tabular-nums">
+                {{ packedCount }} / {{ packingTips.length }} packed
+              </span>
+              <button
+                v-if="packedCount > 0"
+                type="button"
+                class="text-slate-500 hover:text-coral-600 font-semibold hover:underline"
+                @click="clearPackedItems"
+              >
+                Reset
+              </button>
+            </div>
           </div>
 
-          <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <div class="w-8 h-8 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0">
-                  <Sun class="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 class="text-xs font-bold text-slate-900">Swimwear & Rashguard</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Wear beneath your clothes before morning pickup.</p>
-                </div>
-              </div>
+          <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4">
+            <div class="h-1.5 rounded-full bg-sand-100 overflow-hidden no-print">
+              <div
+                class="h-full bg-gradient-to-r from-ocean-500 to-jungle-500 transition-all duration-300"
+                :style="{ width: `${Math.round((packedCount / packingTips.length) * 100)}%` }"
+              ></div>
+            </div>
 
-              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                  <Footprints class="w-4 h-4" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <button
+                v-for="tip in packingTips"
+                :key="tip.id"
+                type="button"
+                class="p-3.5 rounded-2xl border text-left flex items-start gap-3 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500"
+                :class="isPacked(tip.id)
+                  ? 'bg-jungle-50/70 border-jungle-300'
+                  : 'bg-slate-50 border-slate-100 hover:border-ocean-200'"
+                :aria-pressed="isPacked(tip.id)"
+                @click="togglePackedItem(tip.id)"
+              >
+                <div
+                  class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                  :class="isPacked(tip.id) ? 'bg-jungle-600 text-white' : tip.badgeClass"
+                >
+                  <Check v-if="isPacked(tip.id)" class="w-4 h-4" />
+                  <component :is="tip.icon" v-else class="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 class="text-xs font-bold text-slate-900">Aqua Shoes / Booties</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Recommended for river trekking and pebbled beaches.</p>
+                <div class="min-w-0">
+                  <h3 class="text-xs font-bold" :class="isPacked(tip.id) ? 'text-jungle-900 line-through' : 'text-slate-900'">
+                    {{ tip.title }}
+                  </h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">{{ tip.desc }}</p>
                 </div>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
-                  <Camera class="w-4 h-4" />
-                </div>
-                <div>
-                  <!-- Gene - Dec, 25, 2026: soften GoPro packing label to generic action camera -->
-                  <!-- <h3 class="text-xs font-bold text-slate-900">GoPro / Waterproof Case</h3> -->
-                  <h3 class="text-xs font-bold text-slate-900">Action Camera / Waterproof Case</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Our guides are happy to take photos and videos for you!</p>
-                </div>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                  <ShieldAlert class="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 class="text-xs font-bold text-slate-900">Reef-Safe Sunscreen</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Strictly no chemical sunscreen before whale sharks.</p>
-                </div>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                  <Briefcase class="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 class="text-xs font-bold text-slate-900">Dry Bag & Towel</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Keeps clothes, wallets, and gadgets dry during boat rides.</p>
-                </div>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
-                <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                  <Coins class="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 class="text-xs font-bold text-slate-900">Pocket Cash (PHP)</h3>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Small shops and coconut stalls in rural areas only take cash.</p>
-                </div>
-              </div>
+              </button>
             </div>
           </div>
         </section>
@@ -627,12 +658,21 @@ import {
   AlertTriangle,
   // Gene - Dec, 24, 2026: icons for Save Trip and Share Tour actions
   Heart,
-  Share2
+  Share2,
+  // Gene - Dec, 25, 2026: icons for Map Route, Trip Studio, Compare, and Print actions
+  Map as MapIcon,
+  CalendarPlus,
+  Scale,
+  Printer
 } from 'lucide-vue-next'
 import { useTours } from '../composables/useTours'
 // Gene - Dec, 24, 2026: connect mobile quick-book strip to BookingModal and Save button to wishlist
 import { useBookingModal, getStartingRateInfo } from '../composables/useBookingModal'
 import { useFavorites } from '../composables/useFavorites'
+import { useTripPlanner } from '../composables/useTripPlanner'
+import { useCompare } from '../composables/useCompare'
+import { useCurrency } from '../composables/useCurrency'
+import { getTourRoute } from '../data/tourRoutes'
 import ImageGallery from '../components/common/ImageGallery.vue'
 import VideoCard from '../components/common/VideoCard.vue'
 import PricingTable from '../components/tours/PricingTable.vue'
@@ -645,6 +685,76 @@ const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
 const { openBookingModal } = useBookingModal()
 const { isFavorite, toggleFavorite } = useFavorites()
+const { addTourToPlan, isTourInPlan } = useTripPlanner()
+const { isComparing, toggleCompare } = useCompare()
+const { formatMoney } = useCurrency()
+
+const PACKING_STORAGE_KEY = 'genexistravel_packing_v1'
+const packingTips = [
+  { id: 'swimwear', title: 'Swimwear & Rashguard', desc: 'Wear beneath your clothes before morning pickup.', icon: Sun, badgeClass: 'bg-ocean-100 text-ocean-700' },
+  { id: 'aqua-shoes', title: 'Aqua Shoes / Booties', desc: 'Recommended for river trekking and pebbled beaches.', icon: Footprints, badgeClass: 'bg-emerald-100 text-emerald-700' },
+  { id: 'camera', title: 'Action Camera / Waterproof Case', desc: 'Our guides are happy to take photos and videos for you!', icon: Camera, badgeClass: 'bg-purple-100 text-purple-700' },
+  { id: 'sunscreen', title: 'Reef-Safe Sunscreen', desc: 'Strictly no chemical sunscreen before whale sharks.', icon: ShieldAlert, badgeClass: 'bg-amber-100 text-amber-700' },
+  { id: 'dry-bag', title: 'Dry Bag & Towel', desc: 'Keeps clothes, wallets, and gadgets dry during boat rides.', icon: Briefcase, badgeClass: 'bg-sky-100 text-sky-700' },
+  { id: 'cash', title: 'Pocket Cash (PHP)', desc: 'Small shops and coconut stalls in rural areas only take cash.', icon: Coins, badgeClass: 'bg-rose-100 text-rose-700' }
+]
+
+const packedByTour = ref<Record<string, string[]>>({})
+if (typeof window !== 'undefined') {
+  try {
+    const raw = window.localStorage.getItem(PACKING_STORAGE_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (parsed && typeof parsed === 'object') packedByTour.value = parsed
+    }
+  } catch {
+    // Ignore private mode storage errors
+  }
+}
+
+function savePackingState() {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(PACKING_STORAGE_KEY, JSON.stringify(packedByTour.value))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+const currentPackedIds = computed(() => (tour.value ? packedByTour.value[tour.value.id] || [] : []))
+const packedCount = computed(() => currentPackedIds.value.length)
+
+function isPacked(tipId: string): boolean {
+  return currentPackedIds.value.includes(tipId)
+}
+
+function togglePackedItem(tipId: string) {
+  if (!tour.value) return
+  const list = currentPackedIds.value
+  const next = list.includes(tipId) ? list.filter(i => i !== tipId) : [...list, tipId]
+  packedByTour.value = { ...packedByTour.value, [tour.value.id]: next }
+  savePackingState()
+}
+
+function clearPackedItems() {
+  if (!tour.value) return
+  packedByTour.value = { ...packedByTour.value, [tour.value.id]: [] }
+  savePackingState()
+}
+
+const isInTripPlan = computed(() => (tour.value ? isTourInPlan(tour.value.id) : false))
+const isComparingTour = computed(() => (tour.value ? isComparing(tour.value.id) : false))
+const hasMapRoute = computed(() => Boolean(tour.value && getTourRoute(tour.value.slug)))
+
+function addCurrentTourToPlanner() {
+  if (tour.value) addTourToPlan(tour.value)
+}
+
+function printItinerary() {
+  if (typeof window !== 'undefined' && typeof window.print === 'function') {
+    window.print()
+  }
+}
 
 const shareCopied = ref(false)
 let shareTimer: ReturnType<typeof setTimeout> | null = null

@@ -13,12 +13,12 @@
       class="block relative overflow-hidden aspect-[16/10] bg-ocean-950/10"
       :aria-label="`View details for ${tour.title}`"
     >
-      <img
+      <SmartImage
         :src="tour.images.hero"
         :alt="tour.title"
         loading="lazy"
         decoding="async"
-        class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        img-class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         @error="handleImageError"
       />
 
@@ -62,7 +62,8 @@
       </div>
     </RouterLink>
 
-    <!-- Save / Wishlist Heart Button -->
+    <!-- Gene - Dec, 25, 2026: quick overlay actions for Save, Compare, and Add to Trip Studio -->
+    <!--
     <button
       type="button"
       class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
@@ -72,6 +73,48 @@
     >
       <Heart class="w-4 h-4 transition-colors" :class="isSaved ? 'fill-coral-500 text-coral-500' : 'text-ocean-900'" />
     </button>
+    -->
+    <div class="absolute top-3 right-3 z-20 flex flex-col gap-1.5">
+      <button
+        type="button"
+        class="w-9 h-9 rounded-full bg-white/90 hover:bg-white backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        :aria-pressed="isSaved"
+        :aria-label="isSaved ? `Remove ${tour.title} from saved trips` : `Save ${tour.title} to wishlist`"
+        :title="isSaved ? 'Remove from Saved Trips' : 'Save Trip'"
+        @click.prevent.stop="toggleFavorite(tour.id)"
+      >
+        <Heart class="w-4 h-4 transition-colors" :class="isSaved ? 'fill-coral-500 text-coral-500' : 'text-ocean-900'" />
+      </button>
+
+      <button
+        type="button"
+        class="w-9 h-9 rounded-full backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-400"
+        :class="isInCompare
+          ? 'bg-ocean-600 text-white'
+          : 'bg-white/90 hover:bg-white text-ocean-900'"
+        :aria-pressed="isInCompare"
+        :aria-label="isInCompare ? `Remove ${tour.title} from compare` : `Compare ${tour.title}`"
+        :title="isInCompare ? 'Remove from Compare' : 'Compare Package'"
+        @click.prevent.stop="toggleCompare(tour.id)"
+      >
+        <Scale class="w-4 h-4" />
+      </button>
+
+      <button
+        type="button"
+        class="w-9 h-9 rounded-full backdrop-blur-md shadow-md flex items-center justify-center transition-all hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-jungle-400"
+        :class="isPlanned
+          ? 'bg-jungle-600 text-white'
+          : 'bg-white/90 hover:bg-white text-ocean-900'"
+        :aria-pressed="isPlanned"
+        :aria-label="isPlanned ? `${tour.title} is in your Trip Studio` : `Add ${tour.title} to Trip Studio`"
+        :title="isPlanned ? 'Added to Trip Studio' : 'Add to Trip Studio'"
+        @click.prevent.stop="addTourToPlan(tour)"
+      >
+        <Check v-if="isPlanned" class="w-4 h-4" />
+        <CalendarPlus v-else class="w-4 h-4" />
+      </button>
+    </div>
     </div>
 
     <!-- Card Content Body -->
@@ -105,8 +148,8 @@
 
       <!-- Price & CTA Action Section -->
       <div class="mt-5 pt-4 border-t border-sand-100 flex items-center justify-between gap-3">
-        <!-- Gene - Dec, 24, 2026: show Custom Quote for quote-only Negros and Siquijor tours -->
-        <!-- Gene - Dec, 25, 2026: show group-size rate hint and option count under starting price -->
+        <!-- Gene - Dec, 25, 2026: support live group-size tier calculation and active currency display -->
+        <!--
         <div v-if="isQuoteOnly" class="flex flex-col">
           <span class="text-base font-extrabold text-ocean-950 tracking-tight leading-tight">Custom Quote</span>
           <span class="text-[11px] text-slate-500 font-medium leading-tight">Private island rate</span>
@@ -119,6 +162,39 @@
           </div>
           <span class="text-[10px] text-ocean-700/90 font-semibold leading-tight mt-0.5">
             {{ rateInfo.paxLabel }}<template v-if="rateInfo.variantCount > 1"> · {{ rateInfo.variantCount }} options</template>
+          </span>
+        </div>
+        -->
+        <div v-if="isQuoteOnly" class="flex flex-col">
+          <span class="text-base font-extrabold text-ocean-950 tracking-tight leading-tight">Custom Quote</span>
+          <span class="text-[11px] text-slate-500 font-medium leading-tight">Private island rate</span>
+        </div>
+        <div v-else-if="liveGroupPricing && liveGroupPricing.isAboveMaxTier" class="flex flex-col">
+          <span class="text-sm font-extrabold text-amber-800 tracking-tight leading-tight">Custom Group Quote</span>
+          <span class="text-[10px] text-slate-500 font-medium leading-tight">
+            {{ activeGroupSize }} pax (above {{ liveGroupPricing.maxTierPax }}-pax tier)
+          </span>
+        </div>
+        <div v-else-if="liveGroupPricing && liveGroupPricing.pricePerPax !== null && liveGroupPricing.estimatedTotal !== null" class="flex flex-col">
+          <span class="text-[10px] text-jungle-700 font-bold uppercase tracking-wide leading-none">
+            For {{ activeGroupSize }} {{ activeGroupSize === 1 ? 'Guest' : 'Guests' }}
+          </span>
+          <div class="flex items-baseline gap-1 mt-0.5">
+            <span class="text-xl font-extrabold text-ocean-950 tracking-tight tabular-nums">{{ formatMoney(liveGroupPricing.pricePerPax) }}</span>
+            <span class="text-xs text-slate-500 font-medium">/ pax</span>
+          </div>
+          <span class="text-[10px] text-ocean-700 font-semibold leading-tight mt-0.5 tabular-nums">
+            Est. {{ formatMoney(liveGroupPricing.estimatedTotal) }} total
+          </span>
+        </div>
+        <div v-else class="flex flex-col">
+          <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wide leading-none">From</span>
+          <div class="flex items-baseline gap-1 mt-0.5">
+            <span class="text-xl font-extrabold text-ocean-950 tracking-tight tabular-nums">{{ formatMoney(tour.priceFrom) }}</span>
+            <span class="text-xs text-slate-500 font-medium">/ pax</span>
+          </div>
+          <span class="text-[10px] text-ocean-700/90 font-semibold leading-tight mt-0.5">
+            <template v-if="isForeignCurrency">{{ formatPhpOnly(tour.priceFrom) }} PHP · </template>{{ rateInfo.paxLabel }}<template v-if="rateInfo.variantCount > 1"> · {{ rateInfo.variantCount }} options</template>
           </span>
         </div>
 
@@ -135,7 +211,7 @@
           <button
             type="button"
             class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 shadow-sm sunset-btn-glow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 active:scale-95"
-            @click="openBookingModal(tour)"
+            @click="openBookingModal(tour, activeGroupSize ?? undefined)"
           >
             {{ isQuoteOnly ? 'Get Quote' : 'Book Now' }}
           </button>
@@ -149,11 +225,19 @@
 // Gene - Oct 1, 2026: TourCard component implementation with fallback image handling and booking integration.
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { Clock, MapPin, CheckCircle2, Heart } from 'lucide-vue-next'
+// Gene - Dec, 25, 2026: wire currency formatter, live group size pricing, compare toggle, and Trip Studio quick-add
+// import { Clock, MapPin, CheckCircle2, Heart } from 'lucide-vue-next'
+// import { useBookingModal, getStartingRateInfo } from '../../composables/useBookingModal'
+import { Clock, MapPin, CheckCircle2, Heart, Scale, CalendarPlus, Check } from 'lucide-vue-next'
 import type { TourPackage } from '../../data/tours'
-import { useBookingModal, getStartingRateInfo } from '../../composables/useBookingModal'
+import { useBookingModal, getStartingRateInfo, resolveTourPricing } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: wire heart button to Saved Trips wishlist
 import { useFavorites } from '../../composables/useFavorites'
+import { useTours } from '../../composables/useTours'
+import { useCurrency } from '../../composables/useCurrency'
+import { useCompare } from '../../composables/useCompare'
+import { useTripPlanner } from '../../composables/useTripPlanner'
+import SmartImage from '../common/SmartImage.vue'
 
 interface Props {
   tour: TourPackage
@@ -163,7 +247,17 @@ const props = defineProps<Props>()
 
 const { openBookingModal } = useBookingModal()
 const { isFavorite, toggleFavorite } = useFavorites()
+const { activeGroupSize } = useTours()
+const { formatMoney, formatPhpOnly, isForeignCurrency } = useCurrency()
+const { isComparing, toggleCompare } = useCompare()
+const { addTourToPlan, isTourInPlan } = useTripPlanner()
+
 const isSaved = computed(() => isFavorite(props.tour.id))
+const isInCompare = computed(() => isComparing(props.tour.id))
+const isPlanned = computed(() => isTourInPlan(props.tour.id))
+const liveGroupPricing = computed(() =>
+  activeGroupSize.value ? resolveTourPricing(props.tour, activeGroupSize.value) : null
+)
 // Gene - Dec, 25, 2026: compute group-size label and variant count for transparent card pricing
 const rateInfo = computed(() => getStartingRateInfo(props.tour))
 

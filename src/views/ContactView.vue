@@ -669,6 +669,8 @@ import { useRoute, RouterLink } from 'vue-router'
 import { tourPackages } from '../data/tours'
 // Gene - Dec, 24, 2026: wire ContactView WhatsApp, mailto referral, and FAQPage SEO schema
 import { siteConfig } from '../data/siteConfig'
+// Gene - Dec, 25, 2026: reuse shared contactFaqs so ContactView and global search stay in sync
+import { contactFaqs } from '../data/faqs'
 import { applySeo, buildFaqSchema } from '../composables/useSeo'
 // Gene - Dec, 24, 2026: send contact form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
@@ -727,6 +729,8 @@ function toggleFaq(idx: number) {
   openFaqIndex.value = openFaqIndex.value === idx ? null : idx
 }
 
+// Gene - Dec, 25, 2026: pull FAQs from shared src/data/faqs.ts
+/*
 const faqs = [
   {
     question: 'How do booking confirmations and payments work?',
@@ -756,6 +760,8 @@ const faqs = [
     answer: 'The Kawasan Falls canyoneering day tour is for guests 12 years old and above who can swim. If you prefer a relaxed visit without jumping or trekking, ask us for a falls-only option on your quote.'
   }
 ]
+*/
+const faqs = contactFaqs
 
 onMounted(() => {
   const tourParam = route.query.tour

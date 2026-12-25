@@ -18,6 +18,7 @@
         @click="closeFavoritesDrawer"
       >
         <div
+          ref="drawerRef"
           class="w-full max-w-md h-full bg-sand-50 shadow-2xl border-l border-ocean-100 flex flex-col overflow-hidden"
           @click.stop
         >
@@ -101,8 +102,8 @@
                   >
                     {{ tour.code }}
                   </span>
-                  <span class="text-[11px] font-semibold text-jungle-700">
-                    {{ tour.quoteOnly || tour.priceFrom <= 0 ? 'Custom Quote' : `From ₱${tour.priceFrom.toLocaleString()}` }}
+                  <span class="text-[11px] font-semibold text-jungle-700 tabular-nums">
+                    {{ tour.quoteOnly || tour.priceFrom <= 0 ? 'Custom Quote' : `From ${formatMoney(tour.priceFrom)}` }}
                   </span>
                 </div>
                 <RouterLink
@@ -137,6 +138,28 @@
             v-if="favoriteTours.length > 0"
             class="p-5 bg-white border-t border-sand-200 space-y-2.5 shrink-0"
           >
+            <!-- Gene - Dec, 25, 2026: send saved tours straight into Trip Studio or side-by-side Compare -->
+            <div class="grid gap-2" :class="favoriteTours.length >= 2 ? 'grid-cols-2' : 'grid-cols-1'">
+              <button
+                type="button"
+                class="py-2.5 px-3 rounded-xl bg-ocean-50 hover:bg-ocean-100 border border-ocean-200 text-ocean-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                @click="openInTripStudio"
+              >
+                <Sliders class="w-3.5 h-3.5 text-ocean-700" />
+                <span>Open in Trip Studio</span>
+              </button>
+
+              <button
+                v-if="favoriteTours.length >= 2"
+                type="button"
+                class="py-2.5 px-3 rounded-xl bg-sand-100 hover:bg-sand-200 border border-sand-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                @click="compareSavedTours"
+              >
+                <Scale class="w-3.5 h-3.5 text-ocean-700" />
+                <span>Compare ({{ Math.min(3, favoriteTours.length) }})</span>
+              </button>
+            </div>
+
             <button
               type="button"
               class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-[0.99] text-white font-bold text-sm shadow-md sunset-btn-glow flex items-center justify-center gap-2 transition-all"
@@ -161,12 +184,18 @@
 
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire FavoritesDrawer to useFavorites and BookingModal shortlist prefill
-import { watch, onMounted, onUnmounted } from 'vue'
-import { RouterLink } from 'vue-router'
-import { Heart, X, Compass, Sparkles } from 'lucide-vue-next'
+// Gene - Dec, 25, 2026: connect Saved Trips directly to Trip Studio, CompareModal, currency display, and focus trap
+import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
+import { Heart, X, Compass, Sparkles, Sliders, Scale } from 'lucide-vue-next'
 import { useFavorites } from '../../composables/useFavorites'
 import { useBookingModal } from '../../composables/useBookingModal'
+import { useTripPlanner } from '../../composables/useTripPlanner'
+import { useCompare } from '../../composables/useCompare'
+import { useCurrency } from '../../composables/useCurrency'
+import { useFocusTrap } from '../../composables/useFocusTrap'
 
+const router = useRouter()
 const {
   isFavoritesOpen,
   favoriteCount,
@@ -176,6 +205,24 @@ const {
   closeFavoritesDrawer
 } = useFavorites()
 const { openBookingModal } = useBookingModal()
+const { seedFromTours } = useTripPlanner()
+const { setCompareIds, openCompareModal } = useCompare()
+const { formatMoney } = useCurrency()
+
+const drawerRef = ref<HTMLElement | null>(null)
+useFocusTrap(drawerRef, isFavoritesOpen)
+
+function openInTripStudio() {
+  seedFromTours(favoriteTours.value)
+  closeFavoritesDrawer()
+  router.push('/customize-itinerary')
+}
+
+function compareSavedTours() {
+  setCompareIds(favoriteTours.value.slice(0, 3).map(t => t.id))
+  closeFavoritesDrawer()
+  openCompareModal()
+}
 
 function inquireAllSaved() {
   const summary = favoriteTours.value

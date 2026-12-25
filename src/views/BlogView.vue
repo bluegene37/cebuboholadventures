@@ -3,8 +3,13 @@
 Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corner (page 309).
 -->
 <template>
-  <!-- Gene - Dec, 25, 2026: add tropical wash header band and unify display headings -->
-  <div>
+  <!-- Gene - Dec, 25, 2026: render dedicated full-page editorial reader on /blog/:slug instead of a narrow modal -->
+  <BlogArticleReader
+    v-if="activePost"
+    :post="activePost"
+    :formatted-content="formatPostContent(activePost.content)"
+  />
+  <div v-else>
   <section class="tropical-page-band border-b border-ocean-100/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center">
       <div class="max-w-3xl mx-auto space-y-3">
@@ -255,112 +260,7 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
       </RouterLink>
     </div>
 
-    <!-- Article Detail Modal -->
-    <!-- Gene - Dec, 24, 2026: teleport modal to body for clean stacking and keyboard handling -->
-    <Teleport to="body">
-    <div
-      v-if="activePost"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      @click="closeArticle"
-    >
-      <div
-        class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl relative"
-        @click.stop
-      >
-        <button
-          type="button"
-          class="sticky top-0 float-right p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors z-10"
-          aria-label="Close article"
-          @click="closeArticle"
-        >
-          <X class="w-5 h-5" />
-        </button>
-
-        <div class="space-y-2 pr-10">
-          <span class="inline-block bg-ocean-50 text-ocean-700 text-xs font-bold px-3 py-1 rounded-full">
-            {{ activePost.category }}
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
-            {{ activePost.title }}
-          </h2>
-          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-            <span>By {{ activePost.author }}</span>
-            <span>-</span>
-            <span>{{ activePost.date }}</span>
-            <span>-</span>
-            <span>{{ activePost.readTime }}</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl overflow-hidden h-64 bg-slate-100">
-          <img :src="activePost.image" :alt="activePost.title" class="w-full h-full object-cover" />
-        </div>
-
-        <!-- Gene - Dec, 24, 2026: strip legacy Facebook links and old partner phone number from rendered posts -->
-        <!--
-        <div class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-          {{ activePost.content }}
-        </div>
-        -->
-        <div class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-          {{ formatPostContent(activePost.content) }}
-        </div>
-
-        <div v-if="activePost.videos?.length" class="space-y-3 pt-4 border-t border-slate-100">
-          <h3 class="text-base font-bold text-slate-900">Videos Featured in This Post</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <VideoCard
-              v-for="vid in activePost.videos"
-              :key="vid.url"
-              :title="vid.title"
-              :url="vid.url"
-            />
-          </div>
-        </div>
-
-        <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Gene - Dec, 25, 2026: link straight to the matching tour when an article has one -->
-            <RouterLink
-              v-if="activePost.relatedTourSlug"
-              :to="`/tours/${activePost.relatedTourSlug}`"
-              class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
-              @click="closeArticle"
-            >
-              {{ activePost.relatedTourLabel || 'View Related Tour' }}
-            </RouterLink>
-            <RouterLink
-              to="/tours"
-              class="px-5 py-2.5 rounded-xl font-bold text-xs transition-colors"
-              :class="activePost.relatedTourSlug
-                ? 'bg-slate-100 hover:bg-slate-200 text-slate-800'
-                : 'bg-ocean-600 hover:bg-ocean-700 text-white shadow-sm'"
-              @click="closeArticle"
-            >
-              Explore Tour Packages
-            </RouterLink>
-            <RouterLink
-              to="/customize-itinerary"
-              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors"
-              @click="closeArticle"
-            >
-              Customize Itinerary
-            </RouterLink>
-          </div>
-
-          <button
-            type="button"
-            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition-colors"
-            @click="closeArticle"
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-    </Teleport>
+    <!-- Gene - Dec, 25, 2026: previous narrow Teleport article modal replaced by full-page BlogArticleReader above -->
   </div>
   </div>
 </template>
@@ -374,15 +274,11 @@ import {
   Calendar,
   Clock,
   ArrowRight,
-  X,
   Search
-  // Gene - Dec, 24, 2026: unused after removing partner social links
-  // Facebook,
-  // Instagram,
-  // Twitter,
-  // Youtube
 } from 'lucide-vue-next'
 import VideoCard from '../components/common/VideoCard.vue'
+// Gene - Dec, 25, 2026: full-page editorial reader component for /blog/:slug
+import BlogArticleReader from '../components/blog/BlogArticleReader.vue'
 import { blogPosts, coolStuffVideos, type BlogPost } from '../data/blog'
 import { siteConfig } from '../data/siteConfig'
 // Gene - Dec, 24, 2026: update article meta tags and BlogPosting schema when viewing a post
@@ -430,9 +326,7 @@ watch(() => route.params.slug, syncPostFromRoute, { immediate: true })
 watch(
   [activePost, missingSlug],
   ([post, isMissing]) => {
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = post ? 'hidden' : ''
-    }
+    // Gene - Dec, 25, 2026: keep normal document scroll since articles render full-page
     if (post) {
       applySeo({
         title: `${post.title} | ${siteConfig.brandName}`,

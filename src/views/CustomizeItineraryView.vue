@@ -111,13 +111,25 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
         </div>
 
         <template v-else>
-          <!-- Step 1: Select Desired Destinations -->
-          <div>
-            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
-              <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">1</span>
-              Select Popular Spots You Want to Visit
+          <!-- Gene - Dec, 25, 2026: shared plan loaded banner + interactive Day-by-Day Trip Studio board -->
+          <div
+            v-if="loadedFromSharedLink"
+            class="rounded-2xl bg-jungle-50 border border-jungle-200 px-4 py-3 text-xs text-jungle-900 flex items-center justify-between gap-2 no-print"
+          >
+            <span><strong>Shared trip plan loaded!</strong> Adjust days, spots, or guest count below and send for an official quote.</span>
+            <button type="button" class="text-jungle-700 font-bold hover:underline shrink-0" @click="loadedFromSharedLink = false">
+              Dismiss
+            </button>
+          </div>
+
+          <DayPlanBoard />
+
+          <!-- Step 1B: Quick-Pick Individual Spots -->
+          <div class="pt-6 border-t border-slate-100 no-print">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-1.5">
+              <span>Quick-Pick Individual Spots (Adds to Day {{ activeSpotTargetDay + 1 }})</span>
             </h2>
-            <p class="text-xs text-slate-500 mb-4">Pick as many destinations as you want across Cebu, Bohol, Negros, and Siquijor.</p>
+            <p class="text-xs text-slate-500 mb-4">Tap any attraction across Cebu, Bohol, Negros, or Siquijor to add or remove it from your plan.</p>
 
             <div class="space-y-5">
               <div v-for="group in spotGroups" :key="group.label">
@@ -128,12 +140,12 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
                     :key="spot"
                     type="button"
                     class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-150 flex items-center gap-1.5"
-                    :class="selectedSpots.includes(spot)
+                    :class="isSpotLabelSelected(spot)
                       ? 'bg-ocean-600 text-white border-ocean-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
-                    @click="toggleSpot(spot)"
+                    @click="toggleSpot(spot, group.island)"
                   >
-                    <Check v-if="selectedSpots.includes(spot)" class="w-3.5 h-3.5 text-white" />
+                    <Check v-if="isSpotLabelSelected(spot)" class="w-3.5 h-3.5 text-white" />
                     <Plus v-else class="w-3.5 h-3.5 text-slate-400" />
                     <span>{{ spot }}</span>
                   </button>
@@ -208,10 +220,15 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
 
           <!-- Step 3: Vehicle Preference -->
           <div class="pt-6 border-t border-slate-100">
-            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
-              <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">3</span>
-              Vehicle Preference
-            </h2>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-ocean-500 text-white flex items-center justify-center text-xs font-black">3</span>
+                Vehicle Preference
+              </h2>
+              <span class="text-[11px] font-bold text-jungle-800 bg-jungle-50 border border-jungle-200 px-2.5 py-1 rounded-full">
+                Suggested: {{ recommendedVehicle.label }}
+              </span>
+            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <label
@@ -449,19 +466,51 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
         </template>
       </div>
 
-      <!-- Right: Summary Sidebar -->
+      <!-- Right: Live Trip Studio Summary & Budget Sidebar -->
       <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
         <div class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-3xl p-6 shadow-lg border border-ocean-800/50 space-y-4">
           <div class="flex items-center gap-2 text-ocean-300 text-xs font-bold uppercase tracking-wider">
             <Sparkles class="w-4 h-4 text-amber-400" />
-            <span>Your Custom Summary</span>
+            <span>Trip Studio Summary</span>
           </div>
 
           <h3 class="text-xl font-extrabold text-white">
-            {{ paxCount }} Pax - {{ durationDays }} Day(s) Private Trip
+            {{ paxCount }} Pax - {{ days.length }} {{ days.length === 1 ? 'Day' : 'Days' }} Private Trip
           </h3>
 
-          <div class="text-xs text-slate-300 space-y-2 pt-2 border-t border-slate-800">
+          <!-- Live Reference Budget Box -->
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 space-y-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-ocean-200 block">
+              Reference Estimate ({{ activeCurrency }})
+            </span>
+            <template v-if="budgetSummary.pricedTourCount > 0">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-2xl font-black text-white tabular-nums">
+                  {{ formatMoney(budgetSummary.knownPhpTotal + budgetSummary.estimatedForeignOslobSurcharge) }}
+                </span>
+                <span class="text-[11px] text-ocean-200 tabular-nums">
+                  ~{{ formatMoney(Math.round((budgetSummary.knownPhpTotal + budgetSummary.estimatedForeignOslobSurcharge) / Math.max(1, paxCount))) }}/pax
+                </span>
+              </div>
+              <p v-if="isForeignCurrency" class="text-[10px] text-amber-200 tabular-nums">
+                PHP ref: {{ formatPhpOnly(budgetSummary.knownPhpTotal + budgetSummary.estimatedForeignOslobSurcharge) }} (confirmed in PHP)
+              </p>
+              <p v-if="budgetSummary.hasUnpricedItems" class="text-[11px] text-amber-200/95 leading-snug">
+                + Custom quote needed for {{ budgetSummary.quoteOnlyCount + budgetSummary.aboveMaxTierCount + budgetSummary.spotOnlyCount }} unpriced stop(s) or oversized tiers.
+              </p>
+            </template>
+            <template v-else>
+              <p class="text-lg font-black text-white">Custom Private Quote</p>
+              <p class="text-[11px] text-ocean-100/85 leading-snug">
+                Add active tour packages above for instant reference pricing, or send your custom spots for a tailored quote.
+              </p>
+            </template>
+            <p v-if="budgetSummary.estimatedForeignOslobSurcharge > 0" class="text-[11px] text-emerald-200 pt-1 border-t border-white/10">
+              Includes est. +{{ formatMoney(budgetSummary.estimatedForeignOslobSurcharge) }} Oslob foreign guest fee differential ({{ foreignGuests }} foreign pax).
+            </p>
+          </div>
+
+          <div class="text-xs text-slate-300 space-y-2 pt-2 border-t border-white/10">
             <div class="flex justify-between">
               <span class="text-slate-400">Preferred Vehicle:</span>
               <span class="font-bold text-white">{{ vehicleType }}</span>
@@ -475,13 +524,17 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <span class="font-bold text-white">{{ travelDate || 'Flexible' }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-slate-400">Selected Spots:</span>
-              <span class="font-bold text-ocean-300">{{ selectedSpots.length }}</span>
+              <span class="text-slate-400">Planned Items:</span>
+              <span class="font-bold text-ocean-300">{{ totalPlannedItems }} across {{ days.length }}d</span>
+            </div>
+            <div v-if="detectedCrossings.length > 0" class="flex justify-between">
+              <span class="text-slate-400">Sea Crossings:</span>
+              <span class="font-bold text-amber-300">{{ detectedCrossings.length }} detected</span>
             </div>
           </div>
 
-          <div v-if="selectedSpots.length > 0" class="pt-3 border-t border-slate-800">
-            <p class="text-[11px] font-bold text-slate-400 mb-1.5">Spots included:</p>
+          <div v-if="selectedSpots.length > 0" class="pt-3 border-t border-white/10">
+            <p class="text-[11px] font-bold text-slate-400 mb-1.5">Items in plan:</p>
             <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
               <span
                 v-for="spot in selectedSpots"
@@ -533,7 +586,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: wire full WP spot catalog, foreign guest field, and siteConfig links
 // Gene - Dec, 24, 2026: block past dates and allow ?spot= preselection from map/tour links
-import { ref, computed, onMounted } from 'vue'
+// Gene - Dec, 25, 2026: connect CustomizeItineraryView with unified useTripPlanner, DayPlanBoard, ?plan= sharing, and currency estimates
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   Check,
@@ -548,13 +602,18 @@ import {
   Loader2,
   AlertCircle
 } from 'lucide-vue-next'
+import DayPlanBoard from '../components/planner/DayPlanBoard.vue'
 import { siteConfig } from '../data/siteConfig'
+import type { IslandKey } from '../data/mapSpots'
+import { useTripPlanner } from '../composables/useTripPlanner'
+import { useCurrency } from '../composables/useCurrency'
 // Gene - Dec, 24, 2026: send custom itinerary requests through FormSubmit AJAX
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
 
-const spotGroups = [
+const spotGroups: { label: string; island: IslandKey; spots: string[] }[] = [
   {
     label: 'Cebu',
+    island: 'cebu',
     spots: [
       'Oslob Whale Watching',
       'Kawasan Falls',
@@ -571,6 +630,7 @@ const spotGroups = [
   },
   {
     label: 'Bohol',
+    island: 'bohol',
     spots: [
       'Chocolate Hills',
       'Tarsier Sanctuary',
@@ -583,29 +643,9 @@ const spotGroups = [
       'Panglao Island'
     ]
   },
-  // Gene - Dec, 24, 2026: limit Negros spots to Dumaguete and Sipalay (Dumaguete-based van)
-  /*
-  {
-    label: 'Negros',
-    spots: [
-      'Silliman University',
-      'Sipalay Perth Paradise',
-      'Lakawon',
-      'Dumaguete City',
-      'Twin Lake Balinsasayaw',
-      'Apo Island',
-      'Tejeros',
-      'Pulang Bato Twin Falls',
-      'Casaroro Falls',
-      'Forest Camp',
-      'Bais Dolphin Watching',
-      'Manjuyod Sand Bar',
-      'Tierra Alta'
-    ]
-  },
-  */
   {
     label: 'Negros (Dumaguete & Sipalay)',
+    island: 'negros',
     spots: [
       'Dumaguete City',
       'Silliman University',
@@ -622,6 +662,7 @@ const spotGroups = [
   },
   {
     label: 'Siquijor',
+    island: 'siquijor',
     spots: [
       'Salagdoong Beach',
       'Cambugahay Falls',
@@ -641,13 +682,37 @@ const vehicleOptions = [
   { value: 'Coaster', label: 'Mini-Bus / Coaster', desc: '13 - 25 pax (large groups)' }
 ]
 
-const selectedSpots = ref<string[]>([
-  'Oslob Whale Watching',
-  'Kawasan Falls'
-])
-
 const route = useRoute()
-const allKnownSpots = spotGroups.flatMap(g => g.spots)
+const {
+  days,
+  guests: plannerGuests,
+  foreignGuests: plannerForeignGuests,
+  startDate: plannerStartDate,
+  vehicleType: plannerVehicleType,
+  allItems,
+  totalPlannedItems,
+  detectedCrossings,
+  recommendedVehicle,
+  budgetSummary,
+  setDayCount,
+  addCustomSpotToPlan,
+  removeItemByTitle,
+  setGuests,
+  setForeignGuests,
+  setStartDate,
+  setVehicleType,
+  resetPlan,
+  hydratePlanFromQuery,
+  buildDayByDayText,
+  buildShareUrl
+} = useTripPlanner()
+const { activeCurrency, isForeignCurrency, formatMoney, formatPhpOnly } = useCurrency()
+
+const loadedFromSharedLink = ref(false)
+const activeSpotTargetDay = computed(() => Math.max(0, days.value.length - 1))
+const selectedSpots = computed(() => allItems.value.map(i => i.title))
+
+const allKnownSpots = spotGroups.flatMap(g => g.spots.map(s => ({ name: s, island: g.island })))
 const minDate = computed(() => {
   const tomorrow = new Date()
   tomorrow.setDate(tomorrow.getDate() + 1)
@@ -657,21 +722,55 @@ const minDate = computed(() => {
   return `${y}-${m}-${d}`
 })
 
+const travelDate = computed({
+  get: () => plannerStartDate.value,
+  set: (v: string) => setStartDate(v)
+})
+const durationDays = computed({
+  get: () => String(Math.min(5, days.value.length)),
+  set: (v: string) => setDayCount(Number(v) || 1)
+})
+const paxCount = computed({
+  get: () => plannerGuests.value,
+  set: (v: number) => setGuests(v)
+})
+const foreignGuests = computed({
+  get: () => plannerForeignGuests.value,
+  set: (v: number) => setForeignGuests(v)
+})
+const vehicleType = computed({
+  get: () => plannerVehicleType.value,
+  set: (v: string) => setVehicleType(v)
+})
+
+watch(
+  () => plannerGuests.value,
+  () => {
+    // Keep default vehicle synced unless the user explicitly changed it away from previous suggestion
+  }
+)
+
 onMounted(() => {
+  const planParam = route.query.plan
+  if (typeof planParam === 'string' && planParam.trim()) {
+    if (hydratePlanFromQuery(planParam.trim())) {
+      loadedFromSharedLink.value = true
+    }
+  } else if (totalPlannedItems.value === 0) {
+    // Seed a helpful starter sample when arriving fresh with an empty board
+    addCustomSpotToPlan('Oslob Whale Watching', 'cebu', 0)
+    addCustomSpotToPlan('Kawasan Falls', 'cebu', 0)
+  }
+
   const spotParam = route.query.spot
   if (typeof spotParam === 'string' && spotParam.trim()) {
-    const match = allKnownSpots.find(s => s.toLowerCase() === spotParam.trim().toLowerCase())
-    if (match && !selectedSpots.value.includes(match)) {
-      selectedSpots.value.push(match)
+    const match = allKnownSpots.find(s => s.name.toLowerCase() === spotParam.trim().toLowerCase())
+    if (match && !isSpotLabelSelected(match.name)) {
+      addCustomSpotToPlan(match.name, match.island, activeSpotTargetDay.value)
     }
   }
 })
 
-const travelDate = ref('')
-const durationDays = ref('1')
-const paxCount = ref(4)
-const foreignGuests = ref(0)
-const vehicleType = ref('Van')
 const leadName = ref('')
 const contactPhone = ref('')
 const contactEmail = ref('')
@@ -683,22 +782,23 @@ const isSending = ref(false)
 const sendError = ref('')
 const validationError = ref('')
 
-function toggleSpot(spot: string) {
-  const index = selectedSpots.value.indexOf(spot)
-  if (index === -1) {
-    selectedSpots.value.push(spot)
+function isSpotLabelSelected(spot: string): boolean {
+  const key = spot.toLowerCase()
+  return allItems.value.some(i => i.title.toLowerCase() === key)
+}
+
+function toggleSpot(spot: string, island: IslandKey = 'cebu') {
+  if (isSpotLabelSelected(spot)) {
+    removeItemByTitle(spot)
   } else {
-    selectedSpots.value.splice(index, 1)
+    addCustomSpotToPlan(spot, island, activeSpotTargetDay.value)
   }
 }
 
 function resetForm() {
-  selectedSpots.value = ['Oslob Whale Watching', 'Kawasan Falls']
-  travelDate.value = ''
-  durationDays.value = '1'
-  paxCount.value = 4
-  foreignGuests.value = 0
-  vehicleType.value = 'Van'
+  resetPlan()
+  addCustomSpotToPlan('Oslob Whale Watching', 'cebu', 0)
+  addCustomSpotToPlan('Kawasan Falls', 'cebu', 0)
   leadName.value = ''
   contactPhone.value = ''
   contactEmail.value = ''
@@ -743,6 +843,7 @@ async function handleEmailSubmit() {
   refId.value = generatedRef
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
 
+  const daySchedule = buildDayByDayText()
   const result = await sendInquiryEmail({
     formType: 'Custom Itinerary',
     referenceId: generatedRef,
@@ -755,10 +856,12 @@ async function handleEmailSubmit() {
     guests: paxCount.value,
     notes: specialNotes.value,
     extraFields: {
-      Duration: `${durationDays.value} day(s)`,
+      Duration: `${days.value.length} day(s)`,
       'Foreign Guests': foreignGuests.value,
       'Preferred Vehicle': vehicleType.value,
+      'Day-by-Day Plan': daySchedule || spotsText,
       'Selected Spots': spotsText,
+      'Shareable Plan Link': buildShareUrl(),
       'Other Contact': otherContact.value.trim() || 'None'
     }
   })
@@ -773,15 +876,17 @@ async function handleEmailSubmit() {
 
 const customRequestText = computed(() => {
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
+  const daySchedule = buildDayByDayText()
   return `Hello Genexis Travel! I would like to request a Custom Itinerary quote:
 - Lead Guest: ${leadName.value || 'Inquirer'}
 - Phone: ${contactPhone.value || 'N/A'}
 - Email: ${contactEmail.value || 'N/A'}
 - Other Contact: ${otherContact.value || 'N/A'}
-- Dates: ${travelDate.value || 'Flexible'} (${durationDays.value} day(s))
+- Dates: ${travelDate.value || 'Flexible'} (${days.value.length} day(s))
 - Group Size: ${paxCount.value} Pax (Foreign guests: ${foreignGuests.value})
 - Vehicle: ${vehicleType.value}
-- Desired Destinations: ${spotsText}
+- Day-by-Day Plan:
+${daySchedule || spotsText}
 - Notes/Budget: ${specialNotes.value || 'None'}`
 })
 

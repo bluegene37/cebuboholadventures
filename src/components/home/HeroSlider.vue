@@ -37,6 +37,11 @@
     @touchstart="onTouchStart"
     @touchend="onTouchEnd"
   >
+    <!-- Gene - Dec, 25, 2026: announce slide transitions politely for screen readers -->
+    <p class="sr-only" aria-live="polite">
+      Slide {{ currentSlideIndex + 1 }} of {{ slides.length }}: {{ currentSlide.title }}
+    </p>
+
     <!-- Slides Track / Transition Container -->
     <div class="absolute inset-0 z-0">
       <div

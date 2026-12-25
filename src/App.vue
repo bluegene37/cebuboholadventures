@@ -25,6 +25,9 @@
     <!-- Sticky Glassmorphic Navbar -->
     <Navbar />
 
+    <!-- Gene - Dec, 25, 2026: subtle offline banner when browsing cached itineraries without signal -->
+    <OfflineBanner />
+
     <!-- Main Content Routed View with bottom padding for mobile quick contact bar -->
     <!-- <main class="flex-grow pb-16 md:pb-0"> -->
     <main id="main-content" tabindex="-1" class="flex-grow pb-16 md:pb-0">
@@ -41,6 +44,11 @@
     <!-- Saved Trips Wishlist Drawer -->
     <FavoritesDrawer v-if="hasOpenedFavorites" />
 
+    <!-- Gene - Dec, 25, 2026: lazy global Cmd+K search palette and tour comparison UI -->
+    <CommandPalette v-if="hasOpenedSearch" />
+    <CompareBar v-if="compareCount > 0" />
+    <CompareModal v-if="hasOpenedCompare" />
+
     <!-- Floating phone/email buttons (desktop) and Quick Action Bar (mobile) -->
     <FloatingContact />
   </div>
@@ -55,31 +63,64 @@ import Footer from './components/layout/Footer.vue'
 import BookingModal from './components/common/BookingModal.vue'
 import FloatingContact from './components/layout/FloatingContact.vue'
 */
-import { defineAsyncComponent, ref, watch } from 'vue'
+import { defineAsyncComponent, ref, watch, onMounted, onUnmounted } from 'vue'
 import Navbar from './components/layout/Navbar.vue'
 import Footer from './components/layout/Footer.vue'
 import FloatingContact from './components/layout/FloatingContact.vue'
+import OfflineBanner from './components/common/OfflineBanner.vue'
 import { useBookingModal } from './composables/useBookingModal'
 // Gene - Dec, 24, 2026: lazy-load Saved Trips drawer on first open
 import { useFavorites } from './composables/useFavorites'
+// Gene - Dec, 25, 2026: wire global Cmd+K command search and compare modal
+import { useGlobalSearch } from './composables/useGlobalSearch'
+import { useCompare } from './composables/useCompare'
 
 const BookingModal = defineAsyncComponent(() => import('./components/common/BookingModal.vue'))
 const FavoritesDrawer = defineAsyncComponent(() => import('./components/common/FavoritesDrawer.vue'))
+const CommandPalette = defineAsyncComponent(() => import('./components/common/CommandPalette.vue'))
+const CompareBar = defineAsyncComponent(() => import('./components/tours/CompareBar.vue'))
+const CompareModal = defineAsyncComponent(() => import('./components/tours/CompareModal.vue'))
+
 const { isModalOpen } = useBookingModal()
 const { isFavoritesOpen } = useFavorites()
+const { isSearchOpen, toggleSearch } = useGlobalSearch()
+const { compareCount, isCompareModalOpen } = useCompare()
+
 const hasOpenedModal = ref(false)
 const hasOpenedFavorites = ref(false)
+const hasOpenedSearch = ref(false)
+const hasOpenedCompare = ref(false)
 
 watch(isModalOpen, (open) => {
-  if (open) {
-    hasOpenedModal.value = true
-  }
+  if (open) hasOpenedModal.value = true
 })
 
 watch(isFavoritesOpen, (open) => {
-  if (open) {
-    hasOpenedFavorites.value = true
+  if (open) hasOpenedFavorites.value = true
+})
+
+watch(isSearchOpen, (open) => {
+  if (open) hasOpenedSearch.value = true
+})
+
+watch(isCompareModalOpen, (open) => {
+  if (open) hasOpenedCompare.value = true
+})
+
+function handleGlobalShortcut(e: KeyboardEvent) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    hasOpenedSearch.value = true
+    toggleSearch()
   }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleGlobalShortcut)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleGlobalShortcut)
 })
 </script>
 

@@ -54,7 +54,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
                   ? 'bg-ocean-600 text-white'
                   : 'bg-white text-slate-600 border border-slate-200'"
               >
-                from ₱{{ getVariantMinPrice(variant).toLocaleString() }}
+                from {{ formatMoney(getVariantMinPrice(variant)) }}
               </span>
               <Check v-if="selectedVariantId === variant.id" class="w-4 h-4 text-ocean-600 shrink-0" />
             </div>
@@ -195,22 +195,25 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
             {{ activeTier.pax }} tier
           </span>
           <span v-if="savingsPerPerson > 0" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/30">
-            Save ₱{{ savingsPerPerson.toLocaleString() }}/pax
+            Save {{ formatMoney(savingsPerPerson) }}/pax
           </span>
         </div>
 
         <div class="pt-1 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
           <span class="text-3xl font-black tracking-tight text-white tabular-nums">
-            ₱{{ (activeTier.pricePerPax * guestCount).toLocaleString() }}
+            {{ formatMoney(activeTier.pricePerPax * guestCount) }}
           </span>
           <span class="text-ocean-200/90 text-xs font-medium">estimated total</span>
         </div>
 
         <p class="text-xs text-ocean-100/90 tabular-nums">
-          <strong>₱{{ activeTier.pricePerPax.toLocaleString() }}</strong> per person for {{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}.
+          <strong>{{ formatMoney(activeTier.pricePerPax) }}</strong> per person for {{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}.
+        </p>
+        <p v-if="isForeignCurrency" class="text-[11px] text-amber-200/95 tabular-nums">
+          Authoritative PHP rate: {{ formatPhpOnly(activeTier.pricePerPax) }}/pax ({{ formatPhpOnly(activeTier.pricePerPax * guestCount) }} total).
         </p>
         <p class="text-[11px] text-ocean-200/75">
-          Reference 2026 rate · Final quote confirmed before any deposit.
+          Reference 2026 rate · Final quote confirmed in PHP before any deposit.
         </p>
         <p v-if="isBelowMinTier" class="text-[11px] text-amber-300">
           * Smallest listed tier is {{ activeTiers[0].pax }}. Ask us for a solo traveler quote if needed.
@@ -258,10 +261,10 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
                 <span>{{ tier.pax }}</span>
               </td>
               <td class="py-2.5 px-3 font-bold whitespace-nowrap tabular-nums">
-                ₱{{ tier.pricePerPax.toLocaleString() }}
+                {{ formatMoney(tier.pricePerPax) }}
               </td>
               <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-slate-500">
-                ₱{{ (tier.pricePerPax * getMinPax(tier.pax)).toLocaleString() }}
+                {{ formatMoney(tier.pricePerPax * getMinPax(tier.pax)) }}
               </td>
             </tr>
           </tbody>
@@ -283,6 +286,8 @@ import { ref, computed, watch } from 'vue'
 import { Plus, Minus, Check, ArrowRight } from 'lucide-vue-next'
 import type { PricingTier, PricingVariant, TourPackage } from '../../data/tours'
 import { useBookingModal, parsePaxRange } from '../../composables/useBookingModal'
+// Gene - Dec, 25, 2026: sync PricingTable display with global currency preference
+import { useCurrency } from '../../composables/useCurrency'
 
 interface Props {
   tiers: PricingTier[]
@@ -301,6 +306,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const { openBookingModal } = useBookingModal()
+const { formatMoney, formatPhpOnly, isForeignCurrency } = useCurrency()
 
 const selectedVariantId = ref<string>(props.variants?.[0]?.id || '')
 const guestCount = ref<number>(2)

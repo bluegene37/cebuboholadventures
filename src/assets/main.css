@@ -67,3 +67,33 @@ body {
     scrollbar-width: none;
   }
 }
+
+/* Gene - Dec, 25, 2026: clean print-to-PDF layout for itineraries and tour pages */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding-bottom: 0 !important;
+  }
+
+  section,
+  article,
+  li {
+    break-inside: avoid;
+  }
+}

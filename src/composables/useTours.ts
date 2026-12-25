@@ -6,6 +6,15 @@ export type TourSortOption = 'popularity' | 'price-asc' | 'price-desc' | 'durati
 // Gene - Dec, 24, 2026: add negros and siquijor category filter options
 // export type TourCategoryOption = 'all' | 'cebu' | 'bohol' | 'combo' | 'island-hopping'
 export type TourCategoryOption = 'all' | 'cebu' | 'bohol' | 'negros' | 'siquijor' | 'combo' | 'island-hopping'
+// Gene - Dec, 25, 2026: add day vs multi-day filter type for catalog browsing
+export type TourDurationOption = 'all' | 'day' | 'multi-day'
+
+export function isMultiDayTour(durationStr: string): boolean {
+  const dayMatch = durationStr.match(/(\d+)\s*(?:Day|D\d*N)/i)
+  if (dayMatch && parseInt(dayMatch[1], 10) >= 2) return true
+  if (/2d1n|3d2n|4d3n/i.test(durationStr)) return true
+  return false
+}
 
 function getDurationHours(durationStr: string): number {
   const dayMatch = durationStr.match(/(\d+)\s*Day/i)
@@ -81,6 +90,8 @@ export function useTours() {
     selectedCategory,
     searchQuery,
     sortBy,
+    durationFilter,
+    activeGroupSize,
     filteredTours,
     getTourBySlug,
     getFeaturedTours,
@@ -93,6 +104,9 @@ export function useTours() {
 const selectedCategory = ref<string>('all')
 const searchQuery = ref<string>('')
 const sortBy = ref<string>('popularity')
+// Gene - Dec, 25, 2026: track duration filter and optional live group-size calculator state across catalog views
+const durationFilter = ref<TourDurationOption>('all')
+const activeGroupSize = ref<number | null>(null)
 
 const tourIndexMap = new Map(tourPackages.map((t, idx) => [t.id, idx]))
 
@@ -102,6 +116,13 @@ const filteredTours = computed<TourPackage[]>(() => {
   // Filter by category
   if (selectedCategory.value && selectedCategory.value !== 'all') {
     result = result.filter(tour => tour.category === selectedCategory.value)
+  }
+
+  // Filter by duration (day tour vs multi-day package)
+  if (durationFilter.value === 'day') {
+    result = result.filter(tour => !isMultiDayTour(tour.duration))
+  } else if (durationFilter.value === 'multi-day') {
+    result = result.filter(tour => isMultiDayTour(tour.duration))
   }
 
   // Filter by search query (case-insensitive match against title, tagline, highlights)
@@ -192,6 +213,8 @@ export function useTours() {
     selectedCategory,
     searchQuery,
     sortBy,
+    durationFilter,
+    activeGroupSize,
     filteredTours,
     getTourBySlug,
     getFeaturedTours,

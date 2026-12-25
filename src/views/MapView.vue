@@ -233,7 +233,49 @@
             </button>
           </div>
         </div>
+
+        <!-- Gene - Dec, 25, 2026: Row 3 Tour Route Mode selector to trace any active package on the map -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 text-xs font-bold text-ocean-950">
+            <Route class="w-4 h-4 text-coral-500 shrink-0" />
+            <span>Trace a Tour Package Route:</span>
+          </div>
+          <div class="flex items-center gap-2 flex-1 sm:max-w-md">
+            <label for="map-tour-route-select" class="sr-only">Trace a tour package route on the map</label>
+            <select
+              id="map-tour-route-select"
+              :value="activeTourSlug || ''"
+              class="flex-1 px-3 py-1.5 rounded-xl border border-sand-200 bg-sand-50 text-xs font-semibold text-ocean-950 focus:outline-none focus:ring-2 focus:ring-ocean-500"
+              @change="selectTourRoute(($event.target as HTMLSelectElement).value || null)"
+            >
+              <option value="">All Pinned Spots (No Active Tour Route)</option>
+              <option v-for="t in tourPackages" :key="t.slug" :value="t.slug">
+                {{ t.code }} - {{ t.title }}
+              </option>
+            </select>
+            <button
+              v-if="activeTourSlug"
+              type="button"
+              class="px-2.5 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-slate-700 text-xs font-bold shrink-0"
+              @click="selectTourRoute(null)"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
       </div>
+
+      <!-- Gene - Dec, 25, 2026: active tour route summary bar with ordered clickable stops -->
+      <MapTourRouteBanner
+        v-if="activeTourPackage && activeTourRouteSpec"
+        :tour="activeTourPackage"
+        :route-spec="activeTourRouteSpec"
+        :stops="activeTourRouteStops"
+        @book="(t) => openBookingModal(t)"
+        @add-to-plan="(t) => addTourToPlan(t)"
+        @focus-stop="(s) => focusSpot(s, true)"
+        @clear="selectTourRoute(null)"
+      />
 
       <!-- Split Map + Spot Sidebar -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -408,15 +450,30 @@
                 </div>
               </div>
 
-              <button
-                type="button"
-                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-ocean-600 text-slate-500 hover:text-white flex items-center justify-center shrink-0 transition-colors"
-                :title="`View photos for ${spot.name}`"
-                :aria-label="`View photos for ${spot.name}`"
-                @click.stop="openGallery(spot)"
-              >
-                <Images class="w-3.5 h-3.5" />
-              </button>
+              <div class="flex flex-col gap-1 shrink-0">
+                <button
+                  type="button"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors"
+                  :class="isSpotInPlan(spot.id)
+                    ? 'bg-jungle-600 text-white'
+                    : 'bg-slate-100 hover:bg-jungle-600 text-slate-500 hover:text-white'"
+                  :title="isSpotInPlan(spot.id) ? `${spot.name} is in Trip Studio` : `Add ${spot.name} to Trip Studio`"
+                  :aria-label="isSpotInPlan(spot.id) ? `${spot.name} is in Trip Studio` : `Add ${spot.name} to Trip Studio`"
+                  @click.stop="addSpotToPlan(spot)"
+                >
+                  <Check v-if="isSpotInPlan(spot.id)" class="w-3.5 h-3.5" />
+                  <CalendarPlus v-else class="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-ocean-600 text-slate-500 hover:text-white flex items-center justify-center transition-colors"
+                  :title="`View photos for ${spot.name}`"
+                  :aria-label="`View photos for ${spot.name}`"
+                  @click.stop="openGallery(spot)"
+                >
+                  <Images class="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -434,6 +491,12 @@
           </div>
         </aside>
       </div>
+
+      <!-- Gene - Dec, 25, 2026: interactive Hub-to-Spot Distance & Transfer Estimator -->
+      <MapTravelEstimator
+        :active-spot-id="selectedSpotId"
+        @focus-spot="(spot) => focusSpot(spot, true)"
+      />
     </section>
 
     <!-- Gene - Dec, 24, 2026: quick-jump cards for the 4 Visayas arrival airports -->
@@ -766,6 +829,7 @@
       >
         <div
           v-if="spotlightSpot"
+          ref="spotlightModalRef"
           class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
@@ -897,12 +961,25 @@
                   <span>Inquire About This Spot</span>
                 </button>
 
+                <button
+                  type="button"
+                  class="px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
+                  :class="isSpotInPlan(spotlightSpot.id)
+                    ? 'bg-jungle-600 text-white border-jungle-600'
+                    : 'bg-jungle-50 hover:bg-jungle-100 text-jungle-900 border-jungle-200'"
+                  @click="addSpotToPlan(spotlightSpot)"
+                >
+                  <Check v-if="isSpotInPlan(spotlightSpot.id)" class="w-4 h-4" />
+                  <CalendarPlus v-else class="w-4 h-4" />
+                  <span>{{ isSpotInPlan(spotlightSpot.id) ? 'Added to Trip Studio' : 'Add to Trip Studio' }}</span>
+                </button>
+
                 <RouterLink
                   to="/customize-itinerary"
                   class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition-colors"
                   @click="closeGallery"
                 >
-                  Customize Route
+                  Open Trip Studio
                 </RouterLink>
               </div>
             </div>
@@ -916,7 +993,7 @@
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: interactive Leaflet map controller with photo pins, island polygons, routes, popups, and spotlight gallery
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { RouterLink, useRouter, useRoute } from 'vue-router'
 import 'leaflet/dist/leaflet.css'
 import {
   Compass,
@@ -934,8 +1011,16 @@ import {
   Calendar,
   Plane,
   BedDouble,
-  Anchor
+  Anchor,
+  CalendarPlus,
+  Check
 } from 'lucide-vue-next'
+import MapTourRouteBanner from '../components/map/MapTourRouteBanner.vue'
+import MapTravelEstimator from '../components/map/MapTravelEstimator.vue'
+import { createTourRouteLayer, type TourRouteLayerHandle } from '../composables/useMapTourLayer'
+import { getTourRoute, getTourRouteSpots } from '../data/tourRoutes'
+import { useTripPlanner } from '../composables/useTripPlanner'
+import { useFocusTrap } from '../composables/useFocusTrap'
 import {
   islandZones,
   islandRoutes,
@@ -1014,11 +1099,25 @@ const mapStyles: {
 ]
 
 const router = useRouter()
+const route = useRoute()
 const { openBookingModal } = useBookingModal()
+const { addTourToPlan, addSpotToPlan, isSpotInPlan } = useTripPlanner()
 
 const mapExplorerRef = ref<HTMLElement | null>(null)
 const mapContainerRef = ref<HTMLElement | null>(null)
+const spotlightModalRef = ref<HTMLElement | null>(null)
 const isMapLoading = ref(true)
+
+const activeTourSlug = ref<string | null>(null)
+const activeTourPackage = computed(() =>
+  activeTourSlug.value ? tourPackages.find(t => t.slug === activeTourSlug.value) || null : null
+)
+const activeTourRouteSpec = computed(() =>
+  activeTourSlug.value ? getTourRoute(activeTourSlug.value) : null
+)
+const activeTourRouteStops = computed(() =>
+  activeTourSlug.value ? getTourRouteSpots(activeTourSlug.value) : []
+)
 
 const activeIsland = ref<'all' | IslandKey>('all')
 const activeCategory = ref<'all' | SpotCategory>('all')
@@ -1039,6 +1138,8 @@ const hotelFilterIsland = ref<'all' | IslandKey>('all')
 const portFilterIsland = ref<'all' | IslandKey>('all')
 
 const spotlightSpot = ref<MapSpot | null>(null)
+const isSpotlightOpen = computed(() => Boolean(spotlightSpot.value))
+useFocusTrap(spotlightModalRef, isSpotlightOpen)
 const activePhotoIndex = ref(0)
 
 // Leaflet runtime references populated client-side only
@@ -1053,6 +1154,7 @@ let markerLayerGroup: import('leaflet').LayerGroup | null = null
 let airportLayerGroup: import('leaflet').LayerGroup | null = null
 let hotelLayerGroup: import('leaflet').LayerGroup | null = null
 let portLayerGroup: import('leaflet').LayerGroup | null = null
+let tourRouteLayer: TourRouteLayerHandle | null = null
 const markerById = new Map<string, import('leaflet').Marker>()
 const airportMarkerById = new Map<string, import('leaflet').Marker>()
 const hotelMarkerById = new Map<string, import('leaflet').Marker>()
@@ -2259,6 +2361,8 @@ function resetView() {
   activeIsland.value = 'all'
   activeCategory.value = 'all'
   searchQuery.value = ''
+  activeTourSlug.value = null
+  tourRouteLayer?.clear()
   selectedSpotId.value = null
   selectedAirportId.value = null
   selectedHotelId.value = null
@@ -2275,6 +2379,43 @@ function resetView() {
   renderHotels()
   renderPorts()
   fitToAllSpots()
+}
+
+// Gene - Dec, 25, 2026: trace any active tour's ordered stops on the map and sync query params
+function selectTourRoute(slug: string | null) {
+  activeTourSlug.value = slug && getTourRoute(slug) ? slug : null
+  if (!activeTourSlug.value) {
+    tourRouteLayer?.clear()
+    return
+  }
+  activeIsland.value = 'all'
+  activeCategory.value = 'all'
+  searchQuery.value = ''
+  renderZones()
+  renderMarkers()
+  tourRouteLayer?.render(activeTourSlug.value, (stop) => {
+    focusSpot(stop, true)
+  })
+}
+
+function applyInitialQueryParams() {
+  const tourParam = typeof route.query.tour === 'string' ? route.query.tour.trim() : ''
+  if (tourParam && getTourRoute(tourParam)) {
+    selectTourRoute(tourParam)
+    return
+  }
+  const spotParam = typeof route.query.spot === 'string' ? route.query.spot.trim() : ''
+  if (spotParam) {
+    const spot = mapSpots.find(s => s.id === spotParam)
+    if (spot) {
+      focusSpot(spot, true)
+      return
+    }
+  }
+  const islandParam = typeof route.query.island === 'string' ? route.query.island.trim() : ''
+  if (islandParam === 'cebu' || islandParam === 'bohol' || islandParam === 'negros' || islandParam === 'siquijor') {
+    selectIsland(islandParam)
+  }
 }
 
 function openGallery(spot: MapSpot) {
@@ -2354,6 +2495,7 @@ onMounted(async () => {
   airportLayerGroup = L.layerGroup().addTo(mapInstance)
   hotelLayerGroup = L.layerGroup().addTo(mapInstance)
   portLayerGroup = L.layerGroup().addTo(mapInstance)
+  tourRouteLayer = createTourRouteLayer(L, mapInstance)
 
   mapInstance.on('zoomend', () => {
     updateAirportZoomLayout()
@@ -2371,13 +2513,25 @@ onMounted(async () => {
   renderAirports()
   renderHotels()
   renderPorts()
+  applyInitialQueryParams()
   isMapLoading.value = false
 })
+
+watch(
+  () => route.query,
+  () => {
+    if (!isMapLoading.value && mapInstance) {
+      applyInitialQueryParams()
+    }
+  }
+)
 
 onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('keydown', onKeyDown)
   }
+  tourRouteLayer?.clear()
+  tourRouteLayer = null
   if (mapInstance) {
     mapInstance.remove()
     mapInstance = null

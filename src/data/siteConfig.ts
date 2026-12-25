@@ -268,8 +268,11 @@ export const siteConfig = {
   // Gene - Dec, 25, 2026: align deposit notice with case-by-case reschedule terms
   // depositNotice: 'Our office confirms your date and current rate before you pay a 20% deposit.',
   depositNotice: 'Our team confirms your date, current rate, and reschedule terms before any deposit.',
+  // Gene - Dec, 25, 2026: match map embed spelling to Sitio Kapilis, Brgy. Subabasbas
+  // mapEmbedUrl:
+  //   'https://www.google.com/maps?q=So.%20Capillis,%20Brgy.%20Suba%20Bas%20Bas,%20Lapu-Lapu%20City,%20Cebu%206015&output=embed',
   mapEmbedUrl:
-    'https://www.google.com/maps?q=So.%20Capillis,%20Brgy.%20Suba%20Bas%20Bas,%20Lapu-Lapu%20City,%20Cebu%206015&output=embed',
+    'https://www.google.com/maps?q=Sitio%20Kapilis,%20Brgy.%20Subabasbas,%20Lapu-Lapu%20City,%20Cebu%206015&output=embed',
   social: {
     facebook: 'https://www.facebook.com/cebuboholadventures/',
     messenger: 'https://m.me/cebuboholadventures',
