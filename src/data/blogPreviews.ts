@@ -10,10 +10,12 @@ export interface BlogPreview {
   image: string
 }
 
-// Gene - Dec, 25, 2026: match the 10 active blog posts and first 3 entries in blog.ts
+// Gene - Dec, 25, 2026: sync preview count and top 3 cards with the new Dec 2026 guides in blog.ts
 // export const totalBlogPostsCount = 15
-export const totalBlogPostsCount = 10
+// export const totalBlogPostsCount = 10
+export const totalBlogPostsCount = 14
 
+/*
 export const featuredBlogPreviews: BlogPreview[] = [
   {
     id: 3769,
@@ -44,5 +46,38 @@ export const featuredBlogPreviews: BlogPreview[] = [
     readTime: '5 min read',
     excerpt: 'APO ISLAND - THE MOST INTERESTING TOUR I EVER HAD.',
     image: '/images/blog/apo-island.jpg'
+  }
+]
+*/
+export const featuredBlogPreviews: BlogPreview[] = [
+  {
+    id: 4004,
+    slug: 'bohol-countryside-ferry-day-trip-guide',
+    title: 'Bohol Day Trip from Cebu: Ferry Timing, Chocolate Hills, Tarsiers & Loboc River',
+    category: 'Bohol Guides',
+    date: 'December 25, 2026',
+    readTime: '5 min read',
+    excerpt: 'How to time the Cebu Pier 1 fast craft, order your countryside stops around midday crowds, and still catch an easy evening ferry back or drop off in Panglao.',
+    image: '/images/tours/chocolate-hills.jpg'
+  },
+  {
+    id: 4003,
+    slug: 'siquijor-island-day-trip-guide',
+    title: 'Siquijor Island Day Trip Guide: Paliton Beach, Cambugahay Falls & Lazi Convent',
+    category: 'Siquijor Guides',
+    date: 'December 25, 2026',
+    readTime: '5 min read',
+    excerpt: 'Practical ferry routes from Dumaguete and Bohol, the best loop order for Cambugahay Falls and Lazi Convent, and timing sunset at Paliton Beach.',
+    image: '/images/destinations/siquijor-salagdoong-2026.jpg'
+  },
+  {
+    id: 4002,
+    slug: 'dumaguete-sipalay-road-trip-guide',
+    title: 'Dumaguete to Sipalay Road Trip: Sugar Beach, Perth Paradise & Tinagong Dagat',
+    category: 'Negros & Neighboring Islands',
+    date: 'December 25, 2026',
+    readTime: '5 min read',
+    excerpt: 'Planning the 3.5 to 4 hour coastal drive from Dumaguete to Sipalay, deciding between a day trip and 2D1N stay, and pairing stops with Valencia or Apo Island.',
+    image: '/images/destinations/sipalay-perth-paradise-2026.jpg'
   }
 ]

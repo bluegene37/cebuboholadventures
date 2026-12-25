@@ -91,7 +91,9 @@ const isPlaying = ref(false)
 // Gene - Dec, 24, 2026: fall back to a local photo or icon when a YouTube thumbnail 404s
 const thumbnailFailed = ref(false)
 const FALLBACK_THUMBNAILS: Record<string, string> = {
-  K2U0RdILSPw: '/images/tours/kawasan-falls.jpg'
+  K2U0RdILSPw: '/images/tours/kawasan-falls.jpg',
+  // Gene - Dec, 25, 2026: use local Pulangbato photo since YouTube thumbnail 404s
+  '4A-dXsN2fcE': '/images/blog/valencia-pulang-bato.jpg'
 }
 
 const youtubeId = computed(() => {

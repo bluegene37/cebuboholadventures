@@ -154,9 +154,11 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       </a>
 
       <!-- Gene - Dec, 24, 2026: replace mobile WhatsApp shortcut with Email button -->
+      <!-- Gene - Dec, 25, 2026: update mobile mailto subject to Genexis Travel -->
+      <!-- :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')" -->
       <a
         v-if="siteConfig.email"
-        :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')"
+        :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
         class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white font-bold text-xs shadow-sm transition-colors"
       >
         <Mail class="w-4 h-4" />

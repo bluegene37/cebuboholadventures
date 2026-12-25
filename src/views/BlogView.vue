@@ -12,8 +12,12 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
       <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
         Blog, News &amp; Guests Corner
       </h1>
-      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+      <!-- Gene - Dec, 25, 2026: include Siquijor alongside Cebu, Bohol, and Negros -->
+      <!-- <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
         Travel stories, destination guides, and honest notes from exploring Cebu, Bohol, Negros, and nearby islands.
+      </p> -->
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Travel stories, destination guides, and practical trip notes for Cebu, Bohol, Negros, and Siquijor.
       </p>
       <blockquote class="text-sm italic text-slate-500 pt-1">
         "One's destination is never a place, but always a new way of seeing things." - Henry Miller
@@ -24,10 +28,12 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
     <div class="space-y-4">
       <div class="max-w-md mx-auto relative">
         <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <!-- Gene - Dec, 25, 2026: update placeholder to mention the new island guides -->
+        <!-- placeholder="Search blog stories (e.g. Simala, Apo Island, Sumilon)..." -->
         <input
           v-model="searchQuery"
           type="search"
-          placeholder="Search blog stories (e.g. Simala, Apo Island, Sumilon)..."
+          placeholder="Search travel guides (e.g. Bohol, Siquijor, Sipalay, Kawasan)..."
           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-ocean-500"
         />
       </div>
@@ -314,9 +320,21 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
 
         <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Gene - Dec, 25, 2026: link straight to the matching tour when an article has one -->
+            <RouterLink
+              v-if="activePost.relatedTourSlug"
+              :to="`/tours/${activePost.relatedTourSlug}`"
+              class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
+              @click="closeArticle"
+            >
+              {{ activePost.relatedTourLabel || 'View Related Tour' }}
+            </RouterLink>
             <RouterLink
               to="/tours"
-              class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs shadow-sm transition-colors"
+              class="px-5 py-2.5 rounded-xl font-bold text-xs transition-colors"
+              :class="activePost.relatedTourSlug
+                ? 'bg-slate-100 hover:bg-slate-200 text-slate-800'
+                : 'bg-ocean-600 hover:bg-ocean-700 text-white shadow-sm'"
               @click="closeArticle"
             >
               Explore Tour Packages
@@ -434,7 +452,9 @@ watch(
         // Gene - Dec, 24, 2026: rebrand /blog SEO title to Genexis Travel
         // title: 'Blog, News & Guests Corner | Cebu Bohol Adventure',
         title: 'Blog, News & Guests Corner | Genexis Travel',
-        description: 'Travel guides, stories, and tips covering Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
+        // Gene - Dec, 25, 2026: cover Bohol, Siquijor, Dumaguete, and Sipalay guides in /blog description
+        // description: 'Travel guides, stories, and tips covering Oslob whale sharks, Sumilon Island, Tumalog Falls, Simala Shrine, Bohol, and Negros.',
+        description: 'Travel guides, ferry tips, and stories covering Cebu, Bohol, Siquijor, Dumaguete, and Sipalay, including Oslob, Moalboal, Kawasan, and Chocolate Hills.',
         canonicalPath: '/blog'
       })
     }

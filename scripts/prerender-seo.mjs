@@ -325,7 +325,9 @@ for (const post of blogPosts) {
 console.log(`prerender-seo: generated ${count} HTML route files in dist/`)
 
 // Gene - Dec, 24, 2026: write dist/robots.txt and dist/sitemap.xml from active SITE_URL and routes
-const lastmod = '2026-12-24'
+// Gene - Dec, 25, 2026: bump sitemap lastmod for Dec 25 blog and photo updates
+// const lastmod = '2026-12-24'
+const lastmod = '2026-12-25'
 const sitemapEntries = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/tours', changefreq: 'weekly', priority: '0.9' },

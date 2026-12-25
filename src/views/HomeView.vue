@@ -906,7 +906,9 @@ const fourIslands = [
     name: 'Negros',
     badge: 'Custom Quote',
     tagline: 'Dumaguete, Valencia & Sipalay',
-    image: '/images/blog/valencia-pulang-bato.jpg',
+    // Gene - Dec, 25, 2026: swap 640px Valencia photo for sharper Sipalay Perth Paradise shot
+    // image: '/images/blog/valencia-pulang-bato.jpg',
+    image: '/images/destinations/sipalay-perth-paradise-2026.jpg',
     link: '/tours?category=negros'
   },
   {

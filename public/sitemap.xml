@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://travel.genexis.dev/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://travel.genexis.dev/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://travel.genexis.dev/tours</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://travel.genexis.dev/customize-itinerary</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://travel.genexis.dev/destinations</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -10,7 +10,7 @@
   <url><loc>https://travel.genexis.dev/contact</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <!-- Gene - Dec, 24, 2026: hide /payment while Pay Here is disabled -->
   <!-- <url><loc>https://travel.genexis.dev/payment</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url> -->
-  <url><loc>https://travel.genexis.dev/blog</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://travel.genexis.dev/blog</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://travel.genexis.dev/tours/1-day-cebu-city-unli-lechon</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://travel.genexis.dev/tours/oslob-whale-shark-tumalog-falls</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://travel.genexis.dev/tours/kawasan-falls-canyoneering</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -40,6 +40,11 @@
   <url><loc>https://travel.genexis.dev/tours/negros-sipalay-tour</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://travel.genexis.dev/tours/siquijor-island-highlights-day-tour</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://travel.genexis.dev/tours/siquijor-waterfalls-coastal-escape</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- Gene - Dec, 25, 2026: add 4 new island travel guides -->
+  <url><loc>https://travel.genexis.dev/blog/bohol-countryside-ferry-day-trip-guide</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://travel.genexis.dev/blog/siquijor-island-day-trip-guide</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://travel.genexis.dev/blog/dumaguete-sipalay-road-trip-guide</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://travel.genexis.dev/blog/moalboal-sardine-run-kawasan-canyoneering-guide</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <!-- Gene - Dec, 25, 2026: remove 5 hidden legacy/off-scope blog posts from sitemap -->
   <!--
   <url><loc>https://travel.genexis.dev/blog/afffordable-tour-packages-for-cebu-and-bohol</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

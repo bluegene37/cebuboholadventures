@@ -190,7 +190,9 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
             decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/75 to-transparent text-left text-white opacity-0 group-hover:opacity-100 transition-opacity">
+          <!-- Gene - Dec, 25, 2026: show gallery captions on mobile while keeping hover reveal on desktop -->
+          <!-- <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/75 to-transparent text-left text-white opacity-0 group-hover:opacity-100 transition-opacity"> -->
+          <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/75 to-transparent text-left text-white opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
             <p class="text-[11px] font-bold truncate">{{ photo.title }}</p>
             <p class="text-[10px] text-slate-200 truncate">{{ photo.location }}</p>
           </div>
@@ -199,6 +201,8 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
     </section>
 
     <!-- Lightbox Modal -->
+    <!-- Gene - Dec, 25, 2026: teleport lightbox to body so sticky headers stay underneath -->
+    <Teleport to="body">
     <div
       v-if="activePhoto"
       class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
@@ -222,6 +226,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
         </div>
       </div>
     </div>
+    </Teleport>
 
     <!-- Customized Request CTA -->
     <div class="bg-gradient-to-r from-ocean-700 via-teal-600 to-jungle-700 rounded-3xl p-8 sm:p-12 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">

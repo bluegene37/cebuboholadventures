@@ -195,7 +195,9 @@ export const destinations: Destination[] = [
     name: 'Dumaguete & Sipalay',
     tag: 'Southern Negros',
     description: 'Private Dumaguete-based van tours covering Dumaguete City, Valencia waterfalls, Apo Island, and Sipalay beaches & Perth Paradise.',
-    image: '/images/blog/valencia-pulang-bato.jpg',
+    // Gene - Dec, 25, 2026: use new Sipalay Perth Paradise photo for the Negros card
+    // image: '/images/blog/valencia-pulang-bato.jpg',
+    image: '/images/destinations/sipalay-perth-paradise-2026.jpg',
     tourCount: 2,
     tourLink: '/tours?category=negros'
   },
@@ -259,7 +261,9 @@ export const regionalGuides: RegionalGuide[] = [
     title: 'About Negros (Dumaguete & Sipalay)',
     summary:
       'Our private van in Negros is based in Dumaguete, so our Negros routes focus on Dumaguete and Sipalay. From Dumaguete City, explore Rizal Boulevard, Valencia waterfalls like Pulangbato Falls, and optional Apo Island sea turtle snorkeling, or head along the southern coast to Sipalay for Sugar Beach, Perth Paradise viewpoints, and Tinagong Dagat coves.',
-    image: '/images/blog/valencia-pulang-bato.jpg',
+    // Gene - Dec, 25, 2026: use new Dumaguete Rizal Boulevard photo for the Negros guide
+    // image: '/images/blog/valencia-pulang-bato.jpg',
+    image: '/images/destinations/dumaguete-boulevard-2026.jpg',
     links: [
       { label: 'Dumaguete & Negros Guide', url: 'https://wikitravel.org/en/Dumaguete' },
       { label: 'Negros Oriental Hotels', url: 'https://www.booking.com/region/ph/negros-oriental.en.html' },
@@ -316,11 +320,18 @@ export const popularSpotVideos: SpotVideo[] = [
     subtitle: 'Misty Curtain Falls, Oslob',
     url: 'https://www.youtube.com/watch?v=58JmxsXsYv4'
   },
+  // Gene - Dec, 25, 2026: swap hidden Mactan video for Valencia & Pulangbato Falls near Dumaguete
+  // {
+  //   id: 'mactan-hopping',
+  //   title: 'Mactan Island Hopping',
+  //   subtitle: 'Caohagan, Hilutungan & Nalusuan',
+  //   url: 'https://www.youtube.com/watch?v=SAKo9swkHLI'
+  // },
   {
-    id: 'mactan-hopping',
-    title: 'Mactan Island Hopping',
-    subtitle: 'Caohagan, Hilutungan & Nalusuan',
-    url: 'https://www.youtube.com/watch?v=SAKo9swkHLI'
+    id: 'valencia-pulangbato',
+    title: 'Valencia & Pulangbato Falls',
+    subtitle: 'Red-Rock Falls near Dumaguete',
+    url: 'https://www.youtube.com/watch?v=4A-dXsN2fcE'
   },
   {
     id: 'bohol-day-tour',
@@ -342,24 +353,36 @@ export const popularSpotVideos: SpotVideo[] = [
   }
 ]
 
+// Gene - Dec, 25, 2026: balanced 24-photo gallery across Cebu, Bohol, Negros, and Siquijor (dropped hidden Mactan boat shots and low-res photos)
 export const spotGalleryPhotos: GalleryPhoto[] = [
   { src: '/images/tours/whale-shark.jpg', title: 'Oslob Whale Shark Watching', location: 'Tan-awan, Oslob' },
-  { src: '/images/tours/whale-shark-2.jpg', title: 'Gentle Giants Up Close', location: 'Oslob, Cebu' },
+  // { src: '/images/tours/whale-shark-2.jpg', title: 'Gentle Giants Up Close', location: 'Oslob, Cebu' },
   { src: '/images/tours/kawasan-falls.jpg', title: 'Kawasan Falls Main Basin', location: 'Badian, Cebu' },
   { src: '/images/tours/canyoneering-action.jpg', title: 'Badian Canyoneering', location: 'Kanlaob River, Badian' },
+  { src: '/images/tours/kawasan-lagoon-2026.jpg', title: 'Kawasan Canyon Lagoon', location: 'Badian, Cebu' },
   { src: '/images/tours/tumalog-falls.jpg', title: 'Tumalog Falls Curtain', location: 'Oslob, Cebu' },
-  { src: '/images/tours/tumalog-falls-2.jpg', title: 'Mist at Tumalog Falls', location: 'Oslob, Cebu' },
+  // { src: '/images/tours/tumalog-falls-2.jpg', title: 'Mist at Tumalog Falls', location: 'Oslob, Cebu' },
   { src: '/images/tours/sumilon-sandbar.jpg', title: 'Sumilon Island Sandbar', location: 'Oslob, Cebu' },
-  { src: '/images/tours/mactan-island-hopping.jpg', title: 'Mactan Island Hopping', location: 'Cordova / Mactan' },
-  { src: '/images/tours/mactan-snorkeling-1.jpg', title: 'Hilutungan Coral Reef', location: 'Mactan Marine Sanctuary' },
+  { src: '/images/tours/moalboal-snorkeling.jpg', title: 'Moalboal Sardine Run', location: 'Panagsama, Moalboal' },
+  { src: '/images/tours/pescador-reef.jpg', title: 'Pescador Coral Reef', location: 'Moalboal, Cebu' },
+  // { src: '/images/tours/mactan-island-hopping.jpg', title: 'Mactan Island Hopping', location: 'Cordova / Mactan' },
+  // { src: '/images/tours/mactan-snorkeling-1.jpg', title: 'Hilutungan Coral Reef', location: 'Mactan Marine Sanctuary' },
+  { src: '/images/tours/simala-shrine.jpg', title: 'Simala Shrine Courtyard', location: 'Sibonga, Cebu' },
+  // { src: '/images/tours/fort-san-pedro.jpg', title: 'Fort San Pedro', location: 'Cebu City' },
+  { src: '/images/tours/fort-san-pedro-2026.jpg', title: 'Fort San Pedro', location: 'Cebu City' },
+  { src: '/images/tours/mactan-shrine.jpg', title: 'Lapu-Lapu / Mactan Shrine', location: 'Lapu-Lapu City' },
   { src: '/images/tours/chocolate-hills.jpg', title: 'Chocolate Hills Complex', location: 'Carmen, Bohol' },
   { src: '/images/tours/tarsier.jpg', title: 'Philippine Tarsier', location: 'Corella, Bohol' },
   { src: '/images/tours/loboc-river.jpg', title: 'Loboc River Cruise', location: 'Loboc, Bohol' },
   { src: '/images/tours/man-made-forest.jpg', title: 'Bilar Man-Made Forest', location: 'Bilar, Bohol' },
-  { src: '/images/tours/simala-shrine.jpg', title: 'Simala Shrine Courtyard', location: 'Sibonga, Cebu' },
-  { src: '/images/tours/fort-san-pedro.jpg', title: 'Fort San Pedro', location: 'Cebu City' },
-  { src: '/images/tours/mactan-shrine.jpg', title: 'Lapu-Lapu / Mactan Shrine', location: 'Lapu-Lapu City' },
+  { src: '/images/destinations/dumaguete-boulevard-2026.jpg', title: 'Rizal Boulevard', location: 'Dumaguete City, Negros' },
+  { src: '/images/blog/valencia-pulang-bato.jpg', title: 'Pulangbato Falls', location: 'Valencia, Negros' },
+  { src: '/images/blog/apo-island.jpg', title: 'Apo Island Turtle Sanctuary', location: 'Dauin, Negros' },
+  { src: '/images/destinations/sipalay-perth-paradise-2026.jpg', title: 'Perth Paradise Lagoon', location: 'Sipalay, Negros' },
+  { src: '/images/destinations/sipalay-sugar-beach-2026.jpg', title: 'Sugar Beach', location: 'Sipalay, Negros' },
   // Gene - Dec, 24, 2026: add Siquijor photos from live site
   { src: '/images/destinations/siquijor-paliton.jpg', title: 'Paliton Beach', location: 'Siquijor Island' },
-  { src: '/images/destinations/siquijor-cambugahay.jpg', title: 'Cambugahay Falls', location: 'Siquijor Island' }
+  { src: '/images/destinations/siquijor-cambugahay.jpg', title: 'Cambugahay Falls', location: 'Siquijor Island' },
+  { src: '/images/destinations/siquijor-salagdoong-2026.jpg', title: 'Salagdoong Beach', location: 'Maria, Siquijor' },
+  { src: '/images/destinations/siquijor-lazi-convent-2026.jpg', title: 'Lazi Convent', location: 'Lazi, Siquijor' }
 ]

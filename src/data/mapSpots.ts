@@ -192,7 +192,9 @@ export const islandZones: IslandZone[] = [
       [9.48, 122.42],
       [9.68, 122.30]
     ],
-    heroImage: '/images/blog/valencia-pulang-bato.jpg',
+    // Gene - Dec, 25, 2026: use new Sipalay Perth Paradise photo for Negros zone card
+    // heroImage: '/images/blog/valencia-pulang-bato.jpg',
+    heroImage: '/images/destinations/sipalay-perth-paradise-2026.jpg',
     tourLink: '/tours?category=negros'
   },
   {
@@ -385,8 +387,10 @@ export const mapSpots: MapSpot[] = [
     image: '/images/tours/whale-shark.jpg',
     gallery: [
       '/images/tours/whale-shark.jpg',
-      '/images/tours/whale-shark-2.jpg',
-      '/images/tours/whale-shark-3.jpg'
+      // Gene - Dec, 25, 2026: swap 300x225 whale-shark-2.jpg for Tumalog Falls stop photo
+      // '/images/tours/whale-shark-2.jpg',
+      '/images/tours/whale-shark-3.jpg',
+      '/images/tours/tumalog-falls.jpg'
     ],
     tourCode: 'GTP01',
     tourSlug: 'oslob-whale-shark-tumalog-falls',
@@ -470,8 +474,10 @@ export const mapSpots: MapSpot[] = [
     gallery: [
       '/images/tours/kawasan-falls.jpg',
       '/images/tours/canyoneering-action.jpg',
-      '/images/tours/kawasan-falls-2.jpg',
-      '/images/tours/kawasan-falls-3.jpg'
+      // Gene - Dec, 25, 2026: replace two low-res Kawasan shots with 960x600 canyon lagoon photo
+      // '/images/tours/kawasan-falls-2.jpg',
+      // '/images/tours/kawasan-falls-3.jpg'
+      '/images/tours/kawasan-lagoon-2026.jpg'
     ],
     tourCode: 'GTP07',
     tourSlug: 'kawasan-falls-canyoneering',
@@ -548,9 +554,12 @@ export const mapSpots: MapSpot[] = [
       'Local lunch stops featuring classic Cebu lechon',
       'Smooth pairing with Mactan Shrine and guitar factories'
     ],
-    image: '/images/tours/fort-san-pedro.jpg',
+    // Gene - Dec, 25, 2026: use higher-res Fort San Pedro photo
+    // image: '/images/tours/fort-san-pedro.jpg',
+    image: '/images/tours/fort-san-pedro-2026.jpg',
     gallery: [
-      '/images/tours/fort-san-pedro.jpg',
+      // '/images/tours/fort-san-pedro.jpg',
+      '/images/tours/fort-san-pedro-2026.jpg',
       '/images/tours/heritage-monument.jpg',
       '/images/tours/cebu-twin-city.jpg'
     ],
@@ -806,9 +815,12 @@ export const mapSpots: MapSpot[] = [
       'Rizal Boulevard seafront, Silliman University, and Belfry',
       'Direct ferry links to Oslob/Cebu and Siquijor Island'
     ],
-    image: '/images/destinations/negros.jpg',
+    // Gene - Dec, 25, 2026: replace misplaced Manjuyod image with Dumaguete Rizal Boulevard
+    // image: '/images/destinations/negros.jpg',
+    image: '/images/destinations/dumaguete-boulevard-2026.jpg',
     gallery: [
-      '/images/destinations/negros.jpg',
+      // '/images/destinations/negros.jpg',
+      '/images/destinations/dumaguete-boulevard-2026.jpg',
       '/images/blog/valencia-pulang-bato.jpg'
     ],
     tourCode: 'GTP23',
@@ -835,7 +847,9 @@ export const mapSpots: MapSpot[] = [
     image: '/images/blog/valencia-pulang-bato.jpg',
     gallery: [
       '/images/blog/valencia-pulang-bato.jpg',
-      '/images/destinations/negros.jpg'
+      // Gene - Dec, 25, 2026: swap misplaced Manjuyod image for Dumaguete Boulevard
+      // '/images/destinations/negros.jpg'
+      '/images/destinations/dumaguete-boulevard-2026.jpg'
     ],
     tourCode: 'GTP23',
     tourSlug: 'negros-dumaguete-tour',
@@ -883,10 +897,14 @@ export const mapSpots: MapSpot[] = [
       'Relaxed swimming along Sugar Beach and Punta Ballo',
       'Private van direct from Dumaguete City or DGT Airport'
     ],
-    image: '/images/hero/cebu-hero.jpg',
+    // Gene - Dec, 25, 2026: replace Cebu hero and slider shots with Sipalay photos
+    // image: '/images/hero/cebu-hero.jpg',
+    image: '/images/destinations/sipalay-perth-paradise-2026.jpg',
     gallery: [
-      '/images/hero/cebu-hero.jpg',
-      '/images/slider/slide-1-welcome.jpg'
+      // '/images/hero/cebu-hero.jpg',
+      // '/images/slider/slide-1-welcome.jpg'
+      '/images/destinations/sipalay-perth-paradise-2026.jpg',
+      '/images/destinations/sipalay-sugar-beach-2026.jpg'
     ],
     tourCode: 'GTP24',
     tourSlug: 'negros-sipalay-tour',
@@ -914,7 +932,9 @@ export const mapSpots: MapSpot[] = [
     image: '/images/destinations/siquijor-paliton.jpg',
     gallery: [
       '/images/destinations/siquijor-paliton.jpg',
-      '/images/slider/slide-1-welcome.jpg'
+      // Gene - Dec, 25, 2026: swap generic hero slider shot for Salagdoong Beach
+      // '/images/slider/slide-1-welcome.jpg'
+      '/images/destinations/siquijor-salagdoong-2026.jpg'
     ],
     tourCode: 'GTP25',
     tourSlug: 'siquijor-island-highlights-day-tour',
@@ -937,9 +957,12 @@ export const mapSpots: MapSpot[] = [
       'Fun rope swings and bamboo rafts with local guides',
       'Pairs smoothly with Lazi Convent and coastal stops'
     ],
-    image: '/images/destinations/siquijor-cambugahay.jpg',
+    // Gene - Dec, 25, 2026: use dedicated Salagdoong Beach photo
+    // image: '/images/destinations/siquijor-cambugahay.jpg',
+    image: '/images/destinations/siquijor-salagdoong-2026.jpg',
     gallery: [
-      '/images/destinations/siquijor-cambugahay.jpg',
+      // '/images/destinations/siquijor-cambugahay.jpg',
+      '/images/destinations/siquijor-salagdoong-2026.jpg',
       '/images/destinations/siquijor-paliton.jpg'
     ],
     tourCode: 'GTP25',
@@ -963,9 +986,12 @@ export const mapSpots: MapSpot[] = [
       'Natural cold spring flowing directly beneath giant roots',
       'Easy 10-minute drive from Cambugahay Falls'
     ],
-    image: '/images/destinations/siquijor-paliton.jpg',
+    // Gene - Dec, 25, 2026: use dedicated Lazi Convent photo
+    // image: '/images/destinations/siquijor-paliton.jpg',
+    image: '/images/destinations/siquijor-lazi-convent-2026.jpg',
     gallery: [
-      '/images/destinations/siquijor-paliton.jpg',
+      // '/images/destinations/siquijor-paliton.jpg',
+      '/images/destinations/siquijor-lazi-convent-2026.jpg',
       '/images/destinations/siquijor-cambugahay.jpg'
     ],
     tourCode: 'GTP25',
@@ -988,9 +1014,12 @@ export const mapSpots: MapSpot[] = [
       'Shaded man-made molave forest drive leading to the bay',
       'Quiet waterfall detour at Cangbangag Falls'
     ],
-    image: '/images/destinations/siquijor-cambugahay.jpg',
+    // Gene - Dec, 25, 2026: use dedicated Salagdoong Beach photo
+    // image: '/images/destinations/siquijor-cambugahay.jpg',
+    image: '/images/destinations/siquijor-salagdoong-2026.jpg',
     gallery: [
-      '/images/destinations/siquijor-cambugahay.jpg',
+      // '/images/destinations/siquijor-cambugahay.jpg',
+      '/images/destinations/siquijor-salagdoong-2026.jpg',
       '/images/destinations/siquijor-paliton.jpg'
     ],
     tourCode: 'GTP26',

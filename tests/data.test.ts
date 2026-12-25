@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 // Gene - Dec, 25, 2026: import readFileSync for active UI truthfulness guards
 import { existsSync, readFileSync } from 'node:fs'
 import { tourPackages } from '../src/data/tours'
-import { destinations, popularSpotVideos, regionalGuides } from '../src/data/destinations'
+import { destinations, popularSpotVideos, regionalGuides, spotGalleryPhotos } from '../src/data/destinations'
 import { reviews } from '../src/data/reviews'
 import { blogPosts, coolStuffVideos } from '../src/data/blog'
 // Gene - Dec, 24, 2026: verify homepage blog previews stay synced with blog.ts
@@ -138,12 +138,21 @@ describe('Data Integrity Tests', () => {
     })
   })
 
-  // Gene - Dec, 25, 2026: verify 10 active cleaned blog posts and previews synced with blog.ts
-  it('should have 10 active blog posts and cool stuff videos', () => {
-    expect(blogPosts.length).toBe(10)
+  // Gene - Dec, 25, 2026: verify 14 active cleaned blog posts (4 Dec 2026 guides + 10 classic) and previews synced with blog.ts
+  it('should have 14 active blog posts and cool stuff videos', () => {
+    expect(blogPosts.length).toBe(14)
     expect(coolStuffVideos.length).toBe(2)
     expect(totalBlogPostsCount).toBe(blogPosts.length)
     expect(featuredBlogPreviews.length).toBe(3)
+    const newGuideSlugs = [
+      'bohol-countryside-ferry-day-trip-guide',
+      'siquijor-island-day-trip-guide',
+      'dumaguete-sipalay-road-trip-guide',
+      'moalboal-sardine-run-kawasan-canyoneering-guide'
+    ]
+    for (const slug of newGuideSlugs) {
+      expect(blogPosts.some(p => p.slug === slug)).toBe(true)
+    }
     const hiddenSlugs = [
       'afffordable-tour-packages-for-cebu-and-bohol',
       'balay-negrense',
@@ -156,11 +165,20 @@ describe('Data Integrity Tests', () => {
     }
     for (const post of blogPosts) {
       expect(post.content).not.toMatch(/Click Here|@ Cebu and Bohol tour|CBA manager|recomment this link/i)
+      expect(post.content).not.toMatch(/https?:\/\/|7,107|300-500 pesos/i)
+      expect(existsSync(`public${post.image}`)).toBe(true)
+      if (post.relatedTourSlug) {
+        expect(tourPackages.some(t => t.slug === post.relatedTourSlug)).toBe(true)
+      }
     }
     featuredBlogPreviews.forEach((preview, idx) => {
       const full = blogPosts[idx]
+      expect(preview.id).toBe(full.id)
       expect(preview.slug).toBe(full.slug)
       expect(preview.title).toBe(full.title)
+      expect(preview.category).toBe(full.category)
+      expect(preview.date).toBe(full.date)
+      expect(preview.readTime).toBe(full.readTime)
       expect(preview.image).toBe(full.image)
       expect(preview.excerpt).toBe(full.excerpt)
     })
@@ -482,5 +500,44 @@ describe('Data Integrity Tests', () => {
         expect(exc, tour.code).not.toMatch(/Oslob foreign whale shark fee \(\+PHP 500\)/i)
       }
     }
+  })
+
+  // Gene - Dec, 25, 2026: verify 2026 upgraded photos, balanced 24-photo gallery, and FloatingContact brand fix
+  it('uses upgraded 2026 destination photos and clean FloatingContact mailto subject', () => {
+    const newImages = [
+      '/images/destinations/sipalay-perth-paradise-2026.jpg',
+      '/images/destinations/sipalay-sugar-beach-2026.jpg',
+      '/images/destinations/dumaguete-boulevard-2026.jpg',
+      '/images/destinations/siquijor-salagdoong-2026.jpg',
+      '/images/destinations/siquijor-lazi-convent-2026.jpg',
+      '/images/tours/fort-san-pedro-2026.jpg',
+      '/images/tours/kawasan-lagoon-2026.jpg'
+    ]
+    for (const img of newImages) {
+      expect(existsSync(`public${img}`), img).toBe(true)
+    }
+
+    for (const tour of tourPackages) {
+      expect(existsSync(`public${tour.images.hero}`), `${tour.code} hero`).toBe(true)
+      for (const gimg of tour.images.gallery) {
+        expect(existsSync(`public${gimg}`), `${tour.code} gallery ${gimg}`).toBe(true)
+      }
+    }
+    const gtp24 = tourPackages.find(t => t.code === 'GTP24')
+    expect(gtp24?.images.hero).not.toBe('/images/hero/cebu-hero.jpg')
+
+    const dgtSpot = mapSpots.find(s => s.id === 'dumaguete-boulevard')
+    expect(dgtSpot?.image).not.toBe('/images/destinations/negros.jpg')
+
+    expect(spotGalleryPhotos.length).toBe(24)
+    for (const photo of spotGalleryPhotos) {
+      expect(existsSync(`public${photo.src}`), photo.src).toBe(true)
+      expect(photo.src).not.toMatch(/whale-shark-2\.jpg|\/fort-san-pedro\.jpg|mactan-island-hopping\.jpg/)
+    }
+
+    const floating = readFileSync('src/components/layout/FloatingContact.vue', 'utf-8')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/^\s*\/\/.*$/gm, '')
+    expect(floating).not.toMatch(/Cebu Bohol Adventure/i)
   })
 })

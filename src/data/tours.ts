@@ -1645,7 +1645,9 @@ export const tourPackages: TourPackage[] = [
       "gallery": [
         "/images/tours/cebu-sirao.webp",
         "/images/tours/cebu-twin-city.jpg",
-        "/images/tours/fort-san-pedro.jpg",
+        // Gene - Dec, 25, 2026: use higher-res Fort San Pedro photo
+        // "/images/tours/fort-san-pedro.jpg",
+        "/images/tours/fort-san-pedro-2026.jpg",
         "/images/tours/heritage-monument.jpg"
       ]
     },
@@ -1929,7 +1931,9 @@ export const tourPackages: TourPackage[] = [
         "/images/tours/whale-shark.jpg",
         "/images/tours/tumalog-falls.jpg",
         "/images/tours/sumilon-sandbar.jpg",
-        "/images/tours/whale-shark-2.jpg"
+        // Gene - Dec, 25, 2026: swap 300x225 whale-shark-2.jpg for 1024x768 whale-shark-3.jpg
+        // "/images/tours/whale-shark-2.jpg"
+        "/images/tours/whale-shark-3.jpg"
       ]
     },
     "featured": true
@@ -2093,8 +2097,10 @@ export const tourPackages: TourPackage[] = [
       "gallery": [
         "/images/tours/canyoneering-action.jpg",
         "/images/tours/kawasan-falls.jpg",
-        "/images/tours/kawasan-falls-2.jpg",
-        "/images/tours/kawasan-falls-3.jpg"
+        // Gene - Dec, 25, 2026: replace two low-res Kawasan shots with 960x600 canyon lagoon photo
+        // "/images/tours/kawasan-falls-2.jpg",
+        // "/images/tours/kawasan-falls-3.jpg"
+        "/images/tours/kawasan-lagoon-2026.jpg"
       ]
     },
     "featured": true
@@ -2920,7 +2926,9 @@ export const tourPackages: TourPackage[] = [
       "gallery": [
         "/images/tours/cebu-twin-city.jpg",
         "/images/tours/cebu-sirao.webp",
-        "/images/tours/fort-san-pedro.jpg",
+        // Gene - Dec, 25, 2026: use higher-res Fort San Pedro photo
+        // "/images/tours/fort-san-pedro.jpg",
+        "/images/tours/fort-san-pedro-2026.jpg",
         "/images/tours/mactan-shrine.jpg"
       ]
     },
@@ -3053,7 +3061,10 @@ export const tourPackages: TourPackage[] = [
       "hero": "/images/tours/cebu-safari.webp",
       "gallery": [
         "/images/tours/cebu-safari.webp",
-        "/images/hero/cebu-hero.jpg"
+        // Gene - Dec, 25, 2026: swap generic hero photo for two North/City Cebu shots
+        // "/images/hero/cebu-hero.jpg"
+        "/images/tours/cebu-sirao.webp",
+        "/images/tours/cebu-twin-city.jpg"
       ]
     },
     "featured": false
@@ -5302,9 +5313,12 @@ export const tourPackages: TourPackage[] = [
         "notes": "Drop-off at your Dumaguete hotel, resort, airport, or ferry port."
       }
     ],
+    // Gene - Dec, 25, 2026: add dedicated Dumaguete Boulevard hero and 3-photo gallery
     "images": {
-      "hero": "/images/blog/valencia-pulang-bato.jpg",
+      // "hero": "/images/blog/valencia-pulang-bato.jpg",
+      "hero": "/images/destinations/dumaguete-boulevard-2026.jpg",
       "gallery": [
+        "/images/destinations/dumaguete-boulevard-2026.jpg",
         "/images/blog/valencia-pulang-bato.jpg",
         "/images/blog/apo-island.jpg"
       ]
@@ -5377,11 +5391,16 @@ export const tourPackages: TourPackage[] = [
         "notes": "Return to your hotel or port in Dumaguete City."
       }
     ],
+    // Gene - Dec, 25, 2026: replace Cebu hero with authentic Sipalay photos
     "images": {
-      "hero": "/images/hero/cebu-hero.jpg",
+      // "hero": "/images/hero/cebu-hero.jpg",
+      "hero": "/images/destinations/sipalay-perth-paradise-2026.jpg",
       "gallery": [
-        "/images/hero/cebu-hero.jpg",
-        "/images/blog/apo-island.jpg"
+        // "/images/hero/cebu-hero.jpg",
+        // "/images/blog/apo-island.jpg"
+        "/images/destinations/sipalay-perth-paradise-2026.jpg",
+        "/images/destinations/sipalay-sugar-beach-2026.jpg",
+        "/images/destinations/dumaguete-boulevard-2026.jpg"
       ]
     },
     "featured": false
@@ -5454,11 +5473,14 @@ export const tourPackages: TourPackage[] = [
         "notes": "Unwind by the water before heading back to your resort or port."
       }
     ],
+    // Gene - Dec, 25, 2026: expand Siquijor highlights gallery to 4 local photos
     "images": {
       "hero": "/images/destinations/siquijor-paliton.jpg",
       "gallery": [
         "/images/destinations/siquijor-paliton.jpg",
-        "/images/destinations/siquijor-cambugahay.jpg"
+        "/images/destinations/siquijor-cambugahay.jpg",
+        "/images/destinations/siquijor-lazi-convent-2026.jpg",
+        "/images/destinations/siquijor-salagdoong-2026.jpg"
       ]
     },
     "featured": false
@@ -5531,11 +5553,15 @@ export const tourPackages: TourPackage[] = [
         "notes": "Easy afternoon wind-down before returning to your resort or port."
       }
     ],
+    // Gene - Dec, 25, 2026: lead with Salagdoong Beach photo and include all 4 Siquijor shots
     "images": {
-      "hero": "/images/destinations/siquijor-cambugahay.jpg",
+      // "hero": "/images/destinations/siquijor-cambugahay.jpg",
+      "hero": "/images/destinations/siquijor-salagdoong-2026.jpg",
       "gallery": [
+        "/images/destinations/siquijor-salagdoong-2026.jpg",
         "/images/destinations/siquijor-cambugahay.jpg",
-        "/images/destinations/siquijor-paliton.jpg"
+        "/images/destinations/siquijor-paliton.jpg",
+        "/images/destinations/siquijor-lazi-convent-2026.jpg"
       ]
     },
     "featured": false
