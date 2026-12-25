@@ -561,7 +561,9 @@ export const mapSpots: MapSpot[] = [
       // '/images/tours/fort-san-pedro.jpg',
       '/images/tours/fort-san-pedro-2026.jpg',
       '/images/tours/heritage-monument.jpg',
-      '/images/tours/cebu-twin-city.jpg'
+      // Gene - Dec, 25, 2026: swap watermarked cebu-twin-city image for clean Mactan Shrine shot
+      // '/images/tours/cebu-twin-city.jpg'
+      '/images/tours/mactan-shrine.jpg'
     ],
     tourCode: 'GTP08',
     tourSlug: 'cebu-mactan-twin-city-tour',
@@ -586,7 +588,9 @@ export const mapSpots: MapSpot[] = [
     image: '/images/tours/cebu-sirao.webp',
     gallery: [
       '/images/tours/cebu-sirao.webp',
-      '/images/destinations/cebu-city.jpg'
+      // Gene - Dec, 25, 2026: swap watermarked cebu-city photo for clean Fort San Pedro shot
+      // '/images/destinations/cebu-city.jpg'
+      '/images/tours/fort-san-pedro-2026.jpg'
     ],
     tourCode: 'GTP11',
     tourSlug: '1-day-cebu-city-unli-lechon',
@@ -638,7 +642,9 @@ export const mapSpots: MapSpot[] = [
     image: '/images/tours/cebu-safari.webp',
     gallery: [
       '/images/tours/cebu-safari.webp',
-      '/images/tours/cebu-twin-city.jpg'
+      // Gene - Dec, 25, 2026: swap watermarked cebu-twin-city image for clean Sirao shot
+      // '/images/tours/cebu-twin-city.jpg'
+      '/images/tours/cebu-sirao.webp'
     ],
     tourCode: 'GTP12',
     tourSlug: 'cebu-safari-adventure-park',

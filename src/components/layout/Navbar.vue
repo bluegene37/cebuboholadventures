@@ -480,9 +480,16 @@
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-2"
     >
+      <!-- Gene - Dec, 25, 2026: fix invalid Tailwind bg-white/98 class so mobile drawer stays opaque over dark sections -->
+      <!--
       <div
         v-if="isMobileMenuOpen"
         class="md:hidden border-t border-slate-200 bg-white/98 backdrop-blur-lg px-4 pt-3 pb-6 shadow-xl"
+      >
+      -->
+      <div
+        v-if="isMobileMenuOpen"
+        class="md:hidden border-t border-ocean-100 bg-white/[0.98] backdrop-blur-lg px-4 pt-3 pb-6 shadow-2xl"
       >
         <!--
         // Gene - Oct 1, 2026: Previous 4-link mobile navigation preserved below:

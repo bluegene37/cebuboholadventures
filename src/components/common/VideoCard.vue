@@ -84,16 +84,40 @@ interface Props {
   title: string
   url: string
   subtitle?: string
+  // Gene - Dec, 25, 2026: accept optional local poster photo so video cards never show black YouTube letterboxes
+  poster?: string
 }
 
 const props = defineProps<Props>()
 const isPlaying = ref(false)
 // Gene - Dec, 24, 2026: fall back to a local photo or icon when a YouTube thumbnail 404s
 const thumbnailFailed = ref(false)
+// Gene - Dec, 25, 2026: map local high-res poster photos for known tour/blog videos so cards stay crisp without black boxes
+/*
 const FALLBACK_THUMBNAILS: Record<string, string> = {
   K2U0RdILSPw: '/images/tours/kawasan-falls.jpg',
   // Gene - Dec, 25, 2026: use local Pulangbato photo since YouTube thumbnail 404s
   '4A-dXsN2fcE': '/images/blog/valencia-pulang-bato.jpg'
+}
+*/
+const FALLBACK_THUMBNAILS: Record<string, string> = {
+  _nvUAhodqK8: '/images/tours/canyoneering-action.jpg',
+  m3hzilWxDbA: '/images/tours/sumilon-sandbar.jpg',
+  ZsFw2xf7vhI: '/images/tours/whale-shark.jpg',
+  K2U0RdILSPw: '/images/tours/kawasan-lagoon-2026.jpg',
+  'ScjZOQBpz-0': '/images/destinations/siquijor-paliton.jpg',
+  '58JmxsXsYv4': '/images/tours/tumalog-falls.jpg',
+  '4A-dXsN2fcE': '/images/blog/valencia-pulang-bato.jpg',
+  t6JtkErvREg: '/images/tours/loboc-river.jpg',
+  mM_aYhGllCY: '/images/tours/chocolate-hills.jpg',
+  '183166769': '/images/tours/simala-shrine.jpg',
+  '45Yiljq9x2M': '/images/blog/apo-island.jpg',
+  IntLvpR8gow: '/images/blog/apo-island.jpg',
+  NlhUJXAf5Gw: '/images/tours/sumilon-sandbar.jpg',
+  Er8jkigZ_EY: '/images/tours/sumilon-resort.jpg',
+  '7qBBRCUJC2A': '/images/tours/fort-san-pedro-2026.jpg',
+  eIOHW1E4yQE: '/images/tours/cebu-sirao.webp',
+  vwIIeiOhTJ0: '/images/tours/moalboal-snorkeling.jpg'
 }
 
 const youtubeId = computed(() => {
@@ -113,11 +137,16 @@ const providerLabel = computed(() => {
 })
 
 const thumbnailUrl = computed(() => {
+  // Gene - Dec, 25, 2026: prefer explicit local poster or mapped high-res photo before external YouTube thumbnails
+  if (props.poster) return props.poster
   if (youtubeId.value) {
     if (FALLBACK_THUMBNAILS[youtubeId.value]) {
       return FALLBACK_THUMBNAILS[youtubeId.value]
     }
     return `https://img.youtube.com/vi/${youtubeId.value}/hqdefault.jpg`
+  }
+  if (vimeoId.value && FALLBACK_THUMBNAILS[vimeoId.value]) {
+    return FALLBACK_THUMBNAILS[vimeoId.value]
   }
   return ''
 })

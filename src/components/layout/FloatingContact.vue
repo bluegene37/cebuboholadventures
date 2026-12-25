@@ -4,117 +4,96 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 -->
 <template>
   <div>
-    <!-- Desktop Floating Contact Stack (Bottom-Right) -->
+    <!-- Desktop Floating Contact Dock (Compact Collapsible Pill so it never covers cards or pricing tables) -->
+    <!-- Gene - Dec, 25, 2026: replace bulky stacked desktop FABs with compact expandable Quick Contact dock -->
     <!--
-    <aside
-      class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3"
-      aria-label="Quick chat options"
-    >
-    -->
     <aside
       class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3"
       aria-label="Quick contact options"
     >
-      <!-- Gene - Dec, 24, 2026: replace partner FB Messenger with direct Call Hotline button -->
-      <!--
-      <div class="relative flex items-center group">
-        <div
-          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
-          role="tooltip"
-        >
-          Message us on FB Messenger
-        </div>
-
-        <a
-          :href="siteConfig.social.messenger"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center justify-center w-12 h-12 rounded-full bg-[#0084FF] hover:bg-[#0073e6] text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-400/40"
-          aria-label="Open Facebook Messenger chat"
-        >
-          <Send class="w-5 h-5" />
-        </a>
-      </div>
-      -->
-      <!-- Gene - Dec, 24, 2026: show both phone numbers in tooltip and swap WhatsApp for Email -->
-      <!--
-      <div class="relative flex items-center group">
-        <div
-          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
-          role="tooltip"
-        >
-          Call Hotline ({{ siteConfig.whatsappDisplay }})
-        </div>
-
-        <a
-          :href="`tel:+${siteConfig.whatsappNumber}`"
-          class="flex items-center justify-center w-12 h-12 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-ocean-400/40"
-          aria-label="Call booking hotline"
-        >
-          <Phone class="w-5 h-5" />
-        </a>
-      </div>
-      -->
-      <!-- Gene - Dec, 24, 2026: guard call button if env phone numbers are unset -->
       <div v-if="siteConfig.primaryPhone" class="relative flex items-center group">
-        <div
-          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
-          role="tooltip"
-        >
-          Call Us ({{ siteConfig.phoneNumbers.join(' / ') }})
-        </div>
-
-        <a
-          :href="`tel:+${siteConfig.primaryDigits}`"
-          class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-ocean-500 to-jungle-600 hover:from-ocean-600 hover:to-jungle-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-ocean-400/40"
-          aria-label="Call booking hotline"
-        >
-          <Phone class="w-5 h-5" />
-        </a>
+        <a :href="`tel:+${siteConfig.primaryDigits}`">Call</a>
       </div>
-
-      <!-- Gene - Dec, 24, 2026: hide floating WhatsApp button for now -->
-      <!--
-      <div class="relative flex items-center group">
-        <div
-          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50 flex items-center gap-2"
-          role="tooltip"
-        >
-          <span class="w-2 h-2 rounded-full bg-jungle-500 animate-pulse"></span>
-          <span>Chat on WhatsApp ({{ siteConfig.whatsappDisplay }})</span>
-        </div>
-
-        <a
-          :href="whatsappUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-emerald-400/40"
-          aria-label="Open WhatsApp conversation"
-        >
-          <span class="absolute top-0 right-0 flex h-3.5 w-3.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-jungle-500 border-2 border-white"></span>
-          </span>
-          <MessageSquare class="w-7 h-7" />
-        </a>
-      </div>
-      -->
-      <!-- Gene - Dec, 24, 2026: hide floating email button if env email is unset -->
       <div v-if="siteConfig.email" class="relative flex items-center group">
+        <a :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')">Email</a>
+      </div>
+    </aside>
+    -->
+    <aside
+      class="hidden md:flex fixed bottom-5 right-5 z-40 flex-col items-end gap-2.5"
+      aria-label="Quick contact options"
+    >
+      <!-- Expandable Contact Popover -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 translate-y-2 scale-95"
+        enter-to-class="opacity-100 translate-y-0 scale-100"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 translate-y-0 scale-100"
+        leave-to-class="opacity-0 translate-y-2 scale-95"
+      >
         <div
-          class="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 transform translate-x-1 group-hover:translate-x-0 absolute right-full mr-3 whitespace-nowrap bg-slate-900/95 backdrop-blur text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg border border-slate-700/50"
-          role="tooltip"
+          v-if="isDockOpen"
+          class="w-64 rounded-2xl bg-white/[0.98] backdrop-blur-md border border-ocean-100 shadow-2xl shadow-ocean-950/15 p-3 space-y-2"
         >
-          Email Us ({{ siteConfig.email }})
-        </div>
+          <div class="flex items-center justify-between px-1.5 pb-1.5 border-b border-sand-200">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-700">Need Help Planning?</span>
+            <span class="text-[10px] text-slate-400">6 AM - 10 PM</span>
+          </div>
 
-        <a
-          :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
-          class="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white shadow-lg sunset-btn-glow transform hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-coral-400/40"
-          aria-label="Email Genexis Travel"
+          <button
+            type="button"
+            class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white text-xs font-bold shadow-sm transition-all"
+            @click="handleOpenModalFromDock"
+          >
+            <Calendar class="w-4 h-4 shrink-0" />
+            <span>Send Tour Inquiry</span>
+          </button>
+
+          <a
+            v-if="siteConfig.primaryPhone"
+            :href="`tel:+${siteConfig.primaryDigits}`"
+            class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-sand-50 hover:bg-ocean-50 text-ocean-950 text-xs font-semibold border border-sand-200 transition-colors"
+            aria-label="Call booking hotline"
+          >
+            <Phone class="w-4 h-4 text-ocean-600 shrink-0" />
+            <span class="tabular-nums truncate">{{ siteConfig.primaryPhone }}</span>
+          </a>
+
+          <a
+            v-if="siteConfig.email"
+            :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
+            class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-sand-50 hover:bg-ocean-50 text-ocean-950 text-xs font-semibold border border-sand-200 transition-colors"
+            aria-label="Email Genexis Travel"
+          >
+            <Mail class="w-4 h-4 text-coral-500 shrink-0" />
+            <span class="truncate">{{ siteConfig.email }}</span>
+          </a>
+        </div>
+      </Transition>
+
+      <div class="flex items-center gap-2">
+        <button
+          v-if="showBackToTop"
+          type="button"
+          class="w-10 h-10 rounded-full bg-white/95 hover:bg-white text-ocean-900 border border-ocean-200/80 shadow-md hover:shadow-lg flex items-center justify-center transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-400"
+          aria-label="Scroll back to top"
+          @click="scrollToTop"
         >
-          <Mail class="w-6 h-6" />
-        </a>
+          <ChevronUp class="w-4 h-4" />
+        </button>
+
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 h-11 px-4 rounded-full bg-gradient-to-r from-ocean-900 to-jungle-800 hover:from-ocean-800 hover:to-jungle-700 text-white text-xs font-bold shadow-lg shadow-ocean-950/20 border border-white/15 transition-all hover:-translate-y-0.5 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-400"
+          :aria-expanded="isDockOpen"
+          aria-label="Toggle quick contact menu"
+          @click="isDockOpen = !isDockOpen"
+        >
+          <X v-if="isDockOpen" class="w-4 h-4" />
+          <Phone v-else class="w-4 h-4 text-ocean-300" />
+          <span>{{ isDockOpen ? 'Close' : 'Quick Contact' }}</span>
+        </button>
       </div>
     </aside>
 
@@ -170,16 +149,48 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 
 <script setup lang="ts">
 // Gene - Dec, 24, 2026: route floating buttons to direct phone and email (WhatsApp hidden for now)
+// Gene - Dec, 25, 2026: add collapsible Quick Contact dock state and scroll-to-top toggle
+import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 // Gene - Dec, 24, 2026: add Calendar icon and booking modal launcher for mobile quick bar
-import { Compass, Calendar, Mail, Phone } from 'lucide-vue-next'
-// import { MessageSquare } from 'lucide-vue-next'
+import { Compass, Calendar, Mail, Phone, ChevronUp, X } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 import { useBookingModal } from '../../composables/useBookingModal'
 
 const { openBookingModal } = useBookingModal()
+const isDockOpen = ref(false)
+const showBackToTop = ref(false)
 
-// const whatsappUrl = siteConfig.buildWhatsAppUrl(
-//   'Hello Cebu Bohol Adventure! I would like to inquire about your private tour packages.'
-// )
+function handleOpenModalFromDock() {
+  isDockOpen.value = false
+  openBookingModal()
+}
+
+function scrollToTop() {
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
+
+function handleScroll() {
+  if (typeof window === 'undefined') return
+  showBackToTop.value = window.scrollY > 520
+}
+
+function handleKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && isDockOpen.value) {
+    isDockOpen.value = false
+  }
+}
+
+onMounted(() => {
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('keydown', handleKeyDown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('keydown', handleKeyDown)
+})
 </script>

@@ -3,29 +3,31 @@
 Previous AboutView.vue replaced to match authentic WordPress About page (post 1021) without fabricated DOT numbers.
 -->
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-24">
-    <!-- HERO HEADER -->
-    <div class="text-center max-w-3xl mx-auto space-y-4">
-      <!-- Gene - Dec, 24, 2026: sync About hero badge and story with live about.html -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-50 text-ocean-700 text-xs sm:text-sm font-bold border border-ocean-200/60">
-        <ShieldCheck class="w-4 h-4 text-emerald-600" />
-        <!-- Gene - Dec, 25, 2026: distinguish Genexis Travel from partner E.S. Happy Tours -->
-        <!-- <span>DOT-Accredited · Est. {{ siteConfig.foundedYear }} · {{ siteConfig.legalOperator }}</span> -->
-        <span>Genexis Travel · Visayas Private Tour Coordinators</span>
+  <!-- Gene - Dec, 25, 2026: add tropical wash header band, fix stray space before period in H1, and balance team card heights -->
+  <div>
+  <section class="tropical-page-band border-b border-ocean-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-16 sm:pb-12">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-ocean-700 text-xs sm:text-sm font-bold border border-ocean-200/70 shadow-sm">
+          <ShieldCheck class="w-4 h-4 text-emerald-600" />
+          <span>Genexis Travel · Visayas Private Tour Coordinators</span>
+        </div>
+        <!--
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
+          More Than Just Tours. We Are a <span class="text-ocean-600 italic">Family With a Purpose</span>.
+        </h1>
+        -->
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
+          More Than Just Tours. We Are a <span class="text-ocean-600 italic">Family With a Purpose.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          Run independently by Gene and Bry, Genexis Travel plans private tours across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor with trusted local ground partners on each island.
+        </p>
       </div>
-      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight leading-tight">
-        More Than Just Tours. We Are a <span class="text-ocean-600 italic">Family With a Purpose</span>.
-      </h1>
-      <!-- Gene - Dec, 25, 2026: clarify Gene and Bry run Genexis Travel independently with local partners -->
-      <!--
-      <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-        Started in {{ siteConfig.foundedYear }} by Ely, Rose, and Gene to offer safe, hassle-free private tours across Cebu, Bohol, Negros, and Siquijor while giving honest local drivers, guides, and boatmen steady work.
-      </p>
-      -->
-      <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-        Run independently by Gene and Bry, Genexis Travel plans private tours across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor with trusted local ground partners on each island.
-      </p>
     </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-24">
 
     <!-- STATS BAR -->
     <!-- Gene - Dec, 25, 2026: replace unverified 15+ Yrs and 50-unit stats with live verifiable counts -->
@@ -61,7 +63,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           Our Story
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ocean-950 leading-tight">
           Built as a Bridge Between Travelers &amp; Local Families
         </h2>
         <!-- Gene - Dec, 25, 2026: separate Genexis Travel from partner Cebu Bohol Adventure and E.S. Happy Tours -->
@@ -285,7 +287,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           Meet Our Team
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ocean-950">
           The People Behind Your Trip
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
@@ -358,11 +360,19 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               :href="member.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 hover:underline pt-2 border-t border-slate-100"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 hover:underline pt-3 border-t border-sand-200/80"
             >
               <Globe class="w-3.5 h-3.5" />
               <span>{{ member.linkLabel || 'Visit Website' }}</span>
             </a>
+            <!-- Gene - Dec, 25, 2026: keep balanced footer strip on partner-operator cards so all 4 cards align evenly -->
+            <span
+              v-else
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 pt-3 border-t border-sand-200/80"
+            >
+              <MapPin class="w-3.5 h-3.5 text-ocean-500" />
+              <span>Cebu &amp; Bohol Operations</span>
+            </span>
           </div>
         </div>
       </div>
@@ -375,7 +385,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           Partner Vehicle Lineup
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ocean-950">
           Private Air-Conditioned Vehicles
         </h2>
         <p class="text-sm sm:text-base text-slate-600">
@@ -548,6 +558,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         </RouterLink>
       </div>
     </section>
+  </div>
   </div>
 </template>
 

@@ -100,7 +100,9 @@
         -->
         <!-- Gene - Dec, 24, 2026: soft deep-lagoon atmospheric tint keeps blue ocean photos vivid -->
         <!-- <div class="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/12 to-slate-950/55"></div> -->
-        <div class="absolute inset-0 bg-gradient-to-b from-ocean-950/45 via-ocean-950/10 to-ocean-950/60"></div>
+        <!-- Gene - Dec, 25, 2026: deepen mid/bottom scrim slightly so hero copy and buttons stay clear over bright sand -->
+        <!-- <div class="absolute inset-0 bg-gradient-to-b from-ocean-950/45 via-ocean-950/10 to-ocean-950/60"></div> -->
+        <div class="absolute inset-0 bg-gradient-to-b from-ocean-950/55 via-ocean-950/20 to-ocean-950/75"></div>
       </div>
     </div>
 
@@ -157,13 +159,21 @@
         <span class="text-ocean-200">100% Private Tours</span>
       </div>
       -->
+      <!-- Gene - Dec, 25, 2026: wrap hero trust pill cleanly on small mobile viewports without stray separator dots -->
+      <!--
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ocean-950/40 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-fade-in">
         <ShieldCheck class="w-4 h-4 text-emerald-400" />
-        <!-- Gene - Dec, 25, 2026: position Genexis Travel independently with local ground partners -->
-        <!-- <span>DOT-Accredited · Est. 2016 · Cebu, Bohol, Negros &amp; Siquijor</span> -->
-        <!-- <span class="text-ocean-200">100% Private Tours</span> -->
         <span>Private Visayas Tours · Cebu, Bohol, Negros &amp; Siquijor</span>
         <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+        <span class="text-ocean-200">Partnered with Local Operators</span>
+      </div>
+      -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-1.5 rounded-full bg-ocean-950/55 backdrop-blur-md border border-white/25 text-white text-[11px] sm:text-sm font-semibold mb-6 shadow-md animate-fade-in">
+        <span class="inline-flex items-center gap-1.5">
+          <ShieldCheck class="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>Private Visayas Tours · Cebu, Bohol, Negros &amp; Siquijor</span>
+        </span>
+        <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-white/50"></span>
         <span class="text-ocean-200">Partnered with Local Operators</span>
       </div>
 
@@ -204,6 +214,8 @@
               <ArrowRight class="w-5 h-5" />
             </RouterLink>
 
+            <!-- Gene - Dec, 25, 2026: fix invalid Tailwind bg-white/18 class and give secondary CTA clear dark frosted backing -->
+            <!--
             <button
               v-if="currentSlide.secondaryBtnAction === 'modal'"
               type="button"
@@ -218,6 +230,25 @@
               v-else-if="currentSlide.secondaryBtnUrl"
               :to="currentSlide.secondaryBtnUrl"
               class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/18 hover:bg-white/28 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/35 shadow-md transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <Sparkles class="w-5 h-5 text-amber-200" />
+              <span>{{ currentSlide.secondaryBtnText }}</span>
+            </RouterLink>
+            -->
+            <button
+              v-if="currentSlide.secondaryBtnAction === 'modal'"
+              type="button"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-ocean-950/55 hover:bg-ocean-950/75 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/40 shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
+              @click="openBookingModal()"
+            >
+              <Calendar class="w-5 h-5 text-ocean-200" />
+              <span>{{ currentSlide.secondaryBtnText }}</span>
+            </button>
+
+            <RouterLink
+              v-else-if="currentSlide.secondaryBtnUrl"
+              :to="currentSlide.secondaryBtnUrl"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-ocean-950/55 hover:bg-ocean-950/75 active:scale-95 text-white font-bold text-base backdrop-blur-md border border-white/40 shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
             >
               <Sparkles class="w-5 h-5 text-amber-200" />
               <span>{{ currentSlide.secondaryBtnText }}</span>
@@ -252,7 +283,9 @@
             <!-- <p class="text-white text-xs sm:text-sm font-bold">Zero Hidden Fees</p> -->
             <!-- <p class="text-slate-300 text-[11px]">All permits & gear included</p> -->
             <p class="text-white text-xs sm:text-sm font-bold">Clear Package Rates</p>
-            <p class="text-slate-300 text-[11px]">Inclusions &amp; add-ons listed upfront</p>
+            <!-- Gene - Dec, 25, 2026: tighten mobile subtitle so add-ons never hyphen-breaks mid-word -->
+            <!-- <p class="text-slate-300 text-[11px]">Inclusions &amp; add-ons listed upfront</p> -->
+            <p class="text-slate-200 text-[11px]">Inclusions &amp; fees listed upfront</p>
           </div>
         </div>
 
@@ -282,7 +315,9 @@
       </div>
     </div>
 
-    <!-- Navigation Arrows (Left / Right) -->
+    <!-- Navigation Arrows (Left / Right) - desktop/tablet only so mobile CTAs stay unobstructed -->
+    <!-- Gene - Dec, 25, 2026: hide side arrows on small mobile screens where they overlapped the main CTA button -->
+    <!--
     <button
       type="button"
       class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/30 hover:bg-black/60 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-ocean-400"
@@ -300,9 +335,29 @@
     >
       <ChevronRight class="w-6 h-6 sm:w-7 sm:h-7" />
     </button>
+    -->
+    <button
+      type="button"
+      class="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-ocean-950/45 hover:bg-ocean-950/70 text-white backdrop-blur-md border border-white/25 items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-ocean-400"
+      aria-label="Previous Slide"
+      @click="prevSlide"
+    >
+      <ChevronLeft class="w-6 h-6" />
+    </button>
+
+    <button
+      type="button"
+      class="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-ocean-950/45 hover:bg-ocean-950/70 text-white backdrop-blur-md border border-white/25 items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-ocean-400"
+      aria-label="Next Slide"
+      @click="nextSlide"
+    >
+      <ChevronRight class="w-6 h-6" />
+    </button>
 
     <!-- Pagination Dots & Scroll Down Cue -->
-    <div class="absolute bottom-4 z-30 flex flex-col items-center gap-2">
+    <!-- Gene - Dec, 25, 2026: raise pagination dots above the tucked Trip Vibe dock on homepage -->
+    <!-- <div class="absolute bottom-4 z-30 flex flex-col items-center gap-2"> -->
+    <div class="absolute bottom-10 sm:bottom-14 z-30 flex flex-col items-center gap-2">
       <button
         type="button"
         class="w-9 h-9 rounded-full bg-slate-950/30 hover:bg-slate-950/55 border border-white/25 text-white backdrop-blur-sm flex items-center justify-center transition-all hover:translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ocean-400"

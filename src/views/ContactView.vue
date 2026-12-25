@@ -1,30 +1,30 @@
 <template>
   <!-- Gene - Oct 1, 2026: ContactView component featuring contact info cards, responsive inquiry form with validation, and interactive FAQs accordion. -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-24">
-    <!-- PAGE HEADER -->
-    <div class="text-center max-w-3xl mx-auto space-y-3">
-      <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1 rounded-full border border-ocean-100">
-        Direct Local Assistance
-      </span>
-      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
-        Contact & Trip Planning
-      </h1>
-      <!-- Gene - Dec, 25, 2026: cover all 4 islands in contact subtitle -->
-      <!--
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-        Have questions about tour routes, pickup logistics, or flight timing? Reach our Cebu & Bohol concierge team directly.
-      </p>
-      -->
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-        Have questions about tour routes, pickup logistics, or flight timing? Reach our Cebu, Bohol, Negros &amp; Siquijor trip planning team directly.
-      </p>
+  <!-- Gene - Dec, 25, 2026: add tropical wash page header band and unify display headings -->
+  <div>
+  <section class="tropical-page-band border-b border-ocean-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ocean-700 bg-white/90 px-4 py-1.5 rounded-full border border-ocean-200/70 shadow-sm">
+          Direct Local Assistance
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
+          Contact &amp; Trip Planning
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+          Have questions about tour routes, pickup logistics, or flight timing? Reach our Cebu, Bohol, Negros &amp; Siquijor trip planning team directly.
+        </p>
+      </div>
     </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16 sm:space-y-20">
 
     <!-- CONTACT CHANNELS & INQUIRY FORM GRID -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <!-- LEFT: Contact Cards & Office Details (Span 5) -->
       <div class="lg:col-span-5 space-y-6">
-        <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
           Get in Touch Directly
         </h2>
         <!-- Gene - Dec, 24, 2026: hide WhatsApp mention in contact intro -->
@@ -190,7 +190,7 @@
             <Sparkles class="w-4 h-4" />
             <span>Plan Your Journey</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950 mt-1">
             Send Us an Inquiry
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">
@@ -595,7 +595,7 @@
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1 rounded-full border border-ocean-100">
           Frequently Asked Questions
         </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-ocean-950">
           Everything You Need to Know
         </h2>
         <p class="text-xs sm:text-sm text-slate-600">
@@ -608,7 +608,8 @@
         <div
           v-for="(faq, idx) in faqs"
           :key="idx"
-          class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm transition-colors"
+          class="bg-white rounded-2xl border overflow-hidden shadow-sm transition-all"
+          :class="openFaqIndex === idx ? 'border-ocean-300 shadow-md shadow-ocean-950/5' : 'border-sand-200/90 hover:border-ocean-200'"
         >
           <button
             type="button"
@@ -641,6 +642,7 @@
         </div>
       </div>
     </section>
+  </div>
   </div>
 </template>
 
@@ -768,10 +770,12 @@ onMounted(() => {
   }
   applySeo({
     // Gene - Dec, 24, 2026: rebrand /contact SEO title and description to Genexis Travel
+    // Gene - Dec, 25, 2026: drop Lapu-Lapu City wording to match partner-based coverage in router and prerender-seo
     // title: 'Contact, Bookings & FAQ | Cebu Bohol Adventure',
     // description: 'Call or email Cebu Bohol Adventure in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
+    // description: 'Call or email Genexis Travel in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
     title: 'Contact, Bookings & FAQ | Genexis Travel',
-    description: 'Call or email Genexis Travel in Lapu-Lapu City. Send your travel date, pickup point, and group size for a custom quote.',
+    description: 'Call or email Genexis Travel for private tours in Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor.',
     canonicalPath: '/contact',
     schema: buildFaqSchema(faqs)
   })

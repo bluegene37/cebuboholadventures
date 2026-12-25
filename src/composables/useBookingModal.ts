@@ -1,6 +1,6 @@
 // Gene - Oct 1, 2026: Composable for shared booking modal state and WhatsApp booking link generator.
 import { ref } from 'vue'
-import type { TourPackage } from '../data/tours'
+import type { PricingTier, PricingVariant, TourPackage } from '../data/tours'
 
 /*
 export interface BookingFormData {
@@ -139,12 +139,188 @@ const isModalOpen = ref(false)
 const selectedTour = ref<TourPackage | null>(null)
 const prefilledGuests = ref<number | null>(null)
 const customSubject = ref<string | null>(null)
+// Gene - Dec, 25, 2026: track selected package variant so BookingModal and inquiry emails keep the exact option and rate
+const selectedVariantId = ref<string | null>(null)
+
+export interface ResolvedTourPricing {
+  isQuoteOnly: boolean
+  isAboveMaxTier: boolean
+  isBelowMinTier: boolean
+  minTierPax: number
+  maxTierPax: number
+  activeVariant: PricingVariant | null
+  activeTiers: PricingTier[]
+  activeTier: PricingTier | null
+  activeTierIndex: number
+  pricePerPax: number | null
+  estimatedTotal: number | null
+  savingsPerPerson: number
+}
+
+export interface StartingRateInfo {
+  isQuoteOnly: boolean
+  priceFrom: number
+  paxLabel: string
+  maxPax: number
+  variantCount: number
+}
+
+// Gene - Dec, 25, 2026: shared pax range parser and rate resolver used by PricingTable, BookingModal, and TourCard
+export function parsePaxRange(paxStr: string): { min: number; max: number } {
+  const digits = paxStr.match(/\d+/g)
+  if (!digits || digits.length === 0) return { min: 2, max: 2 }
+  const min = parseInt(digits[0], 10)
+  const max = digits.length > 1 ? parseInt(digits[1], 10) : (paxStr.includes('+') ? 99 : min)
+  return { min, max }
+}
+
+export function resolveTourPricing(
+  tour: TourPackage | null | undefined,
+  guestCount: number,
+  variantId?: string | null
+): ResolvedTourPricing {
+  if (!tour) {
+    return {
+      isQuoteOnly: true,
+      isAboveMaxTier: false,
+      isBelowMinTier: false,
+      minTierPax: 0,
+      maxTierPax: 0,
+      activeVariant: null,
+      activeTiers: [],
+      activeTier: null,
+      activeTierIndex: -1,
+      pricePerPax: null,
+      estimatedTotal: null,
+      savingsPerPerson: 0
+    }
+  }
+
+  const variants = tour.pricingVariants || []
+  const activeVariant =
+    variants.length > 0
+      ? variants.find(v => v.id === variantId) || variants[0]
+      : null
+  const activeTiers = activeVariant ? activeVariant.tiers : tour.pricingTiers || []
+
+  if (tour.quoteOnly || activeTiers.length === 0) {
+    return {
+      isQuoteOnly: true,
+      isAboveMaxTier: false,
+      isBelowMinTier: false,
+      minTierPax: 0,
+      maxTierPax: 0,
+      activeVariant,
+      activeTiers: [],
+      activeTier: null,
+      activeTierIndex: -1,
+      pricePerPax: null,
+      estimatedTotal: null,
+      savingsPerPerson: 0
+    }
+  }
+
+  const firstRange = parsePaxRange(activeTiers[0].pax)
+  const minTierPax = firstRange.min
+  const maxTierPax = Math.max(...activeTiers.map(t => parsePaxRange(t.pax).max))
+  const safeGuests = Math.max(1, Math.floor(Number.isFinite(guestCount) ? guestCount : 2))
+
+  // Stop multiplying max tier when guest count exceeds listed capacity (needs 2nd van or mini-bus quote)
+  if (safeGuests > maxTierPax) {
+    return {
+      isQuoteOnly: false,
+      isAboveMaxTier: true,
+      isBelowMinTier: false,
+      minTierPax,
+      maxTierPax,
+      activeVariant,
+      activeTiers,
+      activeTier: null,
+      activeTierIndex: -1,
+      pricePerPax: null,
+      estimatedTotal: null,
+      savingsPerPerson: 0
+    }
+  }
+
+  let matchIdx = activeTiers.findIndex((tier) => {
+    const { min, max } = parsePaxRange(tier.pax)
+    return safeGuests >= min && safeGuests <= max
+  })
+  const isBelowMinTier = safeGuests < minTierPax
+  if (matchIdx === -1) {
+    matchIdx = isBelowMinTier ? 0 : activeTiers.length - 1
+  }
+
+  const activeTier = activeTiers[matchIdx]
+  const highestRate = activeTiers[0].pricePerPax
+  const savingsPerPerson =
+    activeTiers.length >= 2 ? Math.max(0, highestRate - activeTier.pricePerPax) : 0
+
+  return {
+    isQuoteOnly: false,
+    isAboveMaxTier: false,
+    isBelowMinTier,
+    minTierPax,
+    maxTierPax,
+    activeVariant,
+    activeTiers,
+    activeTier,
+    activeTierIndex: matchIdx,
+    pricePerPax: activeTier.pricePerPax,
+    estimatedTotal: activeTier.pricePerPax * safeGuests,
+    savingsPerPerson
+  }
+}
+
+export function getStartingRateInfo(tour: TourPackage): StartingRateInfo {
+  const variantCount = tour.pricingVariants?.length || 0
+  const tiers = tour.pricingTiers || []
+  if (tour.quoteOnly || tour.priceFrom <= 0 || tiers.length === 0) {
+    return {
+      isQuoteOnly: true,
+      priceFrom: 0,
+      paxLabel: '',
+      maxPax: 0,
+      variantCount
+    }
+  }
+
+  const maxPax = Math.max(...tiers.map(t => parsePaxRange(t.pax).min))
+  const minTiers = tiers.filter(t => t.pricePerPax === tour.priceFrom)
+  let paxLabel = `${maxPax}-pax rate`
+  if (minTiers.length === 1) {
+    paxLabel = `${parsePaxRange(minTiers[0].pax).min}-pax rate`
+  } else if (minTiers.length > 1) {
+    const firstMin = parsePaxRange(minTiers[0].pax).min
+    const lastMin = parsePaxRange(minTiers[minTiers.length - 1].pax).min
+    paxLabel = `${firstMin}-${lastMin} pax rate`
+  }
+
+  return {
+    isQuoteOnly: false,
+    priceFrom: tour.priceFrom,
+    paxLabel,
+    maxPax,
+    variantCount
+  }
+}
 
 export function useBookingModal() {
+  // Gene - Dec, 25, 2026: accept optional variantId so pricing option flows from PricingTable into BookingModal
+  /*
   function openBookingModal(tour?: TourPackage, guests?: number, subject?: string) {
     selectedTour.value = tour || null
     prefilledGuests.value = guests ?? null
     customSubject.value = subject ?? null
+    isModalOpen.value = true
+  }
+  */
+  function openBookingModal(tour?: TourPackage, guests?: number, subject?: string, variantId?: string) {
+    selectedTour.value = tour || null
+    prefilledGuests.value = guests ?? null
+    customSubject.value = subject ?? null
+    selectedVariantId.value = variantId ?? tour?.pricingVariants?.[0]?.id ?? null
     isModalOpen.value = true
   }
 
@@ -193,6 +369,8 @@ export function useBookingModal() {
   */
 
   // Gene - Dec, 24, 2026: include GENE-TP package code and drop modifiable referral tagline
+  // Gene - Dec, 25, 2026: preserve selected variant label and include reference rate estimate in inquiry messages
+  /*
   function formatTourLabel(): string {
     if (!selectedTour.value) return customSubject.value || 'General Inquiry'
     return selectedTour.value.code
@@ -223,12 +401,71 @@ export function useBookingModal() {
     // return siteConfig.appendReferral(messageLines.join('\n'))
     return messageLines.join('\n')
   }
+  */
+  function formatTourLabel(variantIdOverride?: string | null): string {
+    if (!selectedTour.value) return customSubject.value || 'General Inquiry'
+    const base = selectedTour.value.code
+      ? `${selectedTour.value.code} - ${selectedTour.value.title}`
+      : selectedTour.value.title
+    const resolvedVariantId = variantIdOverride ?? selectedVariantId.value
+    const variant = selectedTour.value.pricingVariants?.find(v => v.id === resolvedVariantId)
+    if (variant) {
+      return `${base} [${variant.label}]`
+    }
+    if (customSubject.value && customSubject.value !== selectedTour.value.title) {
+      return `${base} [${customSubject.value}]`
+    }
+    return base
+  }
+
+  function formatEstimateSummary(guests: number, variantIdOverride?: string | null): string {
+    if (!selectedTour.value) return ''
+    const pricing = resolveTourPricing(selectedTour.value, guests, variantIdOverride ?? selectedVariantId.value)
+    if (pricing.isQuoteOnly) {
+      return `Custom private quote (${guests} ${guests === 1 ? 'guest' : 'guests'})`
+    }
+    if (pricing.isAboveMaxTier) {
+      return `Custom group quote (${guests} guests, above ${pricing.maxTierPax}-pax listed tier)`
+    }
+    if (pricing.pricePerPax !== null && pricing.estimatedTotal !== null) {
+      return `PHP ${pricing.pricePerPax.toLocaleString()}/pax (Est. total PHP ${pricing.estimatedTotal.toLocaleString()} for ${guests} ${guests === 1 ? 'guest' : 'guests'}, subject to confirmation)`
+    }
+    return ''
+  }
+
+  function buildBookingMessage(
+    form: BookingFormData,
+    refNumber?: string,
+    variantIdOverride?: string | null
+  ): string {
+    const tourTitle = formatTourLabel(variantIdOverride)
+    const estimateSummary = formatEstimateSummary(form.guests, variantIdOverride)
+
+    const messageLines = [
+      'Hello Genexis Travel!',
+      ...(refNumber ? [`Reference ID: ${refNumber}`] : []),
+      `Tour / Service: ${tourTitle}`,
+      ...(estimateSummary ? [`Reference Estimate: ${estimateSummary}`] : []),
+      `Name: ${form.name}`,
+      ...(form.email && form.email.trim() ? [`Email: ${form.email.trim()}`] : []),
+      `Guests: ${form.guests}`,
+      `Date: ${form.date}`,
+      `Phone: ${form.phone}`
+    ]
+
+    if (form.notes && form.notes.trim()) {
+      messageLines.push(`Notes: ${form.notes.trim()}`)
+    }
+
+    return messageLines.join('\n')
+  }
 
   function generateWhatsAppLink(
     form: BookingFormData,
-    whatsappNumber = siteConfig.whatsappNumber
+    whatsappNumber = siteConfig.whatsappNumber,
+    variantIdOverride?: string | null
   ): string {
-    const text = buildBookingMessage(form)
+    const text = buildBookingMessage(form, undefined, variantIdOverride)
     if (whatsappNumber === siteConfig.whatsappNumber) {
       return siteConfig.buildWhatsAppUrl(text)
     }
@@ -236,10 +473,14 @@ export function useBookingModal() {
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
   }
 
-  function generateMailtoLink(form: BookingFormData, refNumber?: string): string {
-    const tourTitle = formatTourLabel()
+  function generateMailtoLink(
+    form: BookingFormData,
+    refNumber?: string,
+    variantIdOverride?: string | null
+  ): string {
+    const tourTitle = formatTourLabel(variantIdOverride)
     const subject = `Booking Inquiry: ${tourTitle}${refNumber ? ` (${refNumber})` : ''}`
-    return siteConfig.buildMailtoUrl(subject, buildBookingMessage(form, refNumber))
+    return siteConfig.buildMailtoUrl(subject, buildBookingMessage(form, refNumber, variantIdOverride))
   }
 
   return {
@@ -247,8 +488,11 @@ export function useBookingModal() {
     selectedTour,
     prefilledGuests,
     customSubject,
+    selectedVariantId,
     openBookingModal,
     closeBookingModal,
+    formatTourLabel,
+    formatEstimateSummary,
     generateWhatsAppLink,
     generateMailtoLink
   }

@@ -2,31 +2,19 @@
 <!--
 Previous PricingTable.vue replaced with variant support and clean clickable rate table for 1-15+ pax tiers.
 -->
+<!-- Gene - Dec, 25, 2026: switch above-max groups to custom quote, add quick guest chips, show variant min prices, and pass variantId to BookingModal -->
 <template>
-  <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-6 sm:p-7 space-y-6">
+  <div class="bg-white rounded-3xl border border-ocean-100/90 shadow-lg shadow-ocean-950/5 p-6 sm:p-7 space-y-6">
     <!-- Header -->
-    <div class="space-y-4 pb-5 border-b border-slate-100">
-      <!-- Gene - Dec, 24, 2026: swap heading and copy for custom-quoted tours -->
-      <!--
+    <div class="space-y-4 pb-5 border-b border-sand-200/80">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-          Transparent Rates
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ocean-700 bg-ocean-50 border border-ocean-100 px-3 py-1 rounded-full">
+          {{ isQuoteOnly ? 'Custom Quote' : 'Transparent 2026 Rates' }}
         </span>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-          Pricing & Group Rates
-        </h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          Private charter rates for {{ tourTitle }}. The more guests in your group, the lower the rate per person.
-        </p>
-      </div>
-      -->
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
-          {{ isQuoteOnly ? 'Custom Quote' : 'Transparent Rates' }}
-        </span>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-ocean-950 mt-2.5 tracking-tight">
           {{ isQuoteOnly ? 'Private Island Quote' : 'Pricing & Group Rates' }}
         </h3>
+        <!--
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
           {{
             isQuoteOnly
@@ -34,9 +22,17 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
               : `Private charter rates for ${tourTitle}. The more guests in your group, the lower the rate per person.`
           }}
         </p>
+        -->
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+          {{
+            isQuoteOnly
+              ? `Tell us your group size for a custom private rate on ${tourTitle}.`
+              : `Private charter rates for ${tourTitle}. Per-person rates generally drop as your group grows, adjusted for vehicle and room count.`
+          }}
+        </p>
       </div>
 
-      <!-- Optional Variant Toggle (e.g. With Buffet Lunch vs Tour Only) -->
+      <!-- Optional Variant Toggle with Starting Price Hints -->
       <div v-if="variants && variants.length > 1" class="space-y-2">
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Package Option</p>
         <div class="grid grid-cols-1 gap-2">
@@ -44,51 +40,90 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
             v-for="variant in variants"
             :key="variant.id"
             type="button"
-            class="px-3.5 py-2.5 rounded-xl border text-left text-xs font-bold transition-all flex items-center justify-between gap-2"
+            class="px-3.5 py-2.5 rounded-2xl border text-left text-xs font-bold transition-all flex items-center justify-between gap-2.5"
             :class="selectedVariantId === variant.id
-              ? 'border-ocean-600 bg-ocean-50 text-ocean-800 ring-1 ring-ocean-600'
-              : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'"
+              ? 'border-ocean-600 bg-ocean-50/90 text-ocean-900 ring-1 ring-ocean-600 shadow-sm'
+              : 'border-sand-200 bg-sand-50/70 text-slate-700 hover:bg-sand-100/80 hover:border-ocean-200'"
             @click="selectedVariantId = variant.id"
           >
-            <span>{{ variant.label }}</span>
-            <Check v-if="selectedVariantId === variant.id" class="w-4 h-4 text-ocean-600 shrink-0" />
+            <span class="leading-snug">{{ variant.label }}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span
+                class="text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums"
+                :class="selectedVariantId === variant.id
+                  ? 'bg-ocean-600 text-white'
+                  : 'bg-white text-slate-600 border border-slate-200'"
+              >
+                from ₱{{ getVariantMinPrice(variant).toLocaleString() }}
+              </span>
+              <Check v-if="selectedVariantId === variant.id" class="w-4 h-4 text-ocean-600 shrink-0" />
+            </div>
           </button>
         </div>
       </div>
 
-      <!-- Guest Counter Widget -->
-      <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-4">
-        <div class="flex flex-col">
-          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Number of Guests</span>
-          <span class="text-sm font-bold text-slate-800">{{ guestCount }} {{ guestCount === 1 ? 'Person' : 'Persons' }}</span>
+      <!-- Guest Counter Widget + Quick Presets -->
+      <div class="bg-sand-50/90 p-3.5 rounded-2xl border border-sand-200/90 space-y-3">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex flex-col">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Number of Guests</span>
+            <span class="text-sm font-bold text-ocean-950">{{ guestCount }} {{ guestCount === 1 ? 'Person' : 'Persons' }}</span>
+          </div>
+          <div class="flex items-center gap-1 bg-white border border-sand-200 rounded-xl p-1 shadow-sm">
+            <button
+              type="button"
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 hover:text-ocean-950 hover:bg-sand-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              :disabled="guestCount <= 1"
+              aria-label="Decrease guest count"
+              @click="decrementGuests"
+            >
+              <Minus class="w-4 h-4" />
+            </button>
+            <span class="w-9 text-center text-sm font-extrabold text-ocean-950 tabular-nums">
+              {{ guestCount }}
+            </span>
+            <button
+              type="button"
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 hover:text-ocean-950 hover:bg-sand-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              :disabled="guestCount >= 30"
+              aria-label="Increase guest count"
+              @click="incrementGuests"
+            >
+              <Plus class="w-4 h-4" />
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
+
+        <div v-if="!isQuoteOnly && quickGuestPresets.length > 0" class="flex items-center flex-wrap gap-1.5 pt-2 border-t border-sand-200/70">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Quick pick:</span>
           <button
+            v-for="preset in quickGuestPresets"
+            :key="preset"
             type="button"
-            class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            :disabled="guestCount <= 1"
-            aria-label="Decrease guest count"
-            @click="decrementGuests"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors tabular-nums"
+            :class="guestCount === preset
+              ? 'bg-ocean-600 text-white shadow-sm'
+              : 'bg-white text-slate-600 border border-sand-200 hover:border-ocean-300 hover:text-ocean-700'"
+            @click="guestCount = preset"
           >
-            <Minus class="w-4 h-4" />
+            {{ preset }} pax
           </button>
-          <span class="w-9 text-center text-sm font-extrabold text-slate-900 tabular-nums">
-            {{ guestCount }}
-          </span>
           <button
+            v-if="maxTierPax > 0"
             type="button"
-            class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-            :disabled="guestCount >= 30"
-            aria-label="Increase guest count"
-            @click="incrementGuests"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors tabular-nums"
+            :class="isAboveMaxTier
+              ? 'bg-amber-600 text-white shadow-sm'
+              : 'bg-white text-slate-600 border border-sand-200 hover:border-amber-300 hover:text-amber-700'"
+            @click="guestCount = maxTierPax + 1"
           >
-            <Plus class="w-4 h-4" />
+            {{ maxTierPax + 1 }}+ group
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Active Calculation Summary Banner or Quote Request Banner -->
+    <!-- Active Calculation Summary Banner: Quote-Only / Large Group / Standard Tier -->
     <div
       v-if="isQuoteOnly"
       class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-2xl p-5 shadow-lg space-y-4"
@@ -102,14 +137,14 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
             Request a Quote
           </span>
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <p class="text-xs text-ocean-100/85 leading-relaxed">
           Rates depend on your travel dates, pickup island or ferry transfer, and group size ({{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}).
         </p>
       </div>
 
       <button
         type="button"
-        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-95 text-white font-bold text-sm shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-[0.99] text-white font-bold text-sm shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
         @click="handleBookTier"
       >
         <span>Request Quote for {{ guestCount }} {{ guestCount === 1 ? 'Guest' : 'Guests' }}</span>
@@ -121,29 +156,61 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
       </p>
     </div>
 
+    <!-- Gene - Dec, 25, 2026: stop multiplying max tier for oversized groups; show Custom Group Quote instead -->
+    <div
+      v-else-if="isAboveMaxTier"
+      class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-2xl p-5 shadow-lg space-y-4"
+    >
+      <div class="space-y-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-200 text-xs font-bold border border-amber-300/35 inline-block">
+          {{ guestCount }} Guests · Custom Group Quote
+        </span>
+        <div class="pt-1">
+          <span class="text-2xl font-black tracking-tight text-white">
+            Multi-Van / Coaster Rate
+          </span>
+        </div>
+        <p class="text-xs text-ocean-100/90 leading-relaxed">
+          Standard listed rates cover up to <strong>{{ maxTierPax }} guests</strong> in one private van. For <strong>{{ guestCount }} guests</strong>, we quote a two-van or mini-bus coaster package so your group gets an accurate rate.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-[0.99] text-white font-bold text-sm shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        @click="handleBookTier"
+      >
+        <span>Request Group Quote for {{ guestCount }} Guests</span>
+        <ArrowRight class="w-4 h-4" />
+      </button>
+    </div>
+
     <div
       v-else-if="activeTier"
       class="bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white rounded-2xl p-5 shadow-lg space-y-4"
     >
-      <div class="space-y-1">
+      <div class="space-y-1.5">
         <div class="flex items-center flex-wrap gap-2">
-          <span class="px-2.5 py-0.5 rounded-md bg-ocean-500/20 text-ocean-300 text-xs font-bold border border-ocean-400/30">
+          <span class="px-2.5 py-0.5 rounded-md bg-ocean-400/20 text-ocean-200 text-xs font-bold border border-ocean-300/30">
             {{ activeTier.pax }} tier
           </span>
-          <span v-if="savingsPerPerson > 0" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
-            Save PHP {{ savingsPerPerson.toLocaleString() }}/pax
+          <span v-if="savingsPerPerson > 0" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/30">
+            Save ₱{{ savingsPerPerson.toLocaleString() }}/pax
           </span>
         </div>
 
         <div class="pt-1 flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
-          <span class="text-3xl font-black tracking-tight text-white">
-            PHP {{ (activeTier.pricePerPax * guestCount).toLocaleString() }}
+          <span class="text-3xl font-black tracking-tight text-white tabular-nums">
+            ₱{{ (activeTier.pricePerPax * guestCount).toLocaleString() }}
           </span>
-          <span class="text-slate-300 text-xs font-medium">estimated total</span>
+          <span class="text-ocean-200/90 text-xs font-medium">estimated total</span>
         </div>
 
-        <p class="text-xs text-slate-300">
-          PHP {{ activeTier.pricePerPax.toLocaleString() }} per person for {{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}.
+        <p class="text-xs text-ocean-100/90 tabular-nums">
+          <strong>₱{{ activeTier.pricePerPax.toLocaleString() }}</strong> per person for {{ guestCount }} {{ guestCount === 1 ? 'guest' : 'guests' }}.
+        </p>
+        <p class="text-[11px] text-ocean-200/75">
+          Reference 2026 rate · Final quote confirmed before any deposit.
         </p>
         <p v-if="isBelowMinTier" class="text-[11px] text-amber-300">
           * Smallest listed tier is {{ activeTiers[0].pax }}. Ask us for a solo traveler quote if needed.
@@ -152,7 +219,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
 
       <button
         type="button"
-        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-95 text-white font-bold text-sm shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
+        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 active:scale-[0.99] text-white font-bold text-sm shadow-md sunset-btn-glow transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
         @click="handleBookTier"
       >
         <span>Book for {{ guestCount }} {{ guestCount === 1 ? 'Guest' : 'Guests' }}</span>
@@ -163,48 +230,48 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
     <!-- Clickable Per-Pax Rate Breakdown Table -->
     <div v-if="!isQuoteOnly">
       <div class="flex items-center justify-between mb-2.5">
-        <h4 class="text-sm font-bold text-slate-800">Complete Per-Pax Rate Table</h4>
-        <span class="text-[11px] text-slate-400">Tap row to select</span>
+        <h4 class="text-sm font-bold text-ocean-950">Complete Per-Pax Rate Table</h4>
+        <span class="text-[11px] text-slate-400">Tap a row to select</span>
       </div>
-      <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-80 overflow-y-auto">
+      <div class="overflow-x-auto rounded-2xl border border-sand-200 max-h-80 overflow-y-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 sticky top-0 z-10">
+          <thead class="bg-sand-50 text-slate-600 font-bold border-b border-sand-200 sticky top-0 z-10">
             <tr>
               <th scope="col" class="py-2.5 px-3">Group Size</th>
               <th scope="col" class="py-2.5 px-3">Per Head</th>
               <th scope="col" class="py-2.5 px-3 text-right">Est. Total</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 bg-white">
+          <tbody class="divide-y divide-sand-100 bg-white">
             <tr
               v-for="(tier, idx) in activeTiers"
               :key="tier.pax"
               class="cursor-pointer transition-colors"
-              :class="selectedTierIndex === idx ? 'bg-ocean-50/90 font-bold text-ocean-950' : 'hover:bg-sand-50 text-slate-700'"
+              :class="!isAboveMaxTier && selectedTierIndex === idx ? 'bg-ocean-50/90 font-bold text-ocean-950' : 'hover:bg-sand-50 text-slate-700'"
               @click="selectTier(idx)"
             >
               <td class="py-2.5 px-3 flex items-center gap-2">
                 <span
                   class="w-2 h-2 rounded-full shrink-0"
-                  :class="selectedTierIndex === idx ? 'bg-ocean-600' : 'bg-slate-300'"
+                  :class="!isAboveMaxTier && selectedTierIndex === idx ? 'bg-ocean-600 ring-2 ring-ocean-200' : 'bg-slate-300'"
                 ></span>
                 <span>{{ tier.pax }}</span>
               </td>
-              <td class="py-2.5 px-3 font-bold whitespace-nowrap">
-                PHP {{ tier.pricePerPax.toLocaleString() }}
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap tabular-nums">
+                ₱{{ tier.pricePerPax.toLocaleString() }}
               </td>
               <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap text-slate-500">
-                PHP {{ (tier.pricePerPax * getMinPax(tier.pax)).toLocaleString() }}
+                ₱{{ (tier.pricePerPax * getMinPax(tier.pax)).toLocaleString() }}
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p v-if="rateNote" class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 mt-2.5 leading-relaxed">
+      <p v-if="rateNote" class="text-[11px] text-amber-900 bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 mt-3 leading-relaxed">
         {{ rateNote }}
       </p>
       <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed">
-        * For groups larger than the highest tier above, message us for a custom discounted quotation. Rates are subject to change without prior notice.
+        * For groups larger than {{ maxTierPax }} guests, select "{{ maxTierPax + 1 }}+ group" above or message us for a custom multi-van or coaster quotation. Rates are confirmed before deposit.
       </p>
     </div>
   </div>
@@ -215,7 +282,7 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
 import { ref, computed, watch } from 'vue'
 import { Plus, Minus, Check, ArrowRight } from 'lucide-vue-next'
 import type { PricingTier, PricingVariant, TourPackage } from '../../data/tours'
-import { useBookingModal } from '../../composables/useBookingModal'
+import { useBookingModal, parsePaxRange } from '../../composables/useBookingModal'
 
 interface Props {
   tiers: PricingTier[]
@@ -260,6 +327,27 @@ const activeTiers = computed<PricingTier[]>(() => {
 // Gene - Dec, 24, 2026: treat tours without tiers as quote-only
 const isQuoteOnly = computed(() => Boolean(props.quoteOnly) || activeTiers.value.length === 0)
 
+// Gene - Dec, 25, 2026: compute max listed tier capacity and detect large groups that need a custom quote
+const maxTierPax = computed(() => {
+  if (!activeTiers.value || activeTiers.value.length === 0) return 0
+  return Math.max(...activeTiers.value.map(t => parsePaxRange(t.pax).max))
+})
+
+const isAboveMaxTier = computed(() => {
+  return !isQuoteOnly.value && maxTierPax.value > 0 && guestCount.value > maxTierPax.value
+})
+
+const quickGuestPresets = computed(() => {
+  if (maxTierPax.value <= 0) return []
+  return [2, 4, 6, 8, 12].filter(n => n <= maxTierPax.value)
+})
+
+function getVariantMinPrice(variant: PricingVariant): number {
+  if (!variant.tiers || variant.tiers.length === 0) return 0
+  return Math.min(...variant.tiers.map(t => t.pricePerPax))
+}
+
+/*
 function parsePaxRange(paxStr: string): { min: number; max: number } {
   const digits = paxStr.match(/\d+/g)
   if (!digits || digits.length === 0) return { min: 2, max: 2 }
@@ -267,6 +355,7 @@ function parsePaxRange(paxStr: string): { min: number; max: number } {
   const max = digits.length > 1 ? parseInt(digits[1], 10) : (paxStr.includes('+') ? 99 : min)
   return { min, max }
 }
+*/
 
 function getMinPax(paxStr: string): number {
   return parsePaxRange(paxStr).min
@@ -328,9 +417,17 @@ const savingsPerPerson = computed<number>(() => {
   return Math.max(0, highestRate - activeTier.value.pricePerPax)
 })
 
+/*
 function handleBookTier() {
   const variant = props.variants?.find(v => v.id === selectedVariantId.value)
   const subject = variant ? `${props.tourTitle} (${variant.label})` : undefined
   openBookingModal(props.tour, guestCount.value, subject)
+}
+*/
+// Gene - Dec, 25, 2026: pass selectedVariantId to BookingModal so chosen option and rate estimate stay intact
+function handleBookTier() {
+  const variant = props.variants?.find(v => v.id === selectedVariantId.value)
+  const subject = variant ? variant.label : undefined
+  openBookingModal(props.tour, guestCount.value, subject, variant?.id)
 }
 </script>

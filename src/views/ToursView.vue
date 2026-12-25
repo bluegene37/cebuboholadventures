@@ -1,33 +1,28 @@
 <template>
   <!-- Gene - Oct 1, 2026: ToursView component with responsive header, search & category filters, reactive tour cards grid, and custom itinerary banner. -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 sm:space-y-10">
-    <!-- Header Section -->
-    <div class="text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1 rounded-full border border-ocean-100">
-        100% Private Charters
+  <!-- Gene - Dec, 25, 2026: add tropical wash header band and unstick bulky filter bar so filtered results never clip underneath -->
+  <div>
+  <section class="tropical-page-band border-b border-ocean-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center space-y-3">
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ocean-700 bg-white/90 px-4 py-1.5 rounded-full border border-ocean-200/70 shadow-sm">
+        100% Private Charters · 2026 Rates
       </span>
-      <!-- Gene - Dec, 24, 2026: add Negros and Siquijor to tours heading -->
-      <!--
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-3">
-        Cebu & Bohol Tour Packages
-      </h1>
-      -->
-      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight mt-3">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
         Cebu, Bohol, Negros &amp; Siquijor Tour Packages
       </h1>
-      <!-- Gene - Dec, 25, 2026: match actual package inclusions instead of claiming all tours include licensed guides and permits -->
-      <!--
-      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-        Choose from hand-crafted day adventures, marine safaris, and multi-day twin island escapes. All tours include dedicated private transportation, licensed guides, and all entrance permits.
-      </p>
-      -->
-      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-        Every tour includes a dedicated private air-conditioned vehicle and local driver. Check each package page for exact included entrances, meals, and optional fees.
+      <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Every tour includes a dedicated private air-conditioned vehicle and local driver. Open any package to see per-person group tables, inclusions, and optional fees.
       </p>
     </div>
+  </section>
 
-    <!-- Tour Filters & Search Bar Component -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10">
+    <!--
     <div class="sticky top-20 z-30 pt-2 pb-1 bg-sand-50/95 backdrop-blur-sm">
+      <TourFilters />
+    </div>
+    -->
+    <div id="tours-catalog-top" class="scroll-mt-24">
       <TourFilters />
     </div>
 
@@ -192,6 +187,7 @@
         </a>
       </div>
     </div>
+  </div>
   </div>
 </template>
 

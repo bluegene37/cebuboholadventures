@@ -1,7 +1,8 @@
 <template>
   <!-- Gene - Oct 1, 2026: Tour card component featuring responsive image zoom, status badge, duration/pickup info, highlights list, pricing, and booking CTA. -->
+  <!-- Gene - Dec, 25, 2026: refine card border, hover shadow, and transparent group-rate caption -->
   <div
-    class="group bg-white rounded-3xl border border-ocean-100/80 shadow-sm hover:shadow-xl hover:border-ocean-300 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden h-full"
+    class="group bg-white rounded-3xl border border-sand-200/90 shadow-sm hover:shadow-2xl hover:shadow-ocean-950/10 hover:border-ocean-300/80 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden h-full"
   >
     <!-- Card Image Container with Hover Zoom -->
     <!-- Gene - Dec, 24, 2026: make tour card image clickable and add heart wishlist button -->
@@ -103,50 +104,34 @@
       </div>
 
       <!-- Price & CTA Action Section -->
-      <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+      <div class="mt-5 pt-4 border-t border-sand-100 flex items-center justify-between gap-3">
         <!-- Gene - Dec, 24, 2026: show Custom Quote for quote-only Negros and Siquijor tours -->
-        <!-- Price Display -->
-        <!--
-        <div class="flex flex-col">
-          <span class="text-[11px] text-slate-500 font-medium leading-none">From</span>
-          <div class="flex items-baseline gap-1 mt-0.5">
-            <span class="text-xl font-extrabold text-slate-900 tracking-tight">₱{{ tour.priceFrom.toLocaleString() }}</span>
-            <span class="text-xs text-slate-500 font-medium">/ pax</span>
-          </div>
-        </div>
-        -->
+        <!-- Gene - Dec, 25, 2026: show group-size rate hint and option count under starting price -->
         <div v-if="isQuoteOnly" class="flex flex-col">
-          <span class="text-base font-extrabold text-slate-900 tracking-tight leading-tight">Custom Quote</span>
-          <span class="text-[11px] text-slate-500 font-medium leading-tight">Ask for rate</span>
+          <span class="text-base font-extrabold text-ocean-950 tracking-tight leading-tight">Custom Quote</span>
+          <span class="text-[11px] text-slate-500 font-medium leading-tight">Private island rate</span>
         </div>
         <div v-else class="flex flex-col">
-          <span class="text-[11px] text-slate-500 font-medium leading-none">From</span>
+          <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wide leading-none">From</span>
           <div class="flex items-baseline gap-1 mt-0.5">
-            <span class="text-xl font-extrabold text-slate-900 tracking-tight">₱{{ tour.priceFrom.toLocaleString() }}</span>
+            <span class="text-xl font-extrabold text-ocean-950 tracking-tight tabular-nums">₱{{ tour.priceFrom.toLocaleString() }}</span>
             <span class="text-xs text-slate-500 font-medium">/ pax</span>
           </div>
+          <span class="text-[10px] text-ocean-700/90 font-semibold leading-tight mt-0.5">
+            {{ rateInfo.paxLabel }}<template v-if="rateInfo.variantCount > 1"> · {{ rateInfo.variantCount }} options</template>
+          </span>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <!-- View Itinerary Link -->
           <RouterLink
             :to="`/tours/${tour.slug}`"
-            class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+            class="px-3 py-2 rounded-xl text-xs font-semibold text-ocean-900 bg-sand-100 hover:bg-sand-200/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-400"
           >
-            View Details
+            Details
           </RouterLink>
 
-          <!-- Book Now Primary Action -->
-          <!--
-          <button
-            type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-coral-500 hover:bg-coral-600 shadow-sm hover:shadow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 active:scale-95"
-            @click="openBookingModal(tour)"
-          >
-            Book Now
-          </button>
-          -->
           <button
             type="button"
             class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 shadow-sm sunset-btn-glow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 active:scale-95"
@@ -166,7 +151,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Clock, MapPin, CheckCircle2, Heart } from 'lucide-vue-next'
 import type { TourPackage } from '../../data/tours'
-import { useBookingModal } from '../../composables/useBookingModal'
+import { useBookingModal, getStartingRateInfo } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: wire heart button to Saved Trips wishlist
 import { useFavorites } from '../../composables/useFavorites'
 
@@ -179,6 +164,8 @@ const props = defineProps<Props>()
 const { openBookingModal } = useBookingModal()
 const { isFavorite, toggleFavorite } = useFavorites()
 const isSaved = computed(() => isFavorite(props.tour.id))
+// Gene - Dec, 25, 2026: compute group-size label and variant count for transparent card pricing
+const rateInfo = computed(() => getStartingRateInfo(props.tour))
 
 const FALLBACK_IMAGE = '/images/hero/cebu-hero.jpg'
 

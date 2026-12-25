@@ -2,7 +2,8 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { useTours } from '../src/composables/useTours'
-import { useBookingModal } from '../src/composables/useBookingModal'
+// Gene - Dec, 25, 2026: import shared tour pricing helpers to verify group caps and variant handoff
+import { useBookingModal, resolveTourPricing, getStartingRateInfo } from '../src/composables/useBookingModal'
 // Gene - Dec, 24, 2026: test Saved Trips wishlist composable
 import { useFavorites } from '../src/composables/useFavorites'
 import { siteConfig } from '../src/data/siteConfig'
@@ -200,5 +201,52 @@ describe('Composables Test', () => {
     expect(favSource).toContain("const STORAGE_KEY = 'genexistravel_saved_tours_v1'")
 
     clearFavorites()
+  })
+
+  // Gene - Dec, 25, 2026: verify custom group quote above max tier and variant/rate handoff into BookingModal emails
+  it('resolveTourPricing stops multiplying above max tier and preserves chosen variant in BookingModal links', () => {
+    const oslob = tourPackages.find(t => t.code === 'GTP01')!
+    const standard2 = resolveTourPricing(oslob, 2, 'oslob-oct-2026')
+    expect(standard2.isQuoteOnly).toBe(false)
+    expect(standard2.isAboveMaxTier).toBe(false)
+    expect(standard2.pricePerPax).toBe(4888)
+    expect(standard2.estimatedTotal).toBe(9776)
+
+    const variant2 = resolveTourPricing(oslob, 2, 'oslob-tumalog-2026')
+    expect(variant2.activeVariant?.id).toBe('oslob-tumalog-2026')
+    expect(variant2.pricePerPax).toBe(3850)
+    expect(variant2.estimatedTotal).toBe(7700)
+
+    const oversized = resolveTourPricing(oslob, 15, 'oslob-oct-2026')
+    expect(oversized.isAboveMaxTier).toBe(true)
+    expect(oversized.maxTierPax).toBe(12)
+    expect(oversized.pricePerPax).toBeNull()
+    expect(oversized.estimatedTotal).toBeNull()
+
+    const rateInfo = getStartingRateInfo(oslob)
+    expect(rateInfo.isQuoteOnly).toBe(false)
+    expect(rateInfo.paxLabel).toBe('12-pax rate')
+    expect(rateInfo.variantCount).toBe(2)
+
+    const { openBookingModal, formatTourLabel, formatEstimateSummary, generateMailtoLink, closeBookingModal } = useBookingModal()
+    openBookingModal(oslob, 2, undefined, 'oslob-tumalog-2026')
+    expect(formatTourLabel()).toContain('Oslob Whale Shark + Tumalog Falls (2026)')
+    expect(formatEstimateSummary(2)).toContain('PHP 3,850/pax')
+    expect(formatEstimateSummary(2)).toContain('PHP 7,700')
+    expect(formatEstimateSummary(15)).toContain('Custom group quote')
+
+    const mailto = generateMailtoLink({
+      name: 'Ana Cruz',
+      email: 'ana@example.com',
+      guests: 2,
+      date: '2026-12-30',
+      phone: '+639170001111'
+    }, 'GENE-555555')
+    if (siteConfig.inquiryEmailTo) {
+      expect(mailto).toContain(encodeURIComponent('Oslob Whale Shark + Tumalog Falls (2026)'))
+      expect(mailto).toContain(encodeURIComponent('PHP 3,850/pax'))
+      expect(mailto).toContain(encodeURIComponent('PHP 7,700'))
+    }
+    closeBookingModal()
   })
 })

@@ -4,8 +4,9 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
 -->
 <template>
   <!-- Gene - Dec, 24, 2026: deep lagoon-to-emerald twilight footer -->
-  <!-- <footer class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800" aria-labelledby="footer-heading"> -->
-  <footer class="bg-gradient-to-br from-ocean-950 via-[#083847] to-jungle-950 text-ocean-100/85 pt-16 pb-12 border-t border-ocean-900/70" aria-labelledby="footer-heading">
+  <!-- Gene - Dec, 25, 2026: add extra bottom spacing on desktop so the floating Quick Contact dock stays clear of footer meta -->
+  <!-- <footer class="bg-gradient-to-br from-ocean-950 via-[#083847] to-jungle-950 text-ocean-100/85 pt-16 pb-12 border-t border-ocean-900/70" aria-labelledby="footer-heading"> -->
+  <footer class="bg-gradient-to-br from-ocean-950 via-[#083847] to-jungle-950 text-ocean-100/85 pt-16 pb-16 md:pb-20 border-t border-ocean-900/70" aria-labelledby="footer-heading">
     <h2 id="footer-heading" class="sr-only">Footer</h2>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -334,7 +335,9 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <!-- Gene - Dec, 25, 2026: raise footer bottom bar link contrast against dark lagoon background -->
+      <!-- <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500"> -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ocean-200/75">
         <div>
           <span>&copy; {{ siteConfig.foundedYear }} - 2026 {{ siteConfig.brandName }}. All rights reserved.</span>
         </div>

@@ -3,19 +3,25 @@
 Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol spot lists, foreign guest count, other contact info, and web confirmation state.
 -->
 <template>
-  <div class="py-12 sm:py-16 space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
-    <div class="text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
-        Tailor-Made Island Adventures
-      </span>
-      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 mt-4 tracking-tight">
-        Design Your Own Tour Itinerary
-      </h1>
-      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        List the places you want to visit, your budget, how many guests are joining, and any travel concerns. We'll build a private itinerary fit for your group.
-      </p>
+  <!-- Gene - Dec, 25, 2026: add tropical wash header band matching other subpages -->
+  <div>
+  <section class="tropical-page-band border-b border-ocean-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center">
+      <div class="max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ocean-700 bg-white/90 px-4 py-1.5 rounded-full border border-ocean-200/70 shadow-sm">
+          Tailor-Made Island Adventures
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 mt-4 tracking-tight">
+          Design Your Own Tour Itinerary
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          List the places you want to visit, your budget, how many guests are joining, and any travel concerns. We'll build a private itinerary fit for your group.
+        </p>
+      </div>
     </div>
+  </section>
+
+  <div class="py-10 sm:py-14 space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Main Form & Info Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -520,6 +526,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
         </div>
       </div>
     </div>
+  </div>
   </div>
 </template>
 

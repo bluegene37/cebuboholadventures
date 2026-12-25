@@ -47,7 +47,9 @@ describe('Data Integrity Tests', () => {
     expect(gtp09?.pricingVariants?.length).toBe(3)
 
     const gtp17 = tourPackages.find(t => t.code === 'GTP17')
-    expect(gtp17?.priceFrom).toBe(5680)
+    // Gene - Dec, 25, 2026: match 12-pax minimum rate after fixing the 10-pax dip (5680 -> 5980)
+    // expect(gtp17?.priceFrom).toBe(5680)
+    expect(gtp17?.priceFrom).toBe(5833)
     expect(gtp17?.pricingVariants?.[0].id).toBe('moalboal-oslob-oct-2026')
     expect(gtp17?.pricingVariants?.length).toBe(2)
 
@@ -560,5 +562,92 @@ describe('Data Integrity Tests', () => {
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/^\s*\/\/.*$/gm, '')
     expect(floating).not.toMatch(/Cebu Bohol Adventure/i)
+  })
+
+  // Gene - Dec, 25, 2026: guard pricing math, add-on consistency, clean cover photos, and Tailwind opacity classes
+  it('keeps tour pricing tiers consistent, add-ons aligned, and watermarked photos out of active listings', () => {
+    const allPrices: number[] = []
+    for (const tour of tourPackages) {
+      if (tour.quoteOnly) {
+        expect(tour.priceFrom, `${tour.code} quoteOnly priceFrom`).toBe(0)
+        expect(tour.pricingTiers.length, `${tour.code} quoteOnly tiers`).toBe(0)
+        continue
+      }
+
+      const defaultMin = Math.min(...tour.pricingTiers.map(t => t.pricePerPax))
+      expect(tour.priceFrom, `${tour.code} priceFrom should equal min(pricingTiers)`).toBe(defaultMin)
+
+      if (tour.pricingVariants?.length) {
+        expect(tour.pricingTiers, `${tour.code} default tiers match variant[0]`).toEqual(tour.pricingVariants[0].tiers)
+      }
+
+      const tierSets = tour.pricingVariants?.length
+        ? tour.pricingVariants.map(v => ({ id: v.id, tiers: v.tiers }))
+        : [{ id: 'default', tiers: tour.pricingTiers }]
+
+      for (const set of tierSets) {
+        for (let i = 0; i < set.tiers.length; i++) {
+          const price = set.tiers[i].pricePerPax
+          expect(Number.isInteger(price) && price > 0, `${tour.code} ${set.id} invalid price`).toBe(true)
+          allPrices.push(price)
+          if (i > 0) {
+            const prevPrice = set.tiers[i - 1].pricePerPax
+            // Allow only the documented SUV -> van step-up at 5 pax in south-cebu-2day
+            const isAllowedVanStep = tour.code === 'GTP17' && set.id === 'south-cebu-2day' && i === 4
+            if (!isAllowedVanStep) {
+              expect(price, `${tour.code} ${set.id} rose at ${set.tiers[i].pax}`).toBeLessThanOrEqual(prevPrice)
+            }
+          }
+        }
+      }
+
+      for (const fee of tour.addOnFees ?? []) {
+        if (/buwakan/i.test(fee)) {
+          expect(fee, `${tour.code} Buwakan fee`).toContain('380')
+        }
+        if (/canyoneering\s*\(php/i.test(fee)) {
+          expect(fee, `${tour.code} Canyoneering add-on range`).toContain('1,800-2,000')
+        }
+      }
+
+      expect(tour.images.hero, `${tour.code} hero`).not.toContain('cebu-twin-city.jpg')
+      for (const img of tour.images.gallery) {
+        expect(img, `${tour.code} gallery`).not.toContain('cebu-twin-city.jpg')
+      }
+    }
+
+    const gtp17 = tourPackages.find(t => t.code === 'GTP17')
+    const gtp17TenPax = gtp17?.pricingTiers.find(t => t.pax === '10 persons')
+    expect(gtp17TenPax?.pricePerPax).toBe(5980)
+
+    const gtp08 = tourPackages.find(t => t.code === 'GTP08')
+    const gtp08MtnTen = gtp08?.pricingVariants?.[1]?.tiers.find(t => t.pax === '10 persons')
+    expect(gtp08MtnTen?.pricePerPax).toBe(1588)
+
+    expect(tourPackages.filter(t => t.featured).length).toBe(6)
+
+    const minGlobal = Math.min(...allPrices)
+    const maxGlobal = Math.max(...allPrices)
+    const activeHtml = readFileSync('index.html', 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
+    expect(activeHtml).toContain(`"priceRange": "PHP ${minGlobal.toLocaleString()} - PHP ${maxGlobal.toLocaleString()}"`)
+
+    for (const dest of destinations) {
+      expect(dest.image, dest.id).not.toContain('destinations/cebu-city.jpg')
+    }
+    for (const spot of mapSpots) {
+      expect(spot.image, spot.id).not.toMatch(/cebu-twin-city\.jpg|destinations\/cebu-city\.jpg/)
+      for (const g of spot.gallery) {
+        expect(g, spot.id).not.toMatch(/cebu-twin-city\.jpg|destinations\/cebu-city\.jpg/)
+      }
+    }
+
+    for (const file of [
+      'src/components/layout/Navbar.vue',
+      'src/components/home/HeroSlider.vue',
+      'src/views/MapView.vue'
+    ]) {
+      const activeCode = readFileSync(file, 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
+      expect(activeCode, file).not.toMatch(/\bbg-white\/(?:18|28|92|98)\b/)
+    }
   })
 })

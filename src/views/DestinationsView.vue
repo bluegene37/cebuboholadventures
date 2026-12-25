@@ -3,25 +3,25 @@
 Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Popular Destinations page.
 -->
 <template>
-  <div class="py-12 sm:py-16 space-y-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
-    <div class="text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
-        Visitor Guides &amp; Travel Helps
-      </span>
-      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 mt-4 tracking-tight">
-        Popular Destinations &amp; Travel Helps
-      </h1>
-      <!-- Gene - Dec, 24, 2026: list all 4 islands in destinations subtitle -->
-      <!--
-      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Regional guides, video previews, photo gallery, and practical tips for planning your trip around Cebu, Bohol, and neighboring Central Visayas islands.
-      </p>
-      -->
-      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Regional guides, video previews, photo gallery, and practical tips for planning your trip around Cebu, Bohol, Negros, and Siquijor.
-      </p>
+  <!-- Gene - Dec, 25, 2026: add tropical wash header band, pass local posters to VideoCards, and unify display headings -->
+  <div>
+  <section class="tropical-page-band border-b border-ocean-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center">
+      <div class="max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ocean-700 bg-white/90 px-4 py-1.5 rounded-full border border-ocean-200/70 shadow-sm">
+          Visitor Guides &amp; Travel Helps
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 mt-4 tracking-tight">
+          Popular Destinations &amp; Travel Helps
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Regional guides, video previews, photo gallery, and practical tips for planning your trip around Cebu, Bohol, Negros, and Siquijor.
+        </p>
+      </div>
     </div>
+  </section>
+
+  <div class="py-10 sm:py-14 space-y-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Cebu & Bohol Regional Guides (WP page 922) -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -97,27 +97,29 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
 
     <!-- Popular Spots Video Gallery (all 10 videos from WP page 922) -->
     <section class="space-y-6">
-      <div class="border-b border-slate-200 pb-4">
+      <div class="border-b border-sand-200 pb-4">
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Watch Before You Go</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Popular Spots Video Gallery</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 mt-1">Popular Spots Video Gallery</h2>
         <p class="text-xs sm:text-sm text-slate-500">Click any card to play without slowing down page load.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Gene - Dec, 25, 2026: pass local poster photo so every destination video card loads crisp -->
         <VideoCard
           v-for="vid in popularSpotVideos"
           :key="vid.id"
           :title="vid.title"
           :subtitle="vid.subtitle"
           :url="vid.url"
+          :poster="vid.poster"
         />
       </div>
     </section>
 
     <!-- Destination Profiles -->
     <section class="space-y-8">
-      <div class="border-b border-slate-200 pb-4">
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Featured Destination Profiles</h2>
+      <div class="border-b border-sand-200 pb-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950">Featured Destination Profiles</h2>
         <p class="text-xs sm:text-sm text-slate-500">Jump straight to private tours for any destination below.</p>
       </div>
 
@@ -170,9 +172,9 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
 
     <!-- Tourist Spots Photo Gallery with Lightbox -->
     <section class="space-y-6">
-      <div class="border-b border-slate-200 pb-4">
+      <div class="border-b border-sand-200 pb-4">
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Snapshots from the Road</span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Tourist Spots Photo Gallery</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 mt-1">Tourist Spots Photo Gallery</h2>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
@@ -252,6 +254,7 @@ Previous DestinationsView.vue replaced to match full WordPress Travel Helps & Po
         </RouterLink>
       </div>
     </div>
+  </div>
   </div>
 </template>
 

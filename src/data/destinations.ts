@@ -63,11 +63,21 @@ export interface Destination {
   tourLink: string
 }
 
+// Gene - Dec, 25, 2026: allow optional local poster thumbnail on SpotVideo so video cards never render black
+/*
 export interface SpotVideo {
   id: string
   title: string
   subtitle: string
   url: string
+}
+*/
+export interface SpotVideo {
+  id: string
+  title: string
+  subtitle: string
+  url: string
+  poster?: string
 }
 
 export interface RegionalGuide {
@@ -142,7 +152,9 @@ export const destinations: Destination[] = [
     name: 'Cebu City Heritage',
     tag: 'Historic & Highland Spots',
     description: "Magellan's Cross, Basilica del Sto. Nino, Fort San Pedro, Taoist Temple, Temple of Leah, Sirao Flower Farm, and 10,000 Roses.",
-    image: '/images/destinations/cebu-city.jpg',
+    // Gene - Dec, 25, 2026: swap watermarked cebu-city photo for clean Fort San Pedro shot
+    // image: '/images/destinations/cebu-city.jpg',
+    image: '/images/tours/fort-san-pedro-2026.jpg',
     // tourCount: 2,
     // tourLink: '/tours?search=Twin%20City'
     tourCount: 8,
@@ -219,7 +231,9 @@ export const regionalGuides: RegionalGuide[] = [
     title: 'About Cebu',
     summary:
       'Cebu is a province in Central Visayas made up of Cebu Island and over 150 smaller surrounding islands and islets. Its capital, Cebu City, keeps landmarks from the 16th century including the Basilica Minore del Santo Nino and triangular Fort San Pedro, while Mt. Busay overlooks the city from above.',
-    image: '/images/destinations/cebu-city.jpg',
+    // Gene - Dec, 25, 2026: swap watermarked cebu-city photo for clean Fort San Pedro shot
+    // image: '/images/destinations/cebu-city.jpg',
+    image: '/images/tours/fort-san-pedro-2026.jpg',
     links: [
       { label: 'Cebu Travel Guide', url: 'https://wikitravel.org/en/Cebu_Island' },
       { label: 'Cebu Popular Spots', url: 'https://thecebuano.com/2015/11/16/35-beautiful-spots-to-visit-on-your-next-south-cebu-road-trip/' },
@@ -288,37 +302,44 @@ export const popularSpotVideos: SpotVideo[] = [
     id: 'canyoneering',
     title: 'Canyoneering',
     subtitle: 'Badian River Gorge Adventure',
-    url: 'https://www.youtube.com/watch?v=_nvUAhodqK8'
+    url: 'https://www.youtube.com/watch?v=_nvUAhodqK8',
+    // Gene - Dec, 25, 2026: add local poster images so video cards load crisp without black letterboxes
+    poster: '/images/tours/canyoneering-action.jpg'
   },
   {
     id: 'sumilon',
     title: 'Sumilon Island',
     subtitle: 'White Sandbar & Sanctuary',
-    url: 'https://www.youtube.com/watch?v=m3hzilWxDbA'
+    url: 'https://www.youtube.com/watch?v=m3hzilWxDbA',
+    poster: '/images/tours/sumilon-sandbar.jpg'
   },
   {
     id: 'oslob',
     title: 'Oslob Whale Shark',
     subtitle: 'Tan-awan Gentle Giants',
-    url: 'https://www.youtube.com/watch?v=ZsFw2xf7vhI'
+    url: 'https://www.youtube.com/watch?v=ZsFw2xf7vhI',
+    poster: '/images/tours/whale-shark.jpg'
   },
   {
     id: 'kawasan',
     title: 'Kawasan Falls',
     subtitle: 'Turquoise Cascades in Badian',
-    url: 'https://www.youtube.com/watch?v=K2U0RdILSPw'
+    url: 'https://www.youtube.com/watch?v=K2U0RdILSPw',
+    poster: '/images/tours/kawasan-lagoon-2026.jpg'
   },
   {
     id: 'beaches',
     title: 'White Sand Beaches',
     subtitle: 'Crystal Blue Visayas Waters',
-    url: 'https://www.youtube.com/watch?v=ScjZOQBpz-0'
+    url: 'https://www.youtube.com/watch?v=ScjZOQBpz-0',
+    poster: '/images/destinations/siquijor-paliton.jpg'
   },
   {
     id: 'tumalog',
     title: 'Tumalog Falls',
     subtitle: 'Misty Curtain Falls, Oslob',
-    url: 'https://www.youtube.com/watch?v=58JmxsXsYv4'
+    url: 'https://www.youtube.com/watch?v=58JmxsXsYv4',
+    poster: '/images/tours/tumalog-falls.jpg'
   },
   // Gene - Dec, 25, 2026: swap hidden Mactan video for Valencia & Pulangbato Falls near Dumaguete
   // {
@@ -331,25 +352,29 @@ export const popularSpotVideos: SpotVideo[] = [
     id: 'valencia-pulangbato',
     title: 'Valencia & Pulangbato Falls',
     subtitle: 'Red-Rock Falls near Dumaguete',
-    url: 'https://www.youtube.com/watch?v=4A-dXsN2fcE'
+    url: 'https://www.youtube.com/watch?v=4A-dXsN2fcE',
+    poster: '/images/blog/valencia-pulang-bato.jpg'
   },
   {
     id: 'bohol-day-tour',
     title: 'Bohol Day Tour',
     subtitle: 'Countryside Highlights',
-    url: 'https://www.youtube.com/watch?v=t6JtkErvREg'
+    url: 'https://www.youtube.com/watch?v=t6JtkErvREg',
+    poster: '/images/tours/loboc-river.jpg'
   },
   {
     id: 'simala',
     title: 'Simala Church',
     subtitle: 'Monastery of the Holy Eucharist',
-    url: 'https://vimeo.com/183166769'
+    url: 'https://vimeo.com/183166769',
+    poster: '/images/tours/simala-shrine.jpg'
   },
   {
     id: 'chocolate-hills',
     title: 'Chocolate Hills',
     subtitle: 'Carmen, Bohol Panorama',
-    url: 'https://www.youtube.com/watch?v=mM_aYhGllCY'
+    url: 'https://www.youtube.com/watch?v=mM_aYhGllCY',
+    poster: '/images/tours/chocolate-hills.jpg'
   }
 ]
 

@@ -3,26 +3,28 @@
 Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corner (page 309).
 -->
 <template>
-  <div class="py-12 sm:py-16 space-y-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
-    <div class="text-center max-w-3xl mx-auto space-y-4">
-      <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3.5 py-1.5 rounded-full">
-        Stories, Tips &amp; Guides
-      </span>
-      <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
-        Blog, News &amp; Guests Corner
-      </h1>
-      <!-- Gene - Dec, 25, 2026: include Siquijor alongside Cebu, Bohol, and Negros -->
-      <!-- <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-        Travel stories, destination guides, and honest notes from exploring Cebu, Bohol, Negros, and nearby islands.
-      </p> -->
-      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-        Travel stories, destination guides, and practical trip notes for Cebu, Bohol, Negros, and Siquijor.
-      </p>
-      <blockquote class="text-sm italic text-slate-500 pt-1">
-        "One's destination is never a place, but always a new way of seeing things." - Henry Miller
-      </blockquote>
+  <!-- Gene - Dec, 25, 2026: add tropical wash header band and unify display headings -->
+  <div>
+  <section class="tropical-page-band border-b border-ocean-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center">
+      <div class="max-w-3xl mx-auto space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ocean-700 bg-white/90 px-4 py-1.5 rounded-full border border-ocean-200/70 shadow-sm">
+          Stories, Tips &amp; Guides
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 tracking-tight">
+          Blog, News &amp; Guests Corner
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Travel stories, destination guides, and practical trip notes for Cebu, Bohol, Negros, and Siquijor.
+        </p>
+        <blockquote class="text-xs sm:text-sm italic text-slate-500 pt-1">
+          "One's destination is never a place, but always a new way of seeing things." - Henry Miller
+        </blockquote>
+      </div>
     </div>
+  </section>
+
+  <div class="py-10 sm:py-14 space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Search & Category Filter -->
     <div class="space-y-4">
@@ -169,7 +171,7 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
           Travel Videos &amp; Social Updates
         </h2>
         -->
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 mt-2">
           Travel Videos &amp; Highlights
         </h2>
       </div>
@@ -359,6 +361,7 @@ Previous BlogView.vue replaced to match full WordPress Blog, News & Guests Corne
       </div>
     </div>
     </Teleport>
+  </div>
   </div>
 </template>
 

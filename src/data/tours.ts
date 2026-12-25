@@ -1581,7 +1581,9 @@ export const tourPackages: TourPackage[] = [
     "rateNote": "Reference 2026 rates. Our team confirms today's final rate and availability before any deposit.",
     "addOnFees": [
       // "Monthly add-on: +PHP 180/pax",
-      "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 250/pax)"
+      // Gene - Dec, 25, 2026: align Buwakan entrance fee with multi-day packages (PHP 380/pax)
+      // "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 250/pax)"
+      "Optional (guest expense): La Vie Parisienne (PHP 100/pax), Ancestral House (PHP 100/pax), Buwakan ni Alejandra (PHP 380/pax)"
     ],
     "highlights": [
       "Temple of Leah, Sirao Flower Garden, Tops of Cebu, and Taoist Temple",
@@ -1644,11 +1646,13 @@ export const tourPackages: TourPackage[] = [
       "hero": "/images/tours/cebu-sirao.webp",
       "gallery": [
         "/images/tours/cebu-sirao.webp",
-        "/images/tours/cebu-twin-city.jpg",
+        // Gene - Dec, 25, 2026: drop watermarked cebu-twin-city image from gallery
+        // "/images/tours/cebu-twin-city.jpg",
         // Gene - Dec, 25, 2026: use higher-res Fort San Pedro photo
         // "/images/tours/fort-san-pedro.jpg",
         "/images/tours/fort-san-pedro-2026.jpg",
-        "/images/tours/heritage-monument.jpg"
+        "/images/tours/heritage-monument.jpg",
+        "/images/tours/mactan-shrine.jpg"
       ]
     },
     "featured": true
@@ -2352,7 +2356,9 @@ export const tourPackages: TourPackage[] = [
     // "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes lechon lunch.",
     "rateNote": "Reference 2026 rates. Oct 2026 Moalboal option includes lechon lunch. Final rate confirmed before deposit.",
     "addOnFees": [
-      "Optional (guest expense): Canyoneering (PHP 2,000/pax with food), Zipline (PHP 700/pax)"
+      // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
+      // "Optional (guest expense): Canyoneering (PHP 2,000/pax with food), Zipline (PHP 700/pax)"
+      "Optional (guest expense): Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Zipline (PHP 700/pax)"
     ],
     "highlights": [
       "World-famous Moalboal sardine run and coastal sea turtle sanctuary",
@@ -2849,7 +2855,9 @@ export const tourPackages: TourPackage[] = [
           },
           {
             "pax": "10 persons",
-            "pricePerPax": 1587
+            // Gene - Dec, 25, 2026: fix 1-peso typo on 10-pax rate to match 9-pax tier
+            // "pricePerPax": 1587
+            "pricePerPax": 1588
           },
           {
             "pax": "11 persons",
@@ -2922,13 +2930,16 @@ export const tourPackages: TourPackage[] = [
       }
     ],
     "images": {
-      "hero": "/images/tours/cebu-twin-city.jpg",
+      // Gene - Dec, 25, 2026: replace watermarked cebu-twin-city hero with clean Fort San Pedro shot
+      // "hero": "/images/tours/cebu-twin-city.jpg",
+      "hero": "/images/tours/fort-san-pedro-2026.jpg",
       "gallery": [
-        "/images/tours/cebu-twin-city.jpg",
-        "/images/tours/cebu-sirao.webp",
+        // "/images/tours/cebu-twin-city.jpg",
         // Gene - Dec, 25, 2026: use higher-res Fort San Pedro photo
         // "/images/tours/fort-san-pedro.jpg",
         "/images/tours/fort-san-pedro-2026.jpg",
+        "/images/tours/cebu-sirao.webp",
+        "/images/tours/heritage-monument.jpg",
         "/images/tours/mactan-shrine.jpg"
       ]
     },
@@ -3064,7 +3075,9 @@ export const tourPackages: TourPackage[] = [
         // Gene - Dec, 25, 2026: swap generic hero photo for two North/City Cebu shots
         // "/images/hero/cebu-hero.jpg"
         "/images/tours/cebu-sirao.webp",
-        "/images/tours/cebu-twin-city.jpg"
+        // Gene - Dec, 25, 2026: swap watermarked cebu-twin-city shot for Fort San Pedro photo
+        // "/images/tours/cebu-twin-city.jpg"
+        "/images/tours/fort-san-pedro-2026.jpg"
       ]
     },
     "featured": false
@@ -3407,7 +3420,9 @@ export const tourPackages: TourPackage[] = [
       "gallery": [
         "/images/tours/whale-shark-3.jpg",
         "/images/tours/sumilon-sandbar.jpg",
-        "/images/tours/cebu-twin-city.jpg"
+        // Gene - Dec, 25, 2026: swap watermarked cebu-twin-city shot for Fort San Pedro photo
+        // "/images/tours/cebu-twin-city.jpg"
+        "/images/tours/fort-san-pedro-2026.jpg"
       ]
     },
     "featured": false
@@ -3520,7 +3535,9 @@ export const tourPackages: TourPackage[] = [
       "hero": "/images/tours/chocolate-hills.jpg",
       "gallery": [
         "/images/tours/chocolate-hills.jpg",
-        "/images/tours/cebu-twin-city.jpg",
+        // Gene - Dec, 25, 2026: swap watermarked cebu-twin-city shot for Fort San Pedro photo
+        // "/images/tours/cebu-twin-city.jpg",
+        "/images/tours/fort-san-pedro-2026.jpg",
         "/images/tours/tarsier.jpg"
       ]
     },
@@ -3546,7 +3563,9 @@ export const tourPackages: TourPackage[] = [
     "pickupLocation": "Cebu City, Mandaue, or Mactan Hotels & Airport",
     // Gene - Dec, 24, 2026: default to latest Oct 2026 2D1N Moalboal - Oslob rates
     // "priceFrom": 4600,
-    "priceFrom": 5680,
+    // Gene - Dec, 25, 2026: match 12-pax minimum rate after fixing the 10-pax dip (5680 -> 5980)
+    // "priceFrom": 5680,
+    "priceFrom": 5833,
     "pricingTiers": [
       {
         "pax": "1 person",
@@ -3586,7 +3605,9 @@ export const tourPackages: TourPackage[] = [
       },
       {
         "pax": "10 persons",
-        "pricePerPax": 5680
+        // Gene - Dec, 25, 2026: fix 10-pax typo so it stays above 11-pax (5936) and 12-pax (5833)
+        // "pricePerPax": 5680
+        "pricePerPax": 5980
       },
       {
         "pax": "11 persons",
@@ -3642,7 +3663,9 @@ export const tourPackages: TourPackage[] = [
           },
           {
             "pax": "10 persons",
-            "pricePerPax": 5680
+            // Gene - Dec, 25, 2026: fix 10-pax typo to match default tiers (5980)
+            // "pricePerPax": 5680
+            "pricePerPax": 5980
           },
           {
             "pax": "11 persons",
@@ -3713,7 +3736,9 @@ export const tourPackages: TourPackage[] = [
     // "rateNote": "Oct 2026 hotel-included option adds +PHP 550/pax monthly add-on; food and optional activities separate.",
     "rateNote": "Reference 2026 rates. Hotel-included option excludes food and optional activities. Final rate confirmed before deposit.",
     "addOnFees": [
-      "Optional: Canyoneering (PHP 1,800/pax with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
+      // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
+      // "Optional: Canyoneering (PHP 1,800/pax with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
+      "Optional: Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
     ],
     "highlights": [
       "Moalboal sardine run, sea turtles, and Badian coast",
@@ -3831,7 +3856,9 @@ export const tourPackages: TourPackage[] = [
     // "rateNote": "Oct 2026 rates (monthly add-on +PHP 550/pax). Ferry fare and 1 hotel night included.",
     "rateNote": "Reference 2026 rates. Ferry fare and 1 hotel night included. Final rate confirmed before deposit.",
     "addOnFees": [
-      "Optional (guest expense): Canyoneering (PHP 1,800/pax with food), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+      // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
+      // "Optional (guest expense): Canyoneering (PHP 1,800/pax with food), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+      "Optional (guest expense): Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
     ],
     "highlights": [
       "Moalboal coast and Kawasan area",
@@ -4178,7 +4205,9 @@ export const tourPackages: TourPackage[] = [
     // "rateNote": "Oct 2026 all-in option adds +PHP 750/pax monthly add-on and includes 2 hotel nights and 3 days lunch.",
     "rateNote": "Reference 2026 rates. All-in option includes 2 hotel nights and 3 days lunch. Final rate confirmed before deposit.",
     "addOnFees": [
-      "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
+      // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
+      // "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
+      "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
     ],
     "highlights": [
       "Day 1: Sirao, Temple of Leah, Taoist Temple, and heritage stops",
@@ -4303,7 +4332,9 @@ export const tourPackages: TourPackage[] = [
     // "rateNote": "Oct 2026 rates (monthly add-on +PHP 750/pax). Includes 2 hotel nights and ferry fare.",
     "rateNote": "Reference 2026 rates. Includes 2 hotel nights and ferry fare. Final rate confirmed before deposit.",
     "addOnFees": [
-      "Optional (guest expense): Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon Lunch, ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+      // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
+      // "Optional (guest expense): Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon Lunch, ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+      "Optional (guest expense): Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon Lunch, ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
     ],
     "highlights": [
       "Day 1 in Moalboal and Day 2 in Oslob",
@@ -4424,7 +4455,9 @@ export const tourPackages: TourPackage[] = [
     // "rateNote": "Oct 2026 rates (monthly add-on +PHP 950/pax). Includes 3 hotel nights, ferry, and lunch for all 4 days.",
     "rateNote": "Reference 2026 rates. Includes 3 hotel nights, ferry, and lunch for all 4 days. Final rate confirmed before deposit.",
     "addOnFees": [
-      "Optional (guest expense): La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+      // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
+      // "Optional (guest expense): La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
+      "Optional (guest expense): La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner), ATV Ride (PHP 1,500), Loboc Cruiser (PHP 1,200)"
     ],
     "highlights": [
       "Full 4-day circuit: Cebu City, Moalboal, Oslob, and Bohol",
@@ -4477,7 +4510,9 @@ export const tourPackages: TourPackage[] = [
         "/images/tours/cebu-sirao.webp"
       ]
     },
-    "featured": true
+    // Gene - Dec, 25, 2026: keep 6 featured tours so homepage Signature Adventures forms two full 3-card rows
+    // "featured": true
+    "featured": false
   },
   // Gene - Dec, 24, 2026: hide 5 old Feb 2021 classic tours not in the 2026 website lineup
   /*

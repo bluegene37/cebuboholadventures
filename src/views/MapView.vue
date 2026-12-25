@@ -251,8 +251,16 @@
           </div>
 
           <!-- Floating Basemap Switcher -->
+          <!-- Gene - Dec, 25, 2026: fix invalid Tailwind bg-white/92 opacity class so map controls stay frosted -->
+          <!--
           <div
             class="absolute top-3 right-3 z-[400] flex items-center gap-1 p-1 rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/80 shadow-lg"
+            role="group"
+            aria-label="Map style"
+          >
+          -->
+          <div
+            class="absolute top-3 right-3 z-[400] flex items-center gap-1 p-1 rounded-2xl bg-white/[0.92] backdrop-blur-md border border-slate-200/80 shadow-lg"
             role="group"
             aria-label="Map style"
           >
@@ -271,7 +279,9 @@
           </div>
 
           <!-- Floating Island Highlight Legend -->
-          <div class="hidden sm:flex flex-wrap items-center gap-2 px-3 py-2 rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/80 shadow-lg absolute bottom-4 left-4 z-[400] max-w-[calc(100%-2rem)]">
+          <!-- Gene - Dec, 25, 2026: fix invalid Tailwind bg-white/92 opacity class on map legend -->
+          <!-- <div class="hidden sm:flex flex-wrap items-center gap-2 px-3 py-2 rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/80 shadow-lg absolute bottom-4 left-4 z-[400] max-w-[calc(100%-2rem)]"> -->
+          <div class="hidden sm:flex flex-wrap items-center gap-2 px-3 py-2 rounded-2xl bg-white/[0.92] backdrop-blur-md border border-slate-200/80 shadow-lg absolute bottom-4 left-4 z-[400] max-w-[calc(100%-2rem)]">
             <button
               v-for="zone in islandZones"
               :key="'legend-' + zone.id"

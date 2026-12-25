@@ -8,11 +8,16 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     <HeroSlider />
 
     <!-- Gene - Dec, 24, 2026: boutique Trip Vibe quick-picks for effortless trip planning -->
+    <!-- Gene - Dec, 25, 2026: tuck Trip Vibe dock gently over hero bottom edge with subtle lagoon elevation -->
+    <!--
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 !mt-8 sm:!mt-10">
       <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-ocean-100/90 shadow-lg p-5 sm:p-7 space-y-4">
+    -->
+    <section class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 !-mt-6 sm:!-mt-10">
+      <div class="bg-white/[0.97] backdrop-blur-md rounded-3xl border border-ocean-100 shadow-xl shadow-ocean-950/10 p-5 sm:p-7 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-jungle-700">Curated Experiences</span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-jungle-700">Curated Experiences</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 tracking-tight">
               Pick Your Trip Vibe
             </h2>
@@ -29,17 +34,18 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             :class="vibe.bgClass"
           >
             <div
-              class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm bg-white/90"
+              class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm bg-white/95 group-hover:scale-105 transition-transform"
               :class="vibe.iconClass"
             >
               <component :is="vibe.icon" class="w-5 h-5" />
             </div>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <p class="text-sm font-bold text-ocean-950 group-hover:text-ocean-700 transition-colors leading-snug">
                 {{ vibe.title }}
               </p>
               <p class="text-[11px] text-slate-600 truncate">{{ vibe.subtitle }}</p>
             </div>
+            <ChevronRight class="w-4 h-4 text-slate-400 group-hover:text-ocean-600 group-hover:translate-x-0.5 transition-all shrink-0" />
           </RouterLink>
         </div>
       </div>
@@ -155,26 +161,30 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div
-            v-for="item in siteConfig.easySteps"
-            :key="item.step"
-            class="bg-sand-50 rounded-3xl p-6 border border-sand-200/90 flex flex-col justify-between space-y-4 hover:shadow-md hover:border-ocean-200 transition-all"
-          >
-            <div class="space-y-3">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-500 to-jungle-600 text-white font-black text-lg flex items-center justify-center shadow-sm">
-                {{ item.step }}
-              </div>
-              <h3 class="text-lg font-bold text-ocean-950">{{ item.title }}</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ item.description }}</p>
-            </div>
-            <RouterLink
-              :to="item.link"
-              class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700"
+        <!-- Gene - Dec, 25, 2026: add subtle desktop step connector line and soft hover elevation -->
+        <div class="relative">
+          <div class="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-ocean-200 via-jungle-200 to-coral-200 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+              v-for="item in siteConfig.easySteps"
+              :key="item.step"
+              class="bg-sand-50/90 rounded-3xl p-6 border border-sand-200/90 flex flex-col justify-between space-y-4 hover:-translate-y-1 hover:bg-white hover:shadow-lg hover:shadow-ocean-950/5 hover:border-ocean-200 transition-all duration-300"
             >
-              <span>{{ item.linkLabel }}</span>
-              <ChevronRight class="w-3.5 h-3.5" />
-            </RouterLink>
+              <div class="space-y-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-500 to-jungle-600 text-white font-black text-lg flex items-center justify-center shadow-md shadow-ocean-600/20 ring-4 ring-white">
+                  {{ item.step }}
+                </div>
+                <h3 class="font-display text-lg font-bold text-ocean-950">{{ item.title }}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ item.description }}</p>
+              </div>
+              <RouterLink
+                :to="item.link"
+                class="inline-flex items-center gap-1 text-xs font-bold text-ocean-600 hover:text-ocean-700"
+              >
+                <span>{{ item.linkLabel }}</span>
+                <ChevronRight class="w-3.5 h-3.5" />
+              </RouterLink>
+            </div>
           </div>
         </div>
       </div>
@@ -205,12 +215,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Gene - Dec, 25, 2026: pass local poster photo so homepage video cards show sharp imagery immediately -->
         <VideoCard
           v-for="vid in popularSpotVideos.slice(0, 4)"
           :key="vid.id"
           :title="vid.title"
           :subtitle="vid.subtitle"
           :url="vid.url"
+          :poster="vid.poster"
         />
       </div>
     </section>
@@ -562,6 +574,8 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               </p>
             </div>
 
+            <!-- Gene - Dec, 25, 2026: raise contrast on dark twilight review card divider, subtitle, and date -->
+            <!--
             <div class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <img
@@ -580,12 +594,38 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
                 </div>
                 <div class="min-w-0">
                   <p class="text-sm font-bold text-white truncate">{{ review.name }}</p>
-                  <!-- <p class="text-xs text-slate-400 truncate">{{ review.role || review.location }}</p> -->
                   <p class="text-xs text-slate-400 truncate">{{ displayReviewSubtitle(review.role || review.location) }}</p>
                 </div>
               </div>
 
               <span v-if="review.date" class="text-[11px] text-slate-500 font-medium shrink-0">
+                {{ review.date }}
+              </span>
+            </div>
+            -->
+            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  v-if="review.avatar"
+                  :src="review.avatar"
+                  :alt="review.name"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-10 h-10 rounded-full object-cover border border-white/25 shrink-0"
+                />
+                <div
+                  v-else
+                  class="w-10 h-10 rounded-full bg-ocean-700/80 text-ocean-100 border border-white/20 font-bold text-sm flex items-center justify-center shrink-0"
+                >
+                  {{ review.name.charAt(0) }}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-white truncate">{{ review.name }}</p>
+                  <p class="text-xs text-ocean-200/85 truncate">{{ displayReviewSubtitle(review.role || review.location) }}</p>
+                </div>
+              </div>
+
+              <span v-if="review.date" class="text-[11px] text-ocean-200/75 font-medium shrink-0">
                 {{ review.date }}
               </span>
             </div>

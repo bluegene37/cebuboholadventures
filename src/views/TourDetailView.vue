@@ -99,12 +99,13 @@
       </div>
 
       <!-- Gene - Dec, 24, 2026: quick mobile price and booking bar above the fold -->
+      <!-- Gene - Dec, 25, 2026: show exact group-size caption on mobile starting rate bar -->
       <div class="lg:hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-ocean-950 via-ocean-900 to-jungle-900 text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
         <div>
           <span class="text-[11px] uppercase tracking-wider text-ocean-200 font-bold block">
-            {{ isQuoteOnly ? 'Private Island Quote' : 'Starting Rate' }}
+            {{ isQuoteOnly ? 'Private Island Quote' : `Starting Rate (${startingRateInfo.paxLabel})` }}
           </span>
-          <span class="text-lg font-black">
+          <span class="text-lg font-black tabular-nums">
             {{ isQuoteOnly ? 'Custom Quote' : `From ₱${tour.priceFrom.toLocaleString()} / pax` }}
           </span>
         </div>
@@ -152,7 +153,7 @@
         <section class="space-y-4">
           <div class="flex items-center gap-2">
             <Sparkles class="w-5 h-5 text-amber-500" />
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
               Tour Highlights
             </h2>
           </div>
@@ -175,7 +176,7 @@
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <Clock class="w-5 h-5 text-ocean-600" />
-              <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
                 Detailed Itinerary
               </h2>
             </div>
@@ -218,7 +219,7 @@
 
         <!-- 4. Inclusions & Exclusions -->
         <section class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
             Inclusions & Exclusions
           </h2>
 
@@ -266,7 +267,7 @@
           v-if="tour.kidsPricing?.length || tour.addOnFees?.length || tour.overtimeNote || tour.checklist?.length"
           class="space-y-4"
         >
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
             Pricing Notes, Add-Ons &amp; Checklist
           </h2>
 
@@ -315,7 +316,7 @@
 
         <!-- Tour Video Previews -->
         <section v-if="tour.videos?.length" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
             Destination Video Previews
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -332,7 +333,7 @@
         <section class="space-y-4">
           <div class="flex items-center gap-2">
             <Luggage class="w-5 h-5 text-ocean-600" />
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950">
               What to Bring & Preparation Tips
             </h2>
           </div>
@@ -536,7 +537,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
             Explore More
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 mt-2">
             You Might Also Like
           </h2>
         </div>
@@ -630,7 +631,7 @@ import {
 } from 'lucide-vue-next'
 import { useTours } from '../composables/useTours'
 // Gene - Dec, 24, 2026: connect mobile quick-book strip to BookingModal and Save button to wishlist
-import { useBookingModal } from '../composables/useBookingModal'
+import { useBookingModal, getStartingRateInfo } from '../composables/useBookingModal'
 import { useFavorites } from '../composables/useFavorites'
 import ImageGallery from '../components/common/ImageGallery.vue'
 import VideoCard from '../components/common/VideoCard.vue'
@@ -682,6 +683,12 @@ async function shareTourLink() {
 }
 
 const isQuoteOnly = computed(() => Boolean(tour.value?.quoteOnly) || (tour.value?.priceFrom ?? 0) <= 0)
+// Gene - Dec, 25, 2026: expose starting rate pax label for mobile top price bar
+const startingRateInfo = computed(() =>
+  tour.value
+    ? getStartingRateInfo(tour.value)
+    : { isQuoteOnly: true, priceFrom: 0, paxLabel: '', maxPax: 0, variantCount: 0 }
+)
 
 watch(
   tour,

@@ -43,10 +43,12 @@
           <span>Sort by:</span>
         </label>
         <div class="relative">
+          <!-- Gene - Dec, 25, 2026: drop duplicate decorative chevron so every browser renders a single crisp sort arrow -->
+          <!--
           <select
             id="tour-sort-select"
             v-model="sortBy"
-            class="appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl pl-3 pr-8 py-2.5 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all cursor-pointer"
+            class="clean-select bg-sand-50 hover:bg-sand-100 border border-sand-200 text-ocean-950 text-xs sm:text-sm font-semibold rounded-xl pl-3.5 pr-9 py-2.5 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all cursor-pointer"
           >
             <option value="popularity">Most Popular</option>
             <option value="price-asc">Price: Low to High</option>
@@ -56,6 +58,17 @@
           <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
             <ChevronDown class="w-4 h-4" />
           </div>
+          -->
+          <select
+            id="tour-sort-select"
+            v-model="sortBy"
+            class="bg-sand-50 hover:bg-sand-100 border border-sand-200 text-ocean-950 text-xs sm:text-sm font-semibold rounded-xl pl-3.5 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all cursor-pointer"
+          >
+            <option value="popularity">Most Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="duration">Duration (Shortest first)</option>
+          </select>
         </div>
       </div>
     </div>
@@ -99,7 +112,9 @@
 <script setup lang="ts">
 // Gene - Oct 1, 2026: TourFilters logic connecting reactive useTours composable state to the UI controls.
 import { computed } from 'vue'
-import { Search, X, ChevronDown, ArrowUpDown, RotateCcw } from 'lucide-vue-next'
+// Gene - Dec, 25, 2026: drop unused ChevronDown import after removing duplicate select arrow
+// import { Search, X, ChevronDown, ArrowUpDown, RotateCcw } from 'lucide-vue-next'
+import { Search, X, ArrowUpDown, RotateCcw } from 'lucide-vue-next'
 import { useTours, type TourCategoryOption } from '../../composables/useTours'
 
 const { selectedCategory, searchQuery, sortBy } = useTours()

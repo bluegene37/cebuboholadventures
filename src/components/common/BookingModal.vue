@@ -67,7 +67,7 @@
                 @error="(e) => (e.target as HTMLImageElement).src = '/images/hero/cebu-hero.jpg'"
               />
               <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 text-[11px] text-ocean-200">
+                <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-ocean-200">
                   <span class="flex items-center gap-1">
                     <Clock class="w-3 h-3" />
                     {{ selectedTour.duration }}
@@ -77,9 +77,17 @@
                   <!--
                   <span>From ₱{{ selectedTour.priceFrom.toLocaleString() }} / pax</span>
                   -->
-                  <span>{{ selectedTour.quoteOnly || selectedTour.priceFrom <= 0 ? 'Custom Quote' : `From ₱${selectedTour.priceFrom.toLocaleString()} / pax` }}</span>
+                  <!-- Gene - Dec, 25, 2026: show live calculated rate for chosen option and guest count instead of generic starting price -->
+                  <span v-if="livePricing.isQuoteOnly">Custom Private Quote</span>
+                  <span v-else-if="livePricing.isAboveMaxTier">Custom Group Quote ({{ form.guests }} guests)</span>
+                  <span v-else-if="livePricing.pricePerPax !== null && livePricing.estimatedTotal !== null" class="font-bold text-white tabular-nums">
+                    ₱{{ livePricing.pricePerPax.toLocaleString() }}/pax · Est. ₱{{ livePricing.estimatedTotal.toLocaleString() }} ({{ form.guests }} {{ form.guests === 1 ? 'guest' : 'guests' }})
+                  </span>
                 </div>
-                <p class="truncate font-medium text-white text-xs mt-0.5">
+                <p v-if="livePricing.activeVariant" class="truncate text-[11px] font-semibold text-amber-200 mt-0.5">
+                  Option: {{ livePricing.activeVariant.label }}
+                </p>
+                <p class="truncate font-medium text-white/90 text-xs mt-0.5">
                   {{ selectedTour.pickupLocation }}
                 </p>
               </div>
@@ -117,7 +125,16 @@
                 </div>
                 <div class="flex items-center justify-between text-xs text-slate-500">
                   <span>Tour:</span>
-                  <span class="font-bold text-slate-800 truncate max-w-[200px]">{{ selectedTour ? selectedTour.title : 'Custom Package' }}</span>
+                  <span class="font-bold text-slate-800 truncate max-w-[200px]">{{ selectedTour ? selectedTour.title : (customSubject || 'Custom Package') }}</span>
+                </div>
+                <!-- Gene - Dec, 25, 2026: show chosen package option and reference estimate on confirmation screen -->
+                <div v-if="livePricing.activeVariant" class="flex items-center justify-between text-xs text-slate-500 gap-2">
+                  <span class="shrink-0">Option:</span>
+                  <span class="font-bold text-ocean-800 truncate text-right">{{ livePricing.activeVariant.label }}</span>
+                </div>
+                <div v-if="selectedTour" class="flex items-center justify-between text-xs text-slate-500 gap-2">
+                  <span class="shrink-0">Est. Rate:</span>
+                  <span class="font-bold text-slate-900 text-right tabular-nums">{{ modalEstimateDisplay }}</span>
                 </div>
                 <div class="flex items-center justify-between text-xs text-slate-500">
                   <span>Travel Date:</span>
@@ -284,34 +301,78 @@
               </div>
 
               <!-- Guest Count Stepper -->
+              <!-- Gene - Dec, 25, 2026: allow switching tour variants inside BookingModal and show live rate estimate -->
+              <div v-if="selectedTour?.pricingVariants && selectedTour.pricingVariants.length > 1">
+                <label for="booking-variant" class="block text-xs font-bold text-slate-700 mb-1">
+                  Package Option
+                </label>
+                <select
+                  id="booking-variant"
+                  v-model="activeVariantId"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-sand-50/70 text-xs sm:text-sm font-semibold text-ocean-950 focus:outline-none focus:ring-2 focus:ring-ocean-500 transition-all"
+                >
+                  <option
+                    v-for="variant in selectedTour.pricingVariants"
+                    :key="variant.id"
+                    :value="variant.id"
+                  >
+                    {{ variant.label }}
+                  </option>
+                </select>
+              </div>
+
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">
                   Number of Guests <span class="text-rose-500">*</span>
                 </label>
-                <div class="flex items-center gap-3">
-                  <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl p-1">
-                    <button
-                      type="button"
-                      class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                      :disabled="form.guests <= 1"
-                      @click="form.guests > 1 && form.guests--"
-                    >
-                      <Minus class="w-4 h-4" />
-                    </button>
-                    <span class="w-12 text-center text-sm font-extrabold text-slate-900 tabular-nums">
-                      {{ form.guests }}
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl p-1">
+                      <button
+                        type="button"
+                        class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        :disabled="form.guests <= 1"
+                        @click="form.guests > 1 && form.guests--"
+                      >
+                        <Minus class="w-4 h-4" />
+                      </button>
+                      <span class="w-12 text-center text-sm font-extrabold text-slate-900 tabular-nums">
+                        {{ form.guests }}
+                      </span>
+                      <button
+                        type="button"
+                        class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                        :disabled="form.guests >= 50"
+                        @click="form.guests < 50 && form.guests++"
+                      >
+                        <Plus class="w-4 h-4" />
+                      </button>
+                    </div>
+                    <span class="text-xs text-slate-500">
+                      {{ form.guests > 1 ? 'Private vehicle charter sized for your party' : 'Solo traveler rate applies' }}
                     </span>
-                    <button
-                      type="button"
-                      class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                      :disabled="form.guests >= 50"
-                      @click="form.guests < 50 && form.guests++"
-                    >
-                      <Plus class="w-4 h-4" />
-                    </button>
                   </div>
-                  <span class="text-xs text-slate-500">
-                    {{ form.guests > 1 ? 'Private vehicle charter sized for your party' : 'Solo traveler rate applies' }}
+                </div>
+
+                <!-- Live Reference Estimate Banner inside Modal -->
+                <div
+                  v-if="selectedTour"
+                  class="mt-3 rounded-2xl border px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  :class="livePricing.isAboveMaxTier || livePricing.isQuoteOnly
+                    ? 'bg-amber-50/70 border-amber-200/80 text-amber-950'
+                    : 'bg-ocean-50/80 border-ocean-200/80 text-ocean-950'"
+                >
+                  <span class="font-semibold">
+                    {{
+                      livePricing.isQuoteOnly
+                        ? 'Custom Private Quote'
+                        : livePricing.isAboveMaxTier
+                          ? `Custom Group Quote (${form.guests} guests)`
+                          : `Reference Estimate (${form.guests} ${form.guests === 1 ? 'guest' : 'guests'})`
+                    }}
+                  </span>
+                  <span class="font-extrabold tabular-nums">
+                    {{ modalEstimateDisplay }}
                   </span>
                 </div>
               </div>
@@ -441,7 +502,7 @@ import {
   Loader2,
   AlertCircle
 } from 'lucide-vue-next'
-import { useBookingModal, type BookingFormData } from '../../composables/useBookingModal'
+import { useBookingModal, resolveTourPricing, type BookingFormData } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: send booking form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../../composables/useInquiryEmail'
 
@@ -450,7 +511,20 @@ import { siteConfig } from '../../data/siteConfig'
 
 // Gene - Dec, 24, 2026: keep WhatsApp hidden for now; use email and direct phone
 // const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateWhatsAppLink, generateMailtoLink } = useBookingModal()
-const { isModalOpen, selectedTour, prefilledGuests, customSubject, closeBookingModal, generateMailtoLink } = useBookingModal()
+// Gene - Dec, 25, 2026: read selectedVariantId and shared tour label / rate estimate formatters
+const {
+  isModalOpen,
+  selectedTour,
+  prefilledGuests,
+  customSubject,
+  selectedVariantId,
+  closeBookingModal,
+  formatTourLabel,
+  formatEstimateSummary,
+  generateMailtoLink
+} = useBookingModal()
+
+const activeVariantId = ref('')
 
 const modalCardRef = ref<HTMLElement | null>(null)
 const isSubmitted = ref(false)
@@ -493,6 +567,23 @@ const errors = reactive({
   date: ''
 })
 
+// Gene - Dec, 25, 2026: compute live per-pax and total rate for the active tour, option, and guest count
+const livePricing = computed(() =>
+  resolveTourPricing(selectedTour.value, form.guests, activeVariantId.value || selectedVariantId.value)
+)
+
+const modalEstimateDisplay = computed(() => {
+  if (!selectedTour.value) return ''
+  if (livePricing.value.isQuoteOnly) return 'Rate sent after inquiry'
+  if (livePricing.value.isAboveMaxTier) {
+    return `Multi-van / coaster quote (above ${livePricing.value.maxTierPax} pax)`
+  }
+  if (livePricing.value.pricePerPax !== null && livePricing.value.estimatedTotal !== null) {
+    return `₱${livePricing.value.pricePerPax.toLocaleString()}/pax · Est. ₱${livePricing.value.estimatedTotal.toLocaleString()}`
+  }
+  return ''
+})
+
 /*
 // Initialize form and dates when modal opens
 watch(isModalOpen, (isOpen) => {
@@ -510,6 +601,10 @@ watch(isModalOpen, (isOpen) => {
       form.guests = 2
     }
 
+    // Gene - Dec, 25, 2026: sync chosen package variant when opening modal
+    activeVariantId.value =
+      selectedVariantId.value || selectedTour.value?.pricingVariants?.[0]?.id || ''
+
     if (!form.date) {
       form.date = minDate.value
     }
@@ -521,10 +616,18 @@ watch(isModalOpen, (isOpen) => {
 // Gene - Oct 1, 2026: Enhanced modal open watcher with previous active element tracking and autofocusing the first input on open.
 let previousActiveElement: HTMLElement | null = null
 
+/*
+watch(isModalOpen, async (isOpen) => {
+  ...
+})
+*/
+// Gene - Dec, 25, 2026: run watcher immediately on lazy-mount so first open sets activeVariantId, prefilledGuests, and default date
 watch(isModalOpen, async (isOpen) => {
   if (isOpen) {
-    previousActiveElement = document.activeElement as HTMLElement | null
-    document.body.style.overflow = 'hidden'
+    if (typeof document !== 'undefined') {
+      previousActiveElement = document.activeElement as HTMLElement | null
+      document.body.style.overflow = 'hidden'
+    }
     isSubmitted.value = false
     isSending.value = false
     sendError.value = ''
@@ -539,6 +642,10 @@ watch(isModalOpen, async (isOpen) => {
       form.guests = 2
     }
 
+    // Gene - Dec, 25, 2026: sync chosen package variant when opening modal
+    activeVariantId.value =
+      selectedVariantId.value || selectedTour.value?.pricingVariants?.[0]?.id || ''
+
     if (!form.date) {
       form.date = minDate.value
     }
@@ -550,13 +657,15 @@ watch(isModalOpen, async (isOpen) => {
       firstInput?.focus()
     }
   } else {
-    document.body.style.overflow = ''
+    if (typeof document !== 'undefined') {
+      document.body.style.overflow = ''
+    }
     if (previousActiveElement && typeof previousActiveElement.focus === 'function') {
       previousActiveElement.focus()
       previousActiveElement = null
     }
   }
-})
+}, { immediate: true })
 
 function handleBackdropClick(event: MouseEvent) {
   if (modalCardRef.value && !modalCardRef.value.contains(event.target as Node)) {
@@ -717,19 +826,23 @@ async function handleEmailInquiry() {
   sendError.value = ''
   isSending.value = true
   // Gene - Dec, 24, 2026: use GENE-xxxxxx ref and GENE-TPxx code in subject and payload
-  // const refCode = `CB-${Math.floor(100000 + Math.random() * 900000)}`
+  // Gene - Dec, 25, 2026: keep selected package variant and reference rate estimate in subject, email body, and FormSubmit payload
   const refCode = `GENE-${Math.floor(100000 + Math.random() * 900000)}`
   inquiryRefNumber.value = refCode
+  /*
   const tourTitle = selectedTour.value
     ? (selectedTour.value.code ? `${selectedTour.value.code} - ${selectedTour.value.title}` : selectedTour.value.title)
     : (customSubject.value || 'General Inquiry')
+  */
+  const chosenVariantId = activeVariantId.value || selectedVariantId.value
+  const tourTitle = formatTourLabel(chosenVariantId)
+  const estimateSummary = formatEstimateSummary(form.guests, chosenVariantId)
   const subject = `Booking Inquiry: ${tourTitle} (${refCode})`
   const plainBody = [
-    // Gene - Dec, 24, 2026: rebrand inquiry greeting to Genexis Travel
-    // 'Hello Cebu Bohol Adventure!',
     'Hello Genexis Travel!',
     `Reference ID: ${refCode}`,
     `Tour / Service: ${tourTitle}`,
+    ...(estimateSummary ? [`Reference Estimate: ${estimateSummary}`] : []),
     `Name: ${form.name}`,
     `Email: ${form.email || 'Not provided'}`,
     `Guests: ${form.guests}`,
@@ -738,8 +851,16 @@ async function handleEmailInquiry() {
     ...(form.notes?.trim() ? [`Notes: ${form.notes.trim()}`] : [])
   ].join('\n')
 
-  lastMailtoUrl.value = generateMailtoLink(form, refCode)
+  lastMailtoUrl.value = generateMailtoLink(form, refCode, chosenVariantId)
   lastGmailUrl.value = siteConfig.buildGmailComposeUrl(subject, plainBody)
+
+  const extraFields: Record<string, string | number> = {}
+  if (livePricing.value.activeVariant) {
+    extraFields['Package Option'] = livePricing.value.activeVariant.label
+  }
+  if (estimateSummary) {
+    extraFields['Reference Estimate'] = estimateSummary
+  }
 
   const result = await sendInquiryEmail({
     formType: 'Booking Modal',
@@ -751,7 +872,8 @@ async function handleEmailInquiry() {
     tourOrService: tourTitle,
     travelDate: form.date,
     guests: form.guests,
-    notes: form.notes
+    notes: form.notes,
+    ...(Object.keys(extraFields).length > 0 ? { extraFields } : {})
   })
 
   isSending.value = false
