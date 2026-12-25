@@ -209,10 +209,26 @@ describe('Data Integrity Tests', () => {
     }
     expect(siteConfig.email).toBe(siteConfig.inquiryEmailTo)
     expect(siteConfig.permits.length).toBe(7)
-    expect(teamMembers.map(m => m.id)).toEqual(['gene', 'bry'])
-    expect(partnerTeam.length).toBe(2)
-    expect(partnerTeam.every(m => m.partnerId === 'cebu-bohol-adventure')).toBe(true)
-    expect(partnerTeam.map(m => m.id)).toEqual(['ely', 'rose'])
+    // expect(teamMembers.map(m => m.id)).toEqual(['gene', 'bry'])
+    // expect(partnerTeam.length).toBe(2)
+    // expect(partnerTeam.every(m => m.partnerId === 'cebu-bohol-adventure')).toBe(true)
+    // expect(partnerTeam.map(m => m.id)).toEqual(['ely', 'rose'])
+    // Gene - Dec, 25, 2026: check restored Ely and Rose cards plus partner leaders on all 3 partners
+    expect(teamMembers.map(m => m.id)).toEqual(['ely', 'rose', 'gene', 'bry'])
+    const ely = teamMembers.find(m => m.id === 'ely')
+    const rose = teamMembers.find(m => m.id === 'rose')
+    expect(ely?.bio).toBeTruthy()
+    expect(ely?.role).toBeTruthy()
+    expect(ely?.image).toBe('/images/team/ely.jpg')
+    expect(rose?.bio).toBeTruthy()
+    expect(rose?.role).toBeTruthy()
+    expect(rose?.image).toBe('/images/team/rosa.jpg')
+    expect(existsSync('public/images/team/ely.jpg')).toBe(true)
+    expect(existsSync('public/images/team/rosa.jpg')).toBe(true)
+    expect(partnerTeam.length).toBe(4)
+    expect(partnerTeam.filter(m => m.partnerId === 'cebu-bohol-adventure').map(m => m.name)).toEqual(['Ely', 'Rose'])
+    expect(partnerTeam.filter(m => m.partnerId === 'es-happy-tours').map(m => m.name)).toEqual(['Ely'])
+    expect(partnerTeam.filter(m => m.partnerId === 'travel-star-tours').map(m => m.name)).toEqual(['Ramon'])
     expect(teamMembers.some(m => /pastor/i.test(m.name))).toBe(false)
     expect(teamMembers.find(m => m.id === 'gene')).toMatchObject({
       name: 'Gene',
@@ -474,6 +490,11 @@ describe('Data Integrity Tests', () => {
       url: 'https://travelstartours.com/',
       islands: ['Dumaguete', 'Apo Island', 'Sipalay']
     })
+    // Gene - Dec, 25, 2026: verify partner leaders across all 3 regional partners
+    expect(cba?.leaders).toBe('Ely & Rose')
+    expect(esHappy?.leaders).toBe('Ely')
+    expect(travelStar?.leaders).toBe('Ramon')
+    expect(travelStar?.summary).toContain('Ramon')
   })
 
   // Gene - Dec, 25, 2026: guard active views and tour notes against unverified old claims

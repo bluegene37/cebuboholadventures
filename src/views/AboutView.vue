@@ -73,8 +73,14 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           Genexis Travel is run independently by Gene and Bry, building on Gene's travel website work in the Visayas since {{ siteConfig.foundedYear }}. We help travelers plan clear, private itineraries across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor without confusing routes or upfront card charges.
         </p>
+        <!--
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           On the ground, we partner with trusted local operators rather than claiming their businesses as ours: Cebu Bohol Adventure (led by Ely and Rose) and E.S. Happy Tours and Transport Services handle Cebu, Bohol, and Siquijor, while Travel Star Tours covers Dumaguete, Apo Island, and Sipalay. Every booking supports honest local drivers, guides, and boatmen.
+        </p>
+        -->
+        <!-- Gene - Dec, 25, 2026: name Ely under E.S. Happy Tours and Ramon under Travel Star Tours -->
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          On the ground, we partner with trusted local operators rather than claiming their businesses as ours: Cebu Bohol Adventure (led by Ely and Rose) and E.S. Happy Tours and Transport Services (founded by Ely) handle Cebu, Bohol, and Siquijor, while Travel Star Tours (led by Ramon) covers Dumaguete, Apo Island, and Sipalay. Every booking supports honest local drivers, guides, and boatmen.
         </p>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -186,6 +192,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
                     :key="leader.id"
                     class="flex items-center gap-2.5"
                   >
+                    <!--
                     <img
                       :src="leader.image"
                       :alt="leader.name"
@@ -195,6 +202,25 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
                       decoding="async"
                       class="w-9 h-9 rounded-full object-cover object-top border border-slate-200 shrink-0"
                     />
+                    -->
+                    <!-- Gene - Dec, 25, 2026: show an initial badge when a partner lead does not have a photo yet -->
+                    <img
+                      v-if="leader.image"
+                      :src="leader.image"
+                      :alt="leader.name"
+                      width="36"
+                      height="36"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-9 h-9 rounded-full object-cover object-top border border-slate-200 shrink-0"
+                    />
+                    <div
+                      v-else
+                      aria-hidden="true"
+                      class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center justify-center text-xs font-extrabold shrink-0"
+                    >
+                      {{ leader.name.charAt(0) }}
+                    </div>
                     <div class="min-w-0">
                       <p class="text-xs font-bold text-slate-900 leading-tight">{{ leader.name }}</p>
                       <p class="text-[11px] text-slate-500 leading-tight">{{ leader.role }}</p>
@@ -244,6 +270,7 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
     <section class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <!-- Gene - Dec, 25, 2026: center Genexis Travel team (Gene & Bry) separately from partners -->
+        <!--
         <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
           Genexis Travel Team
         </span>
@@ -253,10 +280,23 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
         <p class="text-sm sm:text-base text-slate-600">
           Gene and Bry manage the website, inquiries, and trip coordination with our local ground partners above.
         </p>
+        -->
+        <!-- Gene - Dec, 25, 2026: restore 4-card team layout with Ely, Rose, Gene, and Bry -->
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          Meet Our Team
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+          The People Behind Your Trip
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          Ely and Rose handle Cebu and Bohol ground operations, while Gene and Bry run Genexis Travel online and coordinate with our regional partners above.
+        </p>
       </div>
 
       <!-- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"> -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto gap-6">
+      <!-- <div class="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto gap-6"> -->
+      <!-- Gene - Dec, 25, 2026: restore 4-card team layout with Ely, Rose, Gene, and Bry -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div
           v-for="member in teamMembers"
           :key="member.id"

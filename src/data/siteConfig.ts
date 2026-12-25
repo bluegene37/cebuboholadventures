@@ -335,6 +335,8 @@ export const siteConfig = {
       regionLabel: 'Cebu, Bohol & Siquijor (Land Transport)',
       islands: ['Cebu', 'Bohol', 'Siquijor'],
       baseHub: 'Sitio Kapilis, Subabasbas, Lapu-Lapu City, Cebu',
+      // Gene - Dec, 25, 2026: list Ely as partner lead on E.S. Happy Tours
+      leaders: 'Ely',
       credential: 'DOT-Accredited Tourist Land Transport',
       summary:
         'DOT-accredited tourist land transport partner owned by Ely Boy Sumaya, supplying licensed private vans, SUVs, and local drivers across Cebu, Bohol, and Siquijor.'
@@ -347,8 +349,12 @@ export const siteConfig = {
       regionLabel: 'Dumaguete, Apo Island & Sipalay',
       islands: ['Dumaguete', 'Apo Island', 'Sipalay'],
       baseHub: 'Dumaguete City, Negros Oriental',
+      // Gene - Dec, 25, 2026: add Ramon as Travel Star Tours partner lead
+      leaders: 'Ramon',
+      // summary:
+      //   'Negros ground tour partner for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
       summary:
-        'Negros ground tour partner for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
+        'Negros ground tour partner led by Ramon for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
     }
   ] as TourPartner[],
   mission:

@@ -22,7 +22,9 @@ export interface PartnerLeader {
   partnerId: string
   name: string
   role: string
-  image: string
+  // Gene - Dec, 25, 2026: allow partner leads without a photo to fall back to an initial badge
+  // image: string
+  image?: string
 }
 
 export interface FleetCategory {
@@ -90,6 +92,20 @@ export const partnerTeam: PartnerLeader[] = [
     name: 'Rose',
     role: 'Tour Coordinator & Guest Safety',
     image: '/images/team/rosa.jpg'
+  },
+  // Gene - Dec, 25, 2026: add Ely under E.S. Happy Tours and Ramon under Travel Star Tours
+  {
+    id: 'ely-es-happy',
+    partnerId: 'es-happy-tours',
+    name: 'Ely',
+    role: 'Founder & Transport Operator',
+    image: '/images/team/ely.jpg'
+  },
+  {
+    id: 'ramon',
+    partnerId: 'travel-star-tours',
+    name: 'Ramon',
+    role: 'Negros Tour Partner'
   }
 ]
 
@@ -112,6 +128,23 @@ export const teamMembers: TeamMember[] = [
   //   highlights: ['Tourist Police', 'Guest Safety', 'Tour Planning', 'Local Guide'],
   //   image: '/images/team/rosa.jpg'
   // },
+  // Gene - Dec, 25, 2026: restore Ely and Rose team cards with their photos and descriptions
+  {
+    id: 'ely',
+    name: 'Ely',
+    role: 'Tour Operator & Car Rental Owner',
+    bio: 'A local who knew every road, hidden waterfall, and best lechon spot in Cebu and Bohol. Founder of E.S. Happy Tours and Transport Services.',
+    highlights: ['Private Fleet', 'Cebu & Bohol', 'E.S. Happy Tours', 'Private Vans'],
+    image: '/images/team/ely.jpg'
+  },
+  {
+    id: 'rose',
+    name: 'Rose',
+    role: 'Tourist Police Officer & Tour Specialist',
+    bio: 'Her heart was to protect, guide, and make every traveler feel safe, even far from home, while coordinating smooth itineraries across Cebu and Bohol.',
+    highlights: ['Tourist Police', 'Guest Safety', 'Tour Planning', 'Local Guide'],
+    image: '/images/team/rosa.jpg'
+  },
   /*
   {
     id: 'pastor-gene',
