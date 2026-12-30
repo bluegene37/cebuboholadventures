@@ -113,6 +113,49 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  // Gene - Dec, 30, 2026: add 3 more high-intent Visayas guides covering OceanJet ferries, Moalboal vs Oslob, and Dumaguete to Apo Island
+  {
+    "id": 4010,
+    "title": "OceanJet Cebu to Bohol Ferry Guide (2026): Pier 1 Check-In, Luggage & Port Pickups",
+    "slug": "oceanjet-cebu-to-bohol-ferry-guide-2026",
+    "date": "December 30, 2026",
+    "category": "Bohol Guides",
+    "author": "Genexis Travel",
+    "readTime": "5 min read",
+    "image": "/images/tours/loboc-river.jpg",
+    "excerpt": "Step-by-step Cebu Pier 1 boarding tips, check-in luggage fees, cabin class differences, and how to link your Tagbilaran arrival directly to a private Bohol tour.",
+    "content": "Crossing from Cebu City to Tagbilaran Port in Bohol takes around 2 hours by OceanJet fast craft. The boat ride itself is straightforward, but travelers lose time at Cebu Pier 1 when they underestimate traffic, baggage check-in lines, and terminal fees.\n\nWhat to expect at Cebu Pier 1:\n\n1. Arrive 45 to 60 minutes early: Boarding gates close before departure, and peak morning boats (especially the 6:00 AM and 8:00 AM trips) fill up fast during weekends and holidays.\n2. Terminal fee and check-in counter: Bring small Philippine peso bills for the Pier 1 terminal fee. After security, check in your ticket to get a seat assignment.\n3. Luggage rules: Small backpacks and carry-on bags come with you to your seat, while rolling suitcases or larger bags are checked at the baggage counter for a small per-piece cash fee (usually PHP 50 to PHP 100 depending on bag size).\n4. Cabin choices: Tourist Class is air-conditioned indoor seating (bring a light jacket because the cabin gets chilly). Business Class sits on the upper deck with wider seats and faster boarding. Open Air sits at the back deck with sea breeze and no heavy AC.\n\nConnecting straight into a private Bohol tour:\n\nWhen you step off at Tagbilaran Seaport, dozens of freelance drivers crowd the exit gate. If you pre-arrange a private Bohol Countryside tour (GTP06) or a 2D1N/3D2N Cebu and Bohol combo, your driver waits outside the arrival gate with your name, loads your suitcases into the private sedan or Hi-Ace van, and starts the loop right away so you hit Baclayon Church, Corella Tarsier Sanctuary, Loboc River lunch, and Chocolate Hills without rushing.\n\nOn a day trip from Cebu, aim for the 6:00 AM outbound ferry and the 5:40 PM return boat so you have roughly 9 hours on the ground in Bohol. If you are staying overnight in Panglao, your driver drops you straight at your Alona Beach or Dauis resort after the Chocolate Hills stop. Message us your preferred travel date and headcount and we can bundle the round-trip ferry and private ground van into one clear quote.",
+    "relatedTourSlug": "bohol-countryside-tour",
+    "relatedTourLabel": "View Bohol Day Tour (GTP06)"
+  },
+  {
+    "id": 4009,
+    "title": "Moalboal vs. Oslob (2026): Which South Cebu Private Tour Fits Your Group?",
+    "slug": "moalboal-vs-oslob-south-cebu-tour-guide",
+    "date": "December 30, 2026",
+    "category": "Cebu Guides",
+    "author": "Genexis Travel",
+    "readTime": "5 min read",
+    "image": "/images/tours/moalboal-snorkeling.jpg",
+    "excerpt": "Comparing drive times, wake-up hours, kid-friendliness, and 2026 private group costs for Moalboal sardines and Kawasan Falls versus Oslob whale sharks and Sumilon Island.",
+    "content": "If you only have one or two days in South Cebu, the toughest decision is choosing between the west coast (Moalboal sardine run, sea turtles, and Kawasan Falls canyoneering) and the southeast coast (Oslob whale shark watching, Tumalog Falls, and Sumilon Island sandbar). Both sit 3 to 4 hours from Cebu City, but they feel very different on the ground.\n\nPick Moalboal + Kawasan (West Coast) if:\n\n- You want active water time: Snorkeling with millions of sardines right off Panagsama Beach plus sea turtles at Talisay Point, paired with trekking and waterfall jumps in Badian.\n- You prefer a slightly later start: Standard Cebu City pickup for Moalboal or Kawasan is around 5:00 AM to 6:00 AM instead of the pre-dawn Oslob rush.\n- Your group loves adventure or teens: Kawasan canyoneering is open to swimmers aged 12 and up; families with younger kids or seniors can swap canyoneering for a relaxed falls visit and Moalboal snorkeling.\n- Budget check: Our private Moalboal Sardine Run and Pescador package (GTP09) starts at PHP 2,288 per person for 12 guests (PHP 4,988 per person for 2 guests).\n\nPick Oslob + Sumilon + Tumalog (Southeast Coast) if:\n\n- You want the iconic whale shark boat encounter and white-sand Sumilon sandbar in one day.\n- You are traveling with non-swimmers, younger kids, or seniors who still want an easy boat experience without long river treks.\n- You do not mind an early 3:30 AM to 4:00 AM pickup from Cebu City or Mactan so you reach Tan-awan early before queues peak.\n- Budget check: Our private Oslob Whale Shark and Sumilon day tour (GTP01) starts at PHP 2,388 per person for 12 guests (PHP 4,888 per person for 2 guests), plus the standard Oslob foreign guest whale shark differential if applicable.\n\nCan you do both? Yes, and sleeping one night in South Cebu is much smarter than squeezing both coasts into one exhausting 16-hour day. Our 2D1N Moalboal and Oslob private package (GTP17, starting from PHP 5,833 per person for 12 pax) splits the driving cleanly so you actually enjoy both sides.",
+    "relatedTourSlug": "2d1n-moalboal-oslob",
+    "relatedTourLabel": "View 2D1N Moalboal & Oslob (GTP17)"
+  },
+  {
+    "id": 4008,
+    "title": "Dumaguete to Apo Island Turtle Snorkeling Guide (2026): Boats & Private Transfers",
+    "slug": "dumaguete-to-apo-island-turtle-snorkeling-guide",
+    "date": "December 30, 2026",
+    "category": "Negros & Neighboring Islands",
+    "author": "Genexis Travel",
+    "readTime": "5 min read",
+    "image": "/images/destinations/dumaguete-boulevard-2026.jpg",
+    "excerpt": "How to pair Dumaguete City, Dauin, and Valencia with a smooth morning boat out from Malatapay to snorkel with green sea turtles at Apo Island.",
+    "content": "Apo Island is one of the easiest places in the Philippines to swim beside wild green sea turtles right off a shallow volcanic shore. Because it sits just off the southern coast of Negros Oriental, Dumaguete City and Dauin make the cleanest base for a stress-free day trip.\n\nHow the day runs from Dumaguete:\n\n1. Private van pickup (around 6:30 AM to 7:00 AM): Our Dumaguete-based ground partner, Travel Star Tours (led by Ramon), picks up your group from Dumaguete City hotels, Sibulan Airport (DGT), or Sibulan Port (right off the 25-minute RoRo from Liloan, South Cebu) and drives 40 minutes south to Malatapay Wharf in Zamboanguita.\n2. Outrigger boat crossing (30 to 40 minutes): Boats depart Malatapay in the morning when the Mindanao Sea is calmest. Pack a dry bag for phones and extra shirts because sea spray is common.\n3. Turtle Point and Coral Sanctuary: Local sanctuary guides accompany every snorkeling group. Keep a respectful distance from the feeding turtles, skip chemical sunscreen, and let your guide spot the clearest coral drop-offs.\n4. Afternoon pairing in Valencia or Dumaguete: Most groups return to Malatapay by early afternoon, leaving enough daylight to rinse off and visit Valencia highlands (Pulangbato Falls and Red Rock Hot Spring) or walk along Rizal Boulevard for sunset and sans rival pastries.\n\nPractical tips for groups:\n\n- Bring cash in small bills for sanctuary environmental fees, snorkeling mask/vest rentals, and island lunch.\n- If you are crossing over from Oslob or Badian in South Cebu, you can pair Apo Island with a Dumaguete or Siquijor multi-day loop without returning to Cebu City first.\n- Because Negros and Siquijor private trips depend on group size, pickup port, and boat charter capacity, send us your date and headcount for an exact private van and coordination quote.",
+    "relatedTourSlug": "negros-dumaguete-tour",
+    "relatedTourLabel": "View Dumaguete & Apo Tour (GTP23)"
+  },
   // Gene - Dec, 30, 2026: add 3 high-intent Path A SEO guides targeting multi-island routes, private van group math, and CEB airport transfers
   {
     "id": 4007,

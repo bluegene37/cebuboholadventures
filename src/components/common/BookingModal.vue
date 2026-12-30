@@ -505,6 +505,8 @@ import {
 import { useBookingModal, resolveTourPricing, type BookingFormData } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: send booking form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../../composables/useInquiryEmail'
+// Gene - Dec, 30, 2026: track booking modal email and WhatsApp conversions
+import { trackEvent } from '../../composables/useAnalytics'
 
 // Gene - Dec, 24, 2026: pull customSubject and real phone placeholder from siteConfig
 import { siteConfig } from '../../data/siteConfig'
@@ -783,6 +785,11 @@ function handleWhatsAppInquiry() {
   const refCode = inquiryRefNumber.value || `GENE-${Math.floor(100000 + Math.random() * 900000)}`
   const link = generateWhatsAppLink(form, siteConfig.whatsappNumber, chosenVariantId, refCode)
   if (link && typeof window !== 'undefined') {
+    trackEvent('whatsapp_click', {
+      placement: isSubmitted.value ? 'booking_modal_followup' : 'booking_modal',
+      tour_code: selectedTour.value?.code || 'custom',
+      guests: form.guests
+    })
     window.open(link, '_blank', 'noopener,noreferrer')
   }
 }
@@ -891,6 +898,11 @@ async function handleEmailInquiry() {
 
   isSending.value = false
   if (result.ok) {
+    trackEvent('inquiry_submitted', {
+      form_type: 'booking_modal',
+      tour_code: selectedTour.value?.code || 'custom',
+      guests: form.guests
+    })
     isSubmitted.value = true
     nextTick(() => {
       if (modalCardRef.value) {

@@ -10,9 +10,9 @@ export interface BlogPreview {
   image: string
 }
 
-// Gene - Dec, 30, 2026: sync preview count and top 3 cards after adding 3 Path A SEO guides in blog.ts
-// export const totalBlogPostsCount = 14
-export const totalBlogPostsCount = 17
+// Gene - Dec, 30, 2026: sync preview count, top 3 cards, and lightweight tour->guide lookup after adding 3 more 2026 guides
+// export const totalBlogPostsCount = 17
+export const totalBlogPostsCount = 20
 
 /*
 export const featuredBlogPreviews: BlogPreview[] = [
@@ -82,6 +82,7 @@ export const featuredBlogPreviews: BlogPreview[] = [
   }
 ]
 */
+/*
 export const featuredBlogPreviews: BlogPreview[] = [
   {
     id: 4007,
@@ -112,5 +113,120 @@ export const featuredBlogPreviews: BlogPreview[] = [
     readTime: '5 min read',
     excerpt: 'Real drive times from Mactan-Cebu International Airport (CEB) to Cebu Pier 1, Moalboal, Kawasan Falls, and Oslob, plus how to time day-one pickups.',
     image: '/images/tours/kawasan-lagoon-2026.jpg'
+  }
+]
+*/
+export const featuredBlogPreviews: BlogPreview[] = [
+  {
+    id: 4010,
+    slug: 'oceanjet-cebu-to-bohol-ferry-guide-2026',
+    title: 'OceanJet Cebu to Bohol Ferry Guide (2026): Pier 1 Check-In, Luggage & Port Pickups',
+    category: 'Bohol Guides',
+    date: 'December 30, 2026',
+    readTime: '5 min read',
+    excerpt: 'Step-by-step Cebu Pier 1 boarding tips, check-in luggage fees, cabin class differences, and how to link your Tagbilaran arrival directly to a private Bohol tour.',
+    image: '/images/tours/loboc-river.jpg'
+  },
+  {
+    id: 4009,
+    slug: 'moalboal-vs-oslob-south-cebu-tour-guide',
+    title: 'Moalboal vs. Oslob (2026): Which South Cebu Private Tour Fits Your Group?',
+    category: 'Cebu Guides',
+    date: 'December 30, 2026',
+    readTime: '5 min read',
+    excerpt: 'Comparing drive times, wake-up hours, kid-friendliness, and 2026 private group costs for Moalboal sardines and Kawasan Falls versus Oslob whale sharks and Sumilon Island.',
+    image: '/images/tours/moalboal-snorkeling.jpg'
+  },
+  {
+    id: 4008,
+    slug: 'dumaguete-to-apo-island-turtle-snorkeling-guide',
+    title: 'Dumaguete to Apo Island Turtle Snorkeling Guide (2026): Boats & Private Transfers',
+    category: 'Negros & Neighboring Islands',
+    date: 'December 30, 2026',
+    readTime: '5 min read',
+    excerpt: 'How to pair Dumaguete City, Dauin, and Valencia with a smooth morning boat out from Malatapay to snorkel with green sea turtles at Apo Island.',
+    image: '/images/destinations/dumaguete-boulevard-2026.jpg'
+  }
+]
+
+// Gene - Dec, 30, 2026: lightweight tour-to-guide internal links so TourDetailView stays small without bundling all blog text
+export interface GuideLinkSummary {
+  slug: string
+  title: string
+  readTime: string
+  category: string
+  relatedTourSlug: string
+}
+
+export const tourRelatedGuides: GuideLinkSummary[] = [
+  {
+    slug: 'oceanjet-cebu-to-bohol-ferry-guide-2026',
+    title: 'OceanJet Cebu to Bohol Ferry Guide (2026): Pier 1 Check-In, Luggage & Port Pickups',
+    readTime: '5 min read',
+    category: 'Bohol Guides',
+    relatedTourSlug: 'bohol-countryside-tour'
+  },
+  {
+    slug: 'bohol-countryside-ferry-day-trip-guide',
+    title: 'Bohol Day Trip from Cebu: Ferry Timing, Chocolate Hills, Tarsiers & Loboc River',
+    readTime: '5 min read',
+    category: 'Bohol Guides',
+    relatedTourSlug: 'bohol-countryside-tour'
+  },
+  {
+    slug: 'moalboal-vs-oslob-south-cebu-tour-guide',
+    title: 'Moalboal vs. Oslob (2026): Which South Cebu Private Tour Fits Your Group?',
+    readTime: '5 min read',
+    category: 'Cebu Guides',
+    relatedTourSlug: '2d1n-moalboal-oslob'
+  },
+  {
+    slug: 'cebu-airport-to-oslob-moalboal-bohol-transfer-guide',
+    title: 'Mactan-Cebu Airport (CEB) Arrival Guide: Transfers to Oslob, Moalboal & Bohol Pier 1',
+    readTime: '5 min read',
+    category: 'Cebu Guides',
+    relatedTourSlug: '2d1n-moalboal-oslob'
+  },
+  {
+    slug: 'dumaguete-to-apo-island-turtle-snorkeling-guide',
+    title: 'Dumaguete to Apo Island Turtle Snorkeling Guide (2026): Boats & Private Transfers',
+    readTime: '5 min read',
+    category: 'Negros & Neighboring Islands',
+    relatedTourSlug: 'negros-dumaguete-tour'
+  },
+  {
+    slug: 'dumaguete-sipalay-road-trip-guide',
+    title: 'Dumaguete to Sipalay Road Trip: Sugar Beach, Perth Paradise & Tinagong Dagat',
+    readTime: '5 min read',
+    category: 'Negros & Neighboring Islands',
+    relatedTourSlug: 'negros-sipalay-tour'
+  },
+  {
+    slug: 'cebu-bohol-siquijor-4-day-private-itinerary-cost-2026',
+    title: 'Cebu, Bohol & Siquijor 4-Day Private Itinerary (2026): Ferry Routes & Real Group Budget',
+    readTime: '6 min read',
+    category: 'Multi-Island Planning',
+    relatedTourSlug: '4d3n-cebu-moalboal-oslob-bohol'
+  },
+  {
+    slug: 'private-van-with-driver-cebu-bohol-rates-guide',
+    title: 'Private Car & Van with Driver in Cebu & Bohol (2026): Real Per-Person Group Costs',
+    readTime: '5 min read',
+    category: 'Planning & Budgets',
+    relatedTourSlug: '3d2n-cebu-bohol-twin-island-tour'
+  },
+  {
+    slug: 'siquijor-island-day-trip-guide',
+    title: 'Siquijor Island Day Trip Guide: Paliton Beach, Cambugahay Falls & Lazi Convent',
+    readTime: '5 min read',
+    category: 'Siquijor Guides',
+    relatedTourSlug: 'siquijor-island-highlights-day-tour'
+  },
+  {
+    slug: 'moalboal-sardine-run-kawasan-canyoneering-guide',
+    title: 'Moalboal Sardine Run & Kawasan Canyoneering: Planning Your South Cebu Adventure',
+    readTime: '5 min read',
+    category: 'Cebu Guides',
+    relatedTourSlug: 'moalboal-sardine-run-turtle-snorkeling'
   }
 ]

@@ -186,10 +186,13 @@ let count = 0
 const baseTemplate = injectVerificationAndProfile(
   template.replace(/https:\/\/(?:genexistravel\.com|travel\.genexis\.dev)/g, SITE_URL)
 )
+// Gene - Dec, 30, 2026: include all 2026 guides dynamically in homepage fallback, llms.txt, and llms-full.txt
+const currentYearGuides = blogPosts.filter(p => /2026/.test(p.date))
+const featuredGuidesForIndex = currentYearGuides.length > 0 ? currentYearGuides : blogPosts.slice(0, 10)
+
 const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>Private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor coordinated with trusted local ground partners.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav><h2>Active Private Tour Packages</h2><ul>${tourPackages
   .map(t => `<li><a href="/tours/${escapeHtml(t.slug)}">${escapeHtml(t.title)}</a> - ${escapeHtml(t.duration)} (${t.quoteOnly || t.priceFrom <= 0 ? 'Custom Private Quote' : `From PHP ${t.priceFrom.toLocaleString()}/pax`})</li>`)
-  .join('')}</ul><h2>2026 Visayas Travel Guides</h2><ul>${blogPosts
-  .slice(0, 7)
+  .join('')}</ul><h2>2026 Visayas Travel Guides</h2><ul>${featuredGuidesForIndex
   .map(p => `<li><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
   .join('')}</ul></main>`
 writeRoute(
@@ -465,8 +468,8 @@ const llmsTxt = [
     return `- [${t.code ? `${t.code}: ` : ''}${t.title}](${SITE_URL}/tours/${t.slug}) (${t.duration}, ${rate}): ${t.tagline}`
   }),
   '',
-  '## Recent Travel & Planning Guides',
-  ...blogPosts.slice(0, 7).map(p => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`),
+  '## 2026 Travel & Planning Guides',
+  ...featuredGuidesForIndex.map(p => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`),
   ''
 ].join('\n')
 writeFileSync(join(distDir, 'llms.txt'), llmsTxt, 'utf-8')
@@ -508,7 +511,7 @@ const llmsFullTxt = [
   '## Frequently Asked Questions',
   ...contactFaqs.flatMap(f => [`Q: ${f.question}`, `A: ${f.answer}`, '']),
   '## 2026 Practical Route Guides',
-  ...blogPosts.slice(0, 7).flatMap(p => [
+  ...featuredGuidesForIndex.flatMap(p => [
     `### ${p.title}`,
     `URL: ${SITE_URL}/blog/${p.slug}`,
     p.excerpt,

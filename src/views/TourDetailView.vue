@@ -488,13 +488,14 @@
             Need custom pickup timing, hotel luggage transfers, or extra stops? We reply daily from 6:00 AM to 10:00 PM PHT.
           </p>
 
-          <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp chat button prefilled with GTP code -->
+          <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp chat button prefilled with GTP code and analytics -->
           <a
             v-if="whatsappInquiryUrl"
             :href="whatsappInquiryUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
+            @click="trackEvent('whatsapp_click', { placement: 'tour_detail', tour_code: tour?.code || 'unknown' })"
           >
             <MessageSquare class="w-4 h-4" />
             <span>Chat on WhatsApp</span>
@@ -562,6 +563,37 @@
         </div>
       </div>
     </div>
+
+    <!-- Gene - Dec, 30, 2026: internal SEO cross-links to matching 2026 planning guides for this tour -->
+    <section v-if="matchingGuides.length > 0" class="pt-10 border-t border-slate-200 space-y-4 no-print">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          Planning Guides
+        </span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-ocean-950 mt-2">
+          Helpful Guides Before You Book This Route
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <RouterLink
+          v-for="guide in matchingGuides"
+          :key="guide.slug"
+          :to="`/blog/${guide.slug}`"
+          class="group bg-white rounded-2xl border border-slate-200/80 hover:border-ocean-300 p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-4"
+        >
+          <div class="min-w-0 space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-600">
+              {{ guide.category }} · {{ guide.readTime }}
+            </span>
+            <p class="text-sm font-bold text-slate-900 group-hover:text-ocean-700 transition-colors leading-snug">
+              {{ guide.title }}
+            </p>
+          </div>
+          <ChevronRight class="w-4 h-4 text-ocean-600 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+        </RouterLink>
+      </div>
+    </section>
 
     <!-- Gene - Dec, 30, 2026: visible tour-specific FAQ matching FAQPage JSON-LD for Google rich results -->
     <section v-if="tourFaqs.length > 0" class="pt-10 border-t border-slate-200 space-y-5">
@@ -710,9 +742,11 @@ import VideoCard from '../components/common/VideoCard.vue'
 import PricingTable from '../components/tours/PricingTable.vue'
 import TourCard from '../components/tours/TourCard.vue'
 // Gene - Dec, 24, 2026: import siteConfig and SEO schema builder for tour detail pages
-// Gene - Dec, 30, 2026: import buildTourFaqs so visible tour Q&A stays aligned with FAQPage JSON-LD
+// Gene - Dec, 30, 2026: import buildTourFaqs, tourRelatedGuides, and conversion analytics helper
 import { siteConfig } from '../data/siteConfig'
+import { tourRelatedGuides } from '../data/blogPreviews'
 import { applySeo, buildTourFaqs, buildTourSchema } from '../composables/useSeo'
+import { trackEvent } from '../composables/useAnalytics'
 
 const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
@@ -872,6 +906,9 @@ const relatedTours = computed(() => {
 })
 
 const tourFaqs = computed(() => (tour.value ? buildTourFaqs(tour.value) : []))
+const matchingGuides = computed(() =>
+  tour.value ? tourRelatedGuides.filter(g => g.relatedTourSlug === tour.value!.slug) : []
+)
 
 // Gene - Dec, 24, 2026: add negros, siquijor, and multi-day combo labels/badges
 /*

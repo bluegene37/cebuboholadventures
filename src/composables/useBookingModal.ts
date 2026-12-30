@@ -62,6 +62,8 @@ export function useBookingModal() {
 
 // Gene - Dec, 24, 2026: use real WhatsApp number from siteConfig and support custom subjects for car rentals
 import { siteConfig } from '../data/siteConfig'
+// Gene - Dec, 30, 2026: track booking modal opens without sending personal data
+import { trackEvent } from './useAnalytics'
 
 /*
 // Gene - Oct 1, 2026: Added optional email field to BookingFormData and prefilledGuests state in useBookingModal.
@@ -322,6 +324,10 @@ export function useBookingModal() {
     customSubject.value = subject ?? null
     selectedVariantId.value = variantId ?? tour?.pricingVariants?.[0]?.id ?? null
     isModalOpen.value = true
+    trackEvent('booking_modal_open', {
+      tour_code: tour?.code || 'custom',
+      guests: guests ?? 2
+    })
   }
 
   function closeBookingModal() {

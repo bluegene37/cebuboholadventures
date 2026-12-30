@@ -6,6 +6,8 @@ import { useTours } from '../src/composables/useTours'
 import { useBookingModal, resolveTourPricing, getStartingRateInfo } from '../src/composables/useBookingModal'
 // Gene - Dec, 24, 2026: test Saved Trips wishlist composable
 import { useFavorites } from '../src/composables/useFavorites'
+// Gene - Dec, 30, 2026: verify safe conversion tracking wrapper never throws in SSR/test
+import { trackEvent } from '../src/composables/useAnalytics'
 import { siteConfig } from '../src/data/siteConfig'
 import { tourPackages } from '../src/data/tours'
 
@@ -257,5 +259,11 @@ describe('Composables Test', () => {
       expect(mailto).toContain(encodeURIComponent('PHP 7,700'))
     }
     closeBookingModal()
+  })
+
+  // Gene - Dec, 30, 2026: verify analytics helper runs cleanly in headless/test environments without throwing
+  it('trackEvent safely no-ops outside the browser without throwing', () => {
+    expect(() => trackEvent('whatsapp_click', { placement: 'test', guests: 4 })).not.toThrow()
+    expect(() => trackEvent('booking_modal_open')).not.toThrow()
   })
 })

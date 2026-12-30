@@ -59,6 +59,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
             rel="noopener noreferrer"
             class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
             aria-label="Chat on WhatsApp"
+            @click="trackEvent('whatsapp_click', { placement: 'floating_desktop' })"
           >
             <MessageSquare class="w-4 h-4 shrink-0" />
             <span>Chat on WhatsApp</span>
@@ -155,6 +156,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         target="_blank"
         rel="noopener noreferrer"
         class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors"
+        @click="trackEvent('whatsapp_click', { placement: 'floating_mobile' })"
       >
         <MessageSquare class="w-4 h-4" />
         <span>WhatsApp</span>
@@ -195,6 +197,8 @@ import { RouterLink } from 'vue-router'
 import { Compass, Calendar, Mail, Phone, ChevronUp, X, MessageSquare, Send } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 import { useBookingModal } from '../../composables/useBookingModal'
+// Gene - Dec, 30, 2026: track floating WhatsApp clicks
+import { trackEvent } from '../../composables/useAnalytics'
 
 const { openBookingModal } = useBookingModal()
 const isDockOpen = ref(false)

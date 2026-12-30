@@ -119,6 +119,49 @@
             </div>
           </section>
 
+          <!-- Gene - Dec, 30, 2026: inline conversion box at the bottom of every SEO guide so readers can request a quote or chat directly -->
+          <section class="no-print rounded-3xl bg-gradient-to-br from-ocean-950 via-ocean-900 to-jungle-900 text-white p-6 sm:p-8 shadow-md space-y-4">
+            <div class="space-y-1.5">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-200 bg-white/10 border border-white/20 px-2.5 py-1 rounded-full">
+                Free Private Quote · Zero Card Required
+              </span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                Planning This Visayas Route?
+              </h2>
+              <p class="text-xs sm:text-sm text-ocean-100/90 leading-relaxed">
+                Send your travel dates, pickup hotel or airport, and group size. We verify vehicle availability and ferry timing with our local ground partners before any deposit.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                class="px-5 py-3 rounded-xl bg-gradient-to-r from-coral-500 to-rose-500 hover:from-coral-600 hover:to-rose-600 text-white font-bold text-xs sm:text-sm shadow-sm inline-flex items-center gap-2 transition-all"
+                @click="handleOpenGuideQuote"
+              >
+                <Calendar class="w-4 h-4" />
+                <span>{{ relatedTour ? `Inquire About ${relatedTour.code}` : 'Request Free Quote' }}</span>
+              </button>
+              <a
+                v-if="whatsappGuideUrl"
+                :href="whatsappGuideUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm inline-flex items-center gap-2 transition-colors"
+                @click="trackEvent('whatsapp_click', { placement: 'blog_guide_cta', tour_code: relatedTour?.code || 'guide' })"
+              >
+                <MessageSquare class="w-4 h-4" />
+                <span>Ask on WhatsApp</span>
+              </a>
+              <RouterLink
+                to="/customize-itinerary"
+                class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Open Trip Studio</span>
+                <ArrowRight class="w-3.5 h-3.5" />
+              </RouterLink>
+            </div>
+          </section>
+
           <!-- Prev / Next Guide Navigation -->
           <nav
             v-if="prevPost || nextPost"
@@ -219,6 +262,17 @@
                     Book Now
                   </button>
                 </div>
+                <a
+                  v-if="whatsappGuideUrl"
+                  :href="whatsappGuideUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  @click="trackEvent('whatsapp_click', { placement: 'blog_sidebar', tour_code: relatedTour.code || 'guide' })"
+                >
+                  <MessageSquare class="w-3.5 h-3.5" />
+                  <span>Ask on WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
@@ -248,12 +302,14 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Check, Printer } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Check, Printer, MessageSquare } from 'lucide-vue-next'
 import VideoCard from '../common/VideoCard.vue'
 import { blogPosts, type BlogPost } from '../../data/blog'
 import { tourPackages } from '../../data/tours'
+import { siteConfig } from '../../data/siteConfig'
 import { useCurrency } from '../../composables/useCurrency'
 import { useBookingModal } from '../../composables/useBookingModal'
+import { trackEvent } from '../../composables/useAnalytics'
 
 const props = defineProps<{
   post: BlogPost
@@ -309,6 +365,25 @@ const relatedTour = computed(() =>
     ? tourPackages.find(t => t.slug === props.post.relatedTourSlug) || null
     : null
 )
+
+// Gene - Dec, 30, 2026: build guide-contextual WhatsApp inquiry link and modal launcher
+const whatsappGuideUrl = computed(() => {
+  if (!siteConfig.whatsappNumber) return ''
+  const target = relatedTour.value
+    ? `${relatedTour.value.code ? `${relatedTour.value.code} - ` : ''}${relatedTour.value.title}`
+    : props.post.title
+  return siteConfig.buildWhatsAppUrl(
+    `Hello Genexis Travel! I read your guide "${props.post.title}" and would like a private tour quote for ${target}.`
+  )
+})
+
+function handleOpenGuideQuote() {
+  if (relatedTour.value) {
+    openBookingModal(relatedTour.value)
+  } else {
+    openBookingModal(undefined, 4, `Route Inquiry: ${props.post.title}`)
+  }
+}
 
 const currentIndex = computed(() => blogPosts.findIndex(p => p.slug === props.post.slug))
 const prevPost = computed(() => (currentIndex.value > 0 ? blogPosts[currentIndex.value - 1] : null))

@@ -47,6 +47,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex items-start gap-4 group"
+            @click="trackEvent('whatsapp_click', { placement: 'contact_card' })"
           >
             <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
               <MessageSquare class="w-6 h-6" />
@@ -67,6 +68,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex items-start gap-4 group"
+            @click="trackEvent('messenger_click', { placement: 'contact_card' })"
           >
             <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#0084FF] flex items-center justify-center shrink-0 group-hover:bg-[#0084FF] group-hover:text-white transition-colors">
               <Send class="w-6 h-6" />
@@ -671,6 +673,8 @@ import { contactFaqs } from '../data/faqs'
 import { applySeo, buildFaqSchema } from '../composables/useSeo'
 // Gene - Dec, 24, 2026: send contact form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
+// Gene - Dec, 30, 2026: track contact form submissions and chat clicks
+import { trackEvent } from '../composables/useAnalytics'
 
 // Gene - Dec, 30, 2026: build env-driven Genexis Travel WhatsApp link
 // const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
@@ -883,6 +887,11 @@ async function handleSubmit() {
 
   isSending.value = false
   if (result.ok) {
+    trackEvent('inquiry_submitted', {
+      form_type: 'contact_form',
+      tour_code: form.tour ? form.tour.split(' ')[0] : 'general',
+      guests: form.guests
+    })
     isSubmitted.value = true
   } else {
     sendError.value = result.message
@@ -944,6 +953,11 @@ function handleDirectWhatsApp() {
 
   const url = siteConfig.buildWhatsAppUrl(msgLines.join('\n'))
   if (url && typeof window !== 'undefined') {
+    trackEvent('whatsapp_click', {
+      placement: 'contact_form',
+      tour_code: form.tour ? form.tour.split(' ')[0] : 'general',
+      guests: form.guests
+    })
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 }

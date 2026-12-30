@@ -385,6 +385,7 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               target="_blank"
               rel="noopener noreferrer"
               class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              @click="trackEvent('whatsapp_click', { placement: 'custom_itinerary', guests: paxCount })"
             >
               <MessageCircle class="w-5 h-5" />
               <span>Send via WhatsApp</span>
@@ -610,6 +611,8 @@ import { useTripPlanner } from '../composables/useTripPlanner'
 import { useCurrency } from '../composables/useCurrency'
 // Gene - Dec, 24, 2026: send custom itinerary requests through FormSubmit AJAX
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
+// Gene - Dec, 30, 2026: track Trip Studio custom itinerary conversions
+import { trackEvent } from '../composables/useAnalytics'
 
 const spotGroups: { label: string; island: IslandKey; spots: string[] }[] = [
   {
@@ -869,6 +872,11 @@ async function handleEmailSubmit() {
 
   isSending.value = false
   if (result.ok) {
+    trackEvent('inquiry_submitted', {
+      form_type: 'custom_itinerary',
+      days: days.value.length,
+      guests: paxCount.value
+    })
     isSubmitted.value = true
   } else {
     sendError.value = result.message

@@ -7,7 +7,8 @@ import { destinations, popularSpotVideos, regionalGuides, spotGalleryPhotos } fr
 import { reviews } from '../src/data/reviews'
 import { blogPosts, coolStuffVideos } from '../src/data/blog'
 // Gene - Dec, 24, 2026: verify homepage blog previews stay synced with blog.ts
-import { featuredBlogPreviews, totalBlogPostsCount } from '../src/data/blogPreviews'
+// Gene - Dec, 30, 2026: also validate tourRelatedGuides internal SEO links
+import { featuredBlogPreviews, totalBlogPostsCount, tourRelatedGuides } from '../src/data/blogPreviews'
 // Gene - Dec, 30, 2026: import resolveGrowthChannelConfig for Path A channel config tests
 import {
   siteConfig,
@@ -146,13 +147,16 @@ describe('Data Integrity Tests', () => {
     })
   })
 
-  // Gene - Dec, 30, 2026: verify 17 active blog posts (3 Dec 30 Path A guides + 4 Dec 25 guides + 10 classic) synced with previews
-  it('should have 17 active blog posts and cool stuff videos', () => {
-    expect(blogPosts.length).toBe(17)
+  // Gene - Dec, 30, 2026: verify 20 active blog posts (10 2026 guides + 10 classic) synced with previews and tour guide links
+  it('should have 20 active blog posts and cool stuff videos', () => {
+    expect(blogPosts.length).toBe(20)
     expect(coolStuffVideos.length).toBe(2)
     expect(totalBlogPostsCount).toBe(blogPosts.length)
     expect(featuredBlogPreviews.length).toBe(3)
     const newGuideSlugs = [
+      'oceanjet-cebu-to-bohol-ferry-guide-2026',
+      'moalboal-vs-oslob-south-cebu-tour-guide',
+      'dumaguete-to-apo-island-turtle-snorkeling-guide',
       'cebu-bohol-siquijor-4-day-private-itinerary-cost-2026',
       'private-van-with-driver-cebu-bohol-rates-guide',
       'cebu-airport-to-oslob-moalboal-bohol-transfer-guide',
@@ -161,6 +165,10 @@ describe('Data Integrity Tests', () => {
       'dumaguete-sipalay-road-trip-guide',
       'moalboal-sardine-run-kawasan-canyoneering-guide'
     ]
+    for (const guideLink of tourRelatedGuides) {
+      expect(blogPosts.some(p => p.slug === guideLink.slug), `missing blog ${guideLink.slug}`).toBe(true)
+      expect(tourPackages.some(t => t.slug === guideLink.relatedTourSlug), `missing tour ${guideLink.relatedTourSlug}`).toBe(true)
+    }
     for (const slug of newGuideSlugs) {
       expect(blogPosts.some(p => p.slug === slug)).toBe(true)
     }
