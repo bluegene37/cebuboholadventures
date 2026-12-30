@@ -126,6 +126,15 @@ describe('SEO Helpers & Static Files', () => {
     const vercel = JSON.parse(readFileSync('vercel.json', 'utf-8'))
     expect(vercel.cleanUrls).toBe(true)
     expect(Array.isArray(vercel.rewrites)).toBe(true)
+    // Gene - Dec, 30, 2026: keep /_vercel/* edge routes (Web Analytics / Speed Insights) out of SPA catch-all rewrite
+    expect(vercel.rewrites).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          source: '/((?!_vercel/).*)',
+          destination: '/index.html'
+        })
+      ])
+    )
     // Gene - Dec, 30, 2026: verify permanent host redirect from travel.genexis.dev to genexistravel.com
     expect(Array.isArray(vercel.redirects)).toBe(true)
     expect(vercel.redirects).toEqual(
