@@ -117,6 +117,7 @@ describe('SEO Helpers & Static Files', () => {
     expect(activeHtml).toContain('<title>Genexis Travel')
     expect(activeHtml).toContain(SITE_URL)
     expect(activeHtml).not.toContain('cebuboholadventure.com')
+    expect(activeHtml).not.toContain('travel.genexis.dev')
     expect(activeHtml).not.toContain('Cebu Bohol Adventure')
     // Gene - Dec, 25, 2026: keep partner legal name and archived review rating out of Genexis Travel JSON-LD
     expect(activeHtml).not.toContain('E.S. Happy Tours')
@@ -125,6 +126,19 @@ describe('SEO Helpers & Static Files', () => {
     const vercel = JSON.parse(readFileSync('vercel.json', 'utf-8'))
     expect(vercel.cleanUrls).toBe(true)
     expect(Array.isArray(vercel.rewrites)).toBe(true)
+    // Gene - Dec, 30, 2026: verify permanent host redirect from travel.genexis.dev to genexistravel.com
+    expect(Array.isArray(vercel.redirects)).toBe(true)
+    expect(vercel.redirects).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          destination: 'https://genexistravel.com/:path*',
+          permanent: true,
+          has: expect.arrayContaining([
+            expect.objectContaining({ type: 'host', value: 'travel.genexis.dev' })
+          ])
+        })
+      ])
+    )
   })
 
   it('includes valid robots.txt and sitemap.xml containing every tour and blog slug', () => {
@@ -132,16 +146,20 @@ describe('SEO Helpers & Static Files', () => {
     expect(existsSync('public/sitemap.xml')).toBe(true)
 
     const robots = readFileSync('public/robots.txt', 'utf-8')
-    expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
+    const activeRobots = robots.replace(/^\s*#.*$/gm, '')
+    expect(activeRobots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
     expect(robots).toContain('OAI-SearchBot')
     expect(robots).toContain('PerplexityBot')
     expect(robots).toContain('llms.txt')
-    expect(robots).not.toContain('cebuboholadventure.com')
+    expect(activeRobots).not.toContain('cebuboholadventure.com')
+    expect(activeRobots).not.toContain('travel.genexis.dev')
 
     const sitemap = readFileSync('public/sitemap.xml', 'utf-8')
     // Gene - Dec, 24, 2026: verify hidden /payment URL is excluded and /maps is included
     const activeSitemap = sitemap.replace(/<!--[\s\S]*?-->/g, '')
     expect(activeSitemap).not.toContain('cebuboholadventure.com')
+    expect(activeSitemap).not.toContain('travel.genexis.dev')
+    expect(activeSitemap).toContain('https://genexistravel.com/')
     expect(activeSitemap).not.toContain(`${SITE_URL}/payment`)
     expect(activeSitemap).toContain(`${SITE_URL}/maps`)
     for (const hiddenSlug of [

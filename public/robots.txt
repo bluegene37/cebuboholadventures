@@ -14,5 +14,8 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://travel.genexis.dev/sitemap.xml
+# Gene - Dec, 30, 2026: point sitemap and llms directory to genexistravel.com
+# Sitemap: https://travel.genexis.dev/sitemap.xml
 # AI directory: https://travel.genexis.dev/llms.txt
+Sitemap: https://genexistravel.com/sitemap.xml
+# AI directory: https://genexistravel.com/llms.txt

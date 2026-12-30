@@ -242,9 +242,10 @@ export function resolveGrowthChannelConfig(env?: {
 const inquiryEmailConfig = resolveInquiryEmailConfig(import.meta.env)
 const phoneConfig = resolvePhoneConfig(import.meta.env)
 const growthChannelConfig = resolveGrowthChannelConfig(import.meta.env)
-// Gene - Dec, 24, 2026: default canonical URL to travel.genexis.dev with VITE_SITE_URL override
+// Gene - Dec, 30, 2026: switch default canonical URL to genexistravel.com with VITE_SITE_URL override
 // const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://cebuboholadventure.com')
-const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://travel.genexis.dev')
+// const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://travel.genexis.dev')
+const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://genexistravel.com')
   .trim()
   .replace(/\/+$/, '')
 

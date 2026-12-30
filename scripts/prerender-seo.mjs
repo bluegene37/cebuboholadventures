@@ -128,7 +128,11 @@ function renderPage({
   const absImage = toAbsoluteUrl(image || '/images/slider/slide-1-welcome.jpg')
   const alt = imageAlt || title
 
-  let html = injectVerificationAndProfile(template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL))
+  // Gene - Dec, 30, 2026: rewrite either default domain when VITE_SITE_URL overrides the site origin
+  // let html = injectVerificationAndProfile(template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL))
+  let html = injectVerificationAndProfile(
+    template.replace(/https:\/\/(?:genexistravel\.com|travel\.genexis\.dev)/g, SITE_URL)
+  )
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
   html = replaceMeta(html, 'name', 'description', description)
   html = html.replace(
@@ -177,8 +181,11 @@ function writeRoute(routePath, html) {
 let count = 0
 
 // Gene - Dec, 24, 2026: rewrite default origin so VITE_SITE_URL updates homepage canonicals and JSON-LD too
-// Gene - Dec, 30, 2026: enrich homepage crawler fallback with tour links, guides, and verification tags
-const baseTemplate = injectVerificationAndProfile(template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL))
+// Gene - Dec, 30, 2026: enrich homepage crawler fallback and rewrite either default domain to SITE_URL
+// const baseTemplate = injectVerificationAndProfile(template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL))
+const baseTemplate = injectVerificationAndProfile(
+  template.replace(/https:\/\/(?:genexistravel\.com|travel\.genexis\.dev)/g, SITE_URL)
+)
 const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>Private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor coordinated with trusted local ground partners.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav><h2>Active Private Tour Packages</h2><ul>${tourPackages
   .map(t => `<li><a href="/tours/${escapeHtml(t.slug)}">${escapeHtml(t.title)}</a> - ${escapeHtml(t.duration)} (${t.quoteOnly || t.priceFrom <= 0 ? 'Custom Private Quote' : `From PHP ${t.priceFrom.toLocaleString()}/pax`})</li>`)
   .join('')}</ul><h2>2026 Visayas Travel Guides</h2><ul>${blogPosts
