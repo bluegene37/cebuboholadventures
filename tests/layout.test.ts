@@ -88,10 +88,10 @@ describe('Layout Components', () => {
     expect(__APP_RELEASED_AT__).toMatch(/\b(AM|PM) PHT$/)
   })
 
-  // Gene - Dec, 25, 2026: confirm Footer reads partner links from siteConfig.partners
-  it('Footer renders official regional partner links from siteConfig', () => {
+  // Gene - Dec, 30, 2026: confirm Footer renders exclusive partner links from siteConfig.partners
+  it('Footer renders exclusive regional partner links from siteConfig', () => {
     const footerSource = readFileSync('src/components/layout/Footer.vue', 'utf-8')
     expect(footerSource).toContain('siteConfig.partners')
-    expect(footerSource).toContain('Official Local Partners')
+    expect(footerSource).toContain('Exclusive Local Partners')
   })
 })

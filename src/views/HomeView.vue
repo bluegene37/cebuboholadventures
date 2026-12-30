@@ -125,8 +125,14 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
             Operated by {{ siteConfig.legalOperator }} since {{ siteConfig.foundedYear }}, we arrange private tour packages, car and van rentals, and custom itineraries across Cebu, Bohol, Siquijor, and Negros. Pickups cover Cebu City, Mactan / Lapu-Lapu, and Tagbilaran so you can enjoy a safe, flexible trip with plenty of great selfies to bring home.
           </p>
           -->
+          <!-- Gene - Dec, 30, 2026: focus homepage intro on exclusive ground partners Cebu Bohol Adventure and E.S. Happy Tours -->
+          <!--
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             Run independently by Gene and Bry, Genexis Travel plans private tour packages, vehicle charters, and custom itineraries across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor. On the ground, we coordinate every trip directly with our regional partners: Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours.
+          </p>
+          -->
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Run independently by Gene and Bry, Genexis Travel plans private tour packages, vehicle charters, and custom itineraries across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor. On the ground, we work exclusively with our trusted local partners: Cebu Bohol Adventure and DOT-accredited E.S. Happy Tours and Transport Services.
           </p>
           <div class="pt-2 flex flex-wrap items-center gap-3">
             <RouterLink
@@ -501,9 +507,9 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               <Handshake class="w-5 h-5" />
             </div>
             <div>
-              <h3 class="text-base font-extrabold text-ocean-950">Official Local Tour Partners</h3>
+              <h3 class="text-base font-extrabold text-ocean-950">Exclusive Local Tour Partners</h3>
               <p class="text-xs text-slate-600">
-                Vetted ground operators handling Cebu, Bohol, Siquijor, Dumaguete, Apo Island, and Sipalay.
+                Vetted ground operations and DOT-accredited private transport across Cebu, Bohol, Siquijor, and neighboring Visayas routes.
               </p>
             </div>
           </div>
@@ -517,9 +523,9 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
           </RouterLink>
         </div>
 
-        <!-- Gene - Dec, 25, 2026: show all 3 partners and handle partners without an external URL -->
-        <!-- Gene - Dec, 30, 2026: route all partner cards internally to /about#partners instead of sending traffic off-site -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+        <!-- Gene - Dec, 30, 2026: switch to clean 2-column grid for exclusive partners Cebu Bohol Adventure and E.S. Happy Tours -->
+        <!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4"> -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
           <!--
           <template v-for="partner in siteConfig.partners" :key="partner.id">
             <a

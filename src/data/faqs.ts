@@ -29,8 +29,10 @@ export const contactFaqs: FaqItem[] = [
   {
     id: 'partners-permits',
     question: 'How do I verify your ground partners and permits?',
+    // Gene - Dec, 30, 2026: focus partner verification copy on exclusive partners Cebu Bohol Adventure and E.S. Happy Tours
+    // answer: 'Genexis Travel is run by Gene and Bry and coordinates directly with vetted regional partners: Cebu Bohol Adventure and DOT-accredited land transport operator E.S. Happy Tours and Transport Services handle Cebu, Bohol, and Siquijor, while Travel Star Tours covers Dumaguete, Apo Island, and Sipalay. Partner permit copies are available on request when confirming your booking.'
     answer:
-      'Genexis Travel is run by Gene and Bry and coordinates directly with vetted regional partners: Cebu Bohol Adventure and DOT-accredited land transport operator E.S. Happy Tours and Transport Services handle Cebu, Bohol, and Siquijor, while Travel Star Tours covers Dumaguete, Apo Island, and Sipalay. Partner permit copies are available on request when confirming your booking.'
+      'Genexis Travel is run by Gene and Bry and works exclusively with our vetted Cebu and Visayas ground partners: Cebu Bohol Adventure (led by Ely and Rose) and DOT-accredited land transport operator E.S. Happy Tours and Transport Services. Partner permit copies are available on request when confirming your booking.'
   },
   {
     id: 'luggage-storage',

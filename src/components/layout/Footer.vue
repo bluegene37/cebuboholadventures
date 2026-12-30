@@ -84,8 +84,9 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
             <!-- Gene - Dec, 25, 2026: sitewide links to regional ground partners -->
             <!-- Gene - Dec, 30, 2026: route partner links to /about#partners so visitors stay on Genexis Travel to inquire -->
             <div class="p-3 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm space-y-2">
+              <!-- Gene - Dec, 30, 2026: label Cebu Bohol Adventure and E.S. Happy Tours as exclusive local partners -->
               <span class="block text-[10px] font-bold uppercase tracking-wider text-ocean-200/80">
-                Official Local Partners
+                Exclusive Local Partners
               </span>
               <div class="space-y-2">
                 <div v-for="partner in siteConfig.partners" :key="partner.id" class="text-xs">

@@ -94,19 +94,23 @@ export const partnerTeam: PartnerLeader[] = [
     image: '/images/team/rosa.jpg'
   },
   // Gene - Dec, 25, 2026: add Ely under E.S. Happy Tours and Ramon under Travel Star Tours
+  // Gene - Dec, 30, 2026: hide Ramon while Travel Star Tours is paused
   {
     id: 'ely-es-happy',
     partnerId: 'es-happy-tours',
     name: 'Ely',
     role: 'Founder & Transport Operator',
     image: '/images/team/ely.jpg'
-  },
+  }
+  /*
+  ,
   {
     id: 'ramon',
     partnerId: 'travel-star-tours',
     name: 'Ramon',
     role: 'Negros Tour Partner'
   }
+  */
 ]
 
 // Gene - Dec, 24, 2026: update founders bios to match live about.html

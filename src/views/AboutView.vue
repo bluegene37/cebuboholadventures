@@ -80,9 +80,14 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
           On the ground, we partner with trusted local operators rather than claiming their businesses as ours: Cebu Bohol Adventure (led by Ely and Rose) and E.S. Happy Tours and Transport Services handle Cebu, Bohol, and Siquijor, while Travel Star Tours covers Dumaguete, Apo Island, and Sipalay. Every booking supports honest local drivers, guides, and boatmen.
         </p>
         -->
-        <!-- Gene - Dec, 25, 2026: name Ely under E.S. Happy Tours and Ramon under Travel Star Tours -->
+        <!-- Gene - Dec, 30, 2026: focus exclusively on Cebu Bohol Adventure and E.S. Happy Tours while Travel Star Tours is hidden -->
+        <!--
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           On the ground, we partner with trusted local operators rather than claiming their businesses as ours: Cebu Bohol Adventure (led by Ely and Rose) and E.S. Happy Tours and Transport Services (founded by Ely) handle Cebu, Bohol, and Siquijor, while Travel Star Tours (led by Ramon) covers Dumaguete, Apo Island, and Sipalay. Every booking supports honest local drivers, guides, and boatmen.
+        </p>
+        -->
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          On the ground, we work exclusively with our long-standing Cebu and Visayas partners rather than claiming their businesses as ours: Cebu Bohol Adventure (led by Ely and Rose) handles private tours and island logistics, backed by DOT-accredited land transport operator E.S. Happy Tours and Transport Services (founded by Ely). Every booking supports honest local drivers, guides, and boatmen.
         </p>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -125,18 +130,19 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
       <div class="text-center max-w-3xl mx-auto space-y-2">
         <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ocean-700 bg-ocean-50 px-3 py-1 rounded-full border border-ocean-200/70">
           <Handshake class="w-3.5 h-3.5 text-ocean-600" />
-          <span>Official Regional Partners</span>
+          <span>Exclusive Ground Partners</span>
         </span>
         <h2 class="font-display text-2xl sm:text-4xl font-bold text-ocean-950">
-          Our Local Tour Partners Across the Visayas
+          Our Exclusive Cebu &amp; Visayas Tour Partners
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Genexis Travel coordinates every trip directly with vetted ground tour operators in each region so your vans, boats, and island pickups run smoothly.
+          Genexis Travel coordinates every trip exclusively with Cebu Bohol Adventure and E.S. Happy Tours and Transport Services so your vans, boats, and pickups run smoothly.
         </p>
       </div>
 
-      <!-- Gene - Dec, 25, 2026: expand to 3-column partner grid showing Ely & Rose under CBA and DOT credential on E.S. Happy Tours -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Gene - Dec, 30, 2026: center 2-column grid for exclusive partners Cebu Bohol Adventure and E.S. Happy Tours -->
+      <!-- <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"> -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 max-w-4xl mx-auto gap-6">
         <article
           v-for="partner in siteConfig.partners"
           :key="partner.id"

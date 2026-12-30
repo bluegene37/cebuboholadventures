@@ -376,7 +376,10 @@ export const siteConfig = {
       credential: 'DOT-Accredited Tourist Land Transport',
       summary:
         'DOT-accredited tourist land transport partner owned by Ely Boy Sumaya, supplying licensed private vans, SUVs, and local drivers across Cebu, Bohol, and Siquijor.'
-    },
+    }
+    // Gene - Dec, 30, 2026: hide Ramon / Travel Star Tours for now so Cebu Bohol Adventure and E.S. Happy Tours are featured exclusively
+    /*
+    ,
     {
       id: 'travel-star-tours',
       name: 'Travel Star Tours',
@@ -393,6 +396,7 @@ export const siteConfig = {
       summary:
         'Negros ground tour partner led by Ramon for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
     }
+    */
   ] as TourPartner[],
   mission:
     'Aims to let all races around the globe experience the beauty and wonders of the Philippines, both sceneries and people.',

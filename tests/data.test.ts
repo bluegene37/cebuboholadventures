@@ -244,10 +244,11 @@ describe('Data Integrity Tests', () => {
     expect(rose?.image).toBe('/images/team/rosa.jpg')
     expect(existsSync('public/images/team/ely.jpg')).toBe(true)
     expect(existsSync('public/images/team/rosa.jpg')).toBe(true)
-    expect(partnerTeam.length).toBe(4)
+    // Gene - Dec, 30, 2026: verify exclusive partner leaders after hiding Ramon / Travel Star Tours
+    expect(partnerTeam.length).toBe(3)
     expect(partnerTeam.filter(m => m.partnerId === 'cebu-bohol-adventure').map(m => m.name)).toEqual(['Ely', 'Rose'])
     expect(partnerTeam.filter(m => m.partnerId === 'es-happy-tours').map(m => m.name)).toEqual(['Ely'])
-    expect(partnerTeam.filter(m => m.partnerId === 'travel-star-tours').map(m => m.name)).toEqual(['Ramon'])
+    expect(partnerTeam.some(m => /ramon/i.test(m.name))).toBe(false)
     expect(teamMembers.some(m => /pastor/i.test(m.name))).toBe(false)
     expect(teamMembers.find(m => m.id === 'gene')).toMatchObject({
       name: 'Gene',
@@ -511,10 +512,9 @@ describe('Data Integrity Tests', () => {
     expect(withInvalid.googleReviewsUrl).toBe('https://g.page/r/example/review')
   })
 
-  // Gene - Dec, 25, 2026: verify all 3 official regional partners and block contradictory UI claims
-  // Gene - Dec, 30, 2026: keep partner attribution without outbound partner domain links so leads stay on Genexis Travel
-  it('lists all 3 official regional partners in siteConfig without outbound domain leaks', () => {
-    expect(siteConfig.partners.length).toBe(3)
+  // Gene - Dec, 30, 2026: feature exclusive ground partners Cebu Bohol Adventure and E.S. Happy Tours (hide Ramon / Travel Star Tours)
+  it('lists exclusive ground partners in siteConfig without Ramon, Travel Star Tours, or outbound domain leaks', () => {
+    expect(siteConfig.partners.length).toBe(2)
 
     const cba = siteConfig.partners.find(p => p.id === 'cebu-bohol-adventure')
     expect(cba).toMatchObject({
@@ -529,24 +529,25 @@ describe('Data Integrity Tests', () => {
     })
     expect(esHappy?.url).toBeUndefined()
 
-    const travelStar = siteConfig.partners.find(p => p.id === 'travel-star-tours')
-    expect(travelStar).toMatchObject({
-      islands: ['Dumaguete', 'Apo Island', 'Sipalay']
-    })
-    expect(travelStar?.url).toBeUndefined()
-    // Gene - Dec, 25, 2026: verify partner leaders across all 3 regional partners
+    expect(siteConfig.partners.find(p => p.id === 'travel-star-tours')).toBeUndefined()
     expect(cba?.leaders).toBe('Ely & Rose')
     expect(esHappy?.leaders).toBe('Ely')
-    expect(travelStar?.leaders).toBe('Ramon')
-    expect(travelStar?.summary).toContain('Ramon')
 
     for (const file of [
       'src/views/HomeView.vue',
       'src/views/AboutView.vue',
+      'src/views/ContactView.vue',
       'src/components/layout/Footer.vue'
     ]) {
-      const active = readFileSync(file, 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
-      expect(active, file).not.toMatch(/cebuboholadventure\.com|travelstartours\.com/i)
+      const active = readFileSync(file, 'utf-8')
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/^\s*\/\/.*$/gm, '')
+      expect(active, file).not.toMatch(/cebuboholadventure\.com|travelstartours\.com|Travel Star Tours|\bRamon\b/i)
+    }
+
+    for (const post of blogPosts) {
+      expect(post.content, post.slug).not.toMatch(/Travel Star Tours|\bRamon\b/i)
     }
   })
 

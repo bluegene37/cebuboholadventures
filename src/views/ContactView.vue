@@ -174,7 +174,9 @@
             </div>
             <div class="space-y-1.5 text-xs text-slate-600">
               <p><strong>Pickup Areas:</strong> Cebu City, Mactan, Tagbilaran &amp; Panglao, Dumaguete &amp; Dauin, and Siquijor</p>
-              <p><strong>Partner Hubs:</strong> Lapu-Lapu City, Cebu &amp; Dumaguete City, Negros Oriental</p>
+              <!-- Gene - Dec, 30, 2026: show exclusive Lapu-Lapu City partner hub while Travel Star Tours is hidden -->
+              <!-- <p><strong>Partner Hubs:</strong> Lapu-Lapu City, Cebu &amp; Dumaguete City, Negros Oriental</p> -->
+              <p><strong>Exclusive Partner Hub:</strong> Lapu-Lapu City, Cebu (Cebu Bohol Adventure &amp; E.S. Happy Tours)</p>
               <p><strong>Hours:</strong> {{ siteConfig.operatingHours }}</p>
             </div>
           </div>

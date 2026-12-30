@@ -264,8 +264,9 @@ const staticPages = [
   {
     path: '/about',
     title: `About Us & Partners | ${siteConfig.brandName}`,
+    // Gene - Dec, 30, 2026: list exclusive partners Cebu Bohol Adventure and E.S. Happy Tours
     description:
-      'Genexis Travel is run independently by Gene and Bry, coordinating private Visayas tours with Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours.',
+      'Genexis Travel is run independently by Gene and Bry, coordinating private Visayas tours exclusively with Cebu Bohol Adventure and DOT-accredited E.S. Happy Tours and Transport Services.',
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -275,7 +276,7 @@ const staticPages = [
         ])
       ]
     },
-    noscriptHtml: `<main><h1>About ${escapeHtml(siteConfig.brandName)}</h1><p>Run independently by Gene and Bry, partnering with Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours across Cebu, Bohol, Negros, and Siquijor.</p></main>`
+    noscriptHtml: `<main><h1>About ${escapeHtml(siteConfig.brandName)}</h1><p>Run independently by Gene and Bry, partnering exclusively with Cebu Bohol Adventure and DOT-accredited E.S. Happy Tours and Transport Services across Cebu, Bohol, Negros, and Siquijor.</p></main>`
   },
   {
     path: '/contact',

@@ -261,7 +261,9 @@ export const routes: RouteRecordRaw[] = [
       // Gene - Dec, 25, 2026: separate Genexis Travel from partner E.S. Happy Tours in About meta
       title: 'About Us & Partners | Genexis Travel',
       // description: 'Started in 2016 by Ely, Rose, and Gene under E.S. Happy Tours and Transport Services. View our story, team, fleet, and DOT permits.',
-      description: 'Genexis Travel is run independently by Gene and Bry, coordinating private Visayas tours with Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours.',
+      // Gene - Dec, 30, 2026: update About meta to list exclusive partners Cebu Bohol Adventure and E.S. Happy Tours
+      // description: 'Genexis Travel is run independently by Gene and Bry, coordinating private Visayas tours with Cebu Bohol Adventure, E.S. Happy Tours and Transport Services, and Travel Star Tours.',
+      description: 'Genexis Travel is run independently by Gene and Bry, coordinating private Visayas tours exclusively with Cebu Bohol Adventure and DOT-accredited E.S. Happy Tours and Transport Services.',
       canonicalPath: '/about'
     }
   },
