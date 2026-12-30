@@ -50,6 +50,47 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]): Record<string, u
   }
 }
 
+// Gene - Dec, 30, 2026: build factual tour-specific FAQs for TourDetailView schema and AI search crawlers
+export function buildTourFaqs(tour: TourPackage): { question: string; answer: string }[] {
+  const allPrices = [
+    ...tour.pricingTiers.map(t => t.pricePerPax),
+    ...(tour.pricingVariants?.flatMap(v => v.tiers.map(t => t.pricePerPax)) || [])
+  ].filter(n => typeof n === 'number' && n > 0)
+
+  const hasPrices = !tour.quoteOnly && allPrices.length > 0
+  const lowPrice = hasPrices ? Math.min(...allPrices) : 0
+  const highPrice = hasPrices ? Math.max(...allPrices) : 0
+
+  const rateAnswer = hasPrices
+    ? `Private group rates for ${tour.title} range from PHP ${lowPrice.toLocaleString()} to PHP ${highPrice.toLocaleString()} per person depending on group size and package option. Larger groups pay less per person.`
+    : `${tour.title} is priced by custom private quote based on group size, pickup island, and ferry or road transfer timing.`
+
+  const inclusionsSummary =
+    tour.inclusions.length > 0
+      ? `Inclusions cover ${tour.inclusions.slice(0, 4).join(', ')}.`
+      : 'Full private vehicle and driver coordination are confirmed in your written quote.'
+
+  return [
+    {
+      question: `How much is the ${tour.title} private tour?`,
+      answer: rateAnswer
+    },
+    {
+      question: `Is ${tour.title} a private tour and where is pickup?`,
+      answer: `Yes, this is a 100% private tour with a dedicated air-conditioned vehicle for your group only. Typical duration is ${tour.duration} with pickup at ${tour.pickupLocation}.`
+    },
+    {
+      question: `What is included in ${tour.title}?`,
+      answer: inclusionsSummary
+    },
+    {
+      question: `Do I need a credit card to inquire about ${tour.title}?`,
+      answer:
+        'No upfront card payment is required to inquire. Genexis Travel checks availability with our regional ground partners and confirms your exact rate and reschedule terms before any 20% deposit.'
+    }
+  ]
+}
+
 export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
   const allPrices = [
     ...tour.pricingTiers.map(t => t.pricePerPax),
@@ -61,6 +102,7 @@ export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
   const highPrice = hasPrices ? Math.max(...allPrices) : tour.priceFrom
   const url = buildCanonicalUrl(`/tours/${tour.slug}`)
   const imageUrl = toAbsoluteUrl(tour.images.hero)
+  const tourFaqs = buildTourFaqs(tour)
   // Gene - Dec, 24, 2026: emit a plain Offer without a zero price for quote-only tours
   const offers = hasPrices
     ? {
@@ -134,6 +176,18 @@ export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
         */
         offers
       },
+      // Gene - Dec, 30, 2026: attach tour-specific FAQPage schema for rich search snippets and AI citations
+      {
+        '@type': 'FAQPage',
+        mainEntity: tourFaqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer
+          }
+        }))
+      },
       buildBreadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'Tours', path: '/tours' },
@@ -143,9 +197,21 @@ export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
   }
 }
 
+function toIsoDate(rawDate: string): string {
+  const parsed = Date.parse(rawDate)
+  if (Number.isNaN(parsed)) return rawDate
+  const d = new Date(parsed)
+  const y = d.getUTCFullYear()
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(d.getUTCDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
 export function buildBlogPostSchema(post: BlogPost): Record<string, unknown> {
   const url = buildCanonicalUrl(`/blog/${post.slug}`)
   const imageUrl = toAbsoluteUrl(post.image)
+  const isoDate = toIsoDate(post.date)
+  const wordCount = post.content.trim().split(/\s+/).filter(Boolean).length
 
   return {
     '@context': 'https://schema.org',
@@ -155,9 +221,12 @@ export function buildBlogPostSchema(post: BlogPost): Record<string, unknown> {
         headline: post.title,
         description: post.excerpt,
         image: imageUrl,
-        datePublished: post.date,
+        datePublished: isoDate,
+        dateModified: isoDate,
+        articleSection: post.category,
+        wordCount,
         author: {
-          '@type': 'Person',
+          '@type': 'Organization',
           name: post.author
         },
         publisher: {

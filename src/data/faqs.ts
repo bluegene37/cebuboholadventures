@@ -15,8 +15,10 @@ export const contactFaqs: FaqItem[] = [
   {
     id: 'cancellation-weather',
     question: 'What is your cancellation and weather refund policy?',
+    // Gene - Dec, 30, 2026: include WhatsApp alongside phone and email for schedule changes
+    // answer: 'Changes and cancellations are handled directly with our office by phone or email so any refund is confirmed with your booking. Tours may be rescheduled due to weather or coast guard advisories for safety.'
     answer:
-      'Changes and cancellations are handled directly with our office by phone or email so any refund is confirmed with your booking. Tours may be rescheduled due to weather or coast guard advisories for safety.'
+      'Changes and cancellations are handled directly with our team by WhatsApp, phone, or email so reschedule and refund terms are confirmed before you pay a deposit. Marine trips may be rescheduled due to weather or coast guard advisories for safety.'
   },
   {
     id: 'pickup-dropoff',
@@ -41,5 +43,18 @@ export const contactFaqs: FaqItem[] = [
     question: 'Who can join Kawasan Falls canyoneering?',
     answer:
       'The Kawasan Falls canyoneering day tour is for guests 12 years old and above who can swim. If you prefer a relaxed visit without jumping or trekking, ask us for a falls-only option on your quote.'
+  },
+  // Gene - Dec, 30, 2026: add high-intent direct private tour and multi-island coordination FAQs for search and AI engines
+  {
+    id: 'direct-vs-ota',
+    question: 'Why book a private Visayas tour directly instead of a fixed app ticket?',
+    answer:
+      'Standard booking apps work well for solo travelers on fixed schedules, while direct private packages give families and groups of 3 to 12 lower per-person rates, custom airport or hotel pickup times, luggage storage in the van, and direct human coordination if flights or ferry times shift.'
+  },
+  {
+    id: 'multi-island-coordination',
+    question: 'Can you coordinate multi-island itineraries across Cebu, Bohol, Negros, and Siquijor?',
+    answer:
+      'Yes. You deal with one coordinator through Genexis Travel, and we line up private ground vehicles, port pickups, and realistic ferry windows with our local partners on each island.'
   }
 ]

@@ -33,17 +33,37 @@
           For the fastest response, message us on WhatsApp or call our reservation hotline. We respond within minutes during operating hours.
         </p>
         -->
+        <!-- Gene - Dec, 30, 2026: mention WhatsApp when configured in env alongside phone and email -->
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          For the fastest response, call our mobile hotlines or send us an email inquiry. We respond quickly during operating hours.
+          {{ siteConfig.whatsappNumber ? 'For the fastest reply, message us on WhatsApp, call our mobile hotlines, or send an email inquiry below.' : 'For the fastest response, call our mobile hotlines or send us an email inquiry. We respond quickly during operating hours.' }}
         </p>
 
         <!-- Cards List -->
         <div class="space-y-4">
-          <!-- Gene - Dec, 24, 2026: replace placeholder contacts with real numbers, email, Messenger, and Lapu-Lapu address -->
-          <!-- Gene - Dec, 24, 2026: remove partner Facebook Messenger card so inquiries go to our phone/email -->
-          <!--
+          <!-- Gene - Dec, 30, 2026: show env-driven Genexis Travel WhatsApp, Messenger, and Google Business cards -->
           <a
-            :href="siteConfig.social.messenger"
+            v-if="generalWhatsAppUrl"
+            :href="generalWhatsAppUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex items-start gap-4 group"
+          >
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <MessageSquare class="w-6 h-6" />
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Fastest Reply</span>
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                WhatsApp Chat
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5 tabular-nums font-semibold">{{ siteConfig.whatsappDisplay }}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Best for overseas travelers, route checks, and quick quotes</p>
+            </div>
+          </a>
+
+          <a
+            v-if="siteConfig.messengerUrl"
+            :href="siteConfig.messengerUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex items-start gap-4 group"
@@ -56,33 +76,10 @@
               <h3 class="text-base font-bold text-slate-900 group-hover:text-[#0084FF] transition-colors">
                 Facebook Messenger
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5 font-semibold">@cebuboholadventures</p>
-              <p class="text-[11px] text-slate-400 mt-1">Message us directly on FB Messenger</p>
+              <p class="text-xs text-slate-500 mt-0.5 font-semibold">Genexis Travel</p>
+              <p class="text-[11px] text-slate-400 mt-1">Message us directly on Facebook Messenger</p>
             </div>
           </a>
-          -->
-
-          <!-- Gene - Dec, 24, 2026: hide WhatsApp card and make both phone numbers individually clickable -->
-          <!--
-          <a
-            :href="generalWhatsAppUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex items-start gap-4 group"
-          >
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <MessageSquare class="w-6 h-6" />
-            </div>
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Fastest Reply</span>
-              <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                WhatsApp
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5 tabular-nums font-semibold">{{ siteConfig.whatsappDisplay }}</p>
-              <p class="text-[11px] text-slate-400 mt-1">Daily replies during operating hours</p>
-            </div>
-          </a>
-          -->
 
           <!-- Phone Numbers Card -->
           <!--
@@ -251,22 +248,21 @@
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-            <!-- Gene - Dec, 24, 2026: replace WhatsApp follow-up with direct Call button -->
-            <!--
+            <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp follow-up on contact confirmation -->
             <a
+              v-if="whatsappFollowupUrl"
               :href="whatsappFollowupUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2"
             >
               <MessageSquare class="w-4 h-4" />
-              <span>Follow Up via WhatsApp</span>
+              <span>Follow Up on WhatsApp</span>
             </a>
-            -->
             <a
               v-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2"
+              class="w-full sm:w-auto px-5 py-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-2"
             >
               <Phone class="w-4 h-4" />
               <span>Call Us</span>
@@ -339,14 +335,14 @@
           <!-- Phone & Tour Selection -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <!-- Gene - Dec, 24, 2026: hide WhatsApp mention from phone field label -->
+              <!-- Gene - Dec, 30, 2026: accept WhatsApp or phone number for overseas inquiries -->
               <!--
               <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">
-                WhatsApp / Phone Number <span class="text-rose-500">*</span>
+                Phone / Mobile Number <span class="text-rose-500">*</span>
               </label>
               -->
               <label for="contact-phone" class="block text-xs font-bold text-slate-700 mb-1">
-                Phone / Mobile Number <span class="text-rose-500">*</span>
+                WhatsApp / Phone Number <span class="text-rose-500">*</span>
               </label>
               <input
                 id="contact-phone"
@@ -498,9 +494,9 @@
               <span>{{ isSending ? 'Sending...' : 'Submit Inquiry' }}</span>
             </button>
 
-            <!-- Gene - Dec, 24, 2026: replace WhatsApp form button with Call Hotline -->
-            <!--
+            <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp send option next to Submit Inquiry -->
             <button
+              v-if="siteConfig.whatsappNumber"
               type="button"
               class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
               @click="handleDirectWhatsApp"
@@ -508,9 +504,8 @@
               <MessageSquare class="w-4 h-4" />
               <span>Send via WhatsApp</span>
             </button>
-            -->
             <a
-              v-if="siteConfig.primaryPhone"
+              v-else-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
               class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
             >
@@ -659,7 +654,9 @@ import {
   ShieldCheck,
   CheckCircle2,
   ChevronDown,
-  // Send,
+  // Gene - Dec, 30, 2026: enable MessageSquare and Send icons for WhatsApp and Messenger cards
+  MessageSquare,
+  Send,
   Loader2,
   AlertCircle
 } from 'lucide-vue-next'
@@ -675,10 +672,13 @@ import { applySeo, buildFaqSchema } from '../composables/useSeo'
 // Gene - Dec, 24, 2026: send contact form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
 
-// Gene - Dec, 24, 2026: hide WhatsApp inquiry link for now
+// Gene - Dec, 30, 2026: build env-driven Genexis Travel WhatsApp link
 // const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
 //   'Hello Cebu Bohol Adventure! I have an inquiry.'
 // )
+const generalWhatsAppUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Genexis Travel! I have a private tour inquiry.'
+)
 
 const route = useRoute()
 
@@ -923,16 +923,17 @@ function handleDirectWhatsApp() {
   window.open(url, '_blank')
 }
 */
-// Gene - Dec, 24, 2026: disable WhatsApp helpers while WhatsApp is hidden
-/*
+// Gene - Dec, 30, 2026: restore WhatsApp helpers with Genexis Travel branding and GENE tracking ref
 const whatsappFollowupUrl = computed(() => {
-  const msg = `Hello Cebu Bohol Adventure! I submitted inquiry ${refId.value} for ${form.name} on ${form.date}.`
+  if (!siteConfig.whatsappNumber) return ''
+  const msg = `Hello Genexis Travel! I submitted inquiry ${refId.value} for ${form.name} on ${form.date}.`
   return siteConfig.buildWhatsAppUrl(msg)
 })
 
 function handleDirectWhatsApp() {
+  if (!siteConfig.whatsappNumber) return
   const msgLines = [
-    'Hello Cebu Bohol Adventure!',
+    'Hello Genexis Travel!',
     `Name: ${form.name || 'Traveler'}`,
     `Tour: ${form.tour || 'Custom / General Inquiry'}`,
     `Guests: ${form.guests}`,
@@ -941,7 +942,9 @@ function handleDirectWhatsApp() {
   if (form.phone) msgLines.push(`Phone: ${form.phone}`)
   if (form.notes) msgLines.push(`Notes: ${form.notes}`)
 
-  window.open(siteConfig.buildWhatsAppUrl(msgLines.join('\n')), '_blank')
+  const url = siteConfig.buildWhatsAppUrl(msgLines.join('\n'))
+  if (url && typeof window !== 'undefined') {
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
 }
-*/
 </script>

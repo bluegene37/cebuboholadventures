@@ -169,21 +169,20 @@
 
               <!-- Actions on Confirmation -->
               <div class="pt-3 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-                <!-- Gene - Dec, 24, 2026: replace WhatsApp follow-up with direct Call button -->
-                <!--
+                <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp follow-up button carrying GENE reference ID -->
                 <button
+                  v-if="siteConfig.whatsappNumber"
                   type="button"
                   class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                   @click="handleWhatsAppInquiry"
                 >
                   <MessageCircle class="w-4 h-4" />
-                  <span>Follow Up via WhatsApp</span>
+                  <span>Follow Up on WhatsApp</span>
                 </button>
-                -->
                 <a
                   v-if="siteConfig.primaryPhone"
                   :href="`tel:+${siteConfig.primaryDigits}`"
-                  class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                  class="w-full sm:w-auto px-5 py-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <Phone class="w-4 h-4" />
                   <span>Call Us</span>
@@ -259,14 +258,14 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Mobile / Phone Number -->
                 <div>
-                  <!-- Gene - Dec, 24, 2026: hide WhatsApp label on phone input -->
+                  <!-- Gene - Dec, 30, 2026: invite WhatsApp or mobile number for faster overseas replies -->
                   <!--
                   <label for="booking-phone" class="block text-xs font-bold text-slate-700 mb-1">
-                    WhatsApp / Mobile <span class="text-rose-500">*</span>
+                    Mobile / Phone Number <span class="text-rose-500">*</span>
                   </label>
                   -->
                   <label for="booking-phone" class="block text-xs font-bold text-slate-700 mb-1">
-                    Mobile / Phone Number <span class="text-rose-500">*</span>
+                    WhatsApp / Mobile Number <span class="text-rose-500">*</span>
                   </label>
                   <div class="relative">
                     <input
@@ -433,17 +432,7 @@
 
               <!-- Actions -->
               <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
-                <!-- Gene - Dec, 24, 2026: hide WhatsApp button and promote Email plus direct Call -->
-                <!--
-                <button
-                  type="button"
-                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-                  @click="handleWhatsAppInquiry"
-                >
-                  <MessageCircle class="w-4 h-4" />
-                  <span>Inquire via WhatsApp</span>
-                </button>
-                -->
+                <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp inquiry button alongside Email -->
                 <button
                   type="submit"
                   :disabled="isSending"
@@ -454,8 +443,18 @@
                   <span>{{ isSending ? 'Sending...' : 'Send Email Inquiry' }}</span>
                 </button>
 
+                <button
+                  v-if="siteConfig.whatsappNumber"
+                  type="button"
+                  class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  @click="handleWhatsAppInquiry"
+                >
+                  <MessageCircle class="w-4 h-4" />
+                  <span>Chat on WhatsApp</span>
+                </button>
+
                 <a
-                  v-if="siteConfig.primaryPhone"
+                  v-else-if="siteConfig.primaryPhone"
                   :href="`tel:+${siteConfig.primaryDigits}`"
                   class="w-full sm:flex-1 py-3.5 px-4 rounded-xl font-bold text-sm text-slate-800 bg-slate-100 hover:bg-slate-200 active:scale-95 transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
                 >
@@ -495,7 +494,8 @@ import {
   Minus,
   Plus,
   ShieldCheck,
-  // MessageCircle,
+  // Gene - Dec, 30, 2026: re-enable MessageCircle for WhatsApp actions
+  MessageCircle,
   Phone,
   Mail,
   CheckCircle2,
@@ -521,6 +521,7 @@ const {
   closeBookingModal,
   formatTourLabel,
   formatEstimateSummary,
+  generateWhatsAppLink,
   generateMailtoLink
 } = useBookingModal()
 
@@ -763,7 +764,7 @@ function validateForm(requireEmail = false): boolean {
   return valid
 }
 
-// Gene - Dec, 24, 2026: disable WhatsApp inquiry trigger while WhatsApp is hidden
+// Gene - Dec, 30, 2026: restore WhatsApp inquiry button with chosen variant and GENE ref tracking
 /*
 function handleWhatsAppInquiry() {
   if (!validateForm(false)) {
@@ -773,6 +774,18 @@ function handleWhatsAppInquiry() {
   window.open(link, '_blank')
 }
 */
+function handleWhatsAppInquiry() {
+  if (!siteConfig.whatsappNumber) return
+  if (!isSubmitted.value && !validateForm(false)) {
+    return
+  }
+  const chosenVariantId = activeVariantId.value || selectedVariantId.value
+  const refCode = inquiryRefNumber.value || `GENE-${Math.floor(100000 + Math.random() * 900000)}`
+  const link = generateWhatsAppLink(form, siteConfig.whatsappNumber, chosenVariantId, refCode)
+  if (link && typeof window !== 'undefined') {
+    window.open(link, '_blank', 'noopener,noreferrer')
+  }
+}
 
 /*
 function handleEmailInquiry() {

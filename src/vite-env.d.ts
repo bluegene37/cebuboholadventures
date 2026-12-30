@@ -9,6 +9,13 @@ interface ImportMetaEnv {
   readonly VITE_WHATSAPP_NUMBER?: string
   // Gene - Dec, 24, 2026: optional FormSubmit endpoint or activation token
   readonly VITE_FORMSUBMIT_ENDPOINT?: string
+  // Gene - Dec, 30, 2026: optional Path A domain, messaging, Google Business, and verification env vars
+  readonly VITE_SITE_URL?: string
+  readonly VITE_MESSENGER_URL?: string
+  readonly VITE_GOOGLE_BUSINESS_URL?: string
+  readonly VITE_GOOGLE_REVIEWS_URL?: string
+  readonly VITE_GOOGLE_SITE_VERIFICATION?: string
+  readonly VITE_BING_SITE_VERIFICATION?: string
 }
 
 interface ImportMeta {

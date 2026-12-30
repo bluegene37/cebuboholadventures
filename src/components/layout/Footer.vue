@@ -82,6 +82,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
             </div>
 
             <!-- Gene - Dec, 25, 2026: sitewide links to regional ground partners -->
+            <!-- Gene - Dec, 30, 2026: route partner links to /about#partners so visitors stay on Genexis Travel to inquire -->
             <div class="p-3 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm space-y-2">
               <span class="block text-[10px] font-bold uppercase tracking-wider text-ocean-200/80">
                 Official Local Partners
@@ -89,6 +90,7 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
               <div class="space-y-2">
                 <div v-for="partner in siteConfig.partners" :key="partner.id" class="text-xs">
                   <span class="block text-[11px] text-slate-400">{{ partner.regionLabel }}</span>
+                  <!--
                   <a
                     v-if="partner.url"
                     :href="partner.url"
@@ -99,8 +101,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                     <span>{{ partner.name }}</span>
                     <ExternalLink class="w-3 h-3 shrink-0" />
                   </a>
+                  -->
                   <RouterLink
-                    v-else
                     to="/about#partners"
                     class="inline-flex items-center gap-1 font-semibold text-white hover:text-ocean-300 transition-colors"
                   >
@@ -252,9 +254,8 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
               </div>
             </li>
 
-            <!-- WhatsApp (hidden for now) -->
-            <!--
-            <li>
+            <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp and optional Messenger / Google Business links in footer -->
+            <li v-if="whatsappUrl">
               <a
                 :href="whatsappUrl"
                 target="_blank"
@@ -265,14 +266,51 @@ Previous Footer.vue replaced to swap out placeholder phone/email/DOT license num
                   <MessageSquare class="w-4 h-4" />
                 </div>
                 <div>
-                  <span class="block text-xs text-slate-500">WhatsApp</span>
+                  <span class="block text-xs text-slate-500">WhatsApp Chat</span>
                   <span class="font-semibold text-slate-200 group-hover:text-white tabular-nums text-xs">
                     {{ siteConfig.whatsappDisplay }}
                   </span>
                 </div>
               </a>
             </li>
-            -->
+
+            <li v-if="siteConfig.messengerUrl">
+              <a
+                :href="siteConfig.messengerUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-start gap-3 hover:text-sky-400 transition-colors group"
+              >
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 group-hover:bg-[#0084FF] group-hover:text-white transition-colors shrink-0">
+                  <Send class="w-4 h-4" />
+                </div>
+                <div>
+                  <span class="block text-xs text-slate-500">Messenger</span>
+                  <span class="font-semibold text-slate-200 group-hover:text-white text-xs">
+                    Message Genexis Travel
+                  </span>
+                </div>
+              </a>
+            </li>
+
+            <li v-if="siteConfig.googleBusinessUrl">
+              <a
+                :href="siteConfig.googleBusinessUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-start gap-3 hover:text-ocean-400 transition-colors group"
+              >
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 group-hover:bg-ocean-600 group-hover:text-white transition-colors shrink-0">
+                  <ExternalLink class="w-4 h-4" />
+                </div>
+                <div>
+                  <span class="block text-xs text-slate-500">Google Profile</span>
+                  <span class="font-semibold text-slate-200 group-hover:text-white text-xs">
+                    View on Google Maps
+                  </span>
+                </div>
+              </a>
+            </li>
 
             <!-- Email -->
             <!-- Gene - Dec, 24, 2026: hide email row when env email is unset -->
@@ -402,9 +440,12 @@ import {
   // Youtube
 } from 'lucide-vue-next'
 */
+// Gene - Dec, 30, 2026: bring back MessageSquare and Send icons for env-driven WhatsApp and Messenger footer links
 import {
   ShieldCheck,
   Phone,
+  MessageSquare,
+  Send,
   Mail,
   Clock,
   MapPin,
@@ -418,10 +459,13 @@ import { siteConfig } from '../../data/siteConfig'
 const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'
 const appReleasedAt = typeof __APP_RELEASED_AT__ !== 'undefined' ? __APP_RELEASED_AT__ : ''
 
-// Gene - Dec, 24, 2026: hide WhatsApp footer link for now
+// Gene - Dec, 30, 2026: restore WhatsApp footer link using Genexis Travel greeting when env number is set
 // const whatsappUrl = siteConfig.buildWhatsAppUrl(
 //   'Hello Cebu Bohol Adventure! I would like to inquire about a tour.'
 // )
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Genexis Travel! I would like to inquire about a private tour.'
+)
 
 // Gene - Dec, 24, 2026: update footer badges to GTP codes
 const signatureTours = [

@@ -52,9 +52,9 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <!-- Gene - Dec, 24, 2026: replace WhatsApp follow-up with direct Call button -->
-            <!--
+            <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp follow-up and optional Messenger on confirmation -->
             <a
+              v-if="whatsappCustomUrl"
               :href="whatsappCustomUrl"
               target="_blank"
               rel="noopener noreferrer"
@@ -63,11 +63,10 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <MessageCircle class="w-4 h-4" />
               <span>Follow Up on WhatsApp</span>
             </a>
-            -->
             <a
               v-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
-              class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center gap-2"
+              class="px-5 py-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm inline-flex items-center gap-2"
             >
               <Phone class="w-4 h-4" />
               <span>Call Hotline</span>
@@ -88,18 +87,16 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <Mail class="w-4 h-4" />
               <span>Open Email App</span>
             </a>
-            <!-- Gene - Dec, 24, 2026: remove partner FB Messenger button from confirmation -->
-            <!--
             <a
-              :href="siteConfig.social.messenger"
+              v-if="siteConfig.messengerUrl"
+              :href="siteConfig.messengerUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="px-5 py-3 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm inline-flex items-center gap-2"
             >
               <Send class="w-4 h-4" />
-              <span>Open FB Messenger</span>
+              <span>FB Messenger</span>
             </a>
-            -->
             <button
               type="button"
               class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50"
@@ -359,9 +356,9 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               >
                 Open Email App
               </a>
-              <!-- Gene - Dec, 24, 2026: replace WhatsApp fallback with direct Call Hotline -->
-              <!--
+              <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp fallback in error alert -->
               <a
+                v-if="whatsappCustomUrl"
                 :href="whatsappCustomUrl"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -369,9 +366,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               >
                 Send via WhatsApp
               </a>
-              -->
               <a
-                v-if="siteConfig.primaryPhone"
+                v-else-if="siteConfig.primaryPhone"
                 :href="`tel:+${siteConfig.primaryDigits}`"
                 class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
               >
@@ -382,9 +378,9 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
 
           <!-- Action Buttons -->
           <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
-            <!-- Gene - Dec, 24, 2026: hide WhatsApp button and show Call Hotline next to Email -->
-            <!--
+            <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp plan button next to Email Request -->
             <a
+              v-if="whatsappCustomUrl"
               :href="whatsappCustomUrl"
               target="_blank"
               rel="noopener noreferrer"
@@ -393,9 +389,8 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
               <MessageCircle class="w-5 h-5" />
               <span>Send via WhatsApp</span>
             </a>
-            -->
             <a
-              v-if="siteConfig.primaryPhone"
+              v-else-if="siteConfig.primaryPhone"
               :href="`tel:+${siteConfig.primaryDigits}`"
               class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white py-3.5 px-5 rounded-2xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
             >
@@ -556,6 +551,11 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
             Our tour specialist is ready to suggest a realistic schedule based on ferry times, driving distances, and your budget.
           </p>
           <div class="space-y-2 text-xs">
+            <!-- Gene - Dec, 30, 2026: add WhatsApp link in Trip Studio sidebar when configured -->
+            <a v-if="whatsappCustomUrl" :href="whatsappCustomUrl" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-bold text-emerald-700 hover:text-emerald-900">
+              <MessageCircle class="w-4 h-4" />
+              <span>WhatsApp: {{ siteConfig.whatsappDisplay }}</span>
+            </a>
             <!-- Gene - Dec, 24, 2026: make both sidebar phone numbers clickable and guard when env vars are unset -->
             <a v-if="siteConfig.primaryPhone" :href="`tel:+${siteConfig.primaryDigits}`" class="flex items-center gap-2 font-bold text-ocean-700 hover:text-ocean-900">
               <Phone class="w-4 h-4" />
@@ -592,13 +592,14 @@ import { useRoute } from 'vue-router'
 import {
   Check,
   Plus,
-  // MessageCircle,
+  // Gene - Dec, 30, 2026: restore MessageCircle and Send for env-driven WhatsApp and Messenger actions
+  MessageCircle,
   Sparkles,
   ShieldCheck,
   CheckCircle,
   Phone,
   Mail,
-  // Send,
+  Send,
   Loader2,
   AlertCircle
 } from 'lucide-vue-next'
@@ -874,10 +875,11 @@ async function handleEmailSubmit() {
   }
 }
 
+// Gene - Dec, 30, 2026: include shareable Trip Studio link and ref ID in customRequestText and enable WhatsApp URL
 const customRequestText = computed(() => {
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
   const daySchedule = buildDayByDayText()
-  return `Hello Genexis Travel! I would like to request a Custom Itinerary quote:
+  return `Hello Genexis Travel! I would like to request a Custom Itinerary quote:${refId.value ? `\n- Reference ID: ${refId.value}` : ''}
 - Lead Guest: ${leadName.value || 'Inquirer'}
 - Phone: ${contactPhone.value || 'N/A'}
 - Email: ${contactEmail.value || 'N/A'}
@@ -887,11 +889,11 @@ const customRequestText = computed(() => {
 - Vehicle: ${vehicleType.value}
 - Day-by-Day Plan:
 ${daySchedule || spotsText}
+- Plan Link: ${buildShareUrl()}
 - Notes/Budget: ${specialNotes.value || 'None'}`
 })
 
-// Gene - Dec, 24, 2026: hide WhatsApp custom request link for now
-// const whatsappCustomUrl = computed(() => siteConfig.buildWhatsAppUrl(customRequestText.value))
+const whatsappCustomUrl = computed(() => siteConfig.buildWhatsAppUrl(customRequestText.value))
 
 const emailCustomUrl = computed(() =>
   siteConfig.buildMailtoUrl(

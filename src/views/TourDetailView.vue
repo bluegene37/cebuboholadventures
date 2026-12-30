@@ -475,11 +475,12 @@
             </div>
             -->
             <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center shrink-0">
-              <Phone class="w-5 h-5" />
+              <MessageSquare v-if="whatsappInquiryUrl" class="w-5 h-5 text-emerald-600" />
+              <Phone v-else class="w-5 h-5" />
             </div>
             <div>
               <h3 class="text-sm font-bold text-slate-900">Have Questions About This Tour?</h3>
-              <p class="text-xs text-slate-500">Fast answers by phone or email</p>
+              <p class="text-xs text-slate-500">{{ whatsappInquiryUrl ? 'Fast answers on WhatsApp, phone, or email' : 'Fast answers by phone or email' }}</p>
             </div>
           </div>
 
@@ -487,17 +488,18 @@
             Need custom pickup timing, hotel luggage transfers, or extra stops? We reply daily from 6:00 AM to 10:00 PM PHT.
           </p>
 
-          <!--
+          <!-- Gene - Dec, 30, 2026: restore env-driven WhatsApp chat button prefilled with GTP code -->
           <a
+            v-if="whatsappInquiryUrl"
             :href="whatsappInquiryUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
           >
             <MessageSquare class="w-4 h-4" />
-            <span>Chat About This Tour</span>
+            <span>Chat on WhatsApp</span>
           </a>
-          -->
+
           <!-- Gene - Dec, 24, 2026: hide email tour button if env email is unset -->
           <a
             v-if="emailInquiryUrl"
@@ -560,6 +562,35 @@
         </div>
       </div>
     </div>
+
+    <!-- Gene - Dec, 30, 2026: visible tour-specific FAQ matching FAQPage JSON-LD for Google rich results -->
+    <section v-if="tourFaqs.length > 0" class="pt-10 border-t border-slate-200 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-ocean-600 bg-ocean-50 px-3 py-1 rounded-full">
+          Quick Answers
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 mt-2">
+          Common Questions About This Tour
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <details
+          v-for="(faq, idx) in tourFaqs"
+          :key="idx"
+          :open="idx === 0"
+          class="group bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm"
+        >
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
+            <span>{{ faq.question }}</span>
+            <ChevronRight class="w-4 h-4 text-ocean-600 shrink-0 transition-transform group-open:rotate-90" />
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {{ faq.answer }}
+          </p>
+        </details>
+      </div>
+    </section>
 
     <!-- RELATED TOURS SECTION -->
     <section v-if="relatedTours.length > 0" class="pt-12 border-t border-slate-200">
@@ -652,7 +683,8 @@ import {
   ShieldAlert,
   Briefcase,
   Coins,
-  // MessageSquare,
+  // Gene - Dec, 30, 2026: re-enable MessageSquare icon for WhatsApp tour inquiry button
+  MessageSquare,
   Mail,
   Phone,
   AlertTriangle,
@@ -678,8 +710,9 @@ import VideoCard from '../components/common/VideoCard.vue'
 import PricingTable from '../components/tours/PricingTable.vue'
 import TourCard from '../components/tours/TourCard.vue'
 // Gene - Dec, 24, 2026: import siteConfig and SEO schema builder for tour detail pages
+// Gene - Dec, 30, 2026: import buildTourFaqs so visible tour Q&A stays aligned with FAQPage JSON-LD
 import { siteConfig } from '../data/siteConfig'
-import { applySeo, buildTourSchema } from '../composables/useSeo'
+import { applySeo, buildTourFaqs, buildTourSchema } from '../composables/useSeo'
 
 const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
@@ -838,6 +871,8 @@ const relatedTours = computed(() => {
   return getRelatedTours(tour.value.category, tour.value.id, 3)
 })
 
+const tourFaqs = computed(() => (tour.value ? buildTourFaqs(tour.value) : []))
+
 // Gene - Dec, 24, 2026: add negros, siquijor, and multi-day combo labels/badges
 /*
 const formattedCategory = computed(() => {
@@ -929,6 +964,16 @@ const whatsappInquiryUrl = computed(() => {
   )
 })
 */
+// Gene - Dec, 30, 2026: restore env-driven WhatsApp tour inquiry link with Genexis Travel greeting and GTP code
+const whatsappInquiryUrl = computed(() => {
+  if (!siteConfig.whatsappNumber) return ''
+  const title = tour.value ? tour.value.title : 'Tour Package'
+  const code = tour.value?.code ? `${tour.value.code} - ` : ''
+  return siteConfig.buildWhatsAppUrl(
+    `Hello Genexis Travel! I would like to inquire about the "${code}${title}" package.`
+  )
+})
+
 const emailInquiryUrl = computed(() => {
   const title = tour.value ? tour.value.title : 'Tour Package'
   const code = tour.value?.code ? `${tour.value.code} - ` : ''

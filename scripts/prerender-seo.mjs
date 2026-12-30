@@ -15,16 +15,19 @@ const bundled = await build({
     contents: `
       export { tourPackages } from './src/data/tours.ts'
       export { blogPosts } from './src/data/blog.ts'
-      export { mapSpots, mapHotels, mapPorts } from './src/data/mapSpots.ts'
+      export { contactFaqs } from './src/data/faqs.ts'
+      export { mapSpots, mapAirports, mapHotels, mapPorts } from './src/data/mapSpots.ts'
       export { siteConfig } from './src/data/siteConfig.ts'
       export {
         SITE_URL,
         buildCanonicalUrl,
         toAbsoluteUrl,
         buildBreadcrumbSchema,
+        buildTourFaqs,
         buildTourSchema,
         buildTourListSchema,
         buildBlogPostSchema,
+        buildFaqSchema,
         buildMapSpotsSchema
       } from './src/composables/useSeo.ts'
     `,
@@ -37,7 +40,10 @@ const bundled = await build({
   write: false,
   define: {
     'import.meta.env': JSON.stringify({
-      VITE_SITE_URL: process.env.VITE_SITE_URL || ''
+      VITE_SITE_URL: process.env.VITE_SITE_URL || '',
+      VITE_GOOGLE_BUSINESS_URL: process.env.VITE_GOOGLE_BUSINESS_URL || '',
+      VITE_GOOGLE_REVIEWS_URL: process.env.VITE_GOOGLE_REVIEWS_URL || '',
+      VITE_MESSENGER_URL: process.env.VITE_MESSENGER_URL || ''
     })
   }
 })
@@ -48,7 +54,9 @@ const mod = await import(dataUrl)
 const {
   tourPackages,
   blogPosts,
+  contactFaqs,
   mapSpots,
+  mapAirports,
   mapHotels,
   mapPorts,
   siteConfig,
@@ -56,11 +64,35 @@ const {
   buildCanonicalUrl,
   toAbsoluteUrl,
   buildBreadcrumbSchema,
+  buildTourFaqs,
   buildTourSchema,
   buildTourListSchema,
   buildBlogPostSchema,
+  buildFaqSchema,
   buildMapSpotsSchema
 } = mod
+
+// Gene - Dec, 30, 2026: inject optional Google/Bing verification meta tags and Google Business Profile sameAs at build time
+const googleVerification = (process.env.VITE_GOOGLE_SITE_VERIFICATION || '').trim()
+const bingVerification = (process.env.VITE_BING_SITE_VERIFICATION || '').trim()
+const googleBusinessUrl = (process.env.VITE_GOOGLE_BUSINESS_URL || '').trim()
+
+function injectVerificationAndProfile(html) {
+  let next = html
+  if (googleVerification) {
+    next = replaceMeta(next, 'name', 'google-site-verification', googleVerification)
+  }
+  if (bingVerification) {
+    next = replaceMeta(next, 'name', 'msvalidate.01', bingVerification)
+  }
+  if (/^https?:\/\//i.test(googleBusinessUrl)) {
+    next = next.replace(
+      '"sameAs": ["https://genexis.dev/"]',
+      `"sameAs": ${JSON.stringify(['https://genexis.dev/', googleBusinessUrl])}`
+    )
+  }
+  return next
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -96,7 +128,7 @@ function renderPage({
   const absImage = toAbsoluteUrl(image || '/images/slider/slide-1-welcome.jpg')
   const alt = imageAlt || title
 
-  let html = template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL)
+  let html = injectVerificationAndProfile(template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL))
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
   html = replaceMeta(html, 'name', 'description', description)
   html = html.replace(
@@ -145,9 +177,14 @@ function writeRoute(routePath, html) {
 let count = 0
 
 // Gene - Dec, 24, 2026: rewrite default origin so VITE_SITE_URL updates homepage canonicals and JSON-LD too
-const baseTemplate = template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL)
-// Gene - Dec, 25, 2026: reflect independent Genexis Travel coordinator role with local partners
-const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>Private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor coordinated with trusted local ground partners.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav></main>`
+// Gene - Dec, 30, 2026: enrich homepage crawler fallback with tour links, guides, and verification tags
+const baseTemplate = injectVerificationAndProfile(template.replace(/https:\/\/travel\.genexis\.dev/g, SITE_URL))
+const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>Private day tours and multi-day packages across Cebu, Bohol, Negros (Dumaguete &amp; Sipalay), and Siquijor coordinated with trusted local ground partners.</p><nav><a href="/tours">Rates &amp; Tour Packages</a> | <a href="/maps">Interactive Island Map</a> | <a href="/customize-itinerary">Customize Itinerary</a> | <a href="/destinations">Destinations</a> | <a href="/blog">Blog</a> | <a href="/about">About Us</a> | <a href="/contact">Contact</a></nav><h2>Active Private Tour Packages</h2><ul>${tourPackages
+  .map(t => `<li><a href="/tours/${escapeHtml(t.slug)}">${escapeHtml(t.title)}</a> - ${escapeHtml(t.duration)} (${t.quoteOnly || t.priceFrom <= 0 ? 'Custom Private Quote' : `From PHP ${t.priceFrom.toLocaleString()}/pax`})</li>`)
+  .join('')}</ul><h2>2026 Visayas Travel Guides</h2><ul>${blogPosts
+  .slice(0, 7)
+  .map(p => `<li><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
+  .join('')}</ul></main>`
 writeRoute(
   '/',
   baseTemplate.replace('<div id="app"></div>', `<div id="app"></div>\n    <noscript>${homeNoscript}</noscript>`)
@@ -234,18 +271,12 @@ const staticPages = [
     path: '/contact',
     title: `Contact, Bookings & FAQ | ${siteConfig.brandName}`,
     description:
-      `Call or email ${siteConfig.brandName} for private tours in Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor.`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        buildBreadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Contact & FAQ', path: '/contact' }
-        ])
-      ]
-    },
-    noscriptHtml:
-      `<main><h1>Contact &amp; Trip Planning</h1><p>Reach ${escapeHtml(siteConfig.brandName)} for private tour quotes, pickup timing, and custom itineraries across Cebu, Bohol, Negros, and Siquijor.</p></main>`
+      `Call, message on WhatsApp, or email ${siteConfig.brandName} for private tours in Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor.`,
+    // Gene - Dec, 30, 2026: emit full FAQPage JSON-LD and Q&A list directly in static /contact HTML
+    schema: buildFaqSchema(contactFaqs),
+    noscriptHtml: `<main><h1>Contact, Bookings &amp; Frequently Asked Questions</h1><p>Reach ${escapeHtml(siteConfig.brandName)} for private tour quotes, pickup timing, and custom itineraries across Cebu, Bohol, Negros, and Siquijor.</p><dl>${contactFaqs
+      .map(f => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+      .join('')}</dl></main>`
   },
   {
     path: '/blog',
@@ -281,12 +312,33 @@ for (const page of staticPages) {
   count++
 }
 
+// Gene - Dec, 30, 2026: render full itinerary, pricing tiers, inclusions, exclusions, and FAQs for static/AI crawlers
 for (const tour of tourPackages) {
   const rateSummary =
     tour.quoteOnly || tour.priceFrom <= 0
       ? 'Custom private rate based on group size and pickup island.'
       : `Starting from PHP ${tour.priceFrom.toLocaleString()}/pax.`
   const path = `/tours/${tour.slug}`
+  const pricingHtml =
+    !tour.quoteOnly && tour.pricingTiers.length > 0
+      ? `<h2>Group Rates (PHP per person)</h2><ul>${tour.pricingTiers
+          .map(t => `<li>${escapeHtml(t.pax)}: PHP ${t.pricePerPax.toLocaleString()}/pax</li>`)
+          .join('')}</ul>`
+      : `<p>${escapeHtml(tour.rateNote || rateSummary)}</p>`
+  const itineraryHtml = `<h2>Itinerary</h2><ol>${tour.itinerary
+    .map(stop => `<li><strong>${escapeHtml(stop.time)}</strong> - ${escapeHtml(stop.activity)}${stop.notes ? ` (${escapeHtml(stop.notes)})` : ''}</li>`)
+    .join('')}</ol>`
+  const inclusionsHtml = `<h2>Inclusions</h2><ul>${tour.inclusions
+    .map(inc => `<li>${escapeHtml(inc)}</li>`)
+    .join('')}</ul>`
+  const exclusionsHtml =
+    tour.exclusions.length > 0
+      ? `<h2>Exclusions</h2><ul>${tour.exclusions.map(exc => `<li>${escapeHtml(exc)}</li>`).join('')}</ul>`
+      : ''
+  const faqsHtml = `<h2>Frequently Asked Questions</h2><dl>${buildTourFaqs(tour)
+    .map(f => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+    .join('')}</dl>`
+
   writeRoute(
     path,
     renderPage({
@@ -296,16 +348,24 @@ for (const tour of tourPackages) {
       image: tour.images.hero,
       imageAlt: tour.title,
       schema: buildTourSchema(tour),
-      noscriptHtml: `<main><h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tagline)}</p><p>${escapeHtml(rateSummary)}</p><ul>${tour.highlights
+      noscriptHtml: `<main><h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tagline)}</p><p><strong>Duration:</strong> ${escapeHtml(tour.duration)} | <strong>Pickup:</strong> ${escapeHtml(tour.pickupLocation)} | <strong>Code:</strong> ${escapeHtml(tour.code || tour.id)}</p>${pricingHtml}<h2>Highlights</h2><ul>${tour.highlights
         .map(h => `<li>${escapeHtml(h)}</li>`)
-        .join('')}</ul><p><a href="/tours">Browse all tour packages</a></p></main>`
+        .join('')}</ul>${itineraryHtml}${inclusionsHtml}${exclusionsHtml}${faqsHtml}<p><a href="/tours">Browse all tour packages</a> | <a href="/customize-itinerary">Customize Itinerary</a></p></main>`
     })
   )
   count++
 }
 
+// Gene - Dec, 30, 2026: include full article paragraphs in static blog snapshots for search and AI indexing
 for (const post of blogPosts) {
   const path = `/blog/${post.slug}`
+  const bodyHtml = post.content
+    .split(/\n\n+/)
+    .map(para => `<p>${escapeHtml(para.trim())}</p>`)
+    .join('')
+  const relatedHtml = post.relatedTourSlug
+    ? `<p><a href="/tours/${escapeHtml(post.relatedTourSlug)}">${escapeHtml(post.relatedTourLabel || 'View Related Tour Package')}</a></p>`
+    : ''
   writeRoute(
     path,
     renderPage({
@@ -316,7 +376,7 @@ for (const post of blogPosts) {
       imageAlt: post.title,
       ogType: 'article',
       schema: buildBlogPostSchema(post),
-      noscriptHtml: `<article><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.excerpt)}</p><p><a href="/blog">Back to all articles</a></p></article>`
+      noscriptHtml: `<article><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.category)} | ${escapeHtml(post.date)} | ${escapeHtml(post.readTime)}</p>${bodyHtml}${relatedHtml}<p><a href="/blog">Back to all articles</a></p></article>`
     })
   )
   count++
@@ -325,9 +385,9 @@ for (const post of blogPosts) {
 console.log(`prerender-seo: generated ${count} HTML route files in dist/`)
 
 // Gene - Dec, 24, 2026: write dist/robots.txt and dist/sitemap.xml from active SITE_URL and routes
-// Gene - Dec, 25, 2026: bump sitemap lastmod for Dec 25 blog and photo updates
-// const lastmod = '2026-12-24'
-const lastmod = '2026-12-25'
+// Gene - Dec, 30, 2026: update lastmod and welcome search + AI discovery bots alongside llms.txt
+// const lastmod = '2026-12-25'
+const lastmod = '2026-12-30'
 const sitemapEntries = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/tours', changefreq: 'weekly', priority: '0.9' },
@@ -338,7 +398,7 @@ const sitemapEntries = [
   { loc: '/contact', changefreq: 'monthly', priority: '0.8' },
   { loc: '/blog', changefreq: 'weekly', priority: '0.8' },
   ...tourPackages.map(t => ({ loc: `/tours/${t.slug}`, changefreq: 'weekly', priority: '0.8' })),
-  ...blogPosts.map(p => ({ loc: `/blog/${p.slug}`, changefreq: 'monthly', priority: '0.6' }))
+  ...blogPosts.map(p => ({ loc: `/blog/${p.slug}`, changefreq: 'monthly', priority: '0.7' }))
 ]
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries
   .map(
@@ -347,9 +407,109 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
   )
   .join('\n')}\n</urlset>\n`
 writeFileSync(join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
-writeFileSync(
-  join(distDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
-  'utf-8'
+
+const robotsTxt = [
+  'User-agent: *',
+  'Allow: /',
+  '',
+  'User-agent: OAI-SearchBot',
+  'Allow: /',
+  '',
+  'User-agent: ChatGPT-User',
+  'Allow: /',
+  '',
+  'User-agent: PerplexityBot',
+  'Allow: /',
+  '',
+  'User-agent: ClaudeBot',
+  'Allow: /',
+  '',
+  `Sitemap: ${SITE_URL}/sitemap.xml`,
+  `# AI directory: ${SITE_URL}/llms.txt`,
+  ''
+].join('\n')
+writeFileSync(join(distDir, 'robots.txt'), robotsTxt, 'utf-8')
+
+// Gene - Dec, 30, 2026: generate llms.txt and llms-full.txt so AI travel planners can read live routes, rates, and FAQs
+const llmsTxt = [
+  `# ${siteConfig.brandName}`,
+  '',
+  '> Independent private-tour coordinator for Cebu, Bohol, Negros (Dumaguete & Sipalay), and Siquijor in the Philippines. All tours use private air-conditioned vehicles operated with vetted regional ground partners. No credit card required to inquire; dates and final rates are confirmed before any 20% deposit.',
+  '',
+  `Website: ${SITE_URL}/`,
+  `Full structured catalog: ${SITE_URL}/llms-full.txt`,
+  `Operating Hours: ${siteConfig.operatingHours}`,
+  '',
+  '## Core Pages',
+  `- [All Private Tour Packages & 2026 Rates](${SITE_URL}/tours): ${tourPackages.length} active private day trips and 2D1N to 4D3N multi-island combos.`,
+  `- [Trip Studio & Custom Itinerary Builder](${SITE_URL}/customize-itinerary): Day-by-day planner with ferry detection, vehicle sizing, and live multi-currency estimates.`,
+  `- [Interactive 4-Island Map](${SITE_URL}/maps): ${mapSpots.length} pinned tourist spots, ${mapAirports.length} airports (CEB, TAG, DGT, BCD), ${mapPorts.length} seaports/RoRo terminals, and ${mapHotels.length} hotels.`,
+  `- [Popular Destinations & Seasons Guide](${SITE_URL}/destinations): Regional overviews and Visayas weather timing.`,
+  `- [Travel Guides & Planning Blog](${SITE_URL}/blog): Practical ferry schedules, CEB airport transfer times, and private group budgets.`,
+  `- [About & Regional Partners](${SITE_URL}/about): Coordinator details and vetted local ground operators.`,
+  `- [Contact & Booking FAQs](${SITE_URL}/contact): Direct inquiry form, WhatsApp/phone/email coordination, and policies.`,
+  '',
+  '## Active Private Tour Packages (PHP per person)',
+  ...tourPackages.map(t => {
+    const rate =
+      t.quoteOnly || t.priceFrom <= 0
+        ? 'Custom private quote'
+        : `From PHP ${t.priceFrom.toLocaleString()}/pax`
+    return `- [${t.code ? `${t.code}: ` : ''}${t.title}](${SITE_URL}/tours/${t.slug}) (${t.duration}, ${rate}): ${t.tagline}`
+  }),
+  '',
+  '## Recent Travel & Planning Guides',
+  ...blogPosts.slice(0, 7).map(p => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`),
+  ''
+].join('\n')
+writeFileSync(join(distDir, 'llms.txt'), llmsTxt, 'utf-8')
+
+const llmsFullTxt = [
+  `# ${siteConfig.brandName} - Complete Visayas Private Tour Reference`,
+  '',
+  `Canonical URL: ${SITE_URL}/`,
+  `Updated: ${lastmod}`,
+  'Coverage: Cebu, Bohol, Negros (Dumaguete, Valencia, Apo Island, Sipalay), and Siquijor.',
+  'Model: 100% private vehicles (Sedan, SUV/Innova, Toyota Hi-Ace Van, Coaster) coordinated through Genexis Travel with DOT-accredited regional transport and local ground partners.',
+  'Booking Flow: Free inquiry via website form, WhatsApp, phone, or email -> Genexis Travel verifies date, vehicle, and final rate -> 20% deposit only after confirmation -> Balance payable on tour day.',
+  '',
+  '## Airports & Seaports Covered',
+  ...mapAirports.map(a => `- ${a.iata} (${a.name}, ${a.city}): ${a.pickupNote}`),
+  ...mapPorts.map(p => `- ${p.name} (${p.municipality}): ${p.summary}`),
+  '',
+  '## Full Tour Catalog & Live Group Pricing',
+  ...tourPackages.flatMap(t => {
+    const lines = [
+      `### ${t.code ? `${t.code} - ` : ''}${t.title}`,
+      `URL: ${SITE_URL}/tours/${t.slug}`,
+      `Category: ${t.category} | Duration: ${t.duration} | Pickup: ${t.pickupLocation}`,
+      `Summary: ${t.tagline}`
+    ]
+    if (!t.quoteOnly && t.pricingTiers.length > 0) {
+      lines.push(`Rates (PHP/pax): ${t.pricingTiers.map(tier => `${tier.pax}: PHP ${tier.pricePerPax.toLocaleString()}`).join(' | ')}`)
+    } else {
+      lines.push(`Rates: ${t.rateNote || 'Custom private quote based on group size and island pickup.'}`)
+    }
+    lines.push(`Highlights: ${t.highlights.join('; ')}`)
+    lines.push(`Inclusions: ${t.inclusions.join('; ')}`)
+    if (t.exclusions.length > 0) {
+      lines.push(`Exclusions: ${t.exclusions.join('; ')}`)
+    }
+    lines.push('')
+    return lines
+  }),
+  '## Frequently Asked Questions',
+  ...contactFaqs.flatMap(f => [`Q: ${f.question}`, `A: ${f.answer}`, '']),
+  '## 2026 Practical Route Guides',
+  ...blogPosts.slice(0, 7).flatMap(p => [
+    `### ${p.title}`,
+    `URL: ${SITE_URL}/blog/${p.slug}`,
+    p.excerpt,
+    ''
+  ])
+].join('\n')
+writeFileSync(join(distDir, 'llms-full.txt'), llmsFullTxt, 'utf-8')
+
+console.log(
+  `prerender-seo: generated dist/sitemap.xml (${sitemapEntries.length} URLs), dist/robots.txt, dist/llms.txt, and dist/llms-full.txt`
 )
-console.log(`prerender-seo: generated dist/sitemap.xml (${sitemapEntries.length} URLs) and dist/robots.txt`)

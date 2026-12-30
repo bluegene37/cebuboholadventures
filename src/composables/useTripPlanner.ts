@@ -3,6 +3,8 @@ import { ref, computed } from 'vue'
 import { tourPackages, type TourPackage } from '../data/tours'
 import { mapSpots, islandRoutes, type IslandKey, type MapSpot, type IslandRoute } from '../data/mapSpots'
 import { resolveTourPricing } from './useBookingModal'
+// Gene - Dec, 30, 2026: use siteConfig.siteUrl for SSR/build fallback instead of hardcoded subdomain
+import { siteConfig } from '../data/siteConfig'
 import { getTourRoute } from '../data/tourRoutes'
 
 export interface TripPlanItem {
@@ -699,10 +701,19 @@ export function useTripPlanner() {
     }
   }
 
+  // Gene - Dec, 30, 2026: fall back to siteConfig.siteUrl so custom domains update shared itinerary links automatically
+  /*
   function buildShareUrl(origin?: string): string {
     const base =
       origin ||
       (typeof window !== 'undefined' ? window.location.origin : 'https://travel.genexis.dev')
+    return `${base}/customize-itinerary?plan=${encodePlanToQuery()}`
+  }
+  */
+  function buildShareUrl(origin?: string): string {
+    const base =
+      origin ||
+      (typeof window !== 'undefined' ? window.location.origin : siteConfig.siteUrl)
     return `${base}/customize-itinerary?plan=${encodePlanToQuery()}`
   }
 

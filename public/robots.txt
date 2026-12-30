@@ -1,4 +1,18 @@
+# Gene - Dec, 30, 2026: explicitly welcome search and AI discovery crawlers alongside llms.txt
 User-agent: *
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://travel.genexis.dev/sitemap.xml
+# AI directory: https://travel.genexis.dev/llms.txt

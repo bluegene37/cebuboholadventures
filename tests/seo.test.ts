@@ -6,6 +6,8 @@ import {
   toAbsoluteUrl,
   buildCanonicalUrl,
   buildBreadcrumbSchema,
+  // Gene - Dec, 30, 2026: test tour-specific FAQ helper alongside tour schema
+  buildTourFaqs,
   buildTourSchema,
   buildBlogPostSchema,
   buildFaqSchema,
@@ -48,16 +50,21 @@ describe('SEO Helpers & Static Files', () => {
     expect(bc.itemListElement[1].item).toBe(`${SITE_URL}/tours`)
   })
 
-  it('builds TouristTrip and Product AggregateOffer schema in PHP', () => {
+  it('builds TouristTrip, Product AggregateOffer, and FAQPage schema in PHP', () => {
     const tour = tourPackages[0]
+    const faqs = buildTourFaqs(tour)
+    expect(faqs.length).toBeGreaterThanOrEqual(4)
+
     const schema = buildTourSchema(tour) as { '@graph': Record<string, any>[] }
     const trip = schema['@graph'].find(node => node['@type'] === 'TouristTrip')
     const product = schema['@graph'].find(node => node['@type'] === 'Product')
+    const faqPage = schema['@graph'].find(node => node['@type'] === 'FAQPage')
     expect(trip).toBeDefined()
     expect(trip?.name).toBe(tour.title)
     expect(product?.offers['@type']).toBe('AggregateOffer')
     expect(product?.offers.priceCurrency).toBe('PHP')
     expect(product?.offers.lowPrice).toBeLessThanOrEqual(product?.offers.highPrice)
+    expect(faqPage?.mainEntity?.length).toBe(faqs.length)
   })
 
   // Gene - Dec, 24, 2026: verify quote-only tours emit Offer without a zero price
@@ -76,6 +83,8 @@ describe('SEO Helpers & Static Files', () => {
     const postSchema = buildBlogPostSchema(blogPosts[0]) as { '@graph': Record<string, any>[] }
     const blogNode = postSchema['@graph'].find(node => node['@type'] === 'BlogPosting')
     expect(blogNode?.headline).toBe(blogPosts[0].title)
+    expect(blogNode?.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(blogNode?.wordCount).toBeGreaterThan(50)
 
     const faqSchema = buildFaqSchema([{ question: 'Q?', answer: 'A.' }]) as { '@graph': Record<string, any>[] }
     const faqNode = faqSchema['@graph'].find(node => node['@type'] === 'FAQPage')
@@ -124,6 +133,9 @@ describe('SEO Helpers & Static Files', () => {
 
     const robots = readFileSync('public/robots.txt', 'utf-8')
     expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
+    expect(robots).toContain('OAI-SearchBot')
+    expect(robots).toContain('PerplexityBot')
+    expect(robots).toContain('llms.txt')
     expect(robots).not.toContain('cebuboholadventure.com')
 
     const sitemap = readFileSync('public/sitemap.xml', 'utf-8')

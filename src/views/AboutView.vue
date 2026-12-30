@@ -247,7 +247,9 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-100">
+            <!-- Gene - Dec, 30, 2026: keep inquiries on Genexis Travel instead of linking out to partner domains -->
+            <div class="pt-4 border-t border-slate-100 space-y-2.5">
+              <!--
               <a
                 v-if="partner.url"
                 :href="partner.url"
@@ -261,6 +263,18 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
               </a>
               <p v-else class="text-xs text-slate-500 leading-relaxed">
                 Partner permit copies available on request when confirming your booking.
+              </p>
+              -->
+              <button
+                type="button"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-ocean-700 text-white text-xs sm:text-sm font-bold transition-colors"
+                @click="openBookingModal(undefined, 4, `${partner.regionLabel} Private Tour Inquiry`)"
+              >
+                <span>Inquire for {{ partner.islands.join(' / ') }}</span>
+                <ArrowRight class="w-3.5 h-3.5 shrink-0" />
+              </button>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Coordinated directly through Genexis Travel. Partner permit copies available on request when confirming your booking.
               </p>
             </div>
           </div>
@@ -565,14 +579,15 @@ Previous AboutView.vue replaced to match authentic WordPress About page (post 10
 <script setup lang="ts">
 // Gene - Dec, 25, 2026: drop unused permit modal code and load partnerTeam + tourPackages
 import { RouterLink } from 'vue-router'
+// Gene - Dec, 30, 2026: drop unused ExternalLink after switching partner cards to on-site quote buttons
 import {
   ShieldCheck,
   ArrowRight,
   Car,
   Globe,
   Handshake,
-  MapPin,
-  ExternalLink
+  MapPin
+  // ExternalLink
 } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
 import { teamMembers, partnerTeam, fleetCategories, fleetVehicles } from '../data/fleet'

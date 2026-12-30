@@ -51,6 +51,31 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
             <span>Send Tour Inquiry</span>
           </button>
 
+          <!-- Gene - Dec, 30, 2026: add env-driven WhatsApp and Messenger actions inside Quick Contact popover -->
+          <a
+            v-if="whatsappUrl"
+            :href="whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+            aria-label="Chat on WhatsApp"
+          >
+            <MessageSquare class="w-4 h-4 shrink-0" />
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <a
+            v-if="siteConfig.messengerUrl"
+            :href="siteConfig.messengerUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white text-xs font-bold transition-colors"
+            aria-label="Message on Facebook"
+          >
+            <Send class="w-4 h-4 shrink-0" />
+            <span>Facebook Messenger</span>
+          </a>
+
           <a
             v-if="siteConfig.primaryPhone"
             :href="`tel:+${siteConfig.primaryDigits}`"
@@ -123,6 +148,18 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
         <span>Book</span>
       </button>
 
+      <!-- Gene - Dec, 30, 2026: prioritize WhatsApp in mobile quick bar when configured, falling back to Email -->
+      <a
+        v-if="whatsappUrl"
+        :href="whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors"
+      >
+        <MessageSquare class="w-4 h-4" />
+        <span>WhatsApp</span>
+      </a>
+
       <!-- Gene - Dec, 24, 2026: replace mobile Messenger shortcut with direct Call button -->
       <a
         v-if="siteConfig.primaryPhone"
@@ -137,7 +174,7 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
       <!-- Gene - Dec, 25, 2026: update mobile mailto subject to Genexis Travel -->
       <!-- :href="siteConfig.buildMailtoUrl('Tour Inquiry from Cebu Bohol Adventure Website')" -->
       <a
-        v-if="siteConfig.email"
+        v-if="!whatsappUrl && siteConfig.email"
         :href="siteConfig.buildMailtoUrl('Tour Inquiry from Genexis Travel Website')"
         class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-jungle-600 hover:bg-jungle-700 text-white font-bold text-xs shadow-sm transition-colors"
       >
@@ -154,13 +191,17 @@ Previous FloatingContact.vue replaced to fix the placeholder WhatsApp number and
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 // Gene - Dec, 24, 2026: add Calendar icon and booking modal launcher for mobile quick bar
-import { Compass, Calendar, Mail, Phone, ChevronUp, X } from 'lucide-vue-next'
+// Gene - Dec, 30, 2026: add MessageSquare and Send for env-driven WhatsApp and Messenger actions
+import { Compass, Calendar, Mail, Phone, ChevronUp, X, MessageSquare, Send } from 'lucide-vue-next'
 import { siteConfig } from '../../data/siteConfig'
 import { useBookingModal } from '../../composables/useBookingModal'
 
 const { openBookingModal } = useBookingModal()
 const isDockOpen = ref(false)
 const showBackToTop = ref(false)
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Genexis Travel! I would like to plan a private tour.'
+)
 
 function handleOpenModalFromDock() {
   isDockOpen.value = false

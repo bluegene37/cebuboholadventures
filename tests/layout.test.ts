@@ -44,10 +44,15 @@ describe('Layout Components', () => {
     expect(siteConfig.operatingHours).toBeTruthy()
     expect(siteConfig.foundedYear).toBeGreaterThan(2000)
 
+    // Gene - Dec, 30, 2026: expect empty string when whatsappNumber env is unset in CI
     const url = siteConfig.buildWhatsAppUrl('Hello!')
-    expect(url).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
-    expect(url).toContain('text=Hello!')
-    expect(url).not.toContain(encodeURIComponent("Gene's website recommendation"))
+    if (siteConfig.whatsappNumber) {
+      expect(url).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
+      expect(url).toContain('text=Hello!')
+      expect(url).not.toContain(encodeURIComponent("Gene's website recommendation"))
+    } else {
+      expect(url).toBe('')
+    }
 
     const mailto = siteConfig.buildMailtoUrl('Test Inquiry', 'Hi team')
     if (siteConfig.inquiryEmailTo) {

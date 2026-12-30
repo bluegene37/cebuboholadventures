@@ -107,16 +107,22 @@ describe('Composables Test', () => {
     expect(isModalOpen.value).toBe(true)
     expect(selectedTour.value?.id).toBe(tourPackages[0].id)
 
-    const link = generateWhatsAppLink({
-      name: 'John Doe',
-      guests: 4,
-      date: '2026-11-20',
-      phone: '+639170001111',
-      notes: 'Need hotel pickup'
-    })
-    // Gene - Dec, 24, 2026: assert configured WhatsApp number and GENE-TP code without modifiable referral text
-    expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
+    const link = generateWhatsAppLink(
+      {
+        name: 'John Doe',
+        guests: 4,
+        date: '2026-11-20',
+        phone: '+639170001111',
+        notes: 'Need hotel pickup'
+      },
+      siteConfig.whatsappNumber || '639170001111',
+      undefined,
+      'GENE-123456'
+    )
+    // Gene - Dec, 30, 2026: pass synthetic fallback number for CI and verify GENE ref ID is included
+    expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber || '639170001111'}`)
     expect(link).toContain('John%20Doe')
+    expect(link).toContain('GENE-123456')
     expect(link).toContain(encodeURIComponent(tourPackages[0].code!))
     expect(link).not.toContain(encodeURIComponent("Gene's website recommendation"))
 
@@ -144,13 +150,16 @@ describe('Composables Test', () => {
     const { openBookingModal, generateWhatsAppLink } = useBookingModal()
     openBookingModal() // general inquiry
 
-    const link = generateWhatsAppLink({
-      name: 'Jane Smith',
-      guests: 2,
-      date: '2026-12-01',
-      phone: '+639189876543'
-    })
-    expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber}`)
+    const link = generateWhatsAppLink(
+      {
+        name: 'Jane Smith',
+        guests: 2,
+        date: '2026-12-01',
+        phone: '+639189876543'
+      },
+      siteConfig.whatsappNumber || '639170001111'
+    )
+    expect(link).toContain(`https://wa.me/${siteConfig.whatsappNumber || '639170001111'}`)
     expect(link).toContain('General%20Inquiry')
     expect(link).toContain('Jane%20Smith')
     expect(link).not.toContain(encodeURIComponent("Gene's website recommendation"))

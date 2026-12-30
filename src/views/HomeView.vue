@@ -518,7 +518,9 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
         </div>
 
         <!-- Gene - Dec, 25, 2026: show all 3 partners and handle partners without an external URL -->
+        <!-- Gene - Dec, 30, 2026: route all partner cards internally to /about#partners instead of sending traffic off-site -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+          <!--
           <template v-for="partner in siteConfig.partners" :key="partner.id">
             <a
               v-if="partner.url"
@@ -527,40 +529,34 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               rel="noopener noreferrer"
               class="group flex items-center justify-between gap-3 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-ocean-300 p-4 transition-all"
             >
-              <div class="min-w-0 space-y-0.5">
-                <p class="text-sm font-extrabold text-slate-900 group-hover:text-ocean-700 transition-colors truncate">
-                  {{ partner.name }}
-                </p>
-                <p class="text-xs font-semibold text-ocean-700 truncate">{{ partner.regionLabel }}</p>
-                <p class="text-[11px] text-slate-500 truncate">{{ partner.displayDomain }}</p>
-              </div>
-              <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-ocean-50 text-slate-500 group-hover:text-ocean-700 flex items-center justify-center shrink-0 transition-colors">
-                <ExternalLink class="w-4 h-4" />
-              </div>
+              ...
             </a>
-            <RouterLink
-              v-else
-              to="/about#partners"
-              class="group flex items-center justify-between gap-3 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-emerald-300 p-4 transition-all"
-            >
-              <div class="min-w-0 space-y-0.5">
-                <p class="text-sm font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
-                  {{ partner.name }}
-                </p>
-                <p class="text-xs font-semibold text-emerald-700 truncate">{{ partner.regionLabel }}</p>
-                <p class="text-[11px] text-slate-500 truncate">{{ partner.credential || 'Verified Transport Partner' }}</p>
-              </div>
-              <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-emerald-50 text-slate-500 group-hover:text-emerald-700 flex items-center justify-center shrink-0 transition-colors">
-                <ChevronRight class="w-4 h-4" />
-              </div>
-            </RouterLink>
           </template>
+          -->
+          <RouterLink
+            v-for="partner in siteConfig.partners"
+            :key="partner.id"
+            to="/about#partners"
+            class="group flex items-center justify-between gap-3 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/80 hover:border-ocean-300 p-4 transition-all"
+          >
+            <div class="min-w-0 space-y-0.5">
+              <p class="text-sm font-extrabold text-slate-900 group-hover:text-ocean-700 transition-colors truncate">
+                {{ partner.name }}
+              </p>
+              <p class="text-xs font-semibold text-ocean-700 truncate">{{ partner.regionLabel }}</p>
+              <p class="text-[11px] text-slate-500 truncate">{{ partner.credential || 'Verified Regional Ground Partner' }}</p>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-ocean-50 text-slate-500 group-hover:text-ocean-700 flex items-center justify-center shrink-0 transition-colors">
+              <ChevronRight class="w-4 h-4" />
+            </div>
+          </RouterLink>
         </div>
       </div>
     </section>
 
-    <!-- AUTHENTIC REVIEWS SECTION -->
+    <!-- BOOKING STANDARDS & ARCHIVED PARTNER REVIEWS SECTION -->
     <!-- Gene - Dec, 24, 2026: wrap wave divider and twilight section together so space-y does not add a gap -->
+    <!-- Gene - Dec, 30, 2026: lead with verifiable 2026 booking guarantees and keep archived 2016-2018 partner reviews behind a toggle -->
     <div>
     <div class="relative overflow-hidden leading-none text-ocean-950" aria-hidden="true">
       <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16 block -mb-px" preserveAspectRatio="none">
@@ -570,147 +566,153 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
     <section class="bg-gradient-to-br from-ocean-950 via-[#093c4c] to-jungle-950 text-white py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
-          <!-- Gene - Dec, 25, 2026: attribute archived 2016-2018 reviews to Cebu Bohol Adventure partner -->
-          <!--
           <span class="text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
-            FB Ratings, Google Reviews &amp; Guest Comments
+            Why Book Through Genexis Travel
           </span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
-            What Our Clients Say
+            Clear Rates, Private Vans &amp; Direct Island Coordination
           </h2>
           <p class="text-sm sm:text-base text-ocean-100/90 mt-2">
-            Real feedback from travelers who booked private Cebu and Bohol tours with Sir Ely, Ma'am Rose, and our drivers.
-          </p>
-          -->
-          <span class="text-xs font-bold uppercase tracking-wider text-ocean-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
-            Past Partner Guest Reviews
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
-            Reviews From Our Cebu &amp; Bohol Partner
-          </h2>
-          <p class="text-sm sm:text-base text-ocean-100/90 mt-2">
-            Archived 2016-2018 feedback from travelers who toured with our Cebu &amp; Bohol partner, Cebu Bohol Adventure (Ely &amp; Rose).
+            One coordinator across Cebu, Bohol, Negros, and Siquijor, backed by DOT-accredited local land transport and regional ground teams.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          <div
-            v-for="review in visibleReviews"
-            :key="review.id"
-            class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-1 text-amber-400">
-                  <Star v-for="s in review.rating" :key="s" class="w-4 h-4 fill-amber-400" />
-                </div>
-                <!-- Gene - Dec, 24, 2026: hide Facebook source label in review badge -->
-                <!--
-                <span
-                  class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
-                  :class="review.source === 'Google'
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                    : review.source === 'Facebook'
-                      ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
-                      : 'bg-amber-500/15 text-amber-300 border-amber-500/30'"
-                >
-                  {{ review.source }}
-                </span>
-                -->
-                <span
-                  class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
-                  :class="review.source === 'Google'
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30'"
-                >
-                  {{ displayReviewSource(review.source) }}
-                </span>
-              </div>
-
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
-                "{{ review.comment }}"
-              </p>
+        <!-- 4 Verifiable Direct-Booking Standards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
+              <ShieldCheck class="w-5 h-5" />
             </div>
+            <h3 class="text-base font-extrabold text-white">Confirm Before You Pay</h3>
+            <p class="text-xs sm:text-sm text-ocean-100/85 leading-relaxed">
+              No card required to inquire. We check real vehicle availability and confirm the exact rate before any 20% deposit.
+            </p>
+          </div>
 
-            <!-- Gene - Dec, 25, 2026: raise contrast on dark twilight review card divider, subtitle, and date -->
-            <!--
-            <div class="mt-6 pt-4 border-t border-slate-700/80 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <img
-                  v-if="review.avatar"
-                  :src="review.avatar"
-                  :alt="review.name"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-10 h-10 rounded-full object-cover border border-slate-600 shrink-0"
-                />
-                <div
-                  v-else
-                  class="w-10 h-10 rounded-full bg-ocean-800 text-ocean-200 font-bold text-sm flex items-center justify-center shrink-0"
-                >
-                  {{ review.name.charAt(0) }}
-                </div>
-                <div class="min-w-0">
-                  <p class="text-sm font-bold text-white truncate">{{ review.name }}</p>
-                  <p class="text-xs text-slate-400 truncate">{{ displayReviewSubtitle(review.role || review.location) }}</p>
-                </div>
-              </div>
-
-              <span v-if="review.date" class="text-[11px] text-slate-500 font-medium shrink-0">
-                {{ review.date }}
-              </span>
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-ocean-500/20 border border-ocean-400/30 text-ocean-200 flex items-center justify-center">
+              <Car class="w-5 h-5" />
             </div>
-            -->
-            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <img
-                  v-if="review.avatar"
-                  :src="review.avatar"
-                  :alt="review.name"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-10 h-10 rounded-full object-cover border border-white/25 shrink-0"
-                />
-                <div
-                  v-else
-                  class="w-10 h-10 rounded-full bg-ocean-700/80 text-ocean-100 border border-white/20 font-bold text-sm flex items-center justify-center shrink-0"
-                >
-                  {{ review.name.charAt(0) }}
-                </div>
-                <div class="min-w-0">
-                  <p class="text-sm font-bold text-white truncate">{{ review.name }}</p>
-                  <p class="text-xs text-ocean-200/85 truncate">{{ displayReviewSubtitle(review.role || review.location) }}</p>
-                </div>
-              </div>
+            <h3 class="text-base font-extrabold text-white">100% Private Group Rates</h3>
+            <p class="text-xs sm:text-sm text-ocean-100/85 leading-relaxed">
+              Dedicated air-conditioned sedan, SUV, or Toyota Hi-Ace for your group only. Keep luggage in the van and travel at your own pace.
+            </p>
+          </div>
 
-              <span v-if="review.date" class="text-[11px] text-ocean-200/75 font-medium shrink-0">
-                {{ review.date }}
-              </span>
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center">
+              <Handshake class="w-5 h-5" />
             </div>
+            <h3 class="text-base font-extrabold text-white">Vetted Ground Partners</h3>
+            <p class="text-xs sm:text-sm text-ocean-100/85 leading-relaxed">
+              Operated on the ground by our long-standing Cebu, Bohol, Siquijor, and Dumaguete partners. Permit copies shared on request.
+            </p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-coral-500/20 border border-coral-400/30 text-coral-300 flex items-center justify-center">
+              <Users class="w-5 h-5" />
+            </div>
+            <h3 class="text-base font-extrabold text-white">Built for Multi-Island Trips</h3>
+            <p class="text-xs sm:text-sm text-ocean-100/85 leading-relaxed">
+              Connect Cebu, Bohol, Siquijor, and Dumaguete/Sipalay with timed ferry crossings and port pickups instead of juggling separate apps.
+            </p>
           </div>
         </div>
 
+        <!-- Google Reviews CTA & Collapsible Archived Partner Feedback -->
         <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <button
-            v-if="reviews.length > 6"
-            type="button"
-            class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-colors"
-            @click="showAllReviews = !showAllReviews"
-          >
-            {{ showAllReviews ? 'Show Fewer Reviews' : `Show All ${reviews.length} Reviews` }}
-          </button>
-
-          <!-- Gene - Dec, 24, 2026: remove partner Facebook link from reviews section -->
-          <!--
           <a
-            :href="siteConfig.social.facebook"
+            v-if="siteConfig.googleReviewsUrl"
+            :href="siteConfig.googleReviewsUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-6 py-3 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm transition-colors"
+            class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm inline-flex items-center gap-2 shadow-sm transition-colors"
           >
-            Read More on Facebook
+            <Star class="w-4 h-4 fill-white" />
+            <span>Read or Leave a Google Review</span>
           </a>
-          -->
+
+          <button
+            type="button"
+            class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-colors"
+            :aria-expanded="showArchivedReviews"
+            @click="showArchivedReviews = !showArchivedReviews"
+          >
+            {{ showArchivedReviews ? 'Hide Archived Partner Feedback' : `View Archived Partner Guest Notes (${reviews.length})` }}
+          </button>
+        </div>
+
+        <!-- Archived Cebu & Bohol Partner Guest Notes (Collapsed by Default) -->
+        <div v-if="showArchivedReviews" class="mt-10 space-y-6">
+          <p class="text-center text-xs sm:text-sm text-ocean-200/85 max-w-2xl mx-auto">
+            Historical 2016-2018 guest feedback from travelers who toured with our Cebu &amp; Bohol ground partner (Ely &amp; Rose).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div
+              v-for="review in visibleReviews"
+              :key="review.id"
+              class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-white/15 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="flex items-center gap-1 text-amber-400">
+                    <Star v-for="s in review.rating" :key="s" class="w-4 h-4 fill-amber-400" />
+                  </div>
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
+                    :class="review.source === 'Google'
+                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                      : 'bg-amber-500/15 text-amber-300 border-amber-500/30'"
+                  >
+                    {{ displayReviewSource(review.source) }}
+                  </span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
+                  "{{ review.comment }}"
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img
+                    v-if="review.avatar"
+                    :src="review.avatar"
+                    :alt="review.name"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-10 h-10 rounded-full object-cover border border-white/25 shrink-0"
+                  />
+                  <div
+                    v-else
+                    class="w-10 h-10 rounded-full bg-ocean-700/80 text-ocean-100 border border-white/20 font-bold text-sm flex items-center justify-center shrink-0"
+                  >
+                    {{ review.name.charAt(0) }}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold text-white truncate">{{ review.name }}</p>
+                    <p class="text-xs text-ocean-200/85 truncate">{{ displayReviewSubtitle(review.role || review.location) }}</p>
+                  </div>
+                </div>
+
+                <span v-if="review.date" class="text-[11px] text-ocean-200/75 font-medium shrink-0">
+                  {{ review.date }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="reviews.length > 6" class="text-center">
+            <button
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-colors"
+              @click="showAllReviews = !showAllReviews"
+            >
+              {{ showAllReviews ? 'Show Fewer Archived Notes' : `Show All ${reviews.length} Archived Notes` }}
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -810,14 +812,15 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               Message us on WhatsApp, call our hotline, or send a web inquiry for routes, vehicle quotes, and customized itineraries.
             </p>
             -->
+            <!-- Gene - Dec, 30, 2026: mention WhatsApp when configured in env alongside phone and web inquiry -->
             <p class="text-sm sm:text-base text-ocean-100 leading-relaxed">
-              Call our phone hotlines, email our team, or send a web inquiry for routes, vehicle quotes, and customized itineraries.
+              {{ whatsappUrl ? 'Message us on WhatsApp, call our hotlines, or send a web inquiry for routes, vehicle quotes, and customized itineraries.' : 'Call our phone hotlines, email our team, or send a web inquiry for routes, vehicle quotes, and customized itineraries.' }}
             </p>
           </div>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <!--
             <a
+              v-if="whatsappUrl"
               :href="whatsappUrl"
               target="_blank"
               rel="noopener noreferrer"
@@ -826,19 +829,7 @@ Previous HomeView.vue replaced to bring back authentic WordPress homepage sectio
               <MessageSquare class="w-5 h-5" />
               <span>WhatsApp</span>
             </a>
-            -->
 
-            <!--
-            <a
-              :href="siteConfig.social.messenger"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-6 py-4 rounded-2xl bg-[#0084FF] hover:bg-[#0073e6] active:scale-95 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all"
-            >
-              <Send class="w-5 h-5" />
-              <span>Messenger</span>
-            </a>
-            -->
             <!-- Gene - Dec, 24, 2026: hide call CTA if env phone is unset -->
             <a
               v-if="siteConfig.primaryPhone"
@@ -885,7 +876,9 @@ import {
   Star,
   Car,
   Users,
-  // MessageSquare,
+  // Gene - Dec, 30, 2026: add MessageSquare and ShieldCheck for WhatsApp CTA and booking guarantees
+  MessageSquare,
+  ShieldCheck,
   Mail,
   Phone,
   ChevronRight,
@@ -903,8 +896,8 @@ import {
   Palmtree,
   Camera,
   SunMedium,
-  Handshake,
-  ExternalLink
+  Handshake
+  // ExternalLink
 } from 'lucide-vue-next'
 import TourCard from '../components/tours/TourCard.vue'
 import HeroSlider from '../components/home/HeroSlider.vue'
@@ -939,6 +932,8 @@ function submitQuickFinder() {
 }
 
 const featuredTours = getFeaturedTours()
+// Gene - Dec, 30, 2026: keep historical 2016-2018 partner guest notes collapsed by default
+const showArchivedReviews = ref(false)
 const showAllReviews = ref(false)
 const visibleReviews = computed(() => (showAllReviews.value ? reviews : reviews.slice(0, 6)))
 
@@ -1049,10 +1044,13 @@ function displayReviewSubtitle(text: string): string {
   return text.replace(/Facebook Review/gi, 'Verified Guest Review')
 }
 
-// Gene - Dec, 24, 2026: hide WhatsApp CTA link for now
+// Gene - Dec, 30, 2026: restore env-driven WhatsApp CTA using Genexis Travel greeting
 // const whatsappUrl = siteConfig.buildWhatsAppUrl(
 //   'Hello Cebu Bohol Adventure! I would like to plan a private tour.'
 // )
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Genexis Travel! I would like to plan a private tour.'
+)
 
 const FALLBACK_IMAGE = '/images/hero/cebu-hero.jpg'
 

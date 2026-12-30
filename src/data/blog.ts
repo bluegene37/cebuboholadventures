@@ -113,6 +113,49 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  // Gene - Dec, 30, 2026: add 3 high-intent Path A SEO guides targeting multi-island routes, private van group math, and CEB airport transfers
+  {
+    "id": 4007,
+    "title": "Cebu, Bohol & Siquijor 4-Day Private Itinerary (2026): Ferry Routes & Real Group Budget",
+    "slug": "cebu-bohol-siquijor-4-day-private-itinerary-cost-2026",
+    "date": "December 30, 2026",
+    "category": "Multi-Island Planning",
+    "author": "Genexis Travel",
+    "readTime": "6 min read",
+    "image": "/images/destinations/siquijor-paliton.jpg",
+    "excerpt": "How to connect South Cebu, Bohol, and Siquijor in 4 to 5 days without backtracking, including realistic ferry times and per-person private group costs.",
+    "content": "Trying to fit Cebu, Bohol, and Siquijor into one short holiday is the most common planning headache in the Visayas. The mistake most travelers make is returning to Cebu City every night. Each round trip from Cebu City to Oslob or Moalboal burns 6 to 7 hours on the road, so a simple change in route order saves an entire day.\n\nA cleaner loop moves south through Cebu first, crosses the strait once, and avoids doubling back:\n\n1. Day 1 (South Cebu West Coast): Pick up from Mactan-Cebu Airport (CEB) or your Cebu City hotel early morning. Drive 3 hours southwest to Moalboal for the sardine run and sea turtle snorkeling, then continue to Badian for Kawasan Falls canyoneering. Sleep in Moalboal or Badian instead of driving back north.\n2. Day 2 (Oslob & Ferry Planning): Leave early for Oslob whale shark watching and Tumalog Falls (about 1.5 to 2 hours from Moalboal). From southern Cebu you have two practical ways forward: drive back up to Cebu Pier 1 for the 2-hour fast craft to Tagbilaran (Bohol), or cross south via Liloan Port to Sibulan (Dumaguete) in 25 minutes and take the 1-hour boat from Dumaguete Port to Siquijor.\n3. Day 3 (Bohol Countryside): Start from Tagbilaran Port or Panglao with a private car or van. Cover Baclayon Church, Tarsier Sanctuary in Corella, Loboc River floating lunch, Bilar Man-Made Forest, and the Chocolate Hills viewing deck before dropping off at your Panglao resort.\n4. Day 4 (Siquijor Add-On or Cebu Return): If you have a 4th full day, take the morning fast craft from Tagbilaran Port to Larena Port in Siquijor (about 90 minutes) for Cambugahay Falls, Lazi Convent, and Paliton Beach sunset. If you fly out of Cebu on Day 4, keep Siquijor for a 5-day plan and use Day 4 for a relaxed morning in Panglao or Cebu City heritage stops.\n\nReal private group budget check (2026): Standard per-head app tickets work fine for solo travelers doing one fixed day trip, but groups of 4 to 12 people almost always save money and hours with a private package. For example, our 4D3N Cebu, Moalboal, Oslob, and Bohol package (GTP22) starts at PHP 11,999 per person for a full 12-person van (around PHP 21,888 per person for a private couple), while a 3D2N Cebu and Bohol twin-island trip (GTP21) starts at PHP 9,488 per person for 12 pax. Siquijor and Dumaguete/Sipalay extensions are quoted separately based on ferry port and group size.\n\nBefore booking flights, check whether flying into Cebu (CEB) and flying out of Panglao (TAG) or Dumaguete (DGT) cuts out a return ferry. Build your rough route on our Trip Studio planner or message us on WhatsApp with your flight times and headcount so we can verify real port cutoffs before you pay anything.",
+    "relatedTourSlug": "4d3n-cebu-moalboal-oslob-bohol",
+    "relatedTourLabel": "View 4D3N Cebu & Bohol Combo (GTP22)"
+  },
+  {
+    "id": 4006,
+    "title": "Private Car & Van with Driver in Cebu & Bohol (2026): Real Per-Person Group Costs",
+    "slug": "private-van-with-driver-cebu-bohol-rates-guide",
+    "date": "December 30, 2026",
+    "category": "Planning & Budgets",
+    "author": "Genexis Travel",
+    "readTime": "5 min read",
+    "image": "/images/fleet/grandia-2022.jpg",
+    "excerpt": "How private sedan, SUV, and Toyota Hi-Ace van pricing scales from 2 to 12 guests in Cebu and Bohol, plus what fits inside with suitcases.",
+    "content": "Families and small friend groups traveling to Cebu or Bohol often compare booking separate tickets on big travel apps against hiring a private car or van with a local driver. The math shifts quickly once you have 3 or more people.\n\nWith a private charter, the vehicle cost is shared across your whole group instead of paying a fixed retail markup per head. On our active 2026 rates, a private Cebu-Mactan Twin City tour (GTP08) drops from PHP 2,600 per person for 2 guests down to PHP 1,000 per person for a group of 12. An Oslob Whale Shark and Sumilon day trip (GTP01) runs PHP 4,888 per person for 2 guests and drops to PHP 2,388 per person for 12 guests. A private Bohol Countryside day trip from Cebu (GTP06) starts at PHP 3,488 per person for 12 pax.\n\nChoosing the right vehicle size (especially with airport luggage):\n\n- Sedan (Toyota Vios or similar): Comfortable for 1 to 3 guests on day tours without large suitcases, or 2 guests with checked bags.\n- SUV / MPV (Toyota Innova or similar): Ideal for 3 to 5 guests on day tours, or 3 to 4 guests with full airport luggage.\n- Toyota Hi-Ace Commuter / Grandia Van: Fits up to 10 to 12 guests on day trips without suitcases. If your group is transferring between hotels or arriving straight from the airport with big rolling bags, plan for 7 to 9 guests per van so suitcases stack cleanly in the rear.\n- Mini-Bus / Coaster: Recommended once your party reaches 13 to 25 guests, quoted per route and travel date.\n\nWhy families usually pick private vans over joiner tours:\n\n1. You keep your luggage safely locked inside the van with your driver between check-out and your evening flight or ferry.\n2. You control pickup times, meal stops, and bathroom breaks, which matters a lot with kids or senior parents.\n3. You get one point of contact coordinating Cebu, Bohol, Siquijor, and Dumaguete ground partners instead of chasing different drivers on each island.\n\nEvery tour on Genexis Travel is 100% private with no stranger joiners. Check any package's group rate table to estimate your per-person cost in PHP, USD, EUR, AUD, SGD, JPY, or KRW, then send your travel date and luggage count so we can confirm the right vehicle before any deposit.",
+    "relatedTourSlug": "3d2n-cebu-bohol-twin-island-tour",
+    "relatedTourLabel": "View 3D2N Cebu & Bohol Package (GTP21)"
+  },
+  {
+    "id": 4005,
+    "title": "Mactan-Cebu Airport (CEB) Arrival Guide: Transfers to Oslob, Moalboal & Bohol Pier 1",
+    "slug": "cebu-airport-to-oslob-moalboal-bohol-transfer-guide",
+    "date": "December 30, 2026",
+    "category": "Cebu Guides",
+    "author": "Genexis Travel",
+    "readTime": "5 min read",
+    "image": "/images/tours/kawasan-lagoon-2026.jpg",
+    "excerpt": "Real drive times from Mactan-Cebu International Airport (CEB) to Cebu Pier 1, Moalboal, Kawasan Falls, and Oslob, plus how to time day-one pickups.",
+    "content": "Mactan-Cebu International Airport (CEB) sits on Mactan Island across the bridges from mainland Cebu City. Knowing real traffic and drive windows on arrival day keeps you from missing a Bohol ferry or spending your first afternoon stuck in rush-hour traffic.\n\nRealistic private-van travel times from CEB Airport:\n\n- Mactan Resorts (Lapu-Lapu / Punta Engano / Maribago): 15 to 35 minutes.\n- Cebu City Hotels (IT Park, Ayala, Fuente) and Cebu Pier 1 (OceanJet to Bohol): 35 to 60 minutes off-peak, or 60 to 90 minutes during weekday rush hours (7:00 AM to 9:30 AM and 4:30 PM to 7:30 PM).\n- Moalboal (Panagsama / White Beach): 3 to 3.5 hours via the southern highway and Barili road.\n- Badian / Kawasan Falls: 3.5 to 4 hours.\n- Oslob (Tan-awan Whale Shark area): 3.5 to 4.5 hours depending on south coastal traffic through Minglanilla and Carcar.\n\nPractical arrival tips that prevent missed connections:\n\n1. Going straight from CEB to Bohol: Give yourself at least 2.5 to 3 hours between flight touchdown and your OceanJet ferry departure at Cebu Pier 1. That covers immigration or baggage claim, the bridge crossing, pier check-in, and terminal fees.\n2. Landing early morning for South Cebu: If your flight lands around 5:00 AM to 7:00 AM, you can head straight to Moalboal or a Cebu City heritage tour with your bags inside the private van. For Oslob whale sharks, remember the viewing window closes around late morning (typically 11:30 AM to 12:00 PM), so flights landing after 6:30 AM are much better off sleeping in South Cebu first and doing whale sharks early the next morning.\n3. Late-night arrivals: Stay near Mactan or Cebu City on Night 1 and schedule a 3:30 AM to 4:00 AM private pickup for Oslob or a 5:00 AM pickup for Bohol Pier 1.\n\nAll Cebu ground pickups are handled with our Lapu-Lapu and Cebu transport partners right near the airport. Share your flight number, landing time, and hotel name when inquiring so we can match the right pickup time and vehicle for your bags.",
+    "relatedTourSlug": "2d1n-moalboal-oslob",
+    "relatedTourLabel": "View 2D1N Moalboal & Oslob (GTP17)"
+  },
   // Gene - Dec, 25, 2026: add 4 current travel guides covering Bohol, Siquijor, Dumaguete-Sipalay, and Moalboal/Kawasan
   {
     "id": 4004,

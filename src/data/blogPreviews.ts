@@ -10,10 +10,9 @@ export interface BlogPreview {
   image: string
 }
 
-// Gene - Dec, 25, 2026: sync preview count and top 3 cards with the new Dec 2026 guides in blog.ts
-// export const totalBlogPostsCount = 15
-// export const totalBlogPostsCount = 10
-export const totalBlogPostsCount = 14
+// Gene - Dec, 30, 2026: sync preview count and top 3 cards after adding 3 Path A SEO guides in blog.ts
+// export const totalBlogPostsCount = 14
+export const totalBlogPostsCount = 17
 
 /*
 export const featuredBlogPreviews: BlogPreview[] = [
@@ -49,6 +48,7 @@ export const featuredBlogPreviews: BlogPreview[] = [
   }
 ]
 */
+/*
 export const featuredBlogPreviews: BlogPreview[] = [
   {
     id: 4004,
@@ -79,5 +79,38 @@ export const featuredBlogPreviews: BlogPreview[] = [
     readTime: '5 min read',
     excerpt: 'Planning the 3.5 to 4 hour coastal drive from Dumaguete to Sipalay, deciding between a day trip and 2D1N stay, and pairing stops with Valencia or Apo Island.',
     image: '/images/destinations/sipalay-perth-paradise-2026.jpg'
+  }
+]
+*/
+export const featuredBlogPreviews: BlogPreview[] = [
+  {
+    id: 4007,
+    slug: 'cebu-bohol-siquijor-4-day-private-itinerary-cost-2026',
+    title: 'Cebu, Bohol & Siquijor 4-Day Private Itinerary (2026): Ferry Routes & Real Group Budget',
+    category: 'Multi-Island Planning',
+    date: 'December 30, 2026',
+    readTime: '6 min read',
+    excerpt: 'How to connect South Cebu, Bohol, and Siquijor in 4 to 5 days without backtracking, including realistic ferry times and per-person private group costs.',
+    image: '/images/destinations/siquijor-paliton.jpg'
+  },
+  {
+    id: 4006,
+    slug: 'private-van-with-driver-cebu-bohol-rates-guide',
+    title: 'Private Car & Van with Driver in Cebu & Bohol (2026): Real Per-Person Group Costs',
+    category: 'Planning & Budgets',
+    date: 'December 30, 2026',
+    readTime: '5 min read',
+    excerpt: 'How private sedan, SUV, and Toyota Hi-Ace van pricing scales from 2 to 12 guests in Cebu and Bohol, plus what fits inside with suitcases.',
+    image: '/images/fleet/grandia-2022.jpg'
+  },
+  {
+    id: 4005,
+    slug: 'cebu-airport-to-oslob-moalboal-bohol-transfer-guide',
+    title: 'Mactan-Cebu Airport (CEB) Arrival Guide: Transfers to Oslob, Moalboal & Bohol Pier 1',
+    category: 'Cebu Guides',
+    date: 'December 30, 2026',
+    readTime: '5 min read',
+    excerpt: 'Real drive times from Mactan-Cebu International Airport (CEB) to Cebu Pier 1, Moalboal, Kawasan Falls, and Oslob, plus how to time day-one pickups.',
+    image: '/images/tours/kawasan-lagoon-2026.jpg'
   }
 ]

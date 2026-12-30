@@ -460,6 +460,8 @@ export function useBookingModal() {
     return messageLines.join('\n')
   }
 
+  // Gene - Dec, 30, 2026: allow optional refNumber on WhatsApp links so confirmation follow-ups keep GENE-xxxxxx tracking
+  /*
   function generateWhatsAppLink(
     form: BookingFormData,
     whatsappNumber = siteConfig.whatsappNumber,
@@ -470,6 +472,21 @@ export function useBookingModal() {
       return siteConfig.buildWhatsAppUrl(text)
     }
     const cleanPhone = whatsappNumber.replace(/[^0-9]/g, '')
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+  }
+  */
+  function generateWhatsAppLink(
+    form: BookingFormData,
+    whatsappNumber = siteConfig.whatsappNumber,
+    variantIdOverride?: string | null,
+    refNumber?: string
+  ): string {
+    const text = buildBookingMessage(form, refNumber, variantIdOverride)
+    if (whatsappNumber === siteConfig.whatsappNumber) {
+      return siteConfig.buildWhatsAppUrl(text)
+    }
+    const cleanPhone = whatsappNumber.replace(/[^0-9]/g, '')
+    if (!cleanPhone) return ''
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
   }
 

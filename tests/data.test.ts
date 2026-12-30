@@ -8,7 +8,13 @@ import { reviews } from '../src/data/reviews'
 import { blogPosts, coolStuffVideos } from '../src/data/blog'
 // Gene - Dec, 24, 2026: verify homepage blog previews stay synced with blog.ts
 import { featuredBlogPreviews, totalBlogPostsCount } from '../src/data/blogPreviews'
-import { siteConfig, resolveInquiryEmailConfig, resolvePhoneConfig } from '../src/data/siteConfig'
+// Gene - Dec, 30, 2026: import resolveGrowthChannelConfig for Path A channel config tests
+import {
+  siteConfig,
+  resolveInquiryEmailConfig,
+  resolvePhoneConfig,
+  resolveGrowthChannelConfig
+} from '../src/data/siteConfig'
 // Gene - Dec, 25, 2026: import partnerTeam and drop unused totalFleetUnits assertion
 import { teamMembers, partnerTeam, fleetCategories, fleetVehicles } from '../src/data/fleet'
 // Gene - Dec, 24, 2026: validate interactive map dataset, airports, ports, hotels, images, coords, and tour links
@@ -140,13 +146,16 @@ describe('Data Integrity Tests', () => {
     })
   })
 
-  // Gene - Dec, 25, 2026: verify 14 active cleaned blog posts (4 Dec 2026 guides + 10 classic) and previews synced with blog.ts
-  it('should have 14 active blog posts and cool stuff videos', () => {
-    expect(blogPosts.length).toBe(14)
+  // Gene - Dec, 30, 2026: verify 17 active blog posts (3 Dec 30 Path A guides + 4 Dec 25 guides + 10 classic) synced with previews
+  it('should have 17 active blog posts and cool stuff videos', () => {
+    expect(blogPosts.length).toBe(17)
     expect(coolStuffVideos.length).toBe(2)
     expect(totalBlogPostsCount).toBe(blogPosts.length)
     expect(featuredBlogPreviews.length).toBe(3)
     const newGuideSlugs = [
+      'cebu-bohol-siquijor-4-day-private-itinerary-cost-2026',
+      'private-van-with-driver-cebu-bohol-rates-guide',
+      'cebu-airport-to-oslob-moalboal-bohol-transfer-guide',
       'bohol-countryside-ferry-day-trip-guide',
       'siquijor-island-day-trip-guide',
       'dumaguete-sipalay-road-trip-guide',
@@ -470,15 +479,40 @@ describe('Data Integrity Tests', () => {
     }
   })
 
+  // Gene - Dec, 30, 2026: test env-driven Messenger and Google Business Profile resolver
+  it('resolves optional Messenger and Google Business links cleanly with empty defaults', () => {
+    expect(resolveGrowthChannelConfig({})).toEqual({
+      messengerUrl: '',
+      googleBusinessUrl: '',
+      googleReviewsUrl: ''
+    })
+
+    const withProfile = resolveGrowthChannelConfig({
+      VITE_MESSENGER_URL: 'https://m.me/example-page',
+      VITE_GOOGLE_BUSINESS_URL: 'https://maps.google.com/?cid=12345'
+    })
+    expect(withProfile.messengerUrl).toBe('https://m.me/example-page')
+    expect(withProfile.googleBusinessUrl).toBe('https://maps.google.com/?cid=12345')
+    expect(withProfile.googleReviewsUrl).toBe('https://maps.google.com/?cid=12345')
+
+    const withInvalid = resolveGrowthChannelConfig({
+      VITE_MESSENGER_URL: 'javascript:alert(1)',
+      VITE_GOOGLE_REVIEWS_URL: 'https://g.page/r/example/review'
+    })
+    expect(withInvalid.messengerUrl).toBe('')
+    expect(withInvalid.googleReviewsUrl).toBe('https://g.page/r/example/review')
+  })
+
   // Gene - Dec, 25, 2026: verify all 3 official regional partners and block contradictory UI claims
-  it('lists all 3 official regional partners in siteConfig', () => {
+  // Gene - Dec, 30, 2026: keep partner attribution without outbound partner domain links so leads stay on Genexis Travel
+  it('lists all 3 official regional partners in siteConfig without outbound domain leaks', () => {
     expect(siteConfig.partners.length).toBe(3)
 
     const cba = siteConfig.partners.find(p => p.id === 'cebu-bohol-adventure')
     expect(cba).toMatchObject({
-      url: 'https://cebuboholadventure.com/',
       islands: ['Cebu', 'Bohol', 'Siquijor']
     })
+    expect(cba?.url).toBeUndefined()
 
     const esHappy = siteConfig.partners.find(p => p.id === 'es-happy-tours')
     expect(esHappy).toMatchObject({
@@ -489,14 +523,23 @@ describe('Data Integrity Tests', () => {
 
     const travelStar = siteConfig.partners.find(p => p.id === 'travel-star-tours')
     expect(travelStar).toMatchObject({
-      url: 'https://travelstartours.com/',
       islands: ['Dumaguete', 'Apo Island', 'Sipalay']
     })
+    expect(travelStar?.url).toBeUndefined()
     // Gene - Dec, 25, 2026: verify partner leaders across all 3 regional partners
     expect(cba?.leaders).toBe('Ely & Rose')
     expect(esHappy?.leaders).toBe('Ely')
     expect(travelStar?.leaders).toBe('Ramon')
     expect(travelStar?.summary).toContain('Ramon')
+
+    for (const file of [
+      'src/views/HomeView.vue',
+      'src/views/AboutView.vue',
+      'src/components/layout/Footer.vue'
+    ]) {
+      const active = readFileSync(file, 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
+      expect(active, file).not.toMatch(/cebuboholadventure\.com|travelstartours\.com/i)
+    }
   })
 
   // Gene - Dec, 25, 2026: guard active views and tour notes against unverified old claims

@@ -214,8 +214,34 @@ export function resolvePhoneConfig(env?: {
   }
 }
 
+export interface GrowthChannelConfig {
+  messengerUrl: string
+  googleBusinessUrl: string
+  googleReviewsUrl: string
+}
+
+// Gene - Dec, 30, 2026: read optional Messenger and Google Business links from env so nothing personal sits in git
+export function resolveGrowthChannelConfig(env?: {
+  VITE_MESSENGER_URL?: string
+  VITE_GOOGLE_BUSINESS_URL?: string
+  VITE_GOOGLE_REVIEWS_URL?: string
+}): GrowthChannelConfig {
+  const cleanUrl = (raw?: string): string => {
+    const val = (raw || '').trim()
+    return /^https?:\/\//i.test(val) ? val : ''
+  }
+  const googleBusinessUrl = cleanUrl(env?.VITE_GOOGLE_BUSINESS_URL)
+  const googleReviewsUrl = cleanUrl(env?.VITE_GOOGLE_REVIEWS_URL) || googleBusinessUrl
+  return {
+    messengerUrl: cleanUrl(env?.VITE_MESSENGER_URL),
+    googleBusinessUrl,
+    googleReviewsUrl
+  }
+}
+
 const inquiryEmailConfig = resolveInquiryEmailConfig(import.meta.env)
 const phoneConfig = resolvePhoneConfig(import.meta.env)
+const growthChannelConfig = resolveGrowthChannelConfig(import.meta.env)
 // Gene - Dec, 24, 2026: default canonical URL to travel.genexis.dev with VITE_SITE_URL override
 // const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://cebuboholadventure.com')
 const resolvedSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://travel.genexis.dev')
@@ -249,6 +275,10 @@ export const siteConfig = {
   inquiryEmailCcList: inquiryEmailConfig.ccList,
   inquiryEmails: inquiryEmailConfig.all,
   inquiryEmailDisplay: inquiryEmailConfig.display,
+  // Gene - Dec, 30, 2026: expose env-driven Messenger and Google Business Profile links for Path A trust and chat
+  messengerUrl: growthChannelConfig.messengerUrl,
+  googleBusinessUrl: growthChannelConfig.googleBusinessUrl,
+  googleReviewsUrl: growthChannelConfig.googleReviewsUrl,
   // Gene - Dec, 24, 2026: optional FormSubmit endpoint or activation token
   formSubmitEndpoint: (import.meta.env.VITE_FORMSUBMIT_ENDPOINT || '').trim(),
   // Gene - Dec, 25, 2026: fix spelling to match partner DOT/mayor permits (partner reference only)
@@ -319,16 +349,18 @@ export const siteConfig = {
     }
   ] as PermitDocument[],
   // Gene - Dec, 25, 2026: add E.S. Happy Tours as transport partner and note Ely & Rose under Cebu Bohol Adventure
+  // Gene - Dec, 30, 2026: keep partner attribution without outbound links so visitors book through Genexis Travel
   partners: [
     {
       id: 'cebu-bohol-adventure',
       name: 'Cebu Bohol Adventure',
-      url: 'https://cebuboholadventure.com/',
-      displayDomain: 'cebuboholadventure.com',
+      // url: 'https://cebuboholadventure.com/',
+      // displayDomain: 'cebuboholadventure.com',
       regionLabel: 'Cebu, Bohol & Siquijor',
       islands: ['Cebu', 'Bohol', 'Siquijor'],
       baseHub: 'Lapu-Lapu City, Cebu',
       leaders: 'Ely & Rose',
+      credential: 'Private Tours & Island Logistics',
       summary:
         'Tour operations partner led by Ely and Rose for private day tours, island hopping, ferry transfers, and multi-day itineraries across Cebu, Bohol, and Siquijor.'
     },
@@ -347,13 +379,14 @@ export const siteConfig = {
     {
       id: 'travel-star-tours',
       name: 'Travel Star Tours',
-      url: 'https://travelstartours.com/',
-      displayDomain: 'travelstartours.com',
+      // url: 'https://travelstartours.com/',
+      // displayDomain: 'travelstartours.com',
       regionLabel: 'Dumaguete, Apo Island & Sipalay',
       islands: ['Dumaguete', 'Apo Island', 'Sipalay'],
       baseHub: 'Dumaguete City, Negros Oriental',
       // Gene - Dec, 25, 2026: add Ramon as Travel Star Tours partner lead
       leaders: 'Ramon',
+      credential: 'Negros Ground Tours & Transfers',
       // summary:
       //   'Negros ground tour partner for Dumaguete City tours, Valencia highlands, Apo Island snorkeling transfers, and Sipalay private van trips.'
       summary:
@@ -440,7 +473,14 @@ export const siteConfig = {
   appendReferral(message: string): string {
     return message.trim()
   },
+  // Gene - Dec, 30, 2026: guard WhatsApp link helper when no number is configured in env
+  /*
   buildWhatsAppUrl(message: string): string {
+    return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(message.trim())}`
+  },
+  */
+  buildWhatsAppUrl(message: string): string {
+    if (!this.whatsappNumber) return ''
     return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(message.trim())}`
   },
   /*

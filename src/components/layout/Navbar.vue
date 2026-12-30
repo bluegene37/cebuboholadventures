@@ -70,6 +70,19 @@
           </a>
         </div>
 
+        <!-- Gene - Dec, 30, 2026: show env-driven WhatsApp chat link in desktop top bar -->
+        <a
+          v-if="whatsappUrl"
+          :href="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors whitespace-nowrap shrink-0"
+          title="Chat with Genexis Travel on WhatsApp"
+        >
+          <MessageSquare class="w-3.5 h-3.5 shrink-0" />
+          <span>WhatsApp</span>
+        </a>
+
         <!-- Gene - Dec, 24, 2026: hide direct email link if env email is unset -->
         <a
           v-if="siteConfig.email"
@@ -643,6 +656,31 @@
             <span>Book Tour</span>
           </button>
 
+          <!-- Gene - Dec, 30, 2026: add env-driven WhatsApp and Messenger shortcuts in mobile drawer -->
+          <a
+            v-if="whatsappUrl"
+            :href="whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors"
+            @click="closeMobileMenu"
+          >
+            <MessageSquare class="w-4 h-4" />
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <a
+            v-if="siteConfig.messengerUrl"
+            :href="siteConfig.messengerUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0084FF] hover:bg-[#0073e6] text-white font-bold text-sm transition-colors"
+            @click="closeMobileMenu"
+          >
+            <Send class="w-4 h-4" />
+            <span>Message on Facebook</span>
+          </a>
+
           <!-- Direct Hotline Call Button -->
           <!-- Gene - Dec, 24, 2026: show both direct phone numbers and email link in mobile drawer when configured -->
           <a
@@ -754,7 +792,10 @@ import {
   Clock,
   Heart,
   // Gene - Dec, 25, 2026: search trigger icon for global Cmd+K palette
-  Search
+  Search,
+  // Gene - Dec, 30, 2026: icons for env-driven WhatsApp and Messenger links
+  MessageSquare,
+  Send
 } from 'lucide-vue-next'
 import { useBookingModal } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: connect navbar heart button to Saved Trips drawer
@@ -769,6 +810,11 @@ const { openBookingModal } = useBookingModal()
 const { favoriteCount, openFavoritesDrawer } = useFavorites()
 const { openSearch } = useGlobalSearch()
 const { activeCurrency, currencyMeta, currencies, setCurrency } = useCurrency()
+
+// Gene - Dec, 30, 2026: build env-driven WhatsApp chat URL for header and mobile drawer
+const whatsappUrl = siteConfig.buildWhatsAppUrl(
+  'Hello Genexis Travel! I would like to inquire about a private tour.'
+)
 
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
