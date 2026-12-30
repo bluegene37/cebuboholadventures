@@ -1,7 +1,9 @@
 // Gene - Dec, 25, 2026: multi-currency reference formatter keeping PHP as the authoritative booking currency
 import { ref, computed } from 'vue'
 
-export type CurrencyCode = 'PHP' | 'USD' | 'EUR' | 'AUD' | 'SGD' | 'JPY' | 'KRW'
+// Gene - Dec, 30, 2026: add Chinese Yuan (CNY) alongside Japanese Yen (JPY) for East Asian visitors
+// export type CurrencyCode = 'PHP' | 'USD' | 'EUR' | 'AUD' | 'SGD' | 'JPY' | 'KRW'
+export type CurrencyCode = 'PHP' | 'USD' | 'EUR' | 'AUD' | 'SGD' | 'JPY' | 'CNY' | 'KRW'
 
 export interface CurrencyOption {
   code: CurrencyCode
@@ -19,6 +21,7 @@ export const CURRENCY_OPTIONS: CurrencyOption[] = [
   { code: 'AUD', symbol: 'A$', label: 'Australian Dollar', rateFromPhp: 0.027, decimals: 0 },
   { code: 'SGD', symbol: 'S$', label: 'Singapore Dollar', rateFromPhp: 0.0235, decimals: 0 },
   { code: 'JPY', symbol: '¥', label: 'Japanese Yen', rateFromPhp: 2.7, decimals: 0 },
+  { code: 'CNY', symbol: 'CN¥', label: 'Chinese Yuan (RMB)', rateFromPhp: 0.105, decimals: 0 },
   { code: 'KRW', symbol: '₩', label: 'South Korean Won', rateFromPhp: 24.5, decimals: 0 }
 ]
 

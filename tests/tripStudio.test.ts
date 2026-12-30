@@ -36,6 +36,14 @@ describe('Currency Composable', () => {
     expect(convertPhpAmount(2388, 'USD')).toBeGreaterThan(30)
     expect(formatMoney(2388)).toMatch(/^~\$\d+/)
 
+    // Gene - Dec, 30, 2026: verify Japanese Yen (JPY) and Chinese Yuan (CNY) formatting
+    setCurrency('JPY')
+    expect(formatMoney(2388)).toMatch(/^~¥[\d,]+$/)
+
+    setCurrency('CNY')
+    expect(convertPhpAmount(2388, 'CNY')).toBeGreaterThan(200)
+    expect(formatMoney(2388)).toMatch(/^~CN¥[\d,]+$/)
+
     // Reset back to PHP for clean state
     setCurrency('PHP')
   })
