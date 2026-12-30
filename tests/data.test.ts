@@ -20,6 +20,8 @@ import {
 import { teamMembers, partnerTeam, fleetCategories, fleetVehicles } from '../src/data/fleet'
 // Gene - Dec, 24, 2026: validate interactive map dataset, airports, ports, hotels, images, coords, and tour links
 import { mapSpots, mapAirports, mapHotels, mapPorts, islandZones, islandRoutes } from '../src/data/mapSpots'
+// Gene - Dec, 30, 2026: validate synced operational FAQs alongside tour catalog details
+import { contactFaqs } from '../src/data/faqs'
 
 describe('Data Integrity Tests', () => {
   // Gene - Dec, 24, 2026: verify 21 active tours (5 old 2021 classic tours hidden) and Oct 2026 defaults
@@ -700,6 +702,36 @@ describe('Data Integrity Tests', () => {
     ]) {
       const activeCode = readFileSync(file, 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
       expect(activeCode, file).not.toMatch(/\bbg-white\/(?:18|28|92|98)\b/)
+    }
+  })
+
+  // Gene - Dec, 30, 2026: verify synced partner catalog details (Bohol 3-day, overtime/child notes, operational FAQs)
+  it('includes synced live partner tour details and operational FAQs without leaking partner contacts', () => {
+    const gtp13 = tourPackages.find(t => t.code === 'GTP13')
+    expect(gtp13?.pickupLocation).toContain('Panglao Airport (TAG)')
+    expect(gtp13?.inclusions.join(' ')).toContain('Loboc River Cruise buffet lunch')
+    expect(gtp13?.inclusions.join(' ')).toContain('Balicasag Island')
+    expect(gtp13?.exclusions.join(' ')).toContain('Hotel accommodation')
+    expect(gtp13?.kidsPricing?.length).toBeGreaterThanOrEqual(3)
+
+    const gtp01 = tourPackages.find(t => t.code === 'GTP01')
+    expect(gtp01?.inclusions.join(' ')).toContain('Nins Larangan')
+    expect(gtp01?.overtimeNote).toContain('PHP 300/hour')
+
+    const gtp07 = tourPackages.find(t => t.code === 'GTP07')
+    expect(gtp07?.overtimeNote).toContain('PHP 300/hour')
+    expect(gtp07?.addOnFees?.join(' ')).toContain('-PHP 1,500/pax')
+
+    const gtp08 = tourPackages.find(t => t.code === 'GTP08')
+    expect(gtp08?.overtimeNote).toContain('PHP 300/hour')
+    expect(gtp08?.kidsPricing?.length).toBeGreaterThanOrEqual(3)
+
+    const faqIds = contactFaqs.map(f => f.id)
+    expect(faqIds).toContain('child-rates')
+    expect(faqIds).toContain('vehicle-capacity-overtime')
+    expect(faqIds).toContain('fees-and-closures')
+    for (const faq of contactFaqs) {
+      expect(faq.answer).not.toMatch(/cebuboholadventure\.com|travelstartours\.com|Travel Star Tours|\bRamon\b|162[- ]?1642|860[- ]?5034/i)
     }
   })
 })

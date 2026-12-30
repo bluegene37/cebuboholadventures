@@ -1855,8 +1855,11 @@ export const tourPackages: TourPackage[] = [
     "kidsPricing": [
       "Child below 2 years old: Free",
       "Child 3 to 5 years old: Less PHP 1,000 (classic Sumilon option)",
-      "Child 6 years old and above: Full rate"
+      // Gene - Dec, 30, 2026: add live named-package child policy and overtime note from partner catalog
+      // "Child 6 years old and above: Full rate"
+      "Child 6 years old and above: Full rate (named 2026 day packages apply Kids 4 to 10 at 10% off and Infants under 4 free; confirmed at quote)"
     ],
+    "overtimeNote": "Extra stops or hours after returning to Metro Cebu are PHP 300/hour per vehicle.",
     "addOnFees": [
       "Whale shark fee: PHP 500/pax local, PHP 1,000/pax foreign guest (Oslob municipal ordinance)",
       "Side trip after return to Cebu City: PHP 300/hour"
@@ -1888,11 +1891,16 @@ export const tourPackages: TourPackage[] = [
       "Driver-guide, parking, and listed entrance fees",
       "Whale shark boat ride, snorkel, and life jacket (on whale shark option)",
       "Motorbike transfer and entrance fee at Tumalog Falls",
+      // Gene - Dec, 30, 2026: list included lunch for both Oslob 2026 options
+      "Lunch included (Nins Larangan on Oct 2026 Sumilon option; local lunch on Whale Shark + Tumalog option)",
       // "Daily bottled water and travel kit (Oct 2026 option)"
       "Daily bottled water (Oct 2026 option)"
     ],
     "exclusions": [
-      "Airfare and personal snacks",
+      // Gene - Dec, 30, 2026: clarify breakfast and optional monkey viewing exclusion from live page
+      // "Airfare and personal snacks",
+      "Airfare, breakfast, and personal snacks",
+      "Optional monkey viewing and feeding",
       "Whale shark local/foreign fee when selecting the Oct 2026 Sumilon-only option",
       // "Underwater camera rental when not on the GoPro-included option"
       "Underwater camera / GoPro rental"
@@ -2027,9 +2035,12 @@ export const tourPackages: TourPackage[] = [
     "kidsPricing": [
       "Guests must be at least 12 years old and able to swim for canyoneering"
     ],
+    // Gene - Dec, 30, 2026: add live city overtime rate and falls-only reference adjustment
+    "overtimeNote": "Extra hours or city side trips beyond the tour window are PHP 300/hour per vehicle.",
     "addOnFees": [
       "Optional Sea Turtles and Sardines snorkeling on request",
-      "Skip canyoneering (falls only) option available on quote"
+      // "Skip canyoneering (falls only) option available on quote"
+      "Skip canyoneering (falls only) option available on quote (reference -PHP 1,500/pax)"
     ],
     "videos": [
       {
@@ -2130,7 +2141,9 @@ export const tourPackages: TourPackage[] = [
     // "tagline": "Snorkel with millions of sardines and wild sea turtles in Moalboal, with options for Pescador Island, Mantayupan Falls, and GoPro use.",
     "tagline": "Snorkel with millions of sardines and wild sea turtles in Moalboal, with options for Pescador Island and Mantayupan Falls.",
     "duration": "12 Hours",
-    "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
+    // Gene - Dec, 30, 2026: include CEB airport and seaport pickup from live Moalboal package pages
+    // "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
+    "pickupLocation": "Cebu City, Mandaue, Lapu-Lapu / Mactan Hotels, Airport, or Seaport",
     // Gene - Dec, 24, 2026: default to latest Oct 2026 Moalboal + GoPro + Lechon Lunch rates
     // "priceFrom": 1780,
     "priceFrom": 2288,
@@ -2355,6 +2368,12 @@ export const tourPackages: TourPackage[] = [
     // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
     // "rateNote": "Oct 2026 Moalboal option adds +PHP 180/pax monthly add-on and includes lechon lunch.",
     "rateNote": "Reference 2026 rates. Oct 2026 Moalboal option includes lechon lunch. Final rate confirmed before deposit.",
+    // Gene - Dec, 30, 2026: add live Moalboal child rate note, water gear inclusions, and optional stop exclusions
+    "kidsPricing": [
+      "Infants under 4: Free on land transport (boat/water safety rules confirmed at quote)",
+      "Kids 4 to 10: 10% off on named Moalboal day packages (Mantayupan text notes published rate starts at age 5+; confirmed at quote)",
+      "Adults 11 and above: Full rate"
+    ],
     "addOnFees": [
       // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
       // "Optional (guest expense): Canyoneering (PHP 2,000/pax with food), Zipline (PHP 700/pax)"
@@ -2370,12 +2389,16 @@ export const tourPackages: TourPackage[] = [
     "inclusions": [
       "Private air-conditioned van for the full day",
       "Guiding fee and entrance fees",
-      "Lunch (lechon on Oct 2026 option)",
+      "Snorkel set, life vest, and local water guide (on Mantayupan & Pescador options)",
+      // "Lunch (lechon on Oct 2026 option)",
+      "Lunch (lechon on Oct 2026 option; local lunch on Mantayupan & Pescador options)",
       // "Daily bottled water and travel kit (Oct 2026 option)"
       "Daily bottled water (Oct 2026 option)"
     ],
     "exclusions": [
-      "Breakfast and optional canyoneering / zipline add-ons",
+      // "Breakfast and optional canyoneering / zipline add-ons",
+      "Breakfast (including Carcar breakfast stop) and optional canyoneering / zipline add-ons",
+      "Optional Barili Milk Station stop (guest account)",
       "Underwater camera / GoPro rental",
       "Airfare and personal expenses"
     ],
@@ -2608,9 +2631,16 @@ export const tourPackages: TourPackage[] = [
     // Gene - Dec, 25, 2026: replace internal monthly add-on wording with plain guest note
     // "rateNote": "Oct 2026 option includes round-trip ferry (food/Loboc optional; +PHP 180/pax monthly add-on). Full-day option includes Loboc River buffet lunch.",
     "rateNote": "Reference 2026 rates. Oct 2026 option includes round-trip ferry (food/Loboc optional). Full-day option includes Loboc River buffet lunch. Final rate confirmed before deposit.",
+    // Gene - Dec, 30, 2026: add live Bohol child rate policy and exact adventure add-on fees
+    "kidsPricing": [
+      "Infants under 4: Free on land transport (ferry seat terms confirmed at quote)",
+      "Kids 4 to 10: 10% off on named Bohol full-day packages",
+      "Adults 11 and above: Full rate"
+    ],
     "addOnFees": [
       "Port terminal fees (PHP 25/pax in Cebu; PHP 30/pax in Bohol)",
-      "Optional ATV Ride (PHP 700-1,500/pax), Loboc River Cruise (PHP 1,200/pax on Oct 2026 option), Zipline/Cable Car (PHP 400-500)"
+      // "Optional ATV Ride (PHP 700-1,500/pax), Loboc River Cruise (PHP 1,200/pax on Oct 2026 option), Zipline/Cable Car (PHP 400-500)"
+      "Optional ATV Ride (PHP 700 for 30 min / PHP 1,500 extended), Loboc River Cruise (PHP 1,200/pax on Oct 2026 option), Zipline (PHP 500), Cable Car or Cable Biking (PHP 400), Combo (PHP 500), Bilar Man-Made Forest environmental fee"
     ],
     "videos": [
       {
@@ -2706,7 +2736,9 @@ export const tourPackages: TourPackage[] = [
     "badge": "Popular",
     "tagline": "Explore Cebu City's heritage landmarks alongside Sirao Flower Garden, Temple of Leah, and Taoist Temple.",
     "duration": "8 - 10 Hours",
-    "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
+    // Gene - Dec, 30, 2026: include CEB airport and seaport pickup from live city tour pages
+    // "pickupLocation": "Cebu City, Mandaue, or Lapu-Lapu / Mactan Hotels",
+    "pickupLocation": "Cebu City, Mandaue, Lapu-Lapu / Mactan Hotels, Airport, or Seaport",
     "priceFrom": 1000,
     "pricingTiers": [
       {
@@ -2879,8 +2911,16 @@ export const tourPackages: TourPackage[] = [
       }
     ],
     "rateNote": "Current 2026 live rates. Extra vehicle hours beyond the tour window are charged per hour.",
+    // Gene - Dec, 30, 2026: add live child pricing, PHP 300/hr overtime, and option differences
+    "kidsPricing": [
+      "Infants under 4: Free",
+      "Kids 4 to 10: 10% off on named day packages",
+      "Adults 11 and above: Full rate"
+    ],
+    "overtimeNote": "Private vehicle covers 8 to 10 hours (flexible start 6:00 AM - 11:00 AM). Extra hours are PHP 300/hour per vehicle.",
     "addOnFees": [
-      "Optional La Vie House of Wine (guest account)"
+      "Optional La Vie House of Wine (guest account)",
+      "10,000 Roses, CCLEX, Shamrock Pasalubong, and Tabuan Market included on Cebu City & Mountain Tour option (10,000 Roses optional on Sirao Heritage option)"
     ],
     "highlights": [
       "Sirao Flower Garden and Temple of Leah in the Busay highlands",
@@ -2960,7 +3000,9 @@ export const tourPackages: TourPackage[] = [
     "badge": "Popular",
     "tagline": "Visit the animal exhibits, African savanna, white lions, bird show, and botanical gardens in Carmen, north Cebu.",
     "duration": "8 Hours",
-    "pickupLocation": "Cebu City or Mactan Hotels",
+    // Gene - Dec, 30, 2026: include CEB airport and seaport pickup from live Cebu Safari page
+    // "pickupLocation": "Cebu City or Mactan Hotels",
+    "pickupLocation": "Cebu City or Mactan Hotels, Airport, or Seaport",
     "priceFrom": 1990,
     "pricingTiers": [
       {
@@ -3021,6 +3063,12 @@ export const tourPackages: TourPackage[] = [
       }
     ],
     "rateNote": "Park is closed Monday and Tuesday. Weekends and holidays add PHP 200/guest.",
+    // Gene - Dec, 30, 2026: add live child pricing note and complete driver/parking inclusions
+    "kidsPricing": [
+      "Infants under 4: Free on transport (park height/age entry rules confirmed at quote)",
+      "Kids 4 to 10: 10% off on named day packages",
+      "Adults 11 and above: Full rate"
+    ],
     "overtimeNote": "Private van covers about 8 hours. Time after 6:00 PM is PHP 350/hour for the vehicle.",
     "addOnFees": [
       "Weekends and holidays: +PHP 200 per guest",
@@ -3034,8 +3082,10 @@ export const tourPackages: TourPackage[] = [
     ],
     "inclusions": [
       "Private air-conditioned van (~8 hours)",
-      "Cebu Safari park entry ticket",
-      "Pickup and drop-off from Cebu City or Mactan"
+      "Driver-guide, parking, and Cebu Safari park entry ticket",
+      // "Cebu Safari park entry ticket",
+      "Pickup and drop-off from Cebu City or Mactan (hotel, airport, or seaport)"
+      // "Pickup and drop-off from Cebu City or Mactan"
     ],
     "exclusions": [
       "Meals, snacks, and optional park rides",
@@ -3097,7 +3147,9 @@ export const tourPackages: TourPackage[] = [
     "badge": "Relaxing",
     "tagline": "Three unhurried days in Bohol covering the Chocolate Hills, tarsiers, Loboc River, and island hopping across Panglao waters.",
     "duration": "3 Days",
-    "pickupLocation": "Tagbilaran Seaport or Panglao Hotels",
+    // Gene - Dec, 30, 2026: sync full Panglao/Tagbilaran pickup, inclusions, exclusions, and itinerary from live 3-day Bohol page
+    // "pickupLocation": "Tagbilaran Seaport or Panglao Hotels",
+    "pickupLocation": "Panglao Airport (TAG), Tagbilaran Seaport, or Panglao / Tagbilaran City Hotels",
     "priceFrom": 3850,
     "pricingTiers": [
       {
@@ -3150,35 +3202,59 @@ export const tourPackages: TourPackage[] = [
       }
     ],
     "rateNote": "Current 2026 rates for 1 to 12 guests. Rates can change by season; office confirms before payment.",
+    // Gene - Dec, 30, 2026: sync child rates, Loboc lunch, Balicasag boat/gear, and hotel/meal exclusions from live 3-day Bohol page
+    "kidsPricing": [
+      "Infants under 4: Free on land transport (boat and venue terms confirmed at quote)",
+      "Kids 4 to 10: 10% off on named Bohol packages",
+      "Adults 11 and above: Full rate"
+    ],
     "highlights": [
-      "Complete Bohol countryside route with Chocolate Hills and tarsiers",
-      "Loboc River cruise scenery and heritage churches",
-      "Island hopping boat day with dolphin watching (weather permitting)",
-      "Private air-conditioned transportation for 3 days"
+      "Complete Bohol countryside route with Chocolate Hills, tarsiers, and Ship House photo stop",
+      "Loboc River Cruise buffet lunch and heritage churches (Baclayon Church & Blood Compact Shrine)",
+      "Balicasag Island hopping & dolphin watching from Alona Beach with sea turtle and fish sanctuary snorkeling",
+      "Private air-conditioned transportation for 3 days with Panglao Airport (TAG) or Tagbilaran Port transfers"
+      // "Complete Bohol countryside route with Chocolate Hills and tarsiers",
+      // "Loboc River cruise scenery and heritage churches",
+      // "Island hopping boat day with dolphin watching (weather permitting)",
+      // "Private air-conditioned transportation for 3 days"
     ],
     "inclusions": [
       "Private air-conditioned transportation for 3 days",
-      "Driver-guide and listed countryside/island transfers"
+      "Round-trip Panglao Airport (TAG) or Tagbilaran Seaport transfers and hotel pickup/drop-off",
+      "Driver-guide, entrance, parking, and environmental fees",
+      "Loboc River Cruise buffet lunch (Countryside day)",
+      "Motorized boat and snorkeling gear for dolphin watching and Balicasag Island hopping"
+      // "Driver-guide and listed countryside/island transfers"
     ],
     "exclusions": [
-      "Airfare, personal meals, and optional adventure rides",
-      "Reef-safe sunscreen and personal snorkel gear if preferred"
+      "Hotel accommodation, airfare, and ferry tickets",
+      "Breakfast, lunch during Balicasag Island hopping, and optional Chocolate Hills ATV adventure",
+      "Extra pickup fee outside designated Panglao / Alona Beach / Tagbilaran City area",
+      "Reef-safe sunscreen and personal expenses"
+      // "Airfare, personal meals, and optional adventure rides",
+      // "Reef-safe sunscreen and personal snorkel gear if preferred"
     ],
     "itinerary": [
       {
         "time": "Day 1",
-        "activity": "Arrival & Panglao Leisure",
-        "notes": "Transfer from Tagbilaran port/airport and settle in."
+        "activity": "Bohol Countryside Tour & Loboc Lunch",
+        // "activity": "Arrival & Panglao Leisure",
+        // "notes": "Transfer from Tagbilaran port/airport and settle in."
+        "notes": "8:30 AM pickup from Panglao/Tagbilaran for Chocolate Hills, Ship House outside view, tarsiers, Bilar Mahogany Forest, Loboc River Cruise buffet lunch, Baclayon Church, Blood Compact Shrine, and souvenir stop."
       },
       {
         "time": "Day 2",
-        "activity": "Bohol Countryside Tour",
-        "notes": "Chocolate Hills, tarsiers, Bilar Forest, Loboc River, and churches."
+        "activity": "Dolphin Watching & Balicasag Island Hopping",
+        // "activity": "Bohol Countryside Tour",
+        // "notes": "Chocolate Hills, tarsiers, Bilar Forest, Loboc River, and churches."
+        "notes": "Early boat departure from Alona Beach for dolphin watching (weather permitting) plus Balicasag Island sea turtle and fish sanctuary snorkeling."
       },
       {
         "time": "Day 3",
-        "activity": "Island Hopping & Departure",
-        "notes": "Morning snorkeling and dolphin spotting before return transfer."
+        "activity": "Panglao Leisure & Departure Transfer",
+        // "activity": "Island Hopping & Departure",
+        // "notes": "Morning snorkeling and dolphin spotting before return transfer."
+        "notes": "Free morning at your resort followed by private transfer to Panglao Airport (TAG) or Tagbilaran Seaport (day order flexible to flight/ferry times)."
       }
     ],
     "images": {
@@ -3738,7 +3814,9 @@ export const tourPackages: TourPackage[] = [
     "addOnFees": [
       // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
       // "Optional: Canyoneering (PHP 1,800/pax with food), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
-      "Optional: Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
+      // Gene - Dec, 30, 2026: note Sumilon add-on and 2-Day South Cebu snorkel/lunch inclusions from live page
+      // "Optional: Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner), Lechon lunch"
+      "Optional: Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner), Sumilon Island sandbar (ask for add-on rate), Lechon lunch"
     ],
     "highlights": [
       "Moalboal sardine run, sea turtles, and Badian coast",
@@ -3751,6 +3829,8 @@ export const tourPackages: TourPackage[] = [
     "inclusions": [
       "Private air-conditioned van for 2 days",
       "Guiding fee and listed entrance fees",
+      "Snorkel set, life vest, and local water guide in Moalboal (on 2-Day South Cebu option)",
+      "Lunch on Day 1 and Day 2 (on 2-Day South Cebu option)",
       // "1 hotel night, GoPro, towel, souvenir T-shirt, water, and travel kit (Oct 2026 option)"
       "1 hotel night and daily bottled water (Oct 2026 option)"
     ],
@@ -4207,7 +4287,9 @@ export const tourPackages: TourPackage[] = [
     "addOnFees": [
       // Gene - Dec, 25, 2026: use consistent PHP 1,800-2,000 canyoneering add-on range across tours
       // "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800 with food), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
-      "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
+      // Gene - Dec, 30, 2026: note optional Sumilon add-on and Moalboal snorkel gear from live 3D2N page
+      // "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner)"
+      "Optional: La Vie Parisienne (PHP 100), Ancestral House (PHP 100), Buwakan ni Alejandra (PHP 380), Tops lookout (+PHP 100), Canyoneering (PHP 1,800-2,000/pax with food, confirmed before trip), Whale shark (PHP 500 local / PHP 1,000 foreigner), Sumilon Island (on request)"
     ],
     "highlights": [
       "Day 1: Sirao, Temple of Leah, Taoist Temple, and heritage stops",
@@ -4218,6 +4300,7 @@ export const tourPackages: TourPackage[] = [
     "inclusions": [
       "Private air-conditioned van for 3 days",
       "Guiding fee and listed entrance fees",
+      "Snorkel set, life vest, and local water guide in Moalboal (on tour-only option)",
       "Lunch included (Days 2-3 on tour-only; all 3 days on Oct 2026 all-in)",
       // Gene - Dec, 25, 2026: hide GoPro and souvenir T-shirt perks and list camera rental under exclusions
       // "2 hotel nights, GoPro, and souvenir T-shirt on Oct 2026 all-in option"

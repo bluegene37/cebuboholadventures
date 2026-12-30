@@ -65,6 +65,14 @@ describe('SEO Helpers & Static Files', () => {
     expect(product?.offers.priceCurrency).toBe('PHP')
     expect(product?.offers.lowPrice).toBeLessThanOrEqual(product?.offers.highPrice)
     expect(faqPage?.mainEntity?.length).toBe(faqs.length)
+
+    // Gene - Dec, 30, 2026: verify 5th FAQ includes child pricing, add-on fees, and overtime/closure rules
+    const safariTour = tourPackages.find(t => t.code === 'GTP12')!
+    const safariFaqs = buildTourFaqs(safariTour)
+    expect(safariFaqs.length).toBe(5)
+    expect(safariFaqs[4].answer).toContain('PHP 350/hour')
+    expect(safariFaqs[4].answer).toContain('+PHP 200 per guest')
+    expect(safariFaqs[4].answer).toContain('Kids 4 to 10')
   })
 
   // Gene - Dec, 24, 2026: verify quote-only tours emit Offer without a zero price

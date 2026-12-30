@@ -330,12 +330,38 @@ for (const tour of tourPackages) {
       ? 'Custom private rate based on group size and pickup island.'
       : `Starting from PHP ${tour.priceFrom.toLocaleString()}/pax.`
   const path = `/tours/${tour.slug}`
-  const pricingHtml =
-    !tour.quoteOnly && tour.pricingTiers.length > 0
+  // Gene - Dec, 30, 2026: render all pricing variants, child rates, add-on fees, and overtime notes in static HTML
+  // const pricingHtml =
+  //   !tour.quoteOnly && tour.pricingTiers.length > 0
+  //     ? `<h2>Group Rates (PHP per person)</h2><ul>${tour.pricingTiers
+  //         .map(t => `<li>${escapeHtml(t.pax)}: PHP ${t.pricePerPax.toLocaleString()}/pax</li>`)
+  //         .join('')}</ul>`
+  //     : `<p>${escapeHtml(tour.rateNote || rateSummary)}</p>`
+  const pricingHtml = !tour.quoteOnly && tour.pricingVariants?.length
+    ? tour.pricingVariants
+        .map(
+          v =>
+            `<h2>${escapeHtml(v.label)} (PHP per person)</h2><ul>${v.tiers
+              .map(t => `<li>${escapeHtml(t.pax)}: PHP ${t.pricePerPax.toLocaleString()}/pax</li>`)
+              .join('')}</ul>`
+        )
+        .join('')
+    : !tour.quoteOnly && tour.pricingTiers.length > 0
       ? `<h2>Group Rates (PHP per person)</h2><ul>${tour.pricingTiers
           .map(t => `<li>${escapeHtml(t.pax)}: PHP ${t.pricePerPax.toLocaleString()}/pax</li>`)
           .join('')}</ul>`
       : `<p>${escapeHtml(tour.rateNote || rateSummary)}</p>`
+  const notesItems = [
+    ...(tour.kidsPricing || []),
+    ...(tour.addOnFees || []),
+    ...(tour.overtimeNote ? [tour.overtimeNote] : [])
+  ]
+  const notesHtml =
+    notesItems.length > 0
+      ? `<h2>Child Rates, Add-On Fees &amp; Notes</h2><ul>${notesItems
+          .map(n => `<li>${escapeHtml(n)}</li>`)
+          .join('')}</ul>`
+      : ''
   const itineraryHtml = `<h2>Itinerary</h2><ol>${tour.itinerary
     .map(stop => `<li><strong>${escapeHtml(stop.time)}</strong> - ${escapeHtml(stop.activity)}${stop.notes ? ` (${escapeHtml(stop.notes)})` : ''}</li>`)
     .join('')}</ol>`
@@ -359,9 +385,10 @@ for (const tour of tourPackages) {
       image: tour.images.hero,
       imageAlt: tour.title,
       schema: buildTourSchema(tour),
+      // noscriptHtml: `<main>...${exclusionsHtml}${faqsHtml}...</main>`
       noscriptHtml: `<main><h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tagline)}</p><p><strong>Duration:</strong> ${escapeHtml(tour.duration)} | <strong>Pickup:</strong> ${escapeHtml(tour.pickupLocation)} | <strong>Code:</strong> ${escapeHtml(tour.code || tour.id)}</p>${pricingHtml}<h2>Highlights</h2><ul>${tour.highlights
         .map(h => `<li>${escapeHtml(h)}</li>`)
-        .join('')}</ul>${itineraryHtml}${inclusionsHtml}${exclusionsHtml}${faqsHtml}<p><a href="/tours">Browse all tour packages</a> | <a href="/customize-itinerary">Customize Itinerary</a></p></main>`
+        .join('')}</ul>${itineraryHtml}${inclusionsHtml}${exclusionsHtml}${notesHtml}${faqsHtml}<p><a href="/tours">Browse all tour packages</a> | <a href="/customize-itinerary">Customize Itinerary</a></p></main>`
     })
   )
   count++
@@ -481,7 +508,9 @@ const llmsFullTxt = [
   `Canonical URL: ${SITE_URL}/`,
   `Updated: ${lastmod}`,
   'Coverage: Cebu, Bohol, Negros (Dumaguete, Valencia, Apo Island, Sipalay), and Siquijor.',
-  'Model: 100% private vehicles (Sedan, SUV/Innova, Toyota Hi-Ace Van, Coaster) coordinated through Genexis Travel with DOT-accredited regional transport and local ground partners.',
+  // Gene - Dec, 30, 2026: name exclusive Cebu & Visayas ground partners in llms-full.txt (no outbound URLs)
+  // 'Model: 100% private vehicles (Sedan, SUV/Innova, Toyota Hi-Ace Van, Coaster) coordinated through Genexis Travel with DOT-accredited regional transport and local ground partners.',
+  'Model: 100% private vehicles (Toyota Innova / SUV for up to 6 guests, Toyota Hi-Ace Van for 7-12 guests, Coaster for larger groups) coordinated through Genexis Travel exclusively with Cebu Bohol Adventure (Ely & Rose) and DOT-accredited E.S. Happy Tours and Transport Services.',
   'Booking Flow: Free inquiry via website form, WhatsApp, phone, or email -> Genexis Travel verifies date, vehicle, and final rate -> 20% deposit only after confirmation -> Balance payable on tour day.',
   '',
   '## Airports & Seaports Covered',
@@ -496,7 +525,17 @@ const llmsFullTxt = [
       `Category: ${t.category} | Duration: ${t.duration} | Pickup: ${t.pickupLocation}`,
       `Summary: ${t.tagline}`
     ]
-    if (!t.quoteOnly && t.pricingTiers.length > 0) {
+    // if (!t.quoteOnly && t.pricingTiers.length > 0) { ... }
+    if (!t.quoteOnly && t.pricingVariants?.length) {
+      // Gene - Dec, 30, 2026: include every live pricing variant, child policy, add-on, and overtime note in llms-full.txt
+      for (const variant of t.pricingVariants) {
+        lines.push(
+          `Rates - ${variant.label} (PHP/pax): ${variant.tiers
+            .map(tier => `${tier.pax}: PHP ${tier.pricePerPax.toLocaleString()}`)
+            .join(' | ')}`
+        )
+      }
+    } else if (!t.quoteOnly && t.pricingTiers.length > 0) {
       lines.push(`Rates (PHP/pax): ${t.pricingTiers.map(tier => `${tier.pax}: PHP ${tier.pricePerPax.toLocaleString()}`).join(' | ')}`)
     } else {
       lines.push(`Rates: ${t.rateNote || 'Custom private quote based on group size and island pickup.'}`)
@@ -505,6 +544,15 @@ const llmsFullTxt = [
     lines.push(`Inclusions: ${t.inclusions.join('; ')}`)
     if (t.exclusions.length > 0) {
       lines.push(`Exclusions: ${t.exclusions.join('; ')}`)
+    }
+    if (t.kidsPricing?.length) {
+      lines.push(`Child Policy: ${t.kidsPricing.join('; ')}`)
+    }
+    if (t.addOnFees?.length) {
+      lines.push(`Add-On Fees: ${t.addOnFees.join('; ')}`)
+    }
+    if (t.overtimeNote) {
+      lines.push(`Overtime / Schedule: ${t.overtimeNote}`)
     }
     lines.push('')
     return lines

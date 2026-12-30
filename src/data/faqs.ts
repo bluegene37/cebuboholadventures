@@ -58,5 +58,24 @@ export const contactFaqs: FaqItem[] = [
     question: 'Can you coordinate multi-island itineraries across Cebu, Bohol, Negros, and Siquijor?',
     answer:
       'Yes. You deal with one coordinator through Genexis Travel, and we line up private ground vehicles, port pickups, and realistic ferry windows with our local partners on each island.'
+  },
+  // Gene - Dec, 30, 2026: add child rates, vehicle sizing/overtime, and local fee/closure FAQs from partner audit
+  {
+    id: 'child-rates',
+    question: 'How do child and infant rates work on private tours?',
+    answer:
+      'Across our named Cebu and Bohol day packages, adults 11 and above pay the full rate, kids aged 4 to 10 receive 10% off, and infants under 4 ride free on land transport. Specific venue, ferry seat, and age rules (such as age 12+ for Kawasan canyoneering) are confirmed on your written quote before deposit.'
+  },
+  {
+    id: 'vehicle-capacity-overtime',
+    question: 'What vehicle will our group get, and what are the overtime rates?',
+    answer:
+      'Private groups of up to 6 guests typically ride in a Toyota Innova or SUV, while 7 to 12 guests ride in a Toyota Hi-Ace commuter van (with multiple vans or a coaster arranged for larger groups). Extra hours or city side trips beyond the tour window are PHP 300/hour per vehicle, or PHP 350/hour after 6:00 PM on the Cebu Safari tour.'
+  },
+  {
+    id: 'fees-and-closures',
+    question: 'Are there extra port fees, foreign whale shark fees, or closed days to plan around?',
+    answer:
+      'Yes. Cebu Safari & Adventure Park is closed every Monday and Tuesday and adds PHP 200/guest on weekends and holidays. Cebu-Bohol ferry trips carry separate port terminal fees (PHP 25/pax in Cebu, PHP 30/pax in Bohol). When not bundled in a package, the Oslob municipal whale shark fee is PHP 500/pax for local guests and PHP 1,000/pax for foreign guests.'
   }
 ]

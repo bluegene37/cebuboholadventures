@@ -70,7 +70,9 @@ export function buildTourFaqs(tour: TourPackage): { question: string; answer: st
       ? `Inclusions cover ${tour.inclusions.slice(0, 4).join(', ')}.`
       : 'Full private vehicle and driver coordination are confirmed in your written quote.'
 
-  return [
+  // Gene - Dec, 30, 2026: collect base tour FAQs before appending optional child/fee/overtime FAQ
+  // return [
+  const faqs = [
     {
       question: `How much is the ${tour.title} private tour?`,
       answer: rateAnswer
@@ -89,6 +91,26 @@ export function buildTourFaqs(tour: TourPackage): { question: string; answer: st
         'No upfront card payment is required to inquire. Genexis Travel checks availability with our regional ground partners and confirms your exact rate and reschedule terms before any 20% deposit.'
     }
   ]
+
+  // Gene - Dec, 30, 2026: surface child pricing, add-on fees, and overtime rules as a 5th tour FAQ when present
+  const policyNotes: string[] = []
+  if (tour.kidsPricing?.length) {
+    policyNotes.push(`Child policy: ${tour.kidsPricing.join('; ')}.`)
+  }
+  if (tour.addOnFees?.length) {
+    policyNotes.push(`Optional fees & add-ons: ${tour.addOnFees.join('; ')}.`)
+  }
+  if (tour.overtimeNote) {
+    policyNotes.push(`Schedule & overtime: ${tour.overtimeNote}`)
+  }
+  if (policyNotes.length > 0) {
+    faqs.push({
+      question: `What child rates, add-on fees, or schedule notes apply to ${tour.title}?`,
+      answer: policyNotes.join(' ')
+    })
+  }
+
+  return faqs
 }
 
 export function buildTourSchema(tour: TourPackage): Record<string, unknown> {
