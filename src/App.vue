@@ -51,6 +51,9 @@
 
     <!-- Floating phone/email buttons (desktop) and Quick Action Bar (mobile) -->
     <FloatingContact />
+
+    <!-- Vercel Web Analytics -->
+    <Analytics />
   </div>
 </template>
 
@@ -74,6 +77,8 @@ import { useFavorites } from './composables/useFavorites'
 // Gene - Dec, 25, 2026: wire global Cmd+K command search and compare modal
 import { useGlobalSearch } from './composables/useGlobalSearch'
 import { useCompare } from './composables/useCompare'
+// Gene - Dec, 30, 2026: add Vercel Web Analytics for tracking page views and user interactions
+import { Analytics } from '@vercel/analytics/vue'
 
 const BookingModal = defineAsyncComponent(() => import('./components/common/BookingModal.vue'))
 const FavoritesDrawer = defineAsyncComponent(() => import('./components/common/FavoritesDrawer.vue'))
