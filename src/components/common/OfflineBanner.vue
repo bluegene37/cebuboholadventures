@@ -24,10 +24,16 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { WifiOff } from 'lucide-vue-next'
 
-const isOffline = ref(typeof navigator !== 'undefined' ? !navigator.onLine : false)
+// const isOffline = ref(typeof navigator !== 'undefined' ? !navigator.onLine : false)
+// Gene - Dec, 31, 2026: check window and explicit navigator.onLine === false so Node 22+ SSR does not bake the offline bar into static HTML
+const isOffline = ref(
+  typeof window !== 'undefined' && typeof navigator !== 'undefined' && navigator.onLine === false
+)
 
 function syncOnlineState() {
-  isOffline.value = typeof navigator !== 'undefined' ? !navigator.onLine : false
+  // isOffline.value = typeof navigator !== 'undefined' ? !navigator.onLine : false
+  isOffline.value =
+    typeof window !== 'undefined' && typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
 onMounted(() => {

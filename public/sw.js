@@ -3,8 +3,11 @@
 // const CACHE_NAME = 'genexis-travel-v1-20261225'
 // const CACHE_NAME = 'genexis-travel-v2-20261230'
 // Gene - Dec, 31, 2026: bump cache key after adding SSG route snapshots and 10 SEO island hubs
-const CACHE_NAME = 'genexis-travel-v3-20261231'
-const SHELL_URLS = ['/', '/index.html', '/site.webmanifest', '/images/logo.png']
+// const CACHE_NAME = 'genexis-travel-v3-20261231'
+// const SHELL_URLS = ['/', '/index.html', '/site.webmanifest', '/images/logo.png']
+// Gene - Dec, 31, 2026: bump cache key after fixing Node 22+ SSR OfflineBanner flash and drop /index.html 308 redirect
+const CACHE_NAME = 'genexis-travel-v4-20261231'
+const SHELL_URLS = ['/', '/site.webmanifest', '/images/logo.png']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

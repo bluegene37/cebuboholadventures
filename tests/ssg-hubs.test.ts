@@ -99,6 +99,8 @@ describe('SEO Pillar Hubs & Build-Time Vue SSG', () => {
       expect(html.length, `${item.url} rendered empty HTML`).toBeGreaterThan(1000)
       expect(html).toContain('<h1')
       expect(html).toContain(item.expectedText)
+      // Gene - Dec, 31, 2026: make sure Node 22+ global navigator does not bake the offline banner into SSG HTML
+      expect(html).not.toContain('You are offline.')
     }
 
     if (existsSync('dist/siquijor-tours.html')) {
