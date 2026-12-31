@@ -95,6 +95,9 @@ export interface BlogVideo {
   url: string
 }
 
+// Gene - Dec, 31, 2026: import 4 topic-cluster planning guides for Siquijor, Manjuyod/Bais, Panglao, and Bantayan
+import { visayasExpansionGuides } from './blogVisayasGuides'
+
 export interface BlogPost {
   id: number
   title: string
@@ -256,6 +259,8 @@ export const blogPosts: BlogPost[] = [
     "relatedTourSlug": "moalboal-sardine-run-turtle-snorkeling",
     "relatedTourLabel": "View Moalboal Tour (GTP09)"
   },
+  // Gene - Dec, 31, 2026: include 4 Visayas expansion planning guides right after Dec 2026 guides so top 3 previews stay synced
+  ...visayasExpansionGuides,
   // Gene - Dec, 25, 2026: hide 2018 CBA promo post (typo title, old agency pitch)
   /*
   {

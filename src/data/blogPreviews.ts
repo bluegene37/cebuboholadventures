@@ -12,7 +12,9 @@ export interface BlogPreview {
 
 // Gene - Dec, 30, 2026: sync preview count, top 3 cards, and lightweight tour->guide lookup after adding 3 more 2026 guides
 // export const totalBlogPostsCount = 17
-export const totalBlogPostsCount = 20
+// export const totalBlogPostsCount = 20
+// Gene - Dec, 31, 2026: bump active blog post count to 24 after adding 4 Visayas cluster guides
+export const totalBlogPostsCount = 24
 
 /*
 export const featuredBlogPreviews: BlogPreview[] = [
@@ -228,5 +230,34 @@ export const tourRelatedGuides: GuideLinkSummary[] = [
     readTime: '5 min read',
     category: 'Cebu Guides',
     relatedTourSlug: 'moalboal-sardine-run-turtle-snorkeling'
+  },
+  // Gene - Dec, 31, 2026: link 4 new Visayas cluster guides to their dedicated packages
+  {
+    slug: 'dumaguete-to-siquijor-ferry-day-trip-guide',
+    title: 'Dumaguete to Siquijor Ferry & Day Trip Guide (2026-2027): Port Tips, Schedules & Private Car Loop',
+    readTime: '5 min read',
+    category: 'Siquijor Guides',
+    relatedTourSlug: '2d1n-dumaguete-apo-island-siquijor-combo'
+  },
+  {
+    slug: 'manjuyod-sandbar-bais-dolphin-watching-tide-guide',
+    title: 'Manjuyod Sandbar & Bais Dolphin Watching Tide Guide: Best Departure Hours from Dumaguete',
+    readTime: '5 min read',
+    category: 'Negros & Neighboring Islands',
+    relatedTourSlug: 'manjuyod-sandbar-bais-dolphin-watching-tour'
+  },
+  {
+    slug: 'panglao-balicasag-island-hopping-complete-guide',
+    title: 'Panglao & Balicasag Island Hopping Guide: Turtle Sanctuary Quotas, Sunrise Boats & Countryside Combos',
+    readTime: '5 min read',
+    category: 'Bohol Guides',
+    relatedTourSlug: 'panglao-balicasag-island-hopping-bohol'
+  },
+  {
+    slug: 'cebu-to-bantayan-island-private-van-ferry-guide',
+    title: 'Cebu to Bantayan Island Travel Guide: Private Van to Hagnaya Port, RoRo Ferries & 2D1N Santa Fe Tips',
+    readTime: '5 min read',
+    category: 'Cebu Guides',
+    relatedTourSlug: 'bantayan-island-2d1n-private-beach-escape'
   }
 ]

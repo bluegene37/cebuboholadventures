@@ -94,6 +94,27 @@ export interface GalleryPhoto {
   location: string
 }
 
+// Gene - Dec, 31, 2026: compute exact destination tour counts from live tourPackages so counts stay synced
+import { tourPackages } from './tours'
+
+function countToursForLink(tourLink: string): number {
+  const url = new URL(`http://x${tourLink}`)
+  const cat = url.searchParams.get('category')
+  const search = url.searchParams.get('search')?.toLowerCase()
+  return tourPackages.filter(t => {
+    if (cat && t.category !== cat) return false
+    if (search) {
+      return (
+        t.title.toLowerCase().includes(search) ||
+        t.tagline.toLowerCase().includes(search) ||
+        (t.code || '').toLowerCase().includes(search) ||
+        t.highlights.some(h => h.toLowerCase().includes(search))
+      )
+    }
+    return true
+  }).length
+}
+
 // Gene - Dec, 25, 2026: sync tour counts to active tours and hide Mactan/Bantayan cards with no active packages
 export const destinations: Destination[] = [
   {
@@ -103,7 +124,8 @@ export const destinations: Destination[] = [
     description: 'Home to Tan-awan whale shark watching (butanding) and the misty curtain cascades of Tumalog Falls in Southern Cebu.',
     image: '/images/destinations/oslob.jpg',
     // tourCount: 5,
-    tourCount: 7,
+    // tourCount: 7,
+    tourCount: countToursForLink('/tours?search=Oslob'),
     tourLink: '/tours?search=Oslob'
   },
   {
@@ -113,7 +135,8 @@ export const destinations: Destination[] = [
     description: 'Three-tiered turquoise waterfalls, jungle canyon treks, and cliff jumps along the Matutinao and Kanlaob river gorges.',
     image: '/images/destinations/badian.jpg',
     // tourCount: 4,
-    tourCount: 5,
+    // tourCount: 5,
+    tourCount: countToursForLink('/tours?search=Kawasan'),
     tourLink: '/tours?search=Kawasan'
   },
   {
@@ -123,7 +146,8 @@ export const destinations: Destination[] = [
     description: 'A 24-hectare coral island and the first Philippine marine sanctuary (1974), known for its shifting white sandbar and clear lagoons.',
     image: '/images/destinations/sumilon.jpg',
     // tourCount: 3,
-    tourCount: 4,
+    // tourCount: 4,
+    tourCount: countToursForLink('/tours?search=Sumilon'),
     tourLink: '/tours?search=Sumilon'
   },
   // Gene - Dec, 25, 2026: hide Mactan Island Hopping card while no active Mactan boat package is listed
@@ -144,7 +168,8 @@ export const destinations: Destination[] = [
     image: '/images/destinations/moalboal.jpg',
     // tourCount: 1,
     // tourLink: '/tours?search=Pescador'
-    tourCount: 7,
+    // tourCount: 7,
+    tourCount: countToursForLink('/tours?search=Moalboal'),
     tourLink: '/tours?search=Moalboal'
   },
   {
@@ -157,7 +182,8 @@ export const destinations: Destination[] = [
     image: '/images/tours/fort-san-pedro-2026.jpg',
     // tourCount: 2,
     // tourLink: '/tours?search=Twin%20City'
-    tourCount: 8,
+    // tourCount: 8,
+    tourCount: countToursForLink('/tours?search=Cebu%20City'),
     tourLink: '/tours?search=Cebu%20City'
   },
   {
@@ -167,7 +193,8 @@ export const destinations: Destination[] = [
     description: 'The castle-like Monastery of the Holy Eucharist in Marian Hills, Sibonga, visited by pilgrims and travelers from across the country.',
     image: '/images/destinations/simala.jpg',
     // tourCount: 1,
-    tourCount: 2,
+    // tourCount: 2,
+    tourCount: countToursForLink('/tours?search=Simala'),
     tourLink: '/tours?search=Simala'
   },
   {
@@ -176,7 +203,8 @@ export const destinations: Destination[] = [
     tag: 'Countryside & Beaches',
     description: 'Over 1,200 Chocolate Hills in Carmen, Philippine tarsiers, Loboc River buffet cruise, Baclayon Church, and Panglao shores.',
     image: '/images/destinations/bohol.jpg',
-    tourCount: 2,
+    // tourCount: 2,
+    tourCount: countToursForLink('/tours?category=bohol'),
     tourLink: '/tours?category=bohol'
   },
   // Gene - Dec, 25, 2026: hide Bantayan card since no active Bantayan package exists
@@ -210,7 +238,8 @@ export const destinations: Destination[] = [
     // Gene - Dec, 25, 2026: use new Sipalay Perth Paradise photo for the Negros card
     // image: '/images/blog/valencia-pulang-bato.jpg',
     image: '/images/destinations/sipalay-perth-paradise-2026.jpg',
-    tourCount: 2,
+    // tourCount: 2,
+    tourCount: countToursForLink('/tours?category=negros'),
     tourLink: '/tours?category=negros'
   },
   // Gene - Dec, 24, 2026: add dedicated Siquijor Island card with stops from live siquijor.html
@@ -220,7 +249,8 @@ export const destinations: Destination[] = [
     tag: 'Beaches & Waterfalls',
     description: 'Custom day routes to Paliton Beach, Cambugahay Falls, Cangbangag Falls, and the historic Lazi Convent. Ask us for a quote.',
     image: '/images/destinations/siquijor-paliton.jpg',
-    tourCount: 2,
+    // tourCount: 2,
+    tourCount: countToursForLink('/tours?category=siquijor'),
     tourLink: '/tours?category=siquijor'
   }
 ]

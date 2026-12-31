@@ -8,8 +8,19 @@ Previous PricingTable.vue replaced with variant support and clean clickable rate
     <!-- Header -->
     <div class="space-y-4 pb-5 border-b border-sand-200/80">
       <div>
+        <!-- Gene - Dec, 31, 2026: label estimated benchmark rates clearly when tour.isEstimatedRate is set -->
+        <!--
         <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ocean-700 bg-ocean-50 border border-ocean-100 px-3 py-1 rounded-full">
           {{ isQuoteOnly ? 'Custom Quote' : 'Transparent 2026 Rates' }}
+        </span>
+        -->
+        <span
+          class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border"
+          :class="isEstimatedRate
+            ? 'text-amber-800 bg-amber-50 border-amber-200'
+            : 'text-ocean-700 bg-ocean-50 border-ocean-100'"
+        >
+          {{ isQuoteOnly ? 'Custom Quote' : (isEstimatedRate ? 'Estimated Partner Rates' : 'Transparent 2026 Rates') }}
         </span>
         <h3 class="font-display text-xl sm:text-2xl font-bold text-ocean-950 mt-2.5 tracking-tight">
           {{ isQuoteOnly ? 'Private Island Quote' : 'Pricing & Group Rates' }}
@@ -332,6 +343,8 @@ const activeTiers = computed<PricingTier[]>(() => {
 
 // Gene - Dec, 24, 2026: treat tours without tiers as quote-only
 const isQuoteOnly = computed(() => Boolean(props.quoteOnly) || activeTiers.value.length === 0)
+// Gene - Dec, 31, 2026: surface benchmark partner rate badge when tour carries isEstimatedRate
+const isEstimatedRate = computed(() => Boolean(props.tour?.isEstimatedRate))
 
 // Gene - Dec, 25, 2026: compute max listed tier capacity and detect large groups that need a custom quote
 const maxTierPax = computed(() => {

@@ -30,6 +30,8 @@ export default defineConfig({
   }
 })
 */
+// Gene - Dec, 31, 2026: disable vendor manualChunks during SSR build so externalized modules bundle cleanly
+/*
 export default defineConfig({
   plugins: [vue()],
   define: {
@@ -65,3 +67,40 @@ export default defineConfig({
     }
   }
 })
+*/
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [vue()],
+  define: {
+    __APP_VERSION__: JSON.stringify(appVersion),
+    __APP_RELEASED_AT__: JSON.stringify(appReleasedAt)
+  },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url))
+    }
+  },
+  build: {
+    target: 'es2020',
+    cssCodeSplit: true,
+    rollupOptions: {
+      output: isSsrBuild
+        ? {}
+        : {
+            manualChunks(id) {
+              if (id.includes('node_modules/leaflet')) return 'leaflet'
+              if (id.includes('node_modules/lucide-vue-next')) return 'icons'
+              if (
+                id.includes('node_modules/vue-router') ||
+                id.includes('node_modules/vue/') ||
+                id.includes('node_modules/@vue/')
+              ) {
+                return 'vue-vendor'
+              }
+              if (id.includes('/src/data/tours.ts')) return 'data-tours'
+              if (id.includes('/src/data/blog.ts')) return 'data-blog'
+              if (id.includes('/src/data/mapSpots.ts')) return 'data-map'
+            }
+          }
+    }
+  }
+}))

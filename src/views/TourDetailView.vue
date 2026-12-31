@@ -6,6 +6,13 @@
       <RouterLink to="/" class="hover:text-ocean-600 transition-colors">Home</RouterLink>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
       <RouterLink to="/tours" class="hover:text-ocean-600 transition-colors">All Tours</RouterLink>
+      <!-- Gene - Dec, 31, 2026: link every tour detail breadcrumb up to its primary island SEO hub -->
+      <template v-if="primaryIslandHub">
+        <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+        <RouterLink :to="`/${primaryIslandHub.slug}`" class="hover:text-ocean-600 transition-colors">
+          {{ primaryIslandHub.shortName }}
+        </RouterLink>
+      </template>
       <ChevronRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
       <span class="text-slate-900 font-semibold truncate">{{ tour.title }}</span>
     </nav>
@@ -747,6 +754,8 @@ import { siteConfig } from '../data/siteConfig'
 import { tourRelatedGuides } from '../data/blogPreviews'
 import { applySeo, buildTourFaqs, buildTourSchema } from '../composables/useSeo'
 import { trackEvent } from '../composables/useAnalytics'
+// Gene - Dec, 31, 2026: resolve primary island SEO hub for tour detail breadcrumbs
+import { getSeoHubBySlug } from '../data/seoHubs'
 
 const route = useRoute()
 const { getTourBySlug, getRelatedTours } = useTours()
@@ -812,6 +821,19 @@ function clearPackedItems() {
 const isInTripPlan = computed(() => (tour.value ? isTourInPlan(tour.value.id) : false))
 const isComparingTour = computed(() => (tour.value ? isComparing(tour.value.id) : false))
 const hasMapRoute = computed(() => Boolean(tour.value && getTourRoute(tour.value.slug)))
+// Gene - Dec, 31, 2026: map tour category to its parent SEO pillar hub
+const primaryIslandHub = computed(() => {
+  if (!tour.value) return undefined
+  const map: Record<string, string> = {
+    cebu: 'cebu-tours',
+    'island-hopping': 'cebu-tours',
+    bohol: 'bohol-tours',
+    siquijor: 'siquijor-tours',
+    negros: 'dumaguete-tours',
+    combo: 'cebu-tours'
+  }
+  return getSeoHubBySlug(map[tour.value.category] || 'cebu-tours')
+})
 
 function addCurrentTourToPlanner() {
   if (tour.value) addTourToPlan(tour.value)

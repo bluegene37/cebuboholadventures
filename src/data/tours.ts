@@ -33,7 +33,7 @@ export interface TourPackage {
   featured: boolean;
 }
 
-export const tourPackages: TourPackage[] = [
+export const baseTourPackages: TourPackage[] = [
   {
     id: 'oslob-whale-shark-tumalog-falls',
     slug: 'oslob-whale-shark-tumalog-falls',
@@ -531,7 +531,7 @@ export interface TourPackage {
   featured: boolean
 }
 
-export const tourPackages: TourPackage[] = [
+export const baseTourPackages: TourPackage[] = [
   {
     id: 'oslob-whale-shark-tumalog-falls',
     slug: 'oslob-whale-shark-tumalog-falls',
@@ -1483,6 +1483,10 @@ export interface TourPackage {
   // category: 'cebu' | 'bohol' | 'combo' | 'island-hopping'
   category: 'cebu' | 'bohol' | 'negros' | 'siquijor' | 'combo' | 'island-hopping'
   quoteOnly?: boolean
+  // Gene - Dec, 31, 2026: mark benchmark partner starting rates, hub mappings, and default partner routing
+  isEstimatedRate?: boolean
+  hubSlugs?: string[]
+  defaultPartnerId?: string
   badge?: 'Best Seller' | 'Adventure' | 'Popular' | 'Relaxing'
   tagline: string
   duration: string
@@ -1507,7 +1511,7 @@ export interface TourPackage {
   featured: boolean
 }
 
-export const tourPackages: TourPackage[] = [
+export const baseTourPackages: TourPackage[] = [
   {
     "id": "1-day-cebu-city-unli-lechon",
     "slug": "1-day-cebu-city-unli-lechon",
@@ -5374,13 +5378,28 @@ export const tourPackages: TourPackage[] = [
     "title": "Dumaguete City, Valencia Falls & Apo Island Private Tour",
     "category": "negros",
     "badge": "Popular",
-    "quoteOnly": true,
+    // Gene - Dec, 31, 2026: add estimated starting PHP group tiers so Google indexes rich AggregateOffer pricing
+    // "quoteOnly": true,
+    "quoteOnly": false,
+    "isEstimatedRate": true,
+    "defaultPartnerId": "dumaguete-ground-partner",
+    "hubSlugs": ["dumaguete-tours", "apo-island-tours"],
     "tagline": "Explore Dumaguete City landmarks, Pulangbato Falls in Valencia, and optional Apo Island sea turtle snorkeling with our private Dumaguete-based van.",
     "duration": "Full Day (8-10 Hours)",
     "pickupLocation": "Dumaguete City, Sibulan Airport (DGT), Sibulan Port, or Dauin Resorts",
-    "priceFrom": 0,
-    "pricingTiers": [],
-    "rateNote": "Custom private rate using our Dumaguete-based van. Tell us your dates, pickup point, and group size for today's quote before paying.",
+    // "priceFrom": 0,
+    // "pricingTiers": [],
+    "priceFrom": 2188,
+    "pricingTiers": [
+      { "pax": "2 persons", "pricePerPax": 3988 },
+      { "pax": "3 persons", "pricePerPax": 3188 },
+      { "pax": "4 persons", "pricePerPax": 2788 },
+      { "pax": "5 persons", "pricePerPax": 2588 },
+      { "pax": "6-7 persons", "pricePerPax": 2388 },
+      { "pax": "8-9 persons", "pricePerPax": 2288 },
+      { "pax": "10-12 persons", "pricePerPax": 2188 }
+    ],
+    "rateNote": "Estimated starting private-van benchmark. Tell us your dates, pickup point, and whether you want to include the Apo Island boat crossing so we can confirm your exact partner rate.",
     "highlights": [
       "Rizal Boulevard, Silliman University, and Dumaguete City highlights",
       "Valencia highland drive to Pulangbato Falls and Tierra Alta",
@@ -5452,13 +5471,28 @@ export const tourPackages: TourPackage[] = [
     "title": "Sipalay Beach, Perth Paradise & Tinagong Dagat Tour",
     "category": "negros",
     "badge": "Relaxing",
-    "quoteOnly": true,
+    // Gene - Dec, 31, 2026: add estimated starting PHP group tiers for Sipalay private road trip
+    // "quoteOnly": true,
+    "quoteOnly": false,
+    "isEstimatedRate": true,
+    "defaultPartnerId": "dumaguete-ground-partner",
+    "hubSlugs": ["dumaguete-tours", "sipalay-tours"],
     "tagline": "Private southern Negros road trip from Dumaguete to Sipalay covering Sugar Beach, Perth Paradise viewpoints, and Tinagong Dagat coves.",
     "duration": "Full Day or 2D1N Private Trip",
     "pickupLocation": "Dumaguete City, Sibulan Airport (DGT), Sibulan Port, or Dauin Resorts",
-    "priceFrom": 0,
-    "pricingTiers": [],
-    "rateNote": "Custom private rate using our Dumaguete-based van. Tell us your dates, day-trip or overnight plan, and group size for today's quote before paying.",
+    // "priceFrom": 0,
+    // "pricingTiers": [],
+    "priceFrom": 2888,
+    "pricingTiers": [
+      { "pax": "2 persons", "pricePerPax": 5888 },
+      { "pax": "3 persons", "pricePerPax": 4588 },
+      { "pax": "4 persons", "pricePerPax": 3888 },
+      { "pax": "5 persons", "pricePerPax": 3488 },
+      { "pax": "6-7 persons", "pricePerPax": 3188 },
+      { "pax": "8-9 persons", "pricePerPax": 2988 },
+      { "pax": "10-12 persons", "pricePerPax": 2888 }
+    ],
+    "rateNote": "Estimated starting private-van day-trip benchmark from Dumaguete. Tell us your dates, day-trip or 2D1N plan, and group size to confirm your exact partner rate.",
     "highlights": [
       "Scenic coastal drive from Dumaguete to Sipalay in a private van",
       "Panoramic lagoon and islet views at Perth Paradise",
@@ -5534,13 +5568,28 @@ export const tourPackages: TourPackage[] = [
     "title": "Siquijor Island Day Tour: Paliton Beach, Cambugahay Falls & Lazi Convent",
     "category": "siquijor",
     "badge": "Popular",
-    "quoteOnly": true,
+    // Gene - Dec, 31, 2026: add estimated starting PHP group tiers for Siquijor Highlights day tour
+    // "quoteOnly": true,
+    "quoteOnly": false,
+    "isEstimatedRate": true,
+    "defaultPartnerId": "siquijor-ground-partner",
+    "hubSlugs": ["siquijor-tours"],
     "tagline": "Private coastal loop covering Siquijor's best white beach, turquoise waterfall tiers, century-old Balete tree, and Spanish-era Lazi Convent.",
     "duration": "Full Day (8-10 Hours)",
     "pickupLocation": "Siquijor Port, Larena Port, or San Juan Resorts",
-    "priceFrom": 0,
-    "pricingTiers": [],
-    "rateNote": "Custom private island rate. Tell us your travel dates, pickup island, and group size for today's quote before paying.",
+    // "priceFrom": 0,
+    // "pricingTiers": [],
+    "priceFrom": 1988,
+    "pricingTiers": [
+      { "pax": "2 persons", "pricePerPax": 3688 },
+      { "pax": "3 persons", "pricePerPax": 2988 },
+      { "pax": "4 persons", "pricePerPax": 2588 },
+      { "pax": "5 persons", "pricePerPax": 2388 },
+      { "pax": "6-7 persons", "pricePerPax": 2188 },
+      { "pax": "8-9 persons", "pricePerPax": 2088 },
+      { "pax": "10-12 persons", "pricePerPax": 1988 }
+    ],
+    "rateNote": "Estimated starting on-island private car/van benchmark. Tell us your travel date, resort or ferry arrival port, and group size to confirm your exact partner rate.",
     "highlights": [
       "White sand and palm-lined sunset shore at Paliton Beach",
       "Three-tiered turquoise swimming pools at Cambugahay Falls",
@@ -5614,13 +5663,28 @@ export const tourPackages: TourPackage[] = [
     "title": "Siquijor Waterfalls, Salagdoong Beach & Coastal Heritage Tour",
     "category": "siquijor",
     "badge": "Relaxing",
-    "quoteOnly": true,
+    // Gene - Dec, 31, 2026: add estimated starting PHP group tiers for Siquijor Waterfalls & Salagdoong tour
+    // "quoteOnly": true,
+    "quoteOnly": false,
+    "isEstimatedRate": true,
+    "defaultPartnerId": "siquijor-ground-partner",
+    "hubSlugs": ["siquijor-tours"],
     "tagline": "Chasing Siquijor's quieter inland cascades, rocky turquoise coves, Salagdoong Beach, and scenic coastal viewpoints at an unhurried pace.",
     "duration": "Full Day (8-10 Hours)",
     "pickupLocation": "Siquijor Port, Larena Port, or San Juan Resorts",
-    "priceFrom": 0,
-    "pricingTiers": [],
-    "rateNote": "Custom private island rate. Tell us your travel dates, pickup island, and group size for today's quote before paying.",
+    // "priceFrom": 0,
+    // "pricingTiers": [],
+    "priceFrom": 2088,
+    "pricingTiers": [
+      { "pax": "2 persons", "pricePerPax": 3788 },
+      { "pax": "3 persons", "pricePerPax": 3088 },
+      { "pax": "4 persons", "pricePerPax": 2688 },
+      { "pax": "5 persons", "pricePerPax": 2488 },
+      { "pax": "6-7 persons", "pricePerPax": 2288 },
+      { "pax": "8-9 persons", "pricePerPax": 2188 },
+      { "pax": "10-12 persons", "pricePerPax": 2088 }
+    ],
+    "rateNote": "Estimated starting on-island private car/van benchmark. Tell us your travel date, resort or ferry arrival port, and group size to confirm your exact partner rate.",
     "highlights": [
       "Morning swim at Cambugahay Falls and quieter Cangbangag Falls",
       "Cliffside coastal views and turquoise cove at Salagdoong Beach",
@@ -5684,4 +5748,15 @@ export const tourPackages: TourPackage[] = [
     },
     "featured": false
   }
+]
+
+// Gene - Dec, 31, 2026: merge 21 core tours with 10 Visayas expansion packages and default partner assignments
+import { visayasExpansionTours } from './toursVisayasExpansion'
+
+export const tourPackages: TourPackage[] = [
+  ...baseTourPackages.map(t => ({
+    ...t,
+    defaultPartnerId: t.defaultPartnerId || 'cebu-bohol-adventure'
+  })),
+  ...visayasExpansionTours
 ]

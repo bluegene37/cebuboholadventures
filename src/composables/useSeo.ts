@@ -1,6 +1,8 @@
 // Gene - Dec, 24, 2026: SEO metadata helper and JSON-LD schema builders for Genexis Travel
 import type { TourPackage } from '../data/tours'
 import type { BlogPost } from '../data/blog'
+// Gene - Dec, 31, 2026: import SeoHubConfig for dedicated island and sub-hub JSON-LD schema
+import type { SeoHubConfig } from '../data/seoHubs'
 import { siteConfig } from '../data/siteConfig'
 
 export const SITE_URL = siteConfig.siteUrl
@@ -310,6 +312,91 @@ export function buildTourListSchema(tours: TourPackage[]): Record<string, unknow
       buildBreadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'Rates & Tour Packages', path: '/tours' }
+      ])
+    ]
+  }
+}
+
+// Gene - Dec, 31, 2026: build TouristDestination, ItemList, FAQPage, and BreadcrumbList schema for island SEO hubs
+export function buildIslandHubSchema(
+  hub: SeoHubConfig,
+  tours: TourPackage[]
+): Record<string, unknown> {
+  const hubUrl = buildCanonicalUrl(`/${hub.slug}`)
+  const heroUrl = toAbsoluteUrl(hub.heroImage)
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TouristDestination',
+        '@id': `${hubUrl}#destination`,
+        name: hub.destinationName,
+        description: hub.metaDescription,
+        url: hubUrl,
+        image: heroUrl,
+        touristType: ['Families', 'Couples', 'Private Groups', 'Island Hoppers'],
+        containedInPlace: {
+          '@type': 'Country',
+          name: 'Philippines'
+        }
+      },
+      {
+        '@type': 'ItemList',
+        name: hub.h1,
+        url: hubUrl,
+        numberOfItems: tours.length,
+        itemListElement: tours.map((tour, idx) => {
+          const allPrices = [
+            ...tour.pricingTiers.map(t => t.pricePerPax),
+            ...(tour.pricingVariants?.flatMap(v => v.tiers.map(t => t.pricePerPax)) || [])
+          ].filter(n => typeof n === 'number' && n > 0)
+          const hasPrices = !tour.quoteOnly && allPrices.length > 0
+          const tourUrl = buildCanonicalUrl(`/tours/${tour.slug}`)
+
+          return {
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: tour.title,
+            url: tourUrl,
+            item: {
+              '@type': 'TouristTrip',
+              name: tour.title,
+              description: tour.tagline,
+              url: tourUrl,
+              image: toAbsoluteUrl(tour.images.hero),
+              provider: { '@id': `${SITE_URL}/#business` },
+              ...(hasPrices
+                ? {
+                    offers: {
+                      '@type': 'AggregateOffer',
+                      url: tourUrl,
+                      priceCurrency: 'PHP',
+                      lowPrice: Math.min(...allPrices),
+                      highPrice: Math.max(...allPrices),
+                      offerCount: allPrices.length,
+                      availability: 'https://schema.org/InStock'
+                    }
+                  }
+                : {})
+            }
+          }
+        })
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: hub.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer
+          }
+        }))
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: hub.shortName, path: `/${hub.slug}` }
       ])
     ]
   }

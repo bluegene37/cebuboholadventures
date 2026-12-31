@@ -188,7 +188,11 @@
           </span>
         </div>
         <div v-else class="flex flex-col">
-          <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wide leading-none">From</span>
+          <!-- Gene - Dec, 31, 2026: distinguish estimated partner starting rates from locked package rates -->
+          <!-- <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wide leading-none">From</span> -->
+          <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wide leading-none">
+            {{ tour.isEstimatedRate ? 'Est. from' : 'From' }}
+          </span>
           <div class="flex items-baseline gap-1 mt-0.5">
             <span class="text-xl font-extrabold text-ocean-950 tracking-tight tabular-nums">{{ formatMoney(tour.priceFrom) }}</span>
             <span class="text-xs text-slate-500 font-medium">/ pax</span>

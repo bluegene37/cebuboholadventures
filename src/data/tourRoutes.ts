@@ -152,6 +152,81 @@ export const tourRoutes: Record<string, TourRouteSpec> = {
     islands: ['siquijor'],
     spotIds: ['cambugahay-falls', 'lazi-convent-balete', 'salagdoong-cangbangag', 'paliton-beach'],
     routeNote: 'Full-island Siquijor loop pairing waterfalls and heritage stops with Salagdoong cliffs and Paliton sunset.'
+  },
+  // Gene - Dec, 31, 2026: wire interactive map route polylines and ferry legs for all 10 Visayas expansion tours
+  'apo-island-turtle-snorkeling-day-tour': {
+    slug: 'apo-island-turtle-snorkeling-day-tour',
+    islands: ['negros'],
+    spotIds: ['dumaguete-boulevard', 'apo-island'],
+    routeNote: 'Private Dumaguete coastal drive south to Malatapay Wharf followed by outrigger boat crossing to Apo Island Marine Sanctuary.'
+  },
+  'manjuyod-sandbar-bais-dolphin-watching-tour': {
+    slug: 'manjuyod-sandbar-bais-dolphin-watching-tour',
+    islands: ['negros'],
+    spotIds: ['dumaguete-boulevard'],
+    routeNote: 'Early morning Negros Oriental drive north from Dumaguete to Bais Wharf for Tanon Strait dolphin watching and Manjuyod Sandbar.'
+  },
+  'valencia-highlands-pulangbato-falls-tour': {
+    slug: 'valencia-highlands-pulangbato-falls-tour',
+    islands: ['negros'],
+    spotIds: ['dumaguete-boulevard', 'valencia-pulangbato'],
+    routeNote: 'Dumaguete Rizal Boulevard heritage landmarks paired with cool mountain cascades and hot springs in Valencia.'
+  },
+  'panglao-balicasag-island-hopping-bohol': {
+    slug: 'panglao-balicasag-island-hopping-bohol',
+    islands: ['bohol'],
+    spotIds: ['panglao-balicasag'],
+    routeNote: 'Sunrise private outrigger cruise from Panglao to offshore dolphin channels and Balicasag Marine Sanctuary turtle reefs.'
+  },
+  'mactan-island-hopping-marine-sanctuary-tour': {
+    slug: 'mactan-island-hopping-marine-sanctuary-tour',
+    islands: ['cebu'],
+    spotIds: ['mactan-island-hopping'],
+    routeNote: 'Private Mactan boat circuit across Hilutungan Marine Sanctuary, Nalusuan boardwalk lagoon, and Caohagan Island.'
+  },
+  'bantayan-island-2d1n-private-beach-escape': {
+    slug: 'bantayan-island-2d1n-private-beach-escape',
+    islands: ['cebu'],
+    spotIds: ['cebu-city-heritage', 'bantayan-island'],
+    routeNote: 'Private northern Cebu drive to Hagnaya Port, RoRo crossing to Santa Fe, Kota Sandbar, and Virgin Island hopping.'
+  },
+  '2d1n-dumaguete-apo-island-siquijor-combo': {
+    slug: '2d1n-dumaguete-apo-island-siquijor-combo',
+    islands: ['negros', 'siquijor'],
+    spotIds: ['dumaguete-boulevard', 'apo-island', 'lazi-convent-balete', 'cambugahay-falls', 'paliton-beach'],
+    seaCrossingRouteIds: ['dumaguete-siquijor-ferry'],
+    routeNote: 'Apo Island sea turtles from Dumaguete on Day 1 paired with the 45-minute fastcraft and full Siquijor coastal loop on Day 2.'
+  },
+  '2d1n-bohol-siquijor-twin-island-tour': {
+    slug: '2d1n-bohol-siquijor-twin-island-tour',
+    islands: ['bohol', 'siquijor'],
+    spotIds: ['loboc-river', 'tarsier-sanctuary', 'chocolate-hills', 'lazi-convent-balete', 'cambugahay-falls', 'paliton-beach'],
+    seaCrossingRouteIds: ['tagbilaran-larena-ferry'],
+    routeNote: 'Bohol Countryside highlights on Day 1 linked via Tagbilaran-Siquijor fast ferry to a full private Siquijor coastal loop on Day 2.'
+  },
+  '3d2n-dumaguete-siquijor-manjuyod-tour': {
+    slug: '3d2n-dumaguete-siquijor-manjuyod-tour',
+    islands: ['negros', 'siquijor'],
+    spotIds: ['dumaguete-boulevard', 'apo-island', 'valencia-pulangbato', 'cambugahay-falls', 'salagdoong-cangbangag', 'paliton-beach'],
+    seaCrossingRouteIds: ['dumaguete-siquijor-ferry'],
+    routeNote: '3-day Negros Oriental and Siquijor circuit covering Apo Island, Bais/Manjuyod, Valencia highlands, and Siquijor waterfalls.'
+  },
+  '4d3n-cebu-bohol-siquijor-visayas-loop': {
+    slug: '4d3n-cebu-bohol-siquijor-visayas-loop',
+    islands: ['cebu', 'siquijor', 'bohol'],
+    spotIds: [
+      'moalboal-pescador',
+      'kawasan-falls',
+      'oslob-whale-shark',
+      'tumalog-falls',
+      'cambugahay-falls',
+      'paliton-beach',
+      'loboc-river',
+      'tarsier-sanctuary',
+      'chocolate-hills'
+    ],
+    seaCrossingRouteIds: ['liloan-sibulan-roro', 'dumaguete-siquijor-ferry', 'tagbilaran-larena-ferry', 'cebu-tagbilaran-ferry'],
+    routeNote: 'Complete 4-day Central Visayas private loop linking Southwest/South Cebu, Siquijor Island, and Bohol without backtracking.'
   }
 }
 

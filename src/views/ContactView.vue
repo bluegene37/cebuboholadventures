@@ -675,6 +675,8 @@ import { contactFaqs } from '../data/faqs'
 import { applySeo, buildFaqSchema } from '../composables/useSeo'
 // Gene - Dec, 24, 2026: send contact form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
+// Gene - Dec, 31, 2026: record contact inquiries and WhatsApp clicks in Supabase lead ledger
+import { captureLeadToApi, captureWhatsAppLead } from '../composables/useLeadCapture'
 // Gene - Dec, 30, 2026: track contact form submissions and chat clicks
 import { trackEvent } from '../composables/useAnalytics'
 
@@ -874,21 +876,35 @@ async function handleSubmit() {
   lastMailtoUrl.value = siteConfig.buildMailtoUrl(subject, body)
   lastGmailUrl.value = siteConfig.buildGmailComposeUrl(subject, body)
 
-  const result = await sendInquiryEmail({
-    formType: 'Contact Form',
-    referenceId: generatedRef,
-    subject,
-    customerName: form.name,
-    customerEmail: form.email,
-    customerPhone: form.phone,
-    tourOrService: tourTitle,
-    travelDate: form.date,
-    guests: form.guests,
-    notes: form.notes
-  })
+  const [apiLead, result] = await Promise.all([
+    captureLeadToApi({
+      referenceCode: generatedRef,
+      channel: 'contact_form',
+      tourTitle,
+      customerName: form.name,
+      customerEmail: form.email,
+      customerPhone: form.phone,
+      travelDate: form.date,
+      guests: form.guests,
+      customerNotes: form.notes
+    }),
+    sendInquiryEmail({
+      formType: 'Contact Form',
+      referenceId: generatedRef,
+      subject,
+      customerName: form.name,
+      customerEmail: form.email,
+      customerPhone: form.phone,
+      tourOrService: tourTitle,
+      travelDate: form.date,
+      guests: form.guests,
+      notes: form.notes
+    })
+  ])
 
   isSending.value = false
-  if (result.ok) {
+  // if (result.ok) {
+  if (result.ok || apiLead.storedInSupabase) {
     trackEvent('inquiry_submitted', {
       form_type: 'contact_form',
       tour_code: form.tour ? form.tour.split(' ')[0] : 'general',
@@ -943,8 +959,11 @@ const whatsappFollowupUrl = computed(() => {
 
 function handleDirectWhatsApp() {
   if (!siteConfig.whatsappNumber) return
+  const generatedRef = refId.value || `GENE-${Math.floor(100000 + Math.random() * 900000)}`
+  refId.value = generatedRef
   const msgLines = [
     'Hello Genexis Travel!',
+    `Reference ID: ${generatedRef}`,
     `Name: ${form.name || 'Traveler'}`,
     `Tour: ${form.tour || 'Custom / General Inquiry'}`,
     `Guests: ${form.guests}`,
@@ -955,6 +974,16 @@ function handleDirectWhatsApp() {
 
   const url = siteConfig.buildWhatsAppUrl(msgLines.join('\n'))
   if (url && typeof window !== 'undefined') {
+    void captureWhatsAppLead({
+      referenceCode: generatedRef,
+      tourTitle: form.tour || 'Custom / General Inquiry',
+      customerName: form.name || 'WhatsApp Inquirer',
+      customerEmail: form.email || undefined,
+      customerPhone: form.phone,
+      travelDate: form.date,
+      guests: form.guests,
+      customerNotes: form.notes
+    })
     trackEvent('whatsapp_click', {
       placement: 'contact_form',
       tour_code: form.tour ? form.tour.split(' ')[0] : 'general',

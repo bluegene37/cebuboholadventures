@@ -505,6 +505,8 @@ import {
 import { useBookingModal, resolveTourPricing, type BookingFormData } from '../../composables/useBookingModal'
 // Gene - Dec, 24, 2026: send booking form emails directly through FormSubmit AJAX
 import { sendInquiryEmail } from '../../composables/useInquiryEmail'
+// Gene - Dec, 31, 2026: record form inquiries and WhatsApp clicks in Supabase lead ledger
+import { captureLeadToApi, captureWhatsAppLead } from '../../composables/useLeadCapture'
 // Gene - Dec, 30, 2026: track booking modal email and WhatsApp conversions
 import { trackEvent } from '../../composables/useAnalytics'
 
@@ -785,6 +787,23 @@ function handleWhatsAppInquiry() {
   const refCode = inquiryRefNumber.value || `GENE-${Math.floor(100000 + Math.random() * 900000)}`
   const link = generateWhatsAppLink(form, siteConfig.whatsappNumber, chosenVariantId, refCode)
   if (link && typeof window !== 'undefined') {
+    // Gene - Dec, 31, 2026: log WhatsApp referral lead with GENE reference before opening wa.me
+    void captureWhatsAppLead({
+      referenceCode: refCode,
+      tourCode: selectedTour.value?.code,
+      tourSlug: selectedTour.value?.slug,
+      tourTitle: formatTourLabel(chosenVariantId),
+      variantLabel: livePricing.value.activeVariant?.label,
+      islands: selectedTour.value ? [selectedTour.value.category] : [],
+      customerName: form.name,
+      customerEmail: form.email,
+      customerPhone: form.phone,
+      travelDate: form.date,
+      guests: form.guests,
+      pickupLocation: selectedTour.value?.pickupLocation,
+      estimatedTotalPhp: livePricing.value.estimatedTotal,
+      customerNotes: form.notes
+    })
     trackEvent('whatsapp_click', {
       placement: isSubmitted.value ? 'booking_modal_followup' : 'booking_modal',
       tour_code: selectedTour.value?.code || 'custom',
@@ -882,22 +901,44 @@ async function handleEmailInquiry() {
     extraFields['Reference Estimate'] = estimateSummary
   }
 
-  const result = await sendInquiryEmail({
-    formType: 'Booking Modal',
-    referenceId: refCode,
-    subject,
-    customerName: form.name,
-    customerEmail: form.email,
-    customerPhone: form.phone,
-    tourOrService: tourTitle,
-    travelDate: form.date,
-    guests: form.guests,
-    notes: form.notes,
-    ...(Object.keys(extraFields).length > 0 ? { extraFields } : {})
-  })
+  // Gene - Dec, 31, 2026: capture lead into Supabase /api/leads alongside FormSubmit notification
+  const [apiLead, result] = await Promise.all([
+    captureLeadToApi({
+      referenceCode: refCode,
+      channel: 'email_form',
+      tourCode: selectedTour.value?.code,
+      tourSlug: selectedTour.value?.slug,
+      tourTitle,
+      variantLabel: livePricing.value.activeVariant?.label,
+      islands: selectedTour.value ? [selectedTour.value.category] : [],
+      customerName: form.name,
+      customerEmail: form.email,
+      customerPhone: form.phone,
+      travelDate: form.date,
+      guests: form.guests,
+      pickupLocation: selectedTour.value?.pickupLocation,
+      estimatedTotalPhp: livePricing.value.estimatedTotal,
+      customerNotes: form.notes,
+      extraFields
+    }),
+    sendInquiryEmail({
+      formType: 'Booking Modal',
+      referenceId: refCode,
+      subject,
+      customerName: form.name,
+      customerEmail: form.email,
+      customerPhone: form.phone,
+      tourOrService: tourTitle,
+      travelDate: form.date,
+      guests: form.guests,
+      notes: form.notes,
+      ...(Object.keys(extraFields).length > 0 ? { extraFields } : {})
+    })
+  ])
 
   isSending.value = false
-  if (result.ok) {
+  // if (result.ok) {
+  if (result.ok || apiLead.storedInSupabase) {
     trackEvent('inquiry_submitted', {
       form_type: 'booking_modal',
       tour_code: selectedTour.value?.code || 'custom',

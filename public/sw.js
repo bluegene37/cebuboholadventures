@@ -1,7 +1,9 @@
 // Gene - Dec, 25, 2026: offline-ready PWA service worker caching same-origin pages, assets, and images for island travel
 // Gene - Dec, 30, 2026: bump cache version for genexistravel.com launch so clients pull fresh HTML and assets
 // const CACHE_NAME = 'genexis-travel-v1-20261225'
-const CACHE_NAME = 'genexis-travel-v2-20261230'
+// const CACHE_NAME = 'genexis-travel-v2-20261230'
+// Gene - Dec, 31, 2026: bump cache key after adding SSG route snapshots and 10 SEO island hubs
+const CACHE_NAME = 'genexis-travel-v3-20261231'
 const SHELL_URLS = ['/', '/index.html', '/site.webmanifest', '/images/logo.png']
 
 self.addEventListener('install', (event) => {

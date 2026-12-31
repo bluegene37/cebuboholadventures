@@ -53,7 +53,9 @@
     <FloatingContact />
 
     <!-- Gene - Dec, 30, 2026: Vercel Web Analytics for page views and booking conversion events -->
-    <Analytics />
+    <!-- Gene - Dec, 31, 2026: mount Analytics only on client after hydration so SSR markup matches cleanly -->
+    <!-- <Analytics /> -->
+    <Analytics v-if="isClientMounted" />
   </div>
 </template>
 
@@ -95,6 +97,8 @@ const hasOpenedModal = ref(false)
 const hasOpenedFavorites = ref(false)
 const hasOpenedSearch = ref(false)
 const hasOpenedCompare = ref(false)
+// Gene - Dec, 31, 2026: track client mount for hydration-safe Analytics rendering
+const isClientMounted = ref(false)
 
 watch(isModalOpen, (open) => {
   if (open) hasOpenedModal.value = true
@@ -121,6 +125,8 @@ function handleGlobalShortcut(e: KeyboardEvent) {
 }
 
 onMounted(() => {
+  // Gene - Dec, 31, 2026: flip client-mounted flag after hydration
+  isClientMounted.value = true
   window.addEventListener('keydown', handleGlobalShortcut)
 })
 

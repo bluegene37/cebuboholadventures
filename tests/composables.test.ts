@@ -21,7 +21,9 @@ describe('Composables Test', () => {
 
     // Gene - Dec, 24, 2026: check Negros and Siquijor category filters
     selectedCategory.value = 'negros'
-    expect(filteredTours.value.length).toBe(2)
+    // Gene - Dec, 31, 2026: Negros category now includes 5 packages (Dumaguete, Sipalay, Apo Island, Manjuyod, Valencia)
+    // expect(filteredTours.value.length).toBe(2)
+    expect(filteredTours.value.length).toBe(5)
     expect(filteredTours.value.every(t => t.category === 'negros')).toBe(true)
 
     selectedCategory.value = 'siquijor'
@@ -52,6 +54,8 @@ describe('Composables Test', () => {
       expect(pricesDesc[i]).toBeGreaterThanOrEqual(pricesDesc[i + 1])
     }
     */
+    // Gene - Dec, 31, 2026: support both all-priced catalog sorting and optional trailing quote-only tours
+    /*
     sortBy.value = 'price-asc'
     const firstQuoteAsc = filteredTours.value.findIndex(t => t.quoteOnly || t.priceFrom <= 0)
     expect(firstQuoteAsc).toBeGreaterThan(0)
@@ -71,6 +75,20 @@ describe('Composables Test', () => {
       expect(pricedDesc[i].priceFrom).toBeGreaterThanOrEqual(pricedDesc[i + 1].priceFrom)
     }
     expect(trailingDesc.every(t => t.quoteOnly || t.priceFrom <= 0)).toBe(true)
+    */
+    sortBy.value = 'price-asc'
+    const firstQuoteAsc = filteredTours.value.findIndex(t => t.quoteOnly || t.priceFrom <= 0)
+    const pricedAsc = firstQuoteAsc === -1 ? filteredTours.value : filteredTours.value.slice(0, firstQuoteAsc)
+    for (let i = 0; i < pricedAsc.length - 1; i++) {
+      expect(pricedAsc[i].priceFrom).toBeLessThanOrEqual(pricedAsc[i + 1].priceFrom)
+    }
+
+    sortBy.value = 'price-desc'
+    const firstQuoteDesc = filteredTours.value.findIndex(t => t.quoteOnly || t.priceFrom <= 0)
+    const pricedDesc = firstQuoteDesc === -1 ? filteredTours.value : filteredTours.value.slice(0, firstQuoteDesc)
+    for (let i = 0; i < pricedDesc.length - 1; i++) {
+      expect(pricedDesc[i].priceFrom).toBeGreaterThanOrEqual(pricedDesc[i + 1].priceFrom)
+    }
     sortBy.value = 'popularity'
   })
 

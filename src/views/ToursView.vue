@@ -17,6 +17,21 @@
   </section>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10">
+    <!-- Gene - Dec, 31, 2026: crawlable internal link strip to all 10 dedicated island and sub-hub SEO pages -->
+    <nav aria-label="Destination Tour Hubs" class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">
+        Island Guides:
+      </span>
+      <RouterLink
+        v-for="hub in seoHubs"
+        :key="hub.slug"
+        :to="`/${hub.slug}`"
+        class="px-3 py-1.5 rounded-full bg-white hover:bg-ocean-50 border border-slate-200 hover:border-ocean-300 text-xs font-semibold text-slate-700 hover:text-ocean-700 transition-colors shadow-sm"
+      >
+        {{ hub.shortName }}
+      </RouterLink>
+    </nav>
+
     <!--
     <div class="sticky top-20 z-30 pt-2 pb-1 bg-sand-50/95 backdrop-blur-sm">
       <TourFilters />
@@ -217,6 +232,8 @@ import { applySeo, buildTourListSchema } from '../composables/useSeo'
 // import { fleetCategories, totalFleetUnits } from '../data/fleet'
 import { fleetCategories } from '../data/fleet'
 import { siteConfig } from '../data/siteConfig'
+// Gene - Dec, 31, 2026: import seoHubs for internal link pills on /tours
+import { seoHubs } from '../data/seoHubs'
 
 const route = useRoute()
 const { filteredTours, searchQuery, selectedCategory, sortBy, durationFilter, activeGroupSize } = useTours()

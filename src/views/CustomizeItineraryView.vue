@@ -553,7 +553,14 @@ Previous CustomizeItineraryView.vue replaced to add full Negros/Siquijor/Bohol s
           </p>
           <div class="space-y-2 text-xs">
             <!-- Gene - Dec, 30, 2026: add WhatsApp link in Trip Studio sidebar when configured -->
-            <a v-if="whatsappCustomUrl" :href="whatsappCustomUrl" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-bold text-emerald-700 hover:text-emerald-900">
+            <a
+              v-if="whatsappCustomUrl"
+              :href="whatsappCustomUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 font-bold text-emerald-700 hover:text-emerald-900"
+              @click="handleTripStudioWhatsAppClick"
+            >
               <MessageCircle class="w-4 h-4" />
               <span>WhatsApp: {{ siteConfig.whatsappDisplay }}</span>
             </a>
@@ -613,6 +620,8 @@ import { useCurrency } from '../composables/useCurrency'
 import { sendInquiryEmail } from '../composables/useInquiryEmail'
 // Gene - Dec, 30, 2026: track Trip Studio custom itinerary conversions
 import { trackEvent } from '../composables/useAnalytics'
+// Gene - Dec, 31, 2026: record Trip Studio custom itinerary requests and WhatsApp clicks in Supabase
+import { captureLeadToApi, captureWhatsAppLead } from '../composables/useLeadCapture'
 
 const spotGroups: { label: string; island: IslandKey; spots: string[] }[] = [
   {
@@ -848,30 +857,48 @@ async function handleEmailSubmit() {
   const spotsText = selectedSpots.value.length > 0 ? selectedSpots.value.join(', ') : 'Custom choices'
 
   const daySchedule = buildDayByDayText()
-  const result = await sendInquiryEmail({
-    formType: 'Custom Itinerary',
-    referenceId: generatedRef,
-    subject: `Custom Itinerary Request (${generatedRef}) from ${leadName.value.trim()}`,
-    customerName: leadName.value.trim(),
-    customerEmail: contactEmail.value.trim(),
-    customerPhone: contactPhone.value.trim(),
-    tourOrService: 'Custom Multi-Spot Itinerary',
-    travelDate: travelDate.value || 'Flexible',
-    guests: paxCount.value,
-    notes: specialNotes.value,
-    extraFields: {
-      Duration: `${days.value.length} day(s)`,
-      'Foreign Guests': foreignGuests.value,
-      'Preferred Vehicle': vehicleType.value,
-      'Day-by-Day Plan': daySchedule || spotsText,
-      'Selected Spots': spotsText,
-      'Shareable Plan Link': buildShareUrl(),
-      'Other Contact': otherContact.value.trim() || 'None'
-    }
-  })
+  const extraFields = {
+    Duration: `${days.value.length} day(s)`,
+    'Foreign Guests': foreignGuests.value,
+    'Preferred Vehicle': vehicleType.value,
+    'Day-by-Day Plan': daySchedule || spotsText,
+    'Selected Spots': spotsText,
+    'Shareable Plan Link': buildShareUrl(),
+    'Other Contact': otherContact.value.trim() || 'None'
+  }
+  const [apiLead, result] = await Promise.all([
+    captureLeadToApi({
+      referenceCode: generatedRef,
+      channel: 'trip_studio',
+      tourTitle: 'Custom Multi-Spot Itinerary',
+      islands: [...new Set(allItems.value.map(i => i.island))],
+      customerName: leadName.value.trim(),
+      customerEmail: contactEmail.value.trim(),
+      customerPhone: contactPhone.value.trim(),
+      travelDate: travelDate.value || 'Flexible',
+      guests: paxCount.value,
+      estimatedTotalPhp: budgetSummary.value.knownPhpTotal || null,
+      customerNotes: specialNotes.value,
+      extraFields
+    }),
+    sendInquiryEmail({
+      formType: 'Custom Itinerary',
+      referenceId: generatedRef,
+      subject: `Custom Itinerary Request (${generatedRef}) from ${leadName.value.trim()}`,
+      customerName: leadName.value.trim(),
+      customerEmail: contactEmail.value.trim(),
+      customerPhone: contactPhone.value.trim(),
+      tourOrService: 'Custom Multi-Spot Itinerary',
+      travelDate: travelDate.value || 'Flexible',
+      guests: paxCount.value,
+      notes: specialNotes.value,
+      extraFields
+    })
+  ])
 
   isSending.value = false
-  if (result.ok) {
+  // if (result.ok) {
+  if (result.ok || apiLead.storedInSupabase) {
     trackEvent('inquiry_submitted', {
       form_type: 'custom_itinerary',
       days: days.value.length,
@@ -902,6 +929,29 @@ ${daySchedule || spotsText}
 })
 
 const whatsappCustomUrl = computed(() => siteConfig.buildWhatsAppUrl(customRequestText.value))
+
+// Gene - Dec, 31, 2026: log Trip Studio WhatsApp inquiry click to Supabase ledger
+function handleTripStudioWhatsAppClick() {
+  const generatedRef = refId.value || `GENE-${Math.floor(100000 + Math.random() * 900000)}`
+  refId.value = generatedRef
+  void captureWhatsAppLead({
+    referenceCode: generatedRef,
+    tourTitle: 'Custom Trip Studio Itinerary',
+    islands: [...new Set(allItems.value.map(i => i.island))],
+    customerName: leadName.value.trim() || 'Trip Studio Inquirer',
+    customerEmail: contactEmail.value.trim() || undefined,
+    customerPhone: contactPhone.value.trim(),
+    travelDate: travelDate.value || 'Flexible',
+    guests: paxCount.value,
+    estimatedTotalPhp: budgetSummary.value.knownPhpTotal || null,
+    customerNotes: specialNotes.value
+  })
+  trackEvent('whatsapp_click', {
+    placement: 'trip_studio',
+    days: days.value.length,
+    guests: paxCount.value
+  })
+}
 
 const emailCustomUrl = computed(() =>
   siteConfig.buildMailtoUrl(

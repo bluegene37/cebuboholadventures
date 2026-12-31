@@ -26,8 +26,14 @@ const NotFoundView = () => import('../views/NotFoundView.vue')
 const CustomizeItineraryView = () => import('../views/CustomizeItineraryView.vue')
 const BlogView = () => import('../views/BlogView.vue')
 const DestinationsView = () => import('../views/DestinationsView.vue')
+// Gene - Dec, 31, 2026: lazy-load dedicated IslandHubView and import SEO hub helpers
+const IslandHubView = () => import('../views/IslandHubView.vue')
+// Gene - Dec, 31, 2026: lazy-load private /admin Partner Dispatch & Commission Portal
+const AdminLeadsView = () => import('../views/AdminLeadsView.vue')
 // Gene - Dec, 24, 2026: wire SEO metadata helper and breadcrumb schema into route navigation
-import { applySeo, buildBreadcrumbSchema, SITE_URL } from '../composables/useSeo'
+import { applySeo, buildBreadcrumbSchema, buildIslandHubSchema, SITE_URL } from '../composables/useSeo'
+import { SEO_HUB_SLUG_PATTERN, getSeoHubBySlug, getToursForSeoHub } from '../data/seoHubs'
+import { tourPackages } from '../data/tours'
 
 export const legacyTourRedirects: RouteRecordRaw[] = [
   {
@@ -78,12 +84,17 @@ export const legacyTourRedirects: RouteRecordRaw[] = [
   },
   // Gene - Dec, 24, 2026: redirect live .html page URLs so existing search traffic lands cleanly
   { path: '/packages.html', redirect: '/tours' },
-  { path: '/cebu.html', redirect: '/tours?category=cebu' },
-  { path: '/bohol.html', redirect: '/tours?category=bohol' },
+  // Gene - Dec, 31, 2026: point legacy .html island pages directly to the new dedicated SEO hub URLs
+  // { path: '/cebu.html', redirect: '/tours?category=cebu' },
+  // { path: '/bohol.html', redirect: '/tours?category=bohol' },
+  { path: '/cebu.html', redirect: '/cebu-tours' },
+  { path: '/bohol.html', redirect: '/bohol-tours' },
   // Gene - Dec, 24, 2026: redirect siquijor.html and negros.html directly to filtered tour categories
   // { path: '/siquijor.html', redirect: '/destinations' },
-  { path: '/negros.html', redirect: '/tours?category=negros' },
-  { path: '/siquijor.html', redirect: '/tours?category=siquijor' },
+  // { path: '/negros.html', redirect: '/tours?category=negros' },
+  // { path: '/siquijor.html', redirect: '/tours?category=siquijor' },
+  { path: '/negros.html', redirect: '/dumaguete-tours' },
+  { path: '/siquijor.html', redirect: '/siquijor-tours' },
   { path: '/about.html', redirect: '/about' },
   { path: '/legitimacy.html', redirect: '/about#legitimacy' },
   { path: '/contact.html', redirect: '/contact' },
@@ -279,6 +290,29 @@ export const routes: RouteRecordRaw[] = [
       canonicalPath: '/contact'
     }
   },
+  // Gene - Dec, 31, 2026: dedicated top-level SEO pillar hub routes for islands and sub-hubs
+  {
+    path: `/:hubSlug(${SEO_HUB_SLUG_PATTERN})`,
+    name: 'island-hub',
+    component: IslandHubView,
+    props: true,
+    meta: {
+      title: 'Private Island Tours | Genexis Travel',
+      description: 'Private day tours and multi-day packages across Cebu, Bohol, Siquijor, and Dumaguete.'
+    }
+  },
+  // Gene - Dec, 31, 2026: private noindex Partner Dispatch & Commission Portal
+  {
+    path: '/admin',
+    name: 'admin-leads',
+    component: AdminLeadsView,
+    meta: {
+      title: 'Partner Dispatch & Commission Portal | Genexis Travel',
+      description: 'Internal partner referral and commission ledger for Genexis Travel.',
+      canonicalPath: '/admin',
+      robots: 'noindex, nofollow'
+    }
+  },
   ...legacyTourRedirects,
   {
     path: '/:pathMatch(.*)*',
@@ -294,18 +328,11 @@ export const routes: RouteRecordRaw[] = [
   }
 ]
 
+// Gene - Dec, 31, 2026: factory for per-render SSR memory router while keeping shared singleton router for client
+/*
 export const router = createRouter({
   history: typeof window !== 'undefined' ? createWebHistory() : createMemoryHistory(),
   routes,
-  // Gene - Dec, 24, 2026: scroll smoothly to hash anchors like #legitimacy
-  /*
-  scrollBehavior(_to, _from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
-    }
-    return { top: 0, left: 0 }
-  }
-  */
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) {
       return savedPosition
@@ -316,20 +343,76 @@ export const router = createRouter({
     return { top: 0, left: 0 }
   }
 })
+*/
+export function createAppRouter(forceMemory = false) {
+  const instance = createRouter({
+    history: !forceMemory && typeof window !== 'undefined' ? createWebHistory() : createMemoryHistory(),
+    routes,
+    scrollBehavior(to, _from, savedPosition) {
+      if (savedPosition) {
+        return savedPosition
+      }
+      if (to.hash) {
+        return { el: to.hash, behavior: 'smooth' }
+      }
+      return { top: 0, left: 0 }
+    }
+  })
+
+  instance.afterEach((to) => {
+    if (typeof document === 'undefined') return
+    if (to.name === 'island-hub' && typeof to.params.hubSlug === 'string') {
+      const hub = getSeoHubBySlug(to.params.hubSlug)
+      if (hub) {
+        applySeo({
+          title: hub.metaTitle,
+          description: hub.metaDescription,
+          canonicalPath: `/${hub.slug}`,
+          image: hub.heroImage,
+          imageAlt: hub.heroImageAlt,
+          schema: buildIslandHubSchema(hub, getToursForSeoHub(hub, tourPackages))
+        })
+        return
+      }
+    }
+
+    const title = (to.meta.title as string) || 'Genexis Travel'
+    const description =
+      (to.meta.description as string) ||
+      'Private day tours and packages across Cebu, Bohol, Negros, and Siquijor coordinated by Genexis Travel with trusted local ground partners.'
+    const canonicalPath = (to.meta.canonicalPath as string) || to.path
+    const robots = to.meta.robots as string | undefined
+    const breadcrumb =
+      to.path === '/' || to.name === 'not-found'
+        ? undefined
+        : {
+            '@context': 'https://schema.org',
+            '@graph': [
+              buildBreadcrumbSchema([
+                { name: 'Home', path: '/' },
+                { name: title.split('|')[0].trim(), path: canonicalPath }
+              ])
+            ]
+          }
+
+    applySeo({
+      title,
+      description,
+      canonicalPath,
+      image: `${SITE_URL}/images/slider/slide-1-welcome.jpg`,
+      robots,
+      schema: breadcrumb
+    })
+  })
+
+  return instance
+}
+
+export const router = createAppRouter(typeof window === 'undefined')
 
 /*
 router.afterEach((to) => {
-  if (typeof document !== 'undefined') {
-    const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
-    document.title = title
-  }
-})
-*/
-router.afterEach((to) => {
   if (typeof document === 'undefined') return
-  // Gene - Dec, 25, 2026: use Genexis Travel fallback title and partner-based description
-  // const title = (to.meta.title as string) || 'Cebu Bohol Adventure'
-  // const description = (to.meta.description as string) || 'DOT-accredited private day tours and packages in Cebu, Bohol, Negros, and Siquijor.'
   const title = (to.meta.title as string) || 'Genexis Travel'
   const description = (to.meta.description as string) || 'Private day tours and packages across Cebu, Bohol, Negros, and Siquijor coordinated by Genexis Travel with trusted local ground partners.'
   const canonicalPath = (to.meta.canonicalPath as string) || to.path
@@ -356,5 +439,6 @@ router.afterEach((to) => {
     schema: breadcrumb
   })
 })
+*/
 
 export default router

@@ -77,9 +77,17 @@ describe('SEO Helpers & Static Files', () => {
 
   // Gene - Dec, 24, 2026: verify quote-only tours emit Offer without a zero price
   it('builds Product Offer without zero price for quote-only tours', () => {
-    const quoteTour = tourPackages.find(t => t.quoteOnly)
+    // Gene - Dec, 31, 2026: use synthetic quoteOnly fixture now that all 31 active tours publish starting tiers
+    // const quoteTour = tourPackages.find(t => t.quoteOnly)
+    const quoteTour = {
+      ...tourPackages[0],
+      quoteOnly: true,
+      priceFrom: 0,
+      pricingTiers: [],
+      pricingVariants: undefined
+    }
     expect(quoteTour).toBeDefined()
-    const schema = buildTourSchema(quoteTour!) as { '@graph': Record<string, any>[] }
+    const schema = buildTourSchema(quoteTour) as { '@graph': Record<string, any>[] }
     const product = schema['@graph'].find(node => node['@type'] === 'Product')
     expect(product?.offers['@type']).toBe('Offer')
     expect(product?.offers.priceCurrency).toBe('PHP')
@@ -101,7 +109,9 @@ describe('SEO Helpers & Static Files', () => {
     const tourList = buildTourListSchema(tourPackages) as { '@graph': Record<string, any>[] }
     const tourListNode = tourList['@graph'].find(node => node['@type'] === 'ItemList')
     // Gene - Dec, 24, 2026: match 21 active tours after hiding 5 old 2021 classic packages
-    expect(tourListNode?.itemListElement.length).toBe(21)
+    // expect(tourListNode?.itemListElement.length).toBe(21)
+    // Gene - Dec, 31, 2026: match 31 active priced packages across all 4 islands
+    expect(tourListNode?.itemListElement.length).toBe(31)
 
     const mapList = buildMapSpotsSchema(mapSpots) as { '@graph': Record<string, any>[] }
     const mapListNode = mapList['@graph'].find(node => node['@type'] === 'ItemList')
@@ -135,10 +145,12 @@ describe('SEO Helpers & Static Files', () => {
     expect(vercel.cleanUrls).toBe(true)
     expect(Array.isArray(vercel.rewrites)).toBe(true)
     // Gene - Dec, 30, 2026: keep /_vercel/* edge routes (Web Analytics / Speed Insights) out of SPA catch-all rewrite
+    // Gene - Dec, 31, 2026: also exclude /api/* serverless lead capture routes from SPA catch-all rewrite
     expect(vercel.rewrites).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          source: '/((?!_vercel/).*)',
+          // source: '/((?!_vercel/).*)',
+          source: '/((?!api/|_vercel/).*)',
           destination: '/index.html'
         })
       ])

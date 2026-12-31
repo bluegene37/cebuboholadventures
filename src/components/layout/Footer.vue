@@ -539,6 +539,8 @@ const destinationsList = [
   { name: 'Negros & Siquijor', tag: 'Custom Neighboring Island Tours', link: '/customize-itinerary' }
 ]
 */
+// Gene - Dec, 31, 2026: point footer destination links directly to dedicated indexable SEO hub URLs
+/*
 const destinationsList = [
   { name: 'Oslob & Sumilon', tag: 'Whale Sharks & Sandbar', link: '/tours?search=Oslob' },
   { name: 'Badian & Kawasan', tag: 'Canyoneering & Waterfalls', link: '/tours?search=Kawasan' },
@@ -550,5 +552,16 @@ const destinationsList = [
   // { name: 'Negros & Dumaguete', tag: 'Manjuyod Sand Bar & Apo Island', link: '/tours?category=negros' },
   { name: 'Dumaguete & Sipalay', tag: 'Private Van Tours from Dumaguete', link: '/tours?category=negros' },
   { name: 'Siquijor Island', tag: 'Paliton Beach & Cambugahay Falls', link: '/tours?category=siquijor' }
+]
+*/
+const destinationsList = [
+  { name: 'Cebu Tours', tag: 'City, Highlands & South Cebu', link: '/cebu-tours' },
+  { name: 'Bohol Tours', tag: 'Chocolate Hills, Tarsiers & Loboc', link: '/bohol-tours' },
+  { name: 'Siquijor Tours', tag: 'Cambugahay Falls & Paliton Beach', link: '/siquijor-tours' },
+  { name: 'Dumaguete Tours', tag: 'Valencia, Manjuyod & Heritage', link: '/dumaguete-tours' },
+  { name: 'Oslob Whale Shark Tours', tag: 'Tan-awan, Tumalog & Sumilon', link: '/oslob-tours' },
+  { name: 'Moalboal & Kawasan Tours', tag: 'Sardine Run & Canyoneering', link: '/moalboal-tours' },
+  { name: 'Panglao & Balicasag Tours', tag: 'Dolphins & Turtle Reefs', link: '/panglao-tours' },
+  { name: 'Apo Island & Sipalay Tours', tag: 'Sea Turtles & Tinagong Dagat', link: '/apo-island-tours' }
 ]
 </script>

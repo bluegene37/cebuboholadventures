@@ -97,8 +97,11 @@ describe('Trip Planner Composable', () => {
 
     expect(planner.totalPlannedItems.value).toBe(3)
     expect(planner.detectedCrossings.value.length).toBeGreaterThanOrEqual(2)
-    expect(planner.budgetSummary.value.pricedTourCount).toBe(2)
-    expect(planner.budgetSummary.value.quoteOnlyCount).toBe(1)
+    // Gene - Dec, 31, 2026: GTP25 Siquijor now carries estimated starting PHP tiers so all 3 planned tours are priced
+    // expect(planner.budgetSummary.value.pricedTourCount).toBe(2)
+    // expect(planner.budgetSummary.value.quoteOnlyCount).toBe(1)
+    expect(planner.budgetSummary.value.pricedTourCount).toBe(3)
+    expect(planner.budgetSummary.value.quoteOnlyCount).toBe(0)
     expect(planner.budgetSummary.value.includesOslob).toBe(true)
     expect(planner.budgetSummary.value.estimatedForeignOslobSurcharge).toBe(1000)
 

@@ -1,6 +1,7 @@
 // Gene - Dec, 24, 2026: write per-route static HTML snapshots in dist/ for crawlers and social cards
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 
 const cwd = process.cwd()
@@ -18,6 +19,7 @@ const bundled = await build({
       export { contactFaqs } from './src/data/faqs.ts'
       export { mapSpots, mapAirports, mapHotels, mapPorts } from './src/data/mapSpots.ts'
       export { siteConfig } from './src/data/siteConfig.ts'
+      export { seoHubs, getToursForSeoHub } from './src/data/seoHubs.ts'
       export {
         SITE_URL,
         buildCanonicalUrl,
@@ -26,6 +28,7 @@ const bundled = await build({
         buildTourFaqs,
         buildTourSchema,
         buildTourListSchema,
+        buildIslandHubSchema,
         buildBlogPostSchema,
         buildFaqSchema,
         buildMapSpotsSchema
@@ -60,6 +63,8 @@ const {
   mapHotels,
   mapPorts,
   siteConfig,
+  seoHubs,
+  getToursForSeoHub,
   SITE_URL,
   buildCanonicalUrl,
   toAbsoluteUrl,
@@ -67,10 +72,19 @@ const {
   buildTourFaqs,
   buildTourSchema,
   buildTourListSchema,
+  buildIslandHubSchema,
   buildBlogPostSchema,
   buildFaqSchema,
   buildMapSpotsSchema
 } = mod
+
+// Gene - Dec, 31, 2026: load compiled Vue 3 SSR bundle to render real markup inside #app
+const ssrEntryPath = join(cwd, 'dist-ssr', 'entry-server.js')
+let renderRoute = null
+if (existsSync(ssrEntryPath)) {
+  const ssrMod = await import(pathToFileURL(ssrEntryPath).href)
+  renderRoute = ssrMod.renderRoute
+}
 
 // Gene - Dec, 30, 2026: inject optional Google/Bing verification meta tags and Google Business Profile sameAs at build time
 const googleVerification = (process.env.VITE_GOOGLE_SITE_VERIFICATION || '').trim()
@@ -122,6 +136,7 @@ function renderPage({
   imageAlt,
   ogType = 'website',
   schema,
+  appHtml,
   noscriptHtml
 }) {
   const canonicalUrl = buildCanonicalUrl(canonicalPath)
@@ -161,7 +176,21 @@ function renderPage({
     )
   }
 
+  // Gene - Dec, 31, 2026: inject full Vue 3 SSR HTML directly into #app; fall back to noscript only when SSR bundle is absent
+  /*
   if (noscriptHtml) {
+    html = html.replace(
+      '<div id="app"></div>',
+      `<div id="app"></div>\n    <noscript>${noscriptHtml}</noscript>`
+    )
+  }
+  */
+  if (appHtml) {
+    html = html.replace(
+      '<div id="app"></div>',
+      `<div id="app" data-ssr-path="${escapeHtml(canonicalPath || '/')}">${appHtml}</div>`
+    )
+  } else if (noscriptHtml) {
     html = html.replace(
       '<div id="app"></div>',
       `<div id="app"></div>\n    <noscript>${noscriptHtml}</noscript>`
@@ -173,9 +202,17 @@ function renderPage({
 
 function writeRoute(routePath, html) {
   const clean = routePath.replace(/^\/+|\/+$/g, '')
-  const outFile = clean ? join(distDir, clean, 'index.html') : join(distDir, 'index.html')
+  if (!clean) {
+    writeFileSync(join(distDir, 'index.html'), html, 'utf-8')
+    return
+  }
+  const outFile = join(distDir, clean, 'index.html')
   mkdirSync(dirname(outFile), { recursive: true })
   writeFileSync(outFile, html, 'utf-8')
+  // Gene - Dec, 31, 2026: also write flat <route>.html for cleanUrls + trailingSlash:false hosts and vite preview
+  const flatFile = `${join(distDir, clean)}.html`
+  mkdirSync(dirname(flatFile), { recursive: true })
+  writeFileSync(flatFile, html, 'utf-8')
 }
 
 let count = 0
@@ -195,9 +232,13 @@ const homeNoscript = `<main><h1>${escapeHtml(siteConfig.brandName)}</h1><p>Priva
   .join('')}</ul><h2>2026 Visayas Travel Guides</h2><ul>${featuredGuidesForIndex
   .map(p => `<li><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`)
   .join('')}</ul></main>`
+// Gene - Dec, 31, 2026: render real Vue SSR HTML into dist/index.html with data-ssr-path="/"
+const homeAppHtml = renderRoute ? await renderRoute('/') : ''
 writeRoute(
   '/',
-  baseTemplate.replace('<div id="app"></div>', `<div id="app"></div>\n    <noscript>${homeNoscript}</noscript>`)
+  homeAppHtml
+    ? baseTemplate.replace('<div id="app"></div>', `<div id="app" data-ssr-path="/">${homeAppHtml}</div>`)
+    : baseTemplate.replace('<div id="app"></div>', `<div id="app"></div>\n    <noscript>${homeNoscript}</noscript>`)
 )
 count++
 
@@ -310,6 +351,7 @@ const staticPages = [
 ]
 
 for (const page of staticPages) {
+  const appHtml = renderRoute ? await renderRoute(page.path) : ''
   writeRoute(
     page.path,
     renderPage({
@@ -317,7 +359,29 @@ for (const page of staticPages) {
       description: page.description,
       canonicalPath: page.path,
       schema: page.schema,
+      appHtml,
       noscriptHtml: page.noscriptHtml
+    })
+  )
+  count++
+}
+
+// Gene - Dec, 31, 2026: prerender all 10 dedicated island and sub-hub SEO pillar landing pages
+for (const hub of seoHubs) {
+  const hubPath = `/${hub.slug}`
+  const matched = getToursForSeoHub(hub, tourPackages)
+  const appHtml = renderRoute ? await renderRoute(hubPath) : ''
+  writeRoute(
+    hubPath,
+    renderPage({
+      title: hub.metaTitle,
+      description: hub.metaDescription,
+      canonicalPath: hubPath,
+      image: hub.heroImage,
+      imageAlt: hub.heroImageAlt,
+      schema: buildIslandHubSchema(hub, matched),
+      appHtml,
+      noscriptHtml: `<main><h1>${escapeHtml(hub.h1)}</h1><p>${escapeHtml(hub.introSummary)}</p></main>`
     })
   )
   count++
@@ -376,6 +440,7 @@ for (const tour of tourPackages) {
     .map(f => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
     .join('')}</dl>`
 
+  const tourAppHtml = renderRoute ? await renderRoute(path) : ''
   writeRoute(
     path,
     renderPage({
@@ -385,6 +450,7 @@ for (const tour of tourPackages) {
       image: tour.images.hero,
       imageAlt: tour.title,
       schema: buildTourSchema(tour),
+      appHtml: tourAppHtml,
       // noscriptHtml: `<main>...${exclusionsHtml}${faqsHtml}...</main>`
       noscriptHtml: `<main><h1>${escapeHtml(tour.title)}</h1><p>${escapeHtml(tour.tagline)}</p><p><strong>Duration:</strong> ${escapeHtml(tour.duration)} | <strong>Pickup:</strong> ${escapeHtml(tour.pickupLocation)} | <strong>Code:</strong> ${escapeHtml(tour.code || tour.id)}</p>${pricingHtml}<h2>Highlights</h2><ul>${tour.highlights
         .map(h => `<li>${escapeHtml(h)}</li>`)
@@ -404,6 +470,7 @@ for (const post of blogPosts) {
   const relatedHtml = post.relatedTourSlug
     ? `<p><a href="/tours/${escapeHtml(post.relatedTourSlug)}">${escapeHtml(post.relatedTourLabel || 'View Related Tour Package')}</a></p>`
     : ''
+  const blogAppHtml = renderRoute ? await renderRoute(path) : ''
   writeRoute(
     path,
     renderPage({
@@ -414,6 +481,7 @@ for (const post of blogPosts) {
       imageAlt: post.title,
       ogType: 'article',
       schema: buildBlogPostSchema(post),
+      appHtml: blogAppHtml,
       noscriptHtml: `<article><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.category)} | ${escapeHtml(post.date)} | ${escapeHtml(post.readTime)}</p>${bodyHtml}${relatedHtml}<p><a href="/blog">Back to all articles</a></p></article>`
     })
   )
@@ -425,10 +493,13 @@ console.log(`prerender-seo: generated ${count} HTML route files in dist/`)
 // Gene - Dec, 24, 2026: write dist/robots.txt and dist/sitemap.xml from active SITE_URL and routes
 // Gene - Dec, 30, 2026: update lastmod and welcome search + AI discovery bots alongside llms.txt
 // const lastmod = '2026-12-25'
-const lastmod = '2026-12-30'
+// const lastmod = '2026-12-30'
+const lastmod = '2026-12-31'
 const sitemapEntries = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/tours', changefreq: 'weekly', priority: '0.9' },
+  // Gene - Dec, 31, 2026: list all 10 dedicated island and sub-hub SEO pillar URLs at 0.95 priority
+  ...seoHubs.map(h => ({ loc: `/${h.slug}`, changefreq: 'weekly', priority: '0.95' })),
   { loc: '/customize-itinerary', changefreq: 'monthly', priority: '0.9' },
   { loc: '/destinations', changefreq: 'monthly', priority: '0.8' },
   { loc: '/maps', changefreq: 'monthly', priority: '0.9' },
@@ -445,6 +516,10 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
   )
   .join('\n')}\n</urlset>\n`
 writeFileSync(join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
+// Gene - Dec, 31, 2026: keep public/sitemap.xml synced when building against default production domain
+if (SITE_URL === 'https://genexistravel.com') {
+  writeFileSync(join(cwd, 'public', 'sitemap.xml'), sitemapXml, 'utf-8')
+}
 
 const robotsTxt = [
   'User-agent: *',
@@ -486,6 +561,9 @@ const llmsTxt = [
   `- [Travel Guides & Planning Blog](${SITE_URL}/blog): Practical ferry schedules, CEB airport transfer times, and private group budgets.`,
   `- [About & Regional Partners](${SITE_URL}/about): Coordinator details and vetted local ground operators.`,
   `- [Contact & Booking FAQs](${SITE_URL}/contact): Direct inquiry form, WhatsApp/phone/email coordination, and policies.`,
+  '',
+  '## Dedicated Island & Sub-Hub Tour Pages',
+  ...seoHubs.map(h => `- [${h.shortName}](${SITE_URL}/${h.slug}): ${h.metaDescription}`),
   '',
   '## Active Private Tour Packages (PHP per person)',
   ...tourPackages.map(t => {

@@ -33,7 +33,10 @@ describe('Vue Router Configuration', () => {
     // expect(routes.length).toBe(55)
     // Gene - Dec, 25, 2026: added 5 redirects for hidden legacy/off-scope blog slugs
     // expect(routes.length).toBe(56)
-    expect(routes.length).toBe(61)
+    // expect(routes.length).toBe(61)
+    // Gene - Dec, 31, 2026: added /:hubSlug SEO pillar hub route and /admin private ledger route
+    // expect(routes.length).toBe(62)
+    expect(routes.length).toBe(63)
   })
 
   it('contains expected route paths and route names', () => {

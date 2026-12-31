@@ -25,18 +25,23 @@ import { contactFaqs } from '../src/data/faqs'
 
 describe('Data Integrity Tests', () => {
   // Gene - Dec, 24, 2026: verify 21 active tours (5 old 2021 classic tours hidden) and Oct 2026 defaults
-  it('should have 21 active tour packages without old 2021 classic tours', () => {
-    expect(tourPackages.length).toBe(21)
+  // Gene - Dec, 31, 2026: expand active catalog check from 21 to 31 priced packages (GTP27-GTP36 added)
+  it('should have 31 active tour packages without old 2021 classic tours', () => {
+    // expect(tourPackages.length).toBe(21)
+    expect(tourPackages.length).toBe(31)
     const slugs = new Set(tourPackages.map(t => t.slug))
     expect(slugs.size).toBe(tourPackages.length)
 
     const codes = tourPackages.map(t => t.code).filter(Boolean)
-    expect(codes.length).toBe(21)
-    expect(new Set(codes).size).toBe(21)
+    // expect(codes.length).toBe(21)
+    // expect(new Set(codes).size).toBe(21)
+    expect(codes.length).toBe(31)
+    expect(new Set(codes).size).toBe(31)
     const expectedCodes = [
       'GTP01', 'GTP06', 'GTP07', 'GTP08', 'GTP09',
       'GTP11', 'GTP12', 'GTP13', 'GTP14', 'GTP15', 'GTP16', 'GTP17', 'GTP18',
-      'GTP19', 'GTP20', 'GTP21', 'GTP22', 'GTP23', 'GTP24', 'GTP25', 'GTP26'
+      'GTP19', 'GTP20', 'GTP21', 'GTP22', 'GTP23', 'GTP24', 'GTP25', 'GTP26',
+      'GTP27', 'GTP28', 'GTP29', 'GTP30', 'GTP31', 'GTP32', 'GTP33', 'GTP34', 'GTP35', 'GTP36'
     ]
     for (const code of expectedCodes) {
       expect(codes).toContain(code)
@@ -79,14 +84,18 @@ describe('Data Integrity Tests', () => {
 
     const negrosTours = tourPackages.filter(t => t.category === 'negros')
     const siquijorTours = tourPackages.filter(t => t.category === 'siquijor')
-    expect(negrosTours.length).toBe(2)
-    // expect(negrosTours.map(t => t.code)).toEqual(['GENE-TP23', 'GENE-TP24'])
-    expect(negrosTours.map(t => t.code)).toEqual(['GTP23', 'GTP24'])
+    // Gene - Dec, 31, 2026: Negros now has 5 packages (GTP23, GTP24, GTP27, GTP28, GTP29) with estimated starting tiers
+    // expect(negrosTours.length).toBe(2)
+    // expect(negrosTours.map(t => t.code)).toEqual(['GTP23', 'GTP24'])
+    expect(negrosTours.length).toBe(5)
+    expect(negrosTours.map(t => t.code)).toEqual(['GTP23', 'GTP24', 'GTP27', 'GTP28', 'GTP29'])
     expect(negrosTours[0].title).toContain('Dumaguete')
     expect(negrosTours[1].title).toContain('Sipalay')
     expect(siquijorTours.length).toBe(2)
     for (const qt of [...negrosTours, ...siquijorTours]) {
-      expect(qt.quoteOnly).toBe(true)
+      // expect(qt.quoteOnly).toBe(true)
+      expect(qt.isEstimatedRate).toBe(true)
+      expect(qt.priceFrom).toBeGreaterThan(0)
       expect(qt.rateNote).toBeTruthy()
     }
 
@@ -150,8 +159,10 @@ describe('Data Integrity Tests', () => {
   })
 
   // Gene - Dec, 30, 2026: verify 20 active blog posts (10 2026 guides + 10 classic) synced with previews and tour guide links
-  it('should have 20 active blog posts and cool stuff videos', () => {
-    expect(blogPosts.length).toBe(20)
+  // Gene - Dec, 31, 2026: bump expected blog post count to 24 after adding 4 Visayas cluster guides
+  it('should have 24 active blog posts and cool stuff videos', () => {
+    // expect(blogPosts.length).toBe(20)
+    expect(blogPosts.length).toBe(24)
     expect(coolStuffVideos.length).toBe(2)
     expect(totalBlogPostsCount).toBe(blogPosts.length)
     expect(featuredBlogPreviews.length).toBe(3)

@@ -61,3 +61,7 @@ implementation_plan.md
 walkthrough.md
 task.md
 scratch/
+
+# Supabase local CLI temp state
+supabase/.temp/
+supabase/.branches/
