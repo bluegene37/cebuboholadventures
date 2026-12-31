@@ -15,7 +15,9 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!api/|_vercel/).*)", "destination": "/index.html" }
+    { "source": "/_vercel/(.*)", "destination": "/_vercel/$1" },
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/" }
   ],
   "headers": [
     {

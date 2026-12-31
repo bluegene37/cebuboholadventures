@@ -1,10 +1,85 @@
 // Gene - Dec, 31, 2026: Vercel serverless handler recording form inquiries and WhatsApp clicks into Supabase leads
+/*
 import {
   calculateExpectedCommission,
   resolveDefaultPartnerSlug,
   type CommissionType,
   type LeadChannel
 } from '../src/services/partnerDispatchFormatter'
+*/
+// Gene - Dec, 31, 2026: keep runtime helpers local so unbundled Node ESM on Vercel does not fail resolving extensionless Vite imports
+import type { CommissionType, LeadChannel } from '../src/services/partnerDispatchFormatter'
+
+const SIQUIJOR_TOUR_KEYS = new Set([
+  'gtp25',
+  'gtp26',
+  'siquijor-island-highlights-day-tour',
+  'siquijor-waterfalls-coastal-escape'
+])
+
+const DUMAGUETE_TOUR_KEYS = new Set([
+  'gtp23',
+  'gtp24',
+  'gtp27',
+  'gtp28',
+  'gtp29',
+  'gtp33',
+  'gtp35',
+  'negros-dumaguete-tour',
+  'negros-sipalay-tour',
+  'apo-island-turtle-snorkeling-day-tour',
+  'manjuyod-sandbar-bais-dolphin-watching-tour',
+  'valencia-highlands-pulangbato-falls-tour',
+  '2d1n-dumaguete-apo-island-siquijor-combo',
+  '3d2n-dumaguete-siquijor-manjuyod-tour'
+])
+
+function calculateExpectedCommission(input: {
+  commissionType: CommissionType
+  commissionValue: number
+  bookingTotalPhp?: number | null
+  guests: number
+}): number {
+  const rate = Number(input.commissionValue)
+  if (!Number.isFinite(rate) || rate <= 0) return 0
+  if (input.commissionType === 'flat_php') return Math.round(rate)
+  if (input.commissionType === 'per_pax_php') {
+    const pax = Math.max(1, Math.floor(Number(input.guests) || 1))
+    return Math.round(rate * pax)
+  }
+  const total = Number(input.bookingTotalPhp) || 0
+  if (total <= 0) return 0
+  return Math.round((total * rate) / 100)
+}
+
+function resolveDefaultPartnerSlug(input: {
+  tourCode?: string | null
+  tourSlug?: string | null
+  islands?: string[] | null
+}): string {
+  const codeKey = (input.tourCode || '').trim().toLowerCase()
+  const slugKey = (input.tourSlug || '').trim().toLowerCase()
+
+  if ((codeKey && SIQUIJOR_TOUR_KEYS.has(codeKey)) || (slugKey && SIQUIJOR_TOUR_KEYS.has(slugKey))) {
+    return 'siquijor-ground-partner'
+  }
+  if ((codeKey && DUMAGUETE_TOUR_KEYS.has(codeKey)) || (slugKey && DUMAGUETE_TOUR_KEYS.has(slugKey))) {
+    return 'dumaguete-ground-partner'
+  }
+
+  const normalizedIslands = (input.islands || []).map(i => String(i).toLowerCase())
+  if (normalizedIslands.length === 1 && normalizedIslands[0] === 'siquijor') {
+    return 'siquijor-ground-partner'
+  }
+  if (
+    normalizedIslands.length >= 1 &&
+    normalizedIslands.every(i => i === 'negros' || i === 'dumaguete')
+  ) {
+    return 'dumaguete-ground-partner'
+  }
+
+  return 'cebu-bohol-adventure'
+}
 
 export interface LeadSubmissionInput {
   referenceCode?: string

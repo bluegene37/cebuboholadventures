@@ -135,6 +135,7 @@ function renderPage({
   image,
   imageAlt,
   ogType = 'website',
+  robots,
   schema,
   appHtml,
   noscriptHtml
@@ -150,6 +151,10 @@ function renderPage({
   )
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
   html = replaceMeta(html, 'name', 'description', description)
+  // Gene - Dec, 31, 2026: allow per-page robots meta overrides such as noindex on /admin
+  if (robots) {
+    html = replaceMeta(html, 'name', 'robots', robots)
+  }
   html = html.replace(
     /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
@@ -487,6 +492,17 @@ for (const post of blogPosts) {
   )
   count++
 }
+
+// Gene - Dec, 31, 2026: write a clean noindex SPA shell for /admin so direct loads do not 404 or flash homepage HTML
+writeRoute(
+  '/admin',
+  renderPage({
+    title: `Partner Dispatch & Commission Portal | ${siteConfig.brandName}`,
+    description: 'Internal partner booking referral and commission ledger for Genexis Travel.',
+    canonicalPath: '/admin',
+    robots: 'noindex, nofollow'
+  })
+)
 
 console.log(`prerender-seo: generated ${count} HTML route files in dist/`)
 

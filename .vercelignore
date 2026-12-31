@@ -1,0 +1,23 @@
+# Gene - Dec, 31, 2026: prevent Vercel CLI uploads from scanning local WordPress backups, env files, or build artifacts
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.*
+*.local
+BackUp/
+All In One WP Migration and Backup/
+*.wpress
+supabase/
+tests/
+docs/
+.git/
+.agents/
+.agent/
+.claude/
+.gemini/
+.superpowers/
+.gstack/
+.cursor/
+.windsurf/
+.antigravity/

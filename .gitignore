@@ -65,3 +65,7 @@ scratch/
 # Supabase local CLI temp state
 supabase/.temp/
 supabase/.branches/
+
+# Gene - Dec, 31, 2026: ignore local Vercel CLI project link directory while keeping .env.example tracked
+.vercel/
+!.env.example

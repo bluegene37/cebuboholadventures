@@ -225,7 +225,14 @@ describe('Phase 3: Partner Dispatch, Commission Ledger & /api/leads Pipeline', (
     expect(sql).toContain('CREATE TABLE IF NOT EXISTS public.admin_users')
 
     const vercel = JSON.parse(readFileSync('vercel.json', 'utf-8'))
-    expect(vercel.rewrites[0].source).toBe('/((?!api/|_vercel/).*)')
+    // expect(vercel.rewrites[0].source).toBe('/((?!api/|_vercel/).*)')
+    // Gene - Dec, 31, 2026: keep /_vercel/* and /api/* untouched and route SPA fallbacks to "/" so cleanUrls does not 404
+    expect(vercel.cleanUrls).toBe(true)
+    expect(vercel.rewrites).toEqual([
+      { source: '/_vercel/(.*)', destination: '/_vercel/$1' },
+      { source: '/api/(.*)', destination: '/api/$1' },
+      { source: '/(.*)', destination: '/' }
+    ])
 
     const ssrRouter = createAppRouter(true)
     const adminRoute = ssrRouter.resolve('/admin')
@@ -234,5 +241,51 @@ describe('Phase 3: Partner Dispatch, Commission Ledger & /api/leads Pipeline', (
 
     const sitemap = readFileSync('public/sitemap.xml', 'utf-8')
     expect(sitemap).not.toContain('/admin')
+  })
+
+  // Gene - Dec, 31, 2026: catch unbundled Node ESM import errors in api/leads.ts before deploying to Vercel
+  it('runs api/leads.ts unbundled in native Node ESM and matches catalog partner routing for all 31 tours', async () => {
+    const { transform } = await import('esbuild')
+    const { tourPackages } = await import('../src/data/tours')
+    const rawTs = readFileSync('api/leads.ts', 'utf-8')
+    const compiled = await transform(rawTs, { loader: 'ts', format: 'esm', target: 'node20' })
+    const dataUrl = `data:text/javascript;base64,${Buffer.from(compiled.code).toString('base64')}`
+    const unbundledApi = await import(dataUrl)
+
+    expect(typeof unbundledApi.default).toBe('function')
+    expect(typeof unbundledApi.processLeadSubmission).toBe('function')
+
+    for (const tour of tourPackages) {
+      const expectedPartner = resolveDefaultPartnerSlug({
+        tourCode: tour.code,
+        tourSlug: tour.slug
+      })
+      const byCode = await unbundledApi.processLeadSubmission({
+        referenceCode: 'GENE-TEST0001',
+        channel: 'whatsapp_click',
+        tourCode: tour.code,
+        guests: 2
+      })
+      expect(byCode.body.assignedPartnerSlug, `Mismatch for code ${tour.code}`).toBe(expectedPartner)
+
+      const bySlug = await unbundledApi.processLeadSubmission({
+        referenceCode: 'GENE-TEST0002',
+        channel: 'whatsapp_click',
+        tourSlug: tour.slug,
+        guests: 2
+      })
+      expect(bySlug.body.assignedPartnerSlug, `Mismatch for slug ${tour.slug}`).toBe(expectedPartner)
+    }
+  })
+
+  // Gene - Dec, 31, 2026: check that prerender writes a noindex SPA shell for /admin without adding it to sitemaps
+  it('writes a dedicated noindex static shell for /admin during build while excluding /admin from sitemap and llms.txt', () => {
+    expect(existsSync('dist/admin.html')).toBe(true)
+    expect(existsSync('dist/admin/index.html')).toBe(true)
+    const adminHtml = readFileSync('dist/admin.html', 'utf-8')
+    expect(adminHtml).toContain('noindex, nofollow')
+    expect(adminHtml).toContain('Partner Dispatch')
+    expect(readFileSync('dist/sitemap.xml', 'utf-8')).not.toContain('/admin')
+    expect(readFileSync('dist/llms.txt', 'utf-8')).not.toContain('/admin')
   })
 })

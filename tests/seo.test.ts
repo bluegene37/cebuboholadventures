@@ -146,6 +146,7 @@ describe('SEO Helpers & Static Files', () => {
     expect(Array.isArray(vercel.rewrites)).toBe(true)
     // Gene - Dec, 30, 2026: keep /_vercel/* edge routes (Web Analytics / Speed Insights) out of SPA catch-all rewrite
     // Gene - Dec, 31, 2026: also exclude /api/* serverless lead capture routes from SPA catch-all rewrite
+    /*
     expect(vercel.rewrites).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -155,6 +156,13 @@ describe('SEO Helpers & Static Files', () => {
         })
       ])
     )
+    */
+    // Gene - Dec, 31, 2026: route SPA fallbacks to "/" under cleanUrls while preserving /_vercel/* and /api/*
+    expect(vercel.rewrites).toEqual([
+      { source: '/_vercel/(.*)', destination: '/_vercel/$1' },
+      { source: '/api/(.*)', destination: '/api/$1' },
+      { source: '/(.*)', destination: '/' }
+    ])
     // Gene - Dec, 30, 2026: verify permanent host redirect from travel.genexis.dev to genexistravel.com
     expect(Array.isArray(vercel.redirects)).toBe(true)
     expect(vercel.redirects).toEqual(
